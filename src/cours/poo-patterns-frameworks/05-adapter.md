@@ -7,7 +7,7 @@ updatedAt: "2026-10-23"
 
 # Lire les places du partenaire avec Adapter
 
-Un partenaire annonce lui aussi les places de nos ateliers, et l'application doit les afficher. Sa réponse utilise son propre vocabulaire, avec un champ `remaining_seats`, alors que notre code parle de « places ». Cette séance range la traduction entre les deux dans une seule classe. Elle utilise un partenaire simulé, dont vous choisissez les réponses sans contacter de service externe. Travaillez dans une copie d'[`ateliers.ts`](/ressources/poo-patterns-frameworks/ateliers.ts) et gardez ses assertions de départ.
+Un partenaire annonce lui aussi les places de nos ateliers, et l'application doit les afficher. Sa réponse utilise son propre vocabulaire, avec un champ `remaining_seats`, alors que notre code parle de *places*. Cette séance range la traduction entre les deux dans une seule classe. Elle utilise un partenaire simulé, dont vous choisissez les réponses sans contacter de service externe. Travaillez dans une copie d'[`ateliers.ts`](/ressources/poo-patterns-frameworks/ateliers.ts) et gardez ses assertions de départ.
 
 ## Le problème
 
@@ -39,7 +39,7 @@ interface Places {
 
 ### Étape 2, la classe qui le respecte
 
-`AdaptateurPlaces` reçoit le partenaire, construit son code et vérifie sa réponse. Une réponse invalide lance une erreur au lieu de devenir zéro place, car zéro signifierait « atelier complet ». Ajoutez cette classe avant `Inscriptions`.
+`AdaptateurPlaces` reçoit le partenaire, construit son code et vérifie sa réponse. Une réponse invalide lance une erreur au lieu de devenir zéro place, car zéro signifierait "atelier complet". Ajoutez cette classe avant `Inscriptions`.
 
 ```ts
 class AdaptateurPlaces implements Places {
@@ -115,7 +115,7 @@ Pour brancher le vrai service, seule la création de l'adaptateur changera. La l
 
 ## À vous
 
-Écrivez une classe `PartenaireEnPanne` dont `getAvailability` lance l'erreur « Partenaire indisponible ». Ces lignes doivent alors passer, ce qui montre qu'une panne reste visible.
+Écrivez une classe `PartenaireEnPanne` dont `getAvailability` lance l'erreur "Partenaire indisponible". Ces lignes doivent alors passer, ce qui montre qu'une panne reste visible.
 
 ```ts
 const enPanne = new AdaptateurPlaces(new PartenaireEnPanne());

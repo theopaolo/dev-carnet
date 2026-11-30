@@ -1,13 +1,13 @@
 ---
-title: "Frameworks 5, monter et nettoyer"
-order: 9.4
+title: "Monter et nettoyer"
+order: 5
 publishedAt: "2026-10-21"
 updatedAt: "2026-10-21"
 ---
 
-# Frameworks 5, monter et nettoyer
+# Monter et nettoyer
 
-Au [chapitre 4](/poo-patterns-frameworks/08-4-signaux/), les signaux ont permis de mettre à jour seulement les affichages qui en dépendent. Il leur manque pourtant une information. Quand une liste remplace ses lignes, les effets des anciennes lignes restent abonnés, car le framework ne sait pas qu'ils ne servent plus.
+Au [chapitre 4](/mini-framework/04-signaux/), les signaux ont permis de mettre à jour seulement les affichages qui en dépendent. Il leur manque pourtant une information. Quand une liste remplace ses lignes, les effets des anciennes lignes restent abonnés, car le framework ne sait pas qu'ils ne servent plus.
 
 Un écouteur posé sur `document`, qui survit au composant, pose le même problème. Nous allons rattacher les effets et les nettoyages à une durée de vie pour les arrêter avant une reconstruction ou au démontage de la page.
 
@@ -15,7 +15,7 @@ Un écouteur posé sur `document`, qui survit au composant, pose le même probl�
 
 Le **cycle de vie** d'un composant décrit les étapes de son existence. Après sa création, il est **monté**, c'est-à-dire inséré dans la page, puis son affichage se met à jour lorsque ses données changent. Il est enfin **démonté** quand l'application le retire. Ce retrait doit aussi arrêter les activités qui n'ont plus de raison de continuer, comme ses abonnements, ses écouteurs extérieurs ou ses minuteries. Une requête en cours peut également devoir être annulée pour ne pas agir sur un composant disparu.
 
-Solid range ces nettoyages dans des **portées**. Sa documentation de [`onCleanup`](https://docs.solidjs.com/reference/lifecycle/on-cleanup) explique que cette fonction « enregistre une fonction de nettoyage dans la portée réactive courante ». La portée d'un composant est nettoyée quand le composant est démonté. La portée d'un effet est nettoyée avant chaque nouvelle exécution de cet effet.
+Solid range ces nettoyages dans des **portées**. Sa documentation de [`onCleanup`](https://docs.solidjs.com/reference/lifecycle/on-cleanup) explique que cette fonction "enregistre une fonction de nettoyage dans la portée réactive courante". La portée d'un composant est nettoyée quand le composant est démonté. La portée d'un effet est nettoyée avant chaque nouvelle exécution de cet effet.
 
 ## En clair
 
@@ -330,7 +330,7 @@ Relancez aussi `node tests/signaux.test.ts`, qui doit toujours réussir. Dans le
 
 Chaque framework propose sa façon de déclarer un nettoyage. Dans React, la fonction passée à [`useEffect`](https://react.dev/reference/react/useEffect) peut renvoyer une fonction de nettoyage. React appelle ce nettoyage avant de relancer l'effet avec de nouvelles dépendances, puis après le retrait du composant. En développement, le mode strict ajoute un cycle d'exécution puis de nettoyage avant l'exécution normale. Il permet ainsi de repérer les effets dont le nettoyage ne défait pas correctement les opérations.
 
-Vue propose [`onUnmounted`](https://vuejs.org/guide/essentials/lifecycle.html) pour le démontage d'un composant, et ses effets reçoivent une fonction pour inscrire leur propre nettoyage. Dans Svelte 5, un `$effect` peut renvoyer une fonction de nettoyage, appelée avant la nouvelle exécution et à la destruction de l'effet. Angular fournit [`DestroyRef`](https://angular.dev/api/core/DestroyRef), sur lequel on inscrit un nettoyage avec `onDestroy`. Solid propose `onCleanup`, dont notre `auNettoyage` reprend le fonctionnement. Les éléments personnalisés du [chapitre 3](/poo-patterns-frameworks/08-3-composants/) utilisent `disconnectedCallback`.
+Vue propose [`onUnmounted`](https://vuejs.org/guide/essentials/lifecycle.html) pour le démontage d'un composant, et ses effets reçoivent une fonction pour inscrire leur propre nettoyage. Dans Svelte 5, un `$effect` peut renvoyer une fonction de nettoyage, appelée avant la nouvelle exécution et à la destruction de l'effet. Angular fournit [`DestroyRef`](https://angular.dev/api/core/DestroyRef), sur lequel on inscrit un nettoyage avec `onDestroy`. Solid propose `onCleanup`, dont notre `auNettoyage` reprend le fonctionnement. Les éléments personnalisés du [chapitre 3](/mini-framework/03-composants/) utilisent `disconnectedCallback`.
 
 Ces API confient au framework le moment du nettoyage. Le composant décrit comment retirer un écouteur ou arrêter une activité, sans demander à son appelant de conserver séparément chaque opération à défaire.
 
@@ -348,4 +348,4 @@ La gestion des erreurs reste limitée. Si un nettoyage lève une erreur, `detrui
 
 Un effet créé hors de toute portée parente n'a aucun propriétaire chargé de l'arrêter. Ses effets enfants sont nettoyés avant chaque nouvelle exécution, mais lui-même reste abonné. Solid [émet un avertissement en développement](https://github.com/solidjs/solid/blob/main/packages/solid/src/reactive/signal.ts) dans ce cas. Notre framework l'accepte. Créez donc les effets dans un composant monté ou dans une portée créée avec `creerPortee`.
 
-Le [chapitre 6](/poo-patterns-frameworks/08-6-injection/) range les composants dans leur propre fichier. Ils ne pourront plus lire les variables de `main.ts`, et il faudra leur fournir l'état autrement.
+Le [chapitre 6](/mini-framework/06-injection/) range les composants dans leur propre fichier. Ils ne pourront plus lire les variables de `main.ts`, et il faudra leur fournir l'état autrement.

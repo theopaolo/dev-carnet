@@ -26,7 +26,7 @@ Pour commencer, suivez cet ordre de lecture :
 
 Le [cours NSI du lycée Blaise Pascal](https://info.blaisepascal.fr/nsi-programmation-orientee-objet/) introduit la POO avec des exemples Python et des diagrammes UML. Il distingue attributs d'instance, attributs de classe et méthodes.
 
-L'article [Héritage vs composition de LeanDeep](https://leandeep.com/h%C3%A9ritage-vs-composition-en-programmation-orient%C3%A9e-objet/) illustre les relations « est un » et « a un » avec des exemples Python et des diagrammes UML. Il complète les [fondations](/poo-patterns-frameworks/01-fondations/#composition-et-heritage). La relation « est un » ne suffit pas à justifier un héritage : la sous-classe doit respecter les promesses de sa classe parente. Pour choisir un losange UML, précisez à quel objet les parties appartiennent et si elles peuvent être partagées.
+L'article [Héritage vs composition de LeanDeep](https://leandeep.com/h%C3%A9ritage-vs-composition-en-programmation-orient%C3%A9e-objet/) illustre les relations *est un* et *a un* avec des exemples Python et des diagrammes UML. Il complète les [fondations](/poo-patterns-frameworks/01-fondations/#composition-et-heritage). La relation *est un* ne suffit pas à justifier un héritage : la sous-classe doit respecter les promesses de sa classe parente. Pour choisir un losange UML, précisez à quel objet les parties appartiennent et si elles peuvent être partagées.
 
 Le [manuel TypeScript sur les classes](https://www.typescriptlang.org/docs/handbook/2/classes.html) décrit les champs, les méthodes, la visibilité et l'héritage. La page sur la [compatibilité des types](https://www.typescriptlang.org/docs/handbook/type-compatibility.html) explique pourquoi un objet peut respecter une interface sans déclaration explicite.
 
@@ -85,7 +85,7 @@ L'article de Fowler sur l'[inversion de contrôle](https://martinfowler.com/blik
 
 La documentation React décrit les étapes de [rendu et de commit](https://react.dev/learn/render-and-commit). MDN détaille l'[inscription](https://developer.mozilla.org/fr/docs/Web/API/EventTarget/addEventListener) et le [retrait](https://developer.mozilla.org/fr/docs/Web/API/EventTarget/removeEventListener) d'écouteurs DOM.
 
-L'article de Ralph Johnson et Brian Foote, [*Designing Reusable Classes*](http://www.laputan.org/drc/drc.html), publié en 1988, donne la définition d'origine du framework orienté objet et de l'inversion de contrôle. Le [chapitre Frameworks 1](/poo-patterns-frameworks/08-frameworks/) en cite la traduction.
+L'article de Ralph Johnson et Brian Foote, [*Designing Reusable Classes*](http://www.laputan.org/drc/drc.html), publié en 1988, donne la définition d'origine du framework orienté objet et de l'inversion de contrôle. Le [chapitre sur l'inversion de contrôle](/poo-patterns-frameworks/08-frameworks/) en cite la traduction.
 
 Pour les composants, MDN explique les [éléments personnalisés](https://developer.mozilla.org/fr/docs/Web/API/Web_components/Using_custom_elements) et leurs méthodes de cycle de vie. La [fiche Template Method de Refactoring.Guru](https://refactoring.guru/fr/design-patterns/template-method) présente le pattern qu'ils suivent.
 

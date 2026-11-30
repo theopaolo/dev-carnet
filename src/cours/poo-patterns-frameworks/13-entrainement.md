@@ -311,7 +311,7 @@ Une réservation enregistrée et un courriel envoyé sont deux résultats distin
 
 ### 8. Une méthode présente respecte-t-elle forcément Liskov ?
 
-Un type promet une méthode `annuler()` qui annule toute réservation active. Une sous-classe conserve cette méthode, mais lance toujours une erreur « Non annulable ». L'appelant peut-il remplacer une réservation par cette sous-classe sans revoir son code ?
+Un type promet une méthode `annuler()` qui annule toute réservation active. Une sous-classe conserve cette méthode, mais lance toujours une erreur "Non annulable". L'appelant peut-il remplacer une réservation par cette sous-classe sans revoir son code ?
 
 <details class="course-details">
 <summary>Lire l'explication et une correction possible</summary>
@@ -338,7 +338,7 @@ Essayez les cas suivants.
 
 - Deux plats à 1 200 centimes et un plat à 800 centimes donnent un montant de 3 200 centimes lors de la transmission.
 - Le même récapitulatif vaut encore 3 200 après un changement du prix du premier plat dans le menu.
-- Une quantité de zéro et une tentative de passer directement du statut « brouillon » au statut « servie » laissent l'état et le journal inchangés.
+- Une quantité de zéro et une tentative de passer directement du statut "brouillon" au statut "servie" laissent l'état et le journal inchangés.
 - La cuisine reçoit une seule notification lors de la première transmission réussie. Répéter cette demande ne crée pas une seconde commande.
 - L'écran reçoit les changements autorisés tant qu'il est présent. S'il utilise des abonnements, son retrait coupe les événements suivants.
 

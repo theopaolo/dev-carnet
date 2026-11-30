@@ -1,13 +1,13 @@
 ---
-title: "Frameworks 4, des signaux qui s'abonnent seuls"
-order: 9.3
+title: "Des signaux qui s'abonnent seuls"
+order: 4
 publishedAt: "2026-10-21"
 updatedAt: "2026-10-21"
 ---
 
-# Frameworks 4, des signaux qui s'abonnent seuls
+# Des signaux qui s'abonnent seuls
 
-Au [chapitre 3](/poo-patterns-frameworks/08-3-composants/), les composants conservaient leurs éléments au lieu de reconstruire la page. Leurs mises à jour restaient pourtant trop larges. Chaque carte s'abonnait au store entier, si bien que taper une lettre recalculait son texte alors que seul son bouton dépend du courriel.
+Au [chapitre 3](/mini-framework/03-composants/), les composants conservaient leurs éléments au lieu de reconstruire la page. Leurs mises à jour restaient pourtant trop larges. Chaque carte s'abonnait au store entier, si bien que taper une lettre recalculait son texte alors que seul son bouton dépend du courriel.
 
 Nous allons remplacer le store par des signaux qui déduisent les abonnements des valeurs lues par le code. Le texte d'une carte ne sera ainsi plus recalculé pendant la saisie du courriel.
 
@@ -17,7 +17,7 @@ Un **signal** contient une valeur et permet de suivre les fonctions qui en dépe
 
 Un **effet** est une fonction que le framework exécute en surveillant les signaux qu'elle lit. Elle peut, par exemple, lire le nombre de places et écrire le texte d'une carte. Le framework enregistre alors ce signal comme une dépendance de l'effet, afin de relancer la fonction lorsque la valeur change. Une lecture ordinaire, en dehors d'un effet, renvoie la valeur sans créer d'abonnement.
 
-L'idée est ancienne. En 2010, la bibliothèque [Knockout](https://knockoutjs.com/documentation/observables.html) de Steve Sanderson proposait déjà des valeurs observables qui suivaient leurs lecteurs. Solid a ensuite repris et popularisé le mot « signal ». En 2023, l'équipe de Svelte écrit dans l'[annonce des runes](https://svelte.dev/blog/runes) que la réactivité de Svelte 5 repose sur des signaux, « essentiellement ce que faisait Knockout en 2010 ». Angular, Preact et Vue proposent aujourd'hui leurs propres signaux, et une [proposition TC39](https://github.com/tc39/proposal-signals), au stade 1, étudie leur ajout au langage JavaScript.
+L'idée est ancienne. En 2010, la bibliothèque [Knockout](https://knockoutjs.com/documentation/observables.html) de Steve Sanderson proposait déjà des valeurs observables qui suivaient leurs lecteurs. Solid a ensuite repris et popularisé le mot *signal*. En 2023, l'équipe de Svelte écrit dans l'[annonce des runes](https://svelte.dev/blog/runes) que la réactivité de Svelte 5 repose sur des signaux, "essentiellement ce que faisait Knockout en 2010". Angular, Preact et Vue proposent aujourd'hui leurs propres signaux, et une [proposition TC39](https://github.com/tc39/proposal-signals), au stade 1, étudie leur ajout au langage JavaScript.
 
 ## En clair
 
@@ -148,9 +148,9 @@ assert.deepEqual(etats, ["désactivé", "actif", "désactivé"]);
 console.log("Vérifications réussies.");
 ```
 
-Au premier passage, le courriel est vide. La partie gauche de l'opérateur `||` suffit donc à décider que le bouton est désactivé, sans lire `places`. L'effet s'abonne seulement au courriel, ce qui explique la deuxième assertion. Le passage de deux places à une ne le relance pas, puisque le résultat resterait « désactivé ».
+Au premier passage, le courriel est vide. La partie gauche de l'opérateur `||` suffit donc à décider que le bouton est désactivé, sans lire `places`. L'effet s'abonne seulement au courriel, ce qui explique la deuxième assertion. Le passage de deux places à une ne le relance pas, puisque le résultat resterait "désactivé".
 
-Quand le courriel est rempli, l'effet se relance et lit aussi `places`. Il trouve la valeur courante, une place, puis s'abonne à ce signal. Écrire deux fois la même adresse ne provoque pas de nouvelle exécution, grâce à `Object.is`. En revanche, le passage à zéro place relance l'effet et ajoute « désactivé » au tableau. Ce test montre que les abonnements suivent les lectures réellement exécutées, pas tous les noms de signaux présents dans la fonction.
+Quand le courriel est rempli, l'effet se relance et lit aussi `places`. Il trouve la valeur courante, une place, puis s'abonne à ce signal. Écrire deux fois la même adresse ne provoque pas de nouvelle exécution, grâce à `Object.is`. En revanche, le passage à zéro place relance l'effet et ajoute "désactivé" au tableau. Ce test montre que les abonnements suivent les lectures réellement exécutées, pas tous les noms de signaux présents dans la fonction.
 
 ## Réécrire l'interface avec des signaux
 
@@ -263,7 +263,7 @@ L'effet extérieur représente une liste de réservations, et chaque effet inté
 
 Le compteur est ensuite remis à zéro pour mesurer seulement les exécutions provoquées par le changement de courriel. Le programme en affiche 5, alors que la nouvelle liste ne demande que trois effets. Les deux anciens sont toujours abonnés au courriel, à côté des trois nouveaux.
 
-Dans une interface, un effet de ligne conserve les éléments qu'il doit mettre à jour. Le signal retient cet effet parmi ses lecteurs, même lorsque les éléments ont quitté la page. Il continue donc de les mettre à jour et empêche le navigateur de libérer leur mémoire. Le [chapitre 5](/poo-patterns-frameworks/08-5-nettoyage/) ajoute un lien entre la durée de vie d'un effet et celle du code qui l'a créé, afin d'arrêter ces anciens effets.
+Dans une interface, un effet de ligne conserve les éléments qu'il doit mettre à jour. Le signal retient cet effet parmi ses lecteurs, même lorsque les éléments ont quitté la page. Il continue donc de les mettre à jour et empêche le navigateur de libérer leur mémoire. Le [chapitre 5](/mini-framework/05-nettoyage/) ajoute un lien entre la durée de vie d'un effet et celle du code qui l'a créé, afin d'arrêter ces anciens effets.
 
 ## Les signaux dans les frameworks réels
 

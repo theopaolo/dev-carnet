@@ -25,7 +25,7 @@ The site is called Carnet. It holds the author's personal teaching materials: co
 
 ## Operating Context
 
-- Content lives in `src/cours/<course>/`. The course home page is `index.md` and chapters are the other `.md` files, ordered by `order` in frontmatter. `hidden: true` keeps a teacher-only page out of the build.
+- Content lives in `src/cours/<course>/`. The course home page is `index.md` and chapters are the other `.md` files, ordered by `order` in frontmatter. `hidden: true` keeps a teacher-only page out of the build. `atelier: true` on a course's `index.md` lists it under Ateliers on the home page. An atelier is a guided project, such as `mini-framework/` or `atelier-ssg/`, kept apart from the theory courses so each course chapter reads on its own.
 - `src/cours/documentation/` is generated from the `cours-documentation-web` repo by `node scripts/import-documentation.mjs` and is not edited by hand.
 - Diagrams are written in Mermaid inside the Markdown. A flowchart fenced as ```` ```mermaid play ```` can be played connection by connection. Use it only when the order of the arrows carries meaning. The custom `animated` blocks are step-by-step sequence diagrams with a context bar.
 - Deployed as a static site on Coolify using the repository’s `Dockerfile` (Nginx, port 80).

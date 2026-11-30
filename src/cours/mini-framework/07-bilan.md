@@ -1,11 +1,11 @@
 ---
-title: "Frameworks 7, comparer avec les frameworks réels"
-order: 9.6
+title: "Comparer avec les frameworks réels"
+order: 7
 publishedAt: "2026-10-21"
 updatedAt: "2026-10-21"
 ---
 
-# Frameworks 7, comparer avec les frameworks réels
+# Comparer avec les frameworks réels
 
 Le fichier [`framework.ts` du corrigé](/ressources/poo-patterns-frameworks/mini-framework/src/framework.ts) rassemble les mécanismes construits depuis le début de la série. Il monte les composants, suit les données lues par les effets, organise les nettoyages et recherche les services fournis. On peut désormais suivre un clic depuis la demande de réservation jusqu'à la mise à jour de la page, sans attribuer ces étapes à un mécanisme invisible.
 
@@ -32,13 +32,13 @@ Le tableau suivant donne des points d'entrée pour retrouver ces rôles dans qua
 | Fournir un service | `fournir`, `injecter` | `createContext`, `useContext` | `provide`, `inject` | `setContext`, `getContext` | injecteurs, `inject` |
 | Écrire un composant en classe | `extends HTMLElement` | `extends Component`, API de classes | pas dans l'API native présentée ici | pas dans l'API native présentée ici | classe décorée par `@Component` |
 
-La ligne « Réagir à un changement » demande une précaution. Notre `effet` exécute directement la fonction qui modifie le DOM. Dans React, le nouveau rendu calcule une description de l'interface, et les effets déclarés avec [`useEffect`](https://react.dev/reference/react/useEffect) répondent à un autre besoin, celui de synchroniser le composant avec un système extérieur. Il ne faut donc pas confondre un effet de rendu de notre framework avec une API qui porte le mot « effet ».
+La ligne "Réagir à un changement" demande une précaution. Notre `effet` exécute directement la fonction qui modifie le DOM. Dans React, le nouveau rendu calcule une description de l'interface, et les effets déclarés avec [`useEffect`](https://react.dev/reference/react/useEffect) répondent à un autre besoin, celui de synchroniser le composant avec un système extérieur. Il ne faut donc pas confondre un effet de rendu de notre framework avec une API qui porte le mot *effet*.
 
 Deux questions permettent de comparer les moteurs. Quelles données ont changé, et quelle partie du programme doit recalculer l'affichage ? Puis, une fois ce calcul effectué, quels éléments du DOM faut-il réellement modifier ? Le suivi des dépendances répond à la première question. Le DOM virtuel, présenté ci-dessous, est une façon de répondre à la seconde. Ces mécanismes peuvent être combinés.
 
 ## Le DOM virtuel de React
 
-Au [chapitre 2](/poo-patterns-frameworks/08-2-etat/), on recalculait toute la page à chaque changement. Cette approche rendait le code de rendu lisible, mais l'affectation à `innerHTML` remplaçait les éléments existants et interprétait le texte comme du HTML. React permet lui aussi de recalculer une description de l'interface, sans remplacer pour autant tous les éléments de la page.
+Au [chapitre 2](/mini-framework/02-etat/), on recalculait toute la page à chaque changement. Cette approche rendait le code de rendu lisible, mais l'affectation à `innerHTML` remplaçait les éléments existants et interprétait le texte comme du HTML. React permet lui aussi de recalculer une description de l'interface, sans remplacer pour autant tous les éléments de la page.
 
 Quand une mise à jour d'état déclenche un rendu, React rappelle la fonction du composant concerné et peut rendre ses descendants. La fonction décrit l'interface attendue au lieu de créer elle-même les éléments du DOM. Cette description forme un arbre d'objets JavaScript, couramment appelé **DOM virtuel**.
 
@@ -58,7 +58,7 @@ Cette séparation évite de recréer le champ à chaque frappe. Tant que son typ
 
 Les événements sont déclarés dans la description du composant et React gère leur association aux éléments. On n'a donc pas à réinstaller manuellement les écouteurs après une affectation à une chaîne HTML. Enfin, le texte inséré entre accolades dans JSX est échappé par défaut. L'API `dangerouslySetInnerHTML` permet au contraire de demander explicitement l'insertion de HTML, avec les précautions que ce choix exige.
 
-Notre framework évite cette comparaison en donnant à chaque effet la fonction qui modifie les éléments concernés. La taille d'une mise à jour dépend toutefois de ce qu'on met dans l'effet. Celui d'une ligne change un texte ou un bouton, tandis que celui des réservations reconstruit toute une liste. Utiliser des signaux ne garantit donc pas à lui seul des mises à jour élément par élément. L'endroit où une valeur est lue détermine aussi l'abonnement, comme l'a montré la nuance du [chapitre 5](/poo-patterns-frameworks/08-5-nettoyage/#nuance-ce-qui-reste-a-surveiller).
+Notre framework évite cette comparaison en donnant à chaque effet la fonction qui modifie les éléments concernés. La taille d'une mise à jour dépend toutefois de ce qu'on met dans l'effet. Celui d'une ligne change un texte ou un bouton, tandis que celui des réservations reconstruit toute une liste. Utiliser des signaux ne garantit donc pas à lui seul des mises à jour élément par élément. L'endroit où une valeur est lue détermine aussi l'abonnement, comme l'a montré la nuance du [chapitre 5](/mini-framework/05-nettoyage/#nuance-ce-qui-reste-a-surveiller).
 
 Vue illustre la combinaison des approches. Ses `ref` suivent les dépendances selon le principe des signaux, tandis que son moteur de rendu fondé sur le DOM virtuel compare les descriptions produites par les composants. Angular suit aussi les signaux lus par les gabarits, mais les utilise pour organiser ses mises à jour, sans reproduire notre boucle synchrone. Sa [documentation sur les signaux](https://angular.dev/guide/signals) explique ce lien avec le rendu. Le choix ne se réduit donc pas à opposer les signaux au DOM virtuel.
 
@@ -86,7 +86,7 @@ Ces limites empêchent de traiter notre miniature comme un outil prêt pour la p
 
 ## Essayer dans votre projet
 
-Suivez une réservation du clic jusqu'à l'affichage, comme dans le [trajet d'un clic](/poo-patterns-frameworks/08-frameworks/#le-trajet-dun-clic). Essayez ensuite ces situations dans votre projet ou dans notre mini framework :
+Suivez une réservation du clic jusqu'à l'affichage, comme dans le [trajet d'un clic](/mini-framework/01-monter/#le-trajet-dun-clic). Essayez ensuite ces situations dans votre projet ou dans notre mini framework :
 
 - Réservez une place et observez la mise à jour du nombre de places.
 - Réservez dans un atelier complet. Le refus doit s'afficher sans modifier les données.

@@ -1,13 +1,13 @@
 ---
-title: "Frameworks 2, un état observé et un rendu naïf"
-order: 9.1
+title: "Un état observé et un rendu naïf"
+order: 2
 publishedAt: "2026-10-21"
 updatedAt: "2026-10-23"
 ---
 
-# Frameworks 2, un état observé et un rendu naïf
+# Un état observé et un rendu naïf
 
-À la fin du [chapitre 1](/poo-patterns-frameworks/08-frameworks/), la réservation réussit, mais la page affiche toujours le même nombre de places libres. `PageAteliers` n'a lu les ateliers qu'au montage. Nous allons ajouter un objet qui conserve l'état de l'interface et prévient les vues à chaque modification, puis remplacer toute la page pour afficher ce nouvel état.
+À la fin du [chapitre 1](/mini-framework/01-monter/), la réservation réussit, mais la page affiche toujours le même nombre de places libres. `PageAteliers` n'a lu les ateliers qu'au montage. Nous allons ajouter un objet qui conserve l'état de l'interface et prévient les vues à chaque modification, puis remplacer toute la page pour afficher ce nouvel état.
 
 ## L'état de l'interface
 
@@ -19,7 +19,7 @@ Cet état ne remplace pas les données conservées par `Inscriptions`. La classe
 
 Un **store** est un objet qui conserve l'état de l'application et prévient les vues de ses changements. Le terme vient de l'architecture Flux, présentée par Facebook en 2014, et la bibliothèque Redux l'a diffusé à partir de 2015. Notre exemple en garde seulement le stockage et les notifications.
 
-Le store que l'on va écrire permet de lire l'état, de le remplacer et de s'abonner à ses changements. Il reprend l'organisation de la séance [Observer](/poo-patterns-frameworks/03-observer/). Le sujet est le store, et ses observateurs sont les fonctions qui mettent la page à jour. Au lieu de transmettre un événement comme « confirmation », chaque notification leur fournit l'état complet. Tous les abonnés le reçoivent, même si seule une donnée qui ne les concerne pas a changé.
+Le store que l'on va écrire permet de lire l'état, de le remplacer et de s'abonner à ses changements. Il reprend l'organisation de la séance [Observer](/poo-patterns-frameworks/03-observer/). Le sujet est le store, et ses observateurs sont les fonctions qui mettent la page à jour. Au lieu de transmettre un événement comme *confirmation*, chaque notification leur fournit l'état complet. Tous les abonnés le reçoivent, même si seule une donnée qui ne les concerne pas a changé.
 
 Ajoutez ce type et cette fonction à `src/framework.ts`, sous `monter`.
 
@@ -74,7 +74,7 @@ assert.equal(store.lire().places, 0);
 console.log("Vérifications réussies.");
 ```
 
-Exécutez `node tests/store.test.ts`. Le terminal doit afficher « Vérifications réussies. ». L'abonné a reçu la valeur 1, mais pas la valeur 0 écrite après son désabonnement, que le store conserve bien. Node.js exécute ce test sans navigateur, car `framework.ts` ne touche à aucun élément de page au chargement.
+Exécutez `node tests/store.test.ts`. Le terminal doit afficher "Vérifications réussies.". L'abonné a reçu la valeur 1, mais pas la valeur 0 écrite après son désabonnement, que le store conserve bien. Node.js exécute ce test sans navigateur, car `framework.ts` ne touche à aucun élément de page au chargement.
 
 ## Redessiner toute la page à chaque changement
 
@@ -216,6 +216,6 @@ On pourrait échapper les caractères `<`, `>`, `&` et les guillemets pour qu'il
 
 Décrire la page à partir de l'état rassemble les mises à jour dans le gabarit. Les trois défauts observés viennent du choix d'`innerHTML`, qui remplace les éléments existants et interprète la chaîne reçue comme du HTML.
 
-On peut conserver cette description à partir de l'état sans remplacer toute la page. React recalcule une description, la compare avec la précédente, puis détermine les modifications à appliquer aux éléments existants. Le DOM virtuel, présenté au [chapitre 7](/poo-patterns-frameworks/08-7-bilan/), repose sur cette approche. Les chapitres 3 et 4 explorent une autre solution. On crée les éléments au montage, puis on met à jour leur texte ou leurs propriétés sans les remplacer à chaque changement d'état.
+On peut conserver cette description à partir de l'état sans remplacer toute la page. React recalcule une description, la compare avec la précédente, puis détermine les modifications à appliquer aux éléments existants. Le DOM virtuel, présenté au [chapitre 7](/mini-framework/07-bilan/), repose sur cette approche. Les chapitres 3 et 4 explorent une autre solution. On crée les éléments au montage, puis on met à jour leur texte ou leurs propriétés sans les remplacer à chaque changement d'état.
 
-Avant de passer au [chapitre 3](/poo-patterns-frameworks/08-3-composants/), gardez `creerStore` dans `framework.ts`. Vous pouvez supprimer `monterGabarit`, qui ne servira plus.
+Avant de passer au [chapitre 3](/mini-framework/03-composants/), gardez `creerStore` dans `framework.ts`. Vous pouvez supprimer `monterGabarit`, qui ne servira plus.

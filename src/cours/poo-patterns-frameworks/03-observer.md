@@ -164,8 +164,8 @@ inscriptions.annuler(mia.id);
 assert.deepEqual(changements, ["confirmation"]);
 ```
 
-Les stores de Svelte, la méthode `subscribe` de Redux et le store de [Frameworks 2](/poo-patterns-frameworks/08-2-etat/) suivent cette forme. Le DOM garde l'autre forme, car [`removeEventListener`](https://developer.mozilla.org/fr/docs/Web/API/EventTarget/removeEventListener) doit recevoir la même fonction que `addEventListener`. On peut aussi transmettre un `AbortSignal` à `addEventListener`, puis appeler `abort()` sur son contrôleur.
+Les stores de Svelte, la méthode `subscribe` de Redux et le store de [Mini-framework 2](/mini-framework/02-etat/) suivent cette forme. Le DOM garde l'autre forme, car [`removeEventListener`](https://developer.mozilla.org/fr/docs/Web/API/EventTarget/removeEventListener) doit recevoir la même fonction que `addEventListener`. On peut aussi transmettre un `AbortSignal` à `addEventListener`, puis appeler `abort()` sur son contrôleur.
 
 ## Pour réviser
 
-La [fiche Observer](/ressources/poo-patterns-frameworks/fiches/observer.html) résume le pattern sur un schéma, et la [fiche de Refactoring.Guru](https://refactoring.guru/fr/design-patterns/observer) le présente avec d'autres exemples. Le chapitre [Frameworks 5](/poo-patterns-frameworks/08-5-nettoyage/) rattache la durée d'un abonnement à celle de la vue qui l'a créé.
+La [fiche Observer](/ressources/poo-patterns-frameworks/fiches/observer.html) résume le pattern sur un schéma, et la [fiche de Refactoring.Guru](https://refactoring.guru/fr/design-patterns/observer) le présente avec d'autres exemples. Le chapitre [Mini-framework 5](/mini-framework/05-nettoyage/) rattache la durée d'un abonnement à celle de la vue qui l'a créé.

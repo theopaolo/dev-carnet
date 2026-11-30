@@ -25,7 +25,7 @@ On souhaite aussi conserver les réservations après un redémarrage. La séance
 
 Après une réservation confirmée, l'application ajoute une entrée dans un journal, envoie un courriel et actualise les places disponibles. L'échec du courriel laisse la réservation confirmée. Quand la vue est retirée, elle ne reçoit plus les changements suivants.
 
-Avec [Observer](/poo-patterns-frameworks/03-observer/), abonnez la vue et le courriel aux réservations, puis essayez de retirer la vue et de faire échouer le courriel. La [série sur les frameworks](/poo-patterns-frameworks/08-frameworks/) reprend ces mécanismes dans une interface. Pour ajouter une trace autour d'un appel, voyez aussi [Decorator](/poo-patterns-frameworks/06-decorator/).
+Avec [Observer](/poo-patterns-frameworks/03-observer/), abonnez la vue et le courriel aux réservations, puis essayez de retirer la vue et de faire échouer le courriel. L'[atelier mini-framework](/mini-framework/) reprend ces mécanismes dans une interface. Pour ajouter une trace autour d'un appel, voyez aussi [Decorator](/poo-patterns-frameworks/06-decorator/).
 
 ### Représenter les succès et les échecs séparément
 

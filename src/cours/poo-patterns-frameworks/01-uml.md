@@ -50,7 +50,7 @@ Les signes placés devant les membres indiquent leur visibilité. Le signe moins
 | `-` | Privée | Ce membre appartient au fonctionnement interne de la classe. |
 | `#` | Protégée | La classe et ses sous-classes peuvent accéder à ce membre. |
 
-Le `#` d'UML signifie « protégé ». Dans le code JavaScript `#energie`, le même caractère déclare un champ privé. Ce champ se représente donc par `-energie` sur le diagramme. Les symboles UML ne sont pas la syntaxe du langage de programmation.
+Le `#` d'UML signifie *protégé*. Dans le code JavaScript `#energie`, le même caractère déclare un champ privé. Ce champ se représente donc par `-energie` sur le diagramme. Les symboles UML ne sont pas la syntaxe du langage de programmation.
 
 Un rectangle `Creature` décrit une classe. Il ne représente pas une grenouille précise avec 90 points d'énergie. Montrer les valeurs de plusieurs objets à un instant donné relève du diagramme d'objets.
 
@@ -71,11 +71,11 @@ Dans les exemples suivants, `A` et `B` désignent des classes ou des interfaces.
 | Composition | `A *-- B` | A possède des parties B, qui ne sont pas partagées entre plusieurs propriétaires à la fois. Le losange plein est du côté du tout A. |
 | Agrégation partagée | `A o-- B` | Le losange creux indique un regroupement dont les règles doivent être précisées dans le modèle. Il n'impose pas la propriété exclusive de la composition. |
 
-Une association suffit à représenter beaucoup de collaborations. Le mot « utilise » ne justifie pas à lui seul une relation d'héritage ou un losange. De même, l'absence de flèche ne prouve pas que la navigation est possible dans les deux sens. Elle signifie seulement que le dessin ne précise pas cette information.
+Une association suffit à représenter beaucoup de collaborations. Le mot *utilise* ne justifie pas à lui seul une relation d'héritage ou un losange. De même, l'absence de flèche ne prouve pas que la navigation est possible dans les deux sens. Elle signifie seulement que le dessin ne précise pas cette information.
 
 ### Le triangle pointe vers le parent
 
-Imaginons une classe `Grenouille` qui spécialise `Creature`. Contrairement à une association, l'héritage affirme que les instances de la classe spécialisée sont aussi des instances du type parent. On peut lire le lien « une grenouille est une créature ».
+Imaginons une classe `Grenouille` qui spécialise `Creature`. Contrairement à une association, l'héritage affirme que les instances de la classe spécialisée sont aussi des instances du type parent. On peut lire le lien "une grenouille est une créature".
 
 ```mermaid
 classDiagram
@@ -87,7 +87,7 @@ classDiagram
 
 Le triangle creux pointe vers la classe générale. On part donc de `Grenouille` pour lire la relation en allant vers `Creature`. Le trait plein représente ici l'héritage.
 
-Cette relation engage aussi le comportement de la sous-classe. Si `avancer()` promet de renvoyer un booléen sans rendre l'énergie négative, la spécialisation doit préserver ces règles. La phrase « est un » aide à formuler la relation, mais le [principe de substitution de Liskov](/poo-patterns-frameworks/01-solid/#remplacer-sans-rompre-le-contrat) permet d'en vérifier le comportement.
+Cette relation engage aussi le comportement de la sous-classe. Si `avancer()` promet de renvoyer un booléen sans rendre l'énergie négative, la spécialisation doit préserver ces règles. La phrase *est un* aide à formuler la relation, mais le [principe de substitution de Liskov](/poo-patterns-frameworks/01-solid/#remplacer-sans-rompre-le-contrat) permet d'en vérifier le comportement.
 
 ### Une collaboration peut passer par une interface
 
@@ -112,7 +112,7 @@ classDiagram
   Reduction <|.. Coupon
 ```
 
-Le rectangle de la réduction porte la mention « interface ». Il annonce une opération de calcul, sans fournir ici son code. La flèche simple part de la commande et pointe vers ce contrat. La commande connaît donc les opérations à utiliser, sans avoir besoin de connaître la classe concrète choisie pour la réduction.
+Le rectangle de la réduction porte la mention "interface". Il annonce une opération de calcul, sans fournir ici son code. La flèche simple part de la commande et pointe vers ce contrat. La commande connaît donc les opérations à utiliser, sans avoir besoin de connaître la classe concrète choisie pour la réduction.
 
 Les traits pointillés partent des deux classes concrètes et se terminent par un triangle creux près de l'interface. Ils indiquent que ces classes réalisent le contrat, donc qu'elles fournissent le comportement attendu. Contrairement au trait plein de l'héritage, ils n'annoncent pas une reprise de code. La commande n'hérite pas de la réduction. La séance Strategy applique la même structure aux tarifs, avec l'interface `Tarif` et les classes `TarifNormal` et `TarifSolidaire`.
 
@@ -132,7 +132,7 @@ Le losange plein est collé au panier, qui représente le tout, et non à la lig
 
 Ce dessin engage les règles du modèle, pas un mécanisme automatique de JavaScript ou de la base de données. Le programme doit appliquer la suppression prévue. Le fait de conserver des lignes dans un tableau ne suffit donc pas à justifier un losange plein.
 
-Dans le code, « préférer la composition à l'héritage » signifie souvent assembler des objets qui collaborent. Cela n'impose pas une composition UML avec un losange plein. Une règle de réduction fournie à une commande peut exister et servir ailleurs. L'association du diagramme précédent décrit ce cas.
+Dans le code, "préférer la composition à l'héritage" signifie souvent assembler des objets qui collaborent. Cela n'impose pas une composition UML avec un losange plein. Une règle de réduction fournie à une commande peut exister et servir ailleurs. L'association du diagramme précédent décrit ce cas.
 
 ## Lire les nombres aux extrémités
 

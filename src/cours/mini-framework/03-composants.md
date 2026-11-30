@@ -1,13 +1,13 @@
 ---
-title: "Frameworks 3, composants en fonctions ou en classes"
-order: 9.2
+title: "Composants en fonctions ou en classes"
+order: 3
 publishedAt: "2026-10-21"
 updatedAt: "2026-10-21"
 ---
 
-# Frameworks 3, composants en fonctions ou en classes
+# Composants en fonctions ou en classes
 
-Au [chapitre 2](/poo-patterns-frameworks/08-2-etat/), chaque écriture dans le store remplaçait toute la page. Ce remplacement faisait perdre le focus au champ et permettait au texte saisi d'être interprété comme du HTML. On va maintenant conserver les éléments pendant les mises à jour et modifier seulement leur contenu ou leurs propriétés.
+Au [chapitre 2](/mini-framework/02-etat/), chaque écriture dans le store remplaçait toute la page. Ce remplacement faisait perdre le focus au champ et permettait au texte saisi d'être interprété comme du HTML. On va maintenant conserver les éléments pendant les mises à jour et modifier seulement leur contenu ou leurs propriétés.
 
 Chaque ligne d'atelier deviendra un composant chargé de son affichage. On l'écrira comme une fonction, puis comme une classe dont le navigateur appelle les méthodes à l'insertion et au retrait. On pourra ainsi comparer le nettoyage des abonnements et retrouver l'idée des crochets de Template Method.
 
@@ -168,9 +168,9 @@ Le store conserve la fonction d'affichage, qui garde elle-même une référence 
 
 ## Template Method, le squelette et les crochets
 
-Le catalogue GoF de 1994 décrit le pattern **Template Method**. [Refactoring.Guru](https://refactoring.guru/fr/design-patterns/template-method) en donne cette définition : il « permet de mettre le squelette d'un algorithme dans la classe mère, mais laisse les sous-classes redéfinir certaines étapes de l'algorithme sans changer sa structure ». La classe mère fixe l'ordre des étapes, et les sous-classes remplissent certaines d'entre elles. Une étape facultative, vide ou dotée d'un comportement par défaut, s'appelle un **crochet**, ou *hook* en anglais.
+Le catalogue GoF de 1994 décrit le pattern **Template Method**. [Refactoring.Guru](https://refactoring.guru/fr/design-patterns/template-method) en donne cette définition : il "permet de mettre le squelette d'un algorithme dans la classe mère, mais laisse les sous-classes redéfinir certaines étapes de l'algorithme sans changer sa structure". La classe mère fixe l'ordre des étapes, et les sous-classes remplissent certaines d'entre elles. Une étape facultative, vide ou dotée d'un comportement par défaut, s'appelle un **crochet**, ou *hook* en anglais.
 
-Dans la forme classique du pattern, une méthode de la classe mère contient l'enchaînement des opérations. Elle appelle certaines méthodes que les sous-classes peuvent redéfinir. La sous-classe change ainsi une étape sans réécrire l'ensemble. Le GoF rattache cette organisation au principe d'Hollywood du [chapitre 1](/poo-patterns-frameworks/08-frameworks/#ce-que-dit-la-definition). Le code qui coordonne le traitement appelle les extensions fournies par l'application.
+Dans la forme classique du pattern, une méthode de la classe mère contient l'enchaînement des opérations. Elle appelle certaines méthodes que les sous-classes peuvent redéfinir. La sous-classe change ainsi une étape sans réécrire l'ensemble. Le GoF rattache cette organisation au principe d'Hollywood du [cours POO](/poo-patterns-frameworks/08-frameworks/#ce-que-dit-la-definition). Le code qui coordonne le traitement appelle les extensions fournies par l'application.
 
 Notre élément personnalisé illustre une inversion de contrôle comparable, mais ne reproduit pas exactement ce pattern. Le navigateur décide quand appeler les méthodes reconnues de la sous-classe de `HTMLElement`. `CarteAtelier` fournit deux de ces crochets, `connectedCallback` et `disconnectedCallback`. Elle ne définit pas `attributeChangedCallback`, car elle ne réagit à aucun attribut.
 
@@ -190,7 +190,7 @@ classDiagram
   HTMLElement <|-- CarteAtelier
 ```
 
-La flèche à pointe creuse se lit « CarteAtelier hérite de HTMLElement », comme dans le [chapitre UML](/poo-patterns-frameworks/01-uml/). Les callbacks figurent sur la carte, car ils ne sont pas des méthodes définies sur `HTMLElement`. Lors de `customElements.define`, le navigateur les recherche sur le prototype de la classe enregistrée.
+La flèche à pointe creuse se lit "CarteAtelier hérite de HTMLElement", comme dans le [chapitre UML](/poo-patterns-frameworks/01-uml/). Les callbacks figurent sur la carte, car ils ne sont pas des méthodes définies sur `HTMLElement`. Lors de `customElements.define`, le navigateur les recherche sur le prototype de la classe enregistrée.
 
 La [fiche aide-mémoire Template Method](/ressources/poo-patterns-frameworks/fiches/template-method.html) présente la forme classique du pattern sur l'envoi d'un colis, puis montre où le reconnaître dans les frameworks.
 
@@ -200,7 +200,7 @@ On retrouve des cycles de vie dans les frameworks, sans que leurs mécanismes so
 
 React propose aussi les composants fonctions, avec des hooks depuis 2019. Le mot désigne ici des fonctions de son API, et non des méthodes de sous-classe. Un composant peut notamment déclarer un effet avec `useEffect`. La fonction passée à cet appel peut renvoyer un nettoyage que React exécutera lorsque l'effet doit être arrêté ou réexécuté. Comme dans le tuple renvoyé par notre `CarteAtelier`, le nettoyage est une fonction, mais c'est React qui la conserve et l'appelle.
 
-Vue, Svelte et Solid proposent également des composants écrits sous forme de fonctions ou de fichiers compilés, sans imposer l'héritage d'une classe à l'application. Le choix de la syntaxe n'enlève pas le besoin de suivre les abonnements. Au [chapitre 5](/poo-patterns-frameworks/08-5-nettoyage/), on construira le mécanisme dont notre version fonction a besoin. Le composant enregistrera son nettoyage auprès du framework au lieu de compter sur son appelant pour le conserver.
+Vue, Svelte et Solid proposent également des composants écrits sous forme de fonctions ou de fichiers compilés, sans imposer l'héritage d'une classe à l'application. Le choix de la syntaxe n'enlève pas le besoin de suivre les abonnements. Au [chapitre 5](/mini-framework/05-nettoyage/), on construira le mécanisme dont notre version fonction a besoin. Le composant enregistrera son nettoyage auprès du framework au lieu de compter sur son appelant pour le conserver.
 
 ## Nuance, ce que coûte chaque version
 
@@ -210,4 +210,4 @@ Notre constructeur reçoit son argument parce que l'application appelle elle-mê
 
 La fonction n'a besoin ni d'hériter d'un élément HTML ni de s'enregistrer sous un nom de balise. En revanche, quelqu'un doit conserver et exécuter son nettoyage. La classe délègue ce suivi au navigateur, alors que notre fonction attend encore cette aide du framework.
 
-Les deux versions partagent une autre limite. Chaque carte possède une fonction `afficher` qui met à jour son texte et son bouton à chaque écriture dans le store. Taper une lettre recalcule donc le texte de toutes les cartes, alors que seul l'état des boutons dépend du courriel. Le [chapitre 4](/poo-patterns-frameworks/08-4-signaux/) sépare ces mises à jour et construit les abonnements à partir des données que chacune lit.
+Les deux versions partagent une autre limite. Chaque carte possède une fonction `afficher` qui met à jour son texte et son bouton à chaque écriture dans le store. Taper une lettre recalcule donc le texte de toutes les cartes, alors que seul l'état des boutons dépend du courriel. Le [chapitre 4](/mini-framework/04-signaux/) sépare ces mises à jour et construit les abonnements à partir des données que chacune lit.

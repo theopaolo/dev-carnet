@@ -11,7 +11,7 @@ Dans la [séance Strategy](/poo-patterns-frameworks/02-strategy/), un appel cré
 
 Si plusieurs parties du programme doivent choisir quel objet créer à partir du nom d'un tarif, ce choix risque d'être répété. Une fabrique peut le regrouper dans une fonction qui renvoie l'objet attendu.
 
-En TypeScript, une fonction qui renvoie un objet couvre la plupart des besoins de création, c'est pourquoi ce chapitre fait partie des approfondissements. Sa section sur [la fabrique qui garde une configuration](#lire-une-fabrique-qui-garde-une-configuration) explique pourtant la fermeture qu'utilise le store du chapitre [Frameworks 2](/poo-patterns-frameworks/08-2-etat/).
+En TypeScript, une fonction qui renvoie un objet couvre la plupart des besoins de création, c'est pourquoi ce chapitre fait partie des approfondissements. Sa section sur [la fabrique qui garde une configuration](#lire-une-fabrique-qui-garde-une-configuration) explique pourtant la fermeture qu'utilise le store du chapitre [Mini-framework 2](/mini-framework/02-etat/).
 
 ## Lire une fonction qui crée un objet
 

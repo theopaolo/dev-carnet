@@ -7,6 +7,13 @@ import { rm } from "node:fs/promises";
 import { privateCourses } from "./src/lib/private-courses.mjs";
 
 export default defineConfig({
+  // Le projet mini-framework est sorti du cours POO en novembre 2026
+  redirects: Object.fromEntries(
+    ["2-etat", "3-composants", "4-signaux", "5-nettoyage", "6-injection", "7-bilan"].map((page) => [
+      `/poo-patterns-frameworks/08-${page}`,
+      `/mini-framework/0${page}/`,
+    ]),
+  ),
   integrations: [{
     name: "private-course-resources",
     hooks: {

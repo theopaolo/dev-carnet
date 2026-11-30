@@ -3,6 +3,7 @@ title: "Mini-blog ou quand se passer d'un backend"
 order: 8
 publishedAt: "2026-09-23"
 updatedAt: "2026-10-26"
+atelier: true
 ---
 # Mini-blog ou quand se passer d'un backend
 

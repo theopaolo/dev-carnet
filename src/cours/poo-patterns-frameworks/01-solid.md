@@ -233,7 +233,7 @@ assert.throws(() => new Reservation(2001, new TarifFixe(10.5)).montantCentimes()
 
 Dans `new Reservation(2001, new TarifAdherent())`, on crée un objet `TarifAdherent` et on le transmet au constructeur, qui le range dans le champ privé `#tarif`. La réservation ne connaît pas la classe exacte de cet objet. Son champ est déclaré avec le type `Tarif`, donc elle sait seulement qu'il possède une méthode `appliquer`, et c'est elle qui décide quand l'appeler.
 
-Le contrôle du constructeur accepte `2001`, car c'est un entier positif situé dans la plage où JavaScript représente tous les entiers exactement. C'est ce que signifie ici « entier sûr ».
+Le contrôle du constructeur accepte `2001`, car c'est un entier positif situé dans la plage où JavaScript représente tous les entiers exactement. C'est ce que signifie ici *entier sûr*.
 
 Quand l'assertion appelle `montantCentimes()`, la ligne `this.#tarif.appliquer(this.#prixCentimes)` exécute la méthode de l'objet reçu. Pour cette réservation, `#tarif` désigne un `TarifAdherent`, si bien que c'est sa version d'`appliquer` qui s'exécute. Le calcul `2001 - 300` produit `1701`, et `Math.max(0, 1701)` conserve ce montant. Le second contrôle l'accepte, puis le dernier `return` le renvoie.
 
@@ -253,7 +253,7 @@ Le chapitre [Strategy](/poo-patterns-frameworks/02-strategy/) applique cette dé
 
 ### Remplacer sans rompre le contrat
 
-Prenons un écran de réservation avec un bouton **Annuler**. Au clic, l'écran transmet la réservation à une fonction `annulerEtConfirmer`. Cette fonction demande l'annulation, puis renvoie le message « Annulation confirmée ». Elle doit pouvoir se fier à l'objet qu'elle reçoit.
+Prenons un écran de réservation avec un bouton **Annuler**. Au clic, l'écran transmet la réservation à une fonction `annulerEtConfirmer`. Cette fonction demande l'annulation, puis renvoie le message "Annulation confirmée". Elle doit pouvoir se fier à l'objet qu'elle reçoit.
 
 Le code qui utilise un objet est son **appelant**. Ici, `annulerEtConfirmer` est l'appelant de la réservation. Il attend que `annuler()` rende `annulee` vrai sans lever d'erreur, y compris si la réservation est déjà annulée. Cette promesse permet d'afficher une confirmation sans ajouter de contrôle après l'appel. Elle est choisie pour cet exemple, pas imposée à toutes les applications de réservation.
 
@@ -368,7 +368,7 @@ assert.equal(consulter(flexible), "Annulée");
 
 `consulter` attend une `ReservationConsultable`. Les deux objets conviennent, et les premières assertions vérifient qu'ils sont confirmés. Dans ces appels, leur lecture laisse bien `annulee` à `false`. La fonction de consultation n'a pas besoin de savoir quelle réservation pourrait ensuite être annulée.
 
-`annulerEtConfirmer` attend désormais une `ReservationAnnulable`. Elle accepte donc `flexible`, qui possède cette capacité. Après son appel, `consulter(flexible)` renvoie « Annulée », tandis que `consulter(ferme)` renvoie toujours « Confirmée ». La dernière paire d'assertions vérifie qu'une seconde annulation réussit et laisse la réservation annulée.
+`annulerEtConfirmer` attend désormais une `ReservationAnnulable`. Elle accepte donc `flexible`, qui possède cette capacité. Après son appel, `consulter(flexible)` renvoie "Annulée", tandis que `consulter(ferme)` renvoie toujours "Confirmée". La dernière paire d'assertions vérifie qu'une seconde annulation réussit et laisse la réservation annulée.
 
 Écrire `annulerEtConfirmer(ferme)` provoque maintenant une erreur TypeScript, car la classe `ReservationFerme` ne possède pas `annuler()`. On n'a pas besoin d'ajouter un `if` dans cette fonction pour reconnaître les réservations fermes. Elles ne sont plus présentées comme annulables.
 
@@ -465,7 +465,7 @@ assert.equal(ecran.afficher(999), "Réservation introuvable");
 
 La classe `ReservationsEnMemoire` range les réservations dans une `Map`, une collection qui associe ici un identifiant à une réservation. La préparation de l'exemple crée une instance de cette classe, puis appelle `source.enregistrer` pour y placer la réservation `1`. Cette écriture prépare les données avant de construire l'écran. L'écran reçoit ensuite `source` dans son constructeur et la garde dans son champ privé `#source`. Il peut ainsi consulter les données sans les avoir enregistrées lui-même.
 
-Quand on appelle `ecran.afficher(1)`, la ligne `this.#source.lire(id)` retrouve la réservation dans la `Map`. La méthode renvoie son adresse, `lea@example.org`. Avec l'identifiant `999`, `lire` renvoie `undefined`, car aucune réservation ne correspond. La méthode choisit alors le texte « Réservation introuvable ».
+Quand on appelle `ecran.afficher(1)`, la ligne `this.#source.lire(id)` retrouve la réservation dans la `Map`. La méthode renvoie son adresse, `lea@example.org`. Avec l'identifiant `999`, `lire` renvoie `undefined`, car aucune réservation ne correspond. La méthode choisit alors le texte "Réservation introuvable".
 
 Ces deux trajets utilisent seulement `lire`. Pourtant, le paramètre du constructeur, `source: GestionReservations`, exige les trois méthodes de l'interface. TypeScript refuse donc de construire l'écran avec un objet qui propose uniquement `lire`. Les méthodes `enregistrer` et `supprimer` lui manquent, même si l'écran ne les appelle jamais.
 
@@ -473,7 +473,7 @@ Dans ce contexte, le **client** est le code qui utilise l'objet. Il ne s'agit pa
 
 ### Après, l'écran annonce son besoin de lecture
 
-On peut donc limiter le contrat demandé par le constructeur à ce besoin de lecture. `LectureReservations` exige seulement une méthode `lire`. La méthode `afficher` garde les mêmes instructions, car son travail ne change pas. Pour le vérifier, on fournit cette fois `ArchiveReservations`, une source dont l'interface publique ne propose ni enregistrement ni suppression. « En lecture seule » décrit ici les opérations offertes par cette source, pas une garantie que ses données ne peuvent jamais changer.
+On peut donc limiter le contrat demandé par le constructeur à ce besoin de lecture. `LectureReservations` exige seulement une méthode `lire`. La méthode `afficher` garde les mêmes instructions, car son travail ne change pas. Pour le vérifier, on fournit cette fois `ArchiveReservations`, une source dont l'interface publique ne propose ni enregistrement ni suppression. *En lecture seule* décrit ici les opérations offertes par cette source, pas une garantie que ses données ne peuvent jamais changer.
 
 ```ts
 import assert from "node:assert/strict";
@@ -650,7 +650,7 @@ assert.throws(() => enPanne.montant(1), /Stockage indisponible/);
 
 `ConsultationMontant` reçoit maintenant, dans son constructeur, l'objet à qui elle demandera de retrouver les réservations. Elle le garde dans son champ privé `#lecture`, si bien que l'appel `consultation.montant(1)` ne transmet plus que l'identifiant recherché. À l'intérieur, `this.#lecture.trouverParId(id)` remplace tout le chemin vers la `Map`.
 
-La classe `LectureEnMemoire` fait le lien avec le stockage actuel. Sa méthode `trouverParId` reçoit l'identifiant et exécute `stockage.tables.reservations.get(id)`. Pour `1`, elle renvoie la réservation, puis `montant` renvoie `2000`. Pour `999`, elle renvoie `undefined` et la consultation conserve son erreur « Réservation introuvable ».
+La classe `LectureEnMemoire` fait le lien avec le stockage actuel. Sa méthode `trouverParId` reçoit l'identifiant et exécute `stockage.tables.reservations.get(id)`. Pour `1`, elle renvoie la réservation, puis `montant` renvoie `2000`. Pour `999`, elle renvoie `undefined` et la consultation conserve son erreur "Réservation introuvable".
 
 Si on réorganise les tables, on modifie ce chemin dans `LectureEnMemoire`. La classe `ConsultationMontant` continue de demander une réservation par identifiant. Elle n'a plus besoin de connaître les noms des tables ou la `Map`.
 

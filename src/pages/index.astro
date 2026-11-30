@@ -5,6 +5,17 @@ import Pocket from "../components/Pocket.astro";
 import { getCourses, intro } from "../lib/courses";
 
 const { courses, sheets } = await getCourses();
+// Un atelier (atelier: true sur son index.md) est un projet guidé, listé à part des cours
+const sections = [
+  { id: "cours", title: "Cours", groups: courses.filter((g) => !g.course.data.atelier) },
+  {
+    id: "ateliers",
+    title: "Ateliers",
+    groups: [...courses, ...sheets]
+      .filter((g) => g.course.data.atelier)
+      .sort((a, b) => a.course.data.order - b.course.data.order),
+  },
+];
 const lede = "Notes, fiches et petits cours.";
 
 // Toutes les pages, pour le lien Reprendre : un id lu dans localStorage qui n'y est plus
@@ -30,7 +41,11 @@ const pages = Object.fromEntries([
   ]),
   ...sheets.map(({ course }) => [
     course.id,
-    { url: pageUrl(course.id), title: course.data.title, where: "Fiche" },
+    {
+      url: pageUrl(course.id),
+      title: course.data.title,
+      where: course.data.atelier ? "Atelier" : "Fiche",
+    },
   ]),
 ]);
 ---
@@ -134,51 +149,59 @@ const pages = Object.fromEntries([
     </div>
   </header>
 
-  <section class="wrap index" aria-labelledby="cours">
-    <h2 id="cours">Cours</h2>
-    <ul class="courses">
-      {courses.map(({ course, chapters }) => (
-        <li class="course">
-          <div class="course-head">
-            <h3>
-              <a href={pageUrl(course.id)}>{course.data.title}</a>
-            </h3>
-            <p>{intro(course.body)}</p>
-            <span class="count">
-              {chapters.length} {chapters.length > 1 ? "chapitres" : "chapitre"}
-            </span>
-          </div>
-          <ol class="chapter-list" aria-label={`Chapitres : ${course.data.title}`}>
-            {chapters.map((c, i) => (
-              <li>
-                <a href={pageUrl(c.id)}>
-                  <span class="n" aria-hidden="true">
-                    {i + 1}
-                  </span>
-                  <span class="t">{c.data.title}</span>
-                </a>
-              </li>
-            ))}
-          </ol>
-        </li>
-      ))}
-    </ul>
-  </section>
+  {sections.map(({ id, title, groups }) => (
+    <section class="wrap index" aria-labelledby={id}>
+      <h2 id={id}>{title}</h2>
+      <ul class="courses">
+        {groups.map(({ course, chapters }) => (
+          <li class="course">
+            <div class="course-head">
+              <h3>
+                <a href={pageUrl(course.id)}>{course.data.title}</a>
+              </h3>
+              <p>{intro(course.body)}</p>
+              {chapters.length > 0 && (
+                <span class="count">
+                  {chapters.length} {chapters.length > 1 ? "chapitres" : "chapitre"}
+                </span>
+              )}
+            </div>
+            {chapters.length > 0 && (
+              <ol class="chapter-list" aria-label={`Chapitres : ${course.data.title}`}>
+                {chapters.map((c, i) => (
+                  <li>
+                    <a href={pageUrl(c.id)}>
+                      <span class="n" aria-hidden="true">
+                        {i + 1}
+                      </span>
+                      <span class="t">{c.data.title}</span>
+                    </a>
+                  </li>
+                ))}
+              </ol>
+            )}
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
 
   <section class="wrap index" aria-labelledby="fiches">
     <h2 id="fiches">Fiches</h2>
     <ul class="sheets">
-      {sheets.map(({ course }) => {
-        const text = intro(course.body);
-        return (
-          <li>
-            <h3>
-              <a href={pageUrl(course.id)}>{course.data.title}</a>
-            </h3>
-            {text && <p>{text}</p>}
-          </li>
-        );
-      })}
+      {sheets
+        .filter(({ course }) => !course.data.atelier)
+        .map(({ course }) => {
+          const text = intro(course.body);
+          return (
+            <li>
+              <h3>
+                <a href={pageUrl(course.id)}>{course.data.title}</a>
+              </h3>
+              {text && <p>{text}</p>}
+            </li>
+          );
+        })}
     </ul>
   </section>
 </Lesson>

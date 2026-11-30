@@ -1,13 +1,13 @@
 ---
-title: "Frameworks 6, fournir les services"
-order: 9.5
+title: "Fournir les services"
+order: 6
 publishedAt: "2026-10-21"
 updatedAt: "2026-10-21"
 ---
 
-# Frameworks 6, fournir les services
+# Fournir les services
 
-Après le [chapitre 5](/poo-patterns-frameworks/08-5-nettoyage/), `src/main.ts` réunit le catalogue, quatre signaux, deux actions et quatre composants. Tant que tout reste dans ce fichier, les composants accèdent aux variables du module, comme `email` ou `reserver`. Si on les déplace, cet accès disparaît. Il faut alors décider quel code construit l'état de la page et comment les composants le reçoivent.
+Après le [chapitre 5](/mini-framework/05-nettoyage/), `src/main.ts` réunit le catalogue, quatre signaux, deux actions et quatre composants. Tant que tout reste dans ce fichier, les composants accèdent aux variables du module, comme `email` ou `reserver`. Si on les déplace, cet accès disparaît. Il faut alors décider quel code construit l'état de la page et comment les composants le reçoivent.
 
 Nous allons regrouper l'état et les actions dans une classe, puis transmettre une instance aux composants. Cet état jouera le rôle d'un **service**, un objet qui donne accès à des données et à des opérations communes. Après les paramètres, on essaiera un contexte qui partage une valeur avec les descendants d'une même portée.
 
@@ -295,4 +295,4 @@ Vue et React encadrent eux aussi l'endroit où ces fonctions peuvent être appel
 
 Un paramètre rend les besoins du composant visibles et permet de le tester sans contexte de montage. Lorsqu'une dépendance traverse plusieurs composants qui ne l'utilisent pas, le contexte partagé évite cette transmission répétée. En échange, il faut connaître la clé, le fournisseur et le moment où la recherche est autorisée. Fournir tout l'état expose aussi toutes ses opérations publiques, même à un composant qui n'en utilise qu'une partie.
 
-Le framework est complet pour cette série. Le [chapitre 7](/poo-patterns-frameworks/08-7-bilan/) le compare aux frameworks réels.
+Le framework est complet pour cette série. Le [chapitre 7](/mini-framework/07-bilan/) le compare aux frameworks réels.

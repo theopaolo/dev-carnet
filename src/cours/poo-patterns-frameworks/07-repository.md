@@ -141,7 +141,7 @@ console.log("Vérifications réussies.");
 
 ## À vous
 
-Écrivez une classe `StockageRefusant` qui implémente `Reservations` et reçoit `memoire` dans son constructeur. Sa méthode `lister` lit les réservations de `memoire`, `ajouter` lance l'erreur « Enregistrement refusé » et `retirer` lance « Retrait refusé ». Ajoutez ensuite ces lignes à la fin du fichier, elles doivent passer.
+Écrivez une classe `StockageRefusant` qui implémente `Reservations` et reçoit `memoire` dans son constructeur. Sa méthode `lister` lit les réservations de `memoire`, `ajouter` lance l'erreur "Enregistrement refusé" et `retirer` lance "Retrait refusé". Ajoutez ensuite ces lignes à la fin du fichier, elles doivent passer.
 
 ```ts
 const enPanne = new Inscriptions(ateliers, new StockageRefusant(memoire));

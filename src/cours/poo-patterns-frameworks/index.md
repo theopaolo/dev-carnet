@@ -25,7 +25,7 @@ Ce parcours rassemble ce qu'un développeur TypeScript utilise le plus souvent d
 2. Lisez les [bases de la POO](/poo-patterns-frameworks/01-fondations/), qui expliquent l'encapsulation, les contrats, le typage structurel et la composition. Les sections sur l'écosystème et sur la classe abstraite peuvent attendre.
 3. Pratiquez ces notions en construisant une grenouille et un poisson avec les [exercices de créatures](/poo-patterns-frameworks/13-entrainement/#construire-des-creatures-en-trois-etapes).
 4. Faites évoluer l'application avec les cinq séances de patterns du tableau suivant. Les [mises en situation](/poo-patterns-frameworks/09-situations/) décrivent les demandes auxquelles elles répondent.
-5. Construisez une interface réactive avec la [série mini framework](/poo-patterns-frameworks/08-frameworks/). Ses sept chapitres réutilisent Observer et l'injection de dépendances pour expliquer le fonctionnement de React, Vue, Svelte ou Angular.
+5. Lisez [Bibliothèque, framework et inversion de contrôle](/poo-patterns-frameworks/08-frameworks/), puis construisez une interface réactive avec l'[atelier mini-framework](/mini-framework/). Ses sept chapitres réutilisent Observer et l'injection de dépendances pour expliquer le fonctionnement de React, Vue, Svelte ou Angular.
 
 | Besoin dans l'application | Séance | Où vous retrouverez l'idée en web |
 | --- | --- | --- |
@@ -72,7 +72,7 @@ flowchart LR
   Comportement --> Observer[Observer]
 ```
 
-« Factory » est un terme général. Une fonction de fabrique simple n'est pas nécessairement un Factory Method. Repository appartient aux patterns d'architecture d'entreprise, hors du catalogue GoF. [Patterns.dev](https://www.patterns.dev/#patterns) présente aussi des organisations propres au Web, comme les modules JavaScript et la séparation entre données et présentation.
+*Factory* est un terme général. Une fonction de fabrique simple n'est pas nécessairement un Factory Method. Repository appartient aux patterns d'architecture d'entreprise, hors du catalogue GoF. [Patterns.dev](https://www.patterns.dev/#patterns) présente aussi des organisations propres au Web, comme les modules JavaScript et la séparation entre données et présentation.
 
 Le catalogue GoF décrit 23 patterns orientés objet. Reconnaître ceux du schéma suffit pour commencer. Les fiches de [Refactoring.Guru](https://refactoring.guru/design-patterns) présentent leurs structures classiques et leur pseudo-code, ainsi que les patterns que le cours n'étudie pas.
 
