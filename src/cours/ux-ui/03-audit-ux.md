@@ -2,7 +2,7 @@
 title: "L'audit UX"
 order: 3
 publishedAt: "2026-09-27"
-updatedAt: "2026-09-30"
+updatedAt: "2026-11-30"
 ---
 
 # L'audit UX
@@ -10,7 +10,7 @@ updatedAt: "2026-09-30"
 Un audit UX repère ce qui aide ou gêne une personne lorsqu'elle utilise une interface.
 
 1. Choisissez un site ci-dessous et faites la tâche proposée.
-2. Notez ce qui vous aide ou vous gêne, en vous appuyant sur les lois UX vues en cours.
+2. Notez ce qui vous aide ou vous gêne, en vous appuyant sur [les lois de l'UX](/ux-ui/02-lois-de-l-ux/).
 3. Ajoutez une capture pour illustrer vos remarques et proposez une amélioration.
 
 Déposez le tout dans la section "Audit UX" de votre fichier Figma ou Penpot.
@@ -25,9 +25,9 @@ Déposez le tout dans la section "Audit UX" de votre fichier Figma ou Penpot.
 
 Ne créez pas de compte et ne publiez rien.
 
-## Les lois pour vous guider
+## Les lois et les principes pour vous guider
 
-| Loi | Ce qu'elle dit | Ce que vous cherchez |
+| Loi ou principe | Ce qu'il dit | Ce que vous cherchez |
 | --- | --- | --- |
 | [Fitts](https://lawsofux.com/fr/loi-de-fitts/) | Plus une cible est grande et proche, plus on l'atteint vite. | La cible de votre tâche est-elle facile à cliquer ? Est-elle collée à une autre ? |
 | [Hick](https://lawsofux.com/fr/loi-de-hick/) | Plus il y a de choix, plus on met de temps à décider. | Combien de choix voyez-vous à l'écran ? Sont-ils rangés en groupes ? |
@@ -50,7 +50,7 @@ Décrivez l'action et l'obstacle observés : "J'ai appuyé sur Annuler en voulan
 - Une interface dense gêne-t-elle forcément la lecture ?
 - Comment organiser beaucoup de choix sans en supprimer ?
 - Un débutant et un habitué rencontrent-ils les mêmes difficultés sur Photopea ?
-- Un site qui tient compte des cinq lois est-il forcément facile à utiliser ?
+- Un site qui tient compte de ces trois lois et des deux principes de la Gestalt est-il forcément facile à utiliser ?
 
 ## Pour approfondir
 

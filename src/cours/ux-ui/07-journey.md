@@ -2,7 +2,7 @@
 title: 'Le parcours utilisateur'
 order: 7
 publishedAt: "2026-09-27"
-updatedAt: "2026-09-30"
+updatedAt: "2026-11-30"
 ---
 
 # Le parcours utilisateur
@@ -71,6 +71,10 @@ journey
 
 Inès est surtout inquiète après le paiement : elle ne sait pas si sa commande a été reçue. L'écran doit lui donner une confirmation visible.
 
+## Passer du journey à la story map
+
+La journey map suit la personne : ce qu'elle fait, pense et ressent, sur tous les canaux. La [story map](/ux-ui/06-user-stories/#la-story-map) suit le produit : ce que l'équipe va construire, et dans quel ordre. Les étapes d'un journey peuvent servir de départ aux étapes d'une story map. Par exemple, les étapes "Choisir", "Commander" et "Récupérer" d'Inès deviennent "Trouver un plat", "Composer son menu", "Payer" et "Récupérer" dans la story map du snack.
+
 ## Atelier : dessiner le parcours du persona
 
 Dessinez le parcours de votre persona, de la découverte de l'atelier à sa première séance. Pour chaque étape, notez ce qu'il fait, ce qu'il ressent et ce qui peut le bloquer.
@@ -83,7 +87,6 @@ Rendu : un schéma dans votre fichier de projet. Un dessin sur papier pris en ph
 
 - [Qu'est-ce que le parcours utilisateur ?](https://blog-ux.com/quest-ce-que-le-parcours-utilisateur/), blog-ux.
 - [La carte du parcours utilisateur](https://imfusio.com/fr/bibliotheque/carte-du-parcours-utilisateur), avec un modèle à télécharger.
-- [Customer journey map : cartographier le parcours client](https://business.ladn.eu/experts-metiers/marketing-communication/digital/solutions-digitales/developpement-web/customer-journey-map-cartographier-parcours-client/), L'ADN, avec l'exemple d'un site d'annonces immobilières.
 - [User journey mapping](https://www.figma.com/resource-library/user-journey-map/), Figma : les éléments d'une carte, la différence avec le customer journey, et un exemple. En anglais.
 - [Journey Mapping 101](https://www.nngroup.com/articles/journey-mapping-101/), Nielsen Norman Group. En anglais.
 - [User Journeys vs. User Flows](https://www.nngroup.com/articles/user-journeys-vs-user-flows/), Nielsen Norman Group, avec la journey map d'un patient qui cherche un médecin. En anglais.

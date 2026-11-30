@@ -1,23 +1,23 @@
 ---
-title: "Atelier en équipe : MJC Tilleul"
+title: "Atelier en équipe : le site de la MJC des Tilleuls"
 order: 18
 publishedAt: "2026-10-02"
-updatedAt: "2026-10-02"
+updatedAt: "2026-11-30"
 ---
 
-# Atelier en équipe : le site de la MJC Tilleul
+# Atelier en équipe : le site de la MJC des Tilleuls
 
 En équipe, reprenez votre travail précédent et réalisez un parcours d’inscription en HTML, CSS et JavaScript. Utilisez des données fictives : l’inscription est une simulation.
 
-La démonstration collective commence à **13 h**. L’après-midi sera consacré au SEO, le référencement dans les moteurs de recherche.
+La démonstration collective commence à **13 h**.
 
 ## Le parcours à réaliser
 
-Choisissez une US (user story) de votre travail précédent : une phrase qui décrit le besoin d’un utilisateur.
+Choisissez une *user story* (US) de votre travail précédent : une phrase qui décrit le besoin d’un utilisateur.
 
-Exemple : « En tant que parent, je souhaite inscrire mon enfant à une activité adaptée à son âge. »
+Exemple : "En tant que parent, je souhaite inscrire mon enfant à une activité adaptée à son âge."
 
-Notez deux ou trois critères d’acceptation : des points à vérifier pour valider votre travail. Par exemple : « La fiche indique l’âge requis, les horaires et le tarif » et « Une adresse e-mail invalide affiche un message qui aide à la corriger ».
+Notez deux ou trois critères d’acceptation : des points à vérifier pour valider votre travail. Par exemple : "La fiche indique l’âge requis, les horaires et le tarif" et "Une adresse e-mail invalide affiche un message qui aide à la corriger".
 
 Reliez ces cinq pages :
 
@@ -33,9 +33,9 @@ Quelques activités fictives suffisent, avec une seule fiche détaillée. Si le 
 
 Ajoutez un ou plusieurs composants accessibles, là où ils aident l’utilisateur :
 
-- Une modale : une fenêtre au-dessus de la page, par exemple une aide.
-- Un accordéon : des sections que l’on ouvre et ferme, par exemple des questions fréquentes.
-- Des onglets : plusieurs panneaux de contenu, dont un seul est affiché à la fois.
+- Une modale : une fenêtre au-dessus de la page, par exemple une aide. Partez de l’élément `<dialog>` et de sa méthode `showModal()`, qui gère Échap. Le [motif Dialog du W3C](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/) décrit le comportement clavier attendu.
+- Un accordéon : des sections que l’on ouvre et ferme, par exemple des questions fréquentes. Chaque section est un [disclosure sans JavaScript](/ux-ui/15-accessibilite-html-et-aria/#formulaires-et-messages) avec `<details>` et `<summary>`, ou un bouton avec `aria-expanded` comme dans [Un état qui change](/ux-ui/15-accessibilite-html-et-aria/#un-etat-qui-change).
+- Des onglets : plusieurs panneaux de contenu, dont un seul est affiché à la fois. Suivez le [motif Tabs du W3C](https://www.w3.org/WAI/ARIA/apg/patterns/tabs/) : les rôles `tablist`, `tab` et `tabpanel`, `aria-selected` sur l’onglet actif et les flèches pour passer d’un onglet à l’autre.
 
 ## Les vérifications avant 13 h
 
@@ -59,7 +59,7 @@ Chaque membre de l’équipe explique au moins un choix ou une correction qu’i
 
 Pour chaque équipe présentée, remplissez cette grille individuellement.
 
-**Votre prénom : …
+Votre prénom : …
 
 Équipe observée : …
 
@@ -82,6 +82,6 @@ Pour chaque ligne, choisissez un avis et ajoutez un exemple court :
 Terminez par :
 
 - Un point réussi, avec un exemple.
-- Une amélioration prioritaire, son intérêt pour l’utilisateur et une proposition concrète.**
+- Une amélioration prioritaire, son intérêt pour l’utilisateur et une proposition concrète.
 
-Exemple : « Les horaires et les tarifs sont faciles à trouver sur la fiche. Le bouton d’inscription est difficile à repérer. Augmenter son contraste aiderait les visiteurs à poursuivre leur inscription. »
+Exemple : "Les horaires et les tarifs sont faciles à trouver sur la fiche. Le bouton d’inscription est difficile à repérer. Augmenter son contraste aiderait les visiteurs à poursuivre leur inscription."

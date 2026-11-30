@@ -2,7 +2,7 @@
 title: 'Tester et documenter l’accessibilité'
 order: 16
 publishedAt: "2026-10-01"
-updatedAt: "2026-10-01"
+updatedAt: "2026-11-30"
 ---
 
 # Tester et documenter l’accessibilité
@@ -19,11 +19,13 @@ Un constat d’accessibilité doit permettre à quelqu’un de reproduire le pro
 
 ## Comparer des exemples
 
+Ces sites servent de terrain pour l’[étape 3 de l’atelier](/ux-ui/17-atelier-accessibilite/#3-tester-un-vrai-site). Choisissez-en un, faites la tâche indiquée et notez un résultat que vous avez reproduit.
+
 | Exemple | Ce que vous examinez | Ce que vous pouvez conclure |
 | --- | --- | --- |
 | [Ara](https://ara.numerique.gouv.fr/) et sa [déclaration](https://ara.numerique.gouv.fr/accessibilite) | Liens d’évitement (*skip links*), titres, navigation, formulaire de connexion sans envoyer de données | Déclaration à 100 % RGAA 4.1.2, mise à jour le 9 octobre 2025, consultée le 30 septembre 2026. Lire le périmètre et l’environnement de l’audit |
-| [W3C, site avant correction](https://www.w3.org/WAI/demos/bad/before/home.html) et [après correction](https://www.w3.org/WAI/demos/bad/after/home.html) | Même contenu, structure et alternatives différentes. Comparer aussi les formulaires Survey | Démonstration pédagogique ancienne du W3C. Elle n’a pas fait l’objet d’un audit RGAA |
-| [Grenoble Alpes Métropole](https://www.grenoblealpesmetropole.fr/635-un-site-web-accessible.htm) | Lire la déclaration et le défaut restant | 98,55 % annoncés lors de la consultation du 30 septembre 2026, avec des PDF non conformes. L’ancien taux de 100 % ne décrit plus le résultat actuel |
+| [W3C, site avant correction](https://www.w3.org/WAI/demos/bad/before/home.html) et [après correction](https://www.w3.org/WAI/demos/bad/after/home.html) | Même contenu, structure et alternatives différentes. Comparer aussi les formulaires Survey | Démonstration pédagogique ancienne du W3C |
+| [Grenoble Alpes Métropole](https://www.grenoblealpesmetropole.fr/635-un-site-web-accessible.htm) | Lire la déclaration et le défaut restant | 98,55 % annoncés lors de la consultation du 30 septembre 2026, avec des PDF non conformes |
 | [Ada Tech School](https://adatechschool.fr/) | Choisir une tâche et deux pages, observer réellement | Aucun verdict préétabli. Retenir seulement les résultats que vous avez reproduits |
 
 Une déclaration qui annonce une conformité totale s’appuie sur un audit daté et un périmètre précis. Lisez les pages et les environnements testés. Le résultat ne couvre pas tous les usages possibles et peut évoluer avec le site.
@@ -39,7 +41,7 @@ Le baromètre Contentsquare Foundation **2023** étudie 50 sites français, sur 
 | Médias | 44 % |
 | E-commerce | 36 % |
 
-52 % des sites étudiés sont sous 50 %, et 64 % ne publient pas leur taux. Les sites publics, soumis à une obligation depuis 2005, arrivent en tête. Le graphique suivant détaille quatre familles de critères. Il sert à comparer les obstacles étudiés, pas à décrire l’état de tous les sites en 2026.
+52 % des sites étudiés sont sous 50 %, et 64 % ne publient pas leur taux. Les sites publics, soumis à une obligation depuis 2005, arrivent en tête. Le graphique suivant détaille quatre familles de critères. Il compare les obstacles étudiés dans cet échantillon de 2023.
 
 <figure class="course-figure">
 <img src="/ressources/ux-ui/a11y/barometre-2023.webp" width="890" height="529" loading="lazy" alt="Baromètre 2023 : résultats par secteur et par famille de critères. Les valeurs sont disponibles dans le tableau suivant.">
@@ -56,26 +58,7 @@ Le baromètre Contentsquare Foundation **2023** étudie 50 sites français, sur 
 | Médias | 0 % | 23 % | 64 % | 48 % |
 | E-commerce | 11 % | 17 % | 38 % | 47 % |
 
-Dans cet échantillon, la catégorie e-commerce atteint 47 % pour les critères de navigation clavier sélectionnés. Ce chiffre ne signifie pas que 47 % des sites marchands sont entièrement accessibles.
-
-La méthodologie du PDF (pages 45 à 48) précise que cette étude n’est pas un audit de conformité complet. Les entretiens (pages 30 à 37) donnent des pistes pour tester les cookies, les formulaires, les CAPTCHA, les fenêtres qui s’ouvrent par-dessus la page (pop-ups) et les contrastes. [Présentation de l’étude 2023 par Contentsquare](https://contentsquare.com/fr-fr/blog/actualite-digitale-novembre-2023/).
-
-</details>
-
-<aside class="course-note">
-
-**Un résultat doit garder son périmètre**
-
-Demandez toujours : quelle date, quelles pages, quels critères, quels outils et quels tests humains ? Un résultat sur 11 critères ne produit pas un taux de conformité RGAA sur 106 critères. Un seuil de 50 % ne suffit pas à rendre un service totalement conforme.
-
-</aside>
-
-<details class="course-details">
-<summary>Que nous apprend une étude plus récente ?</summary>
-
-L’étude e-commerce 2025 de Contentsquare Foundation signale des obstacles majeurs dans **94 % des sites audités**. Elle porte sur les parcours d’achat et utilise une autre méthode. On ne peut donc pas soustraire ce résultat aux pourcentages de 2023 pour mesurer une évolution.
-
-Testez le parcours jusqu’à son résultat, y compris le panier, les erreurs et la confirmation. [Étude 2025 et périmètre](https://www.contentsquare-foundation.org/fr/presse/etude-l-exclusion-numerique-dans-le-e-commerce).
+Les personnes interrogées pour l’étude citent aussi les cookies, les formulaires, les CAPTCHA, les fenêtres qui s’ouvrent par-dessus la page (*pop-ups*) et les contrastes. Ce sont de bons points de départ pour vos propres tests. Contentsquare présente l’étude dans son [actualité de novembre 2023](https://contentsquare.com/fr-fr/blog/actualite-digitale-novembre-2023/).
 
 </details>
 
@@ -85,7 +68,7 @@ Testez le parcours jusqu’à son résultat, y compris le panier, les erreurs et
 
 Avant de commencer, fixez le périmètre : une tâche, les pages concernées et les états à tester. Pour l’exercice local, la page fournie suffit. Notez les URL, la date, le navigateur et les outils. Suivez ensuite ces étapes dans l’ordre.
 
-1. Réalisez la tâche **au clavier**. Tab avance et Maj+Tab revient entre les éléments interactifs. Entrée active un lien ou un bouton. Espace active un bouton ou une case à cocher. Vérifiez l’ordre de tabulation (*tab order*), le focus visible et les menus. Repérez les pièges au clavier (*keyboard trap*, souvent appelé *focus trap*), où le focus reste bloqué. Dans une boîte de dialogue ouverte, garder le focus à l’intérieur est voulu, tant qu’Échap ou un bouton permet d’en sortir. Tab ne parcourt pas les paragraphes.
+1. Réalisez la tâche **au clavier**. Tab avance et Maj+Tab revient entre les éléments interactifs. Entrée active un lien ou un bouton. Espace active un bouton ou une case à cocher. Allez jusqu’au résultat de la tâche, y compris les erreurs et la confirmation. Vérifiez l’ordre de tabulation (*tab order*), le focus visible et les menus. Repérez les pièges au clavier (*keyboard trap*, souvent appelé *focus trap*), où le focus reste bloqué. Dans une boîte de dialogue ouverte, garder le focus à l’intérieur est voulu, tant qu’Échap ou un bouton permet d’en sortir. Tab ne parcourt pas les paragraphes.
 2. Testez avec un **lecteur d’écran** (*screen reader*). Repérez un titre, un champ et un bouton. Vérifiez les noms, les rôles, les états et les messages annoncés. Inspectez aussi le HTML et l’arbre d’accessibilité (*accessibility tree*) : titres, noms des liens, libellés, langue et alternatives des images.
 3. Vérifiez l’**affichage et les médias**. Agrandissez le texte à 200 %, essayez une largeur de 320 px et mesurez les contrastes. Dans les DevTools de Chromium, ouvrez Rendering puis "Emulate vision deficiencies" pour examiner les couleurs. Vérifiez qu’une information reste compréhensible sans distinguer le rouge du vert. Coupez le son d’une vidéo et vérifiez que les sous-titres (*captions*) restituent la parole et les sons utiles.
 4. Lancez une **analyse automatique** avec axe, WAVE ou Lighthouse. Examinez au moins un résultat dans la page. Les alertes "à vérifier" demandent votre analyse. Un score de 100 ne certifie pas le site.
@@ -142,15 +125,13 @@ Le mode navigation (*browse mode*) sert à parcourir le contenu. Le mode formula
 
 </details>
 
-Avant de déclarer un défaut clavier sur Mac, vérifiez que la navigation clavier de macOS et du navigateur permet d’atteindre tous les contrôles. Safari et Helium peuvent avoir des réglages différents. Notez le système, le navigateur et le lecteur d’écran utilisés. Ce premier essai ne couvre pas toutes les combinaisons à vérifier pour un audit.
+Sur Mac, Tab peut sauter les liens et les boutons tant que la navigation au clavier n’est pas activée. Avant de déclarer un défaut clavier, activez-la dans Réglages Système > Clavier > Navigation au clavier. Dans Safari, cochez aussi l’option de Réglages > Avancées qui fait passer Tab par chaque élément de la page. Notez le système, le navigateur et le lecteur d’écran utilisés.
 
 Testez sur une page locale, avec des données fictives. Notez ce qui est réellement annoncé. L’arbre d’accessibilité aide à diagnostiquer, mais ne remplace pas la restitution du lecteur d’écran. Si le lecteur ne fonctionne pas, indiquez "non testé" et notez le blocage. Consultez le guide correspondant ci-dessus pour vérifier son activation et ses réglages, puis refaites l’essai. Vous pouvez poursuivre les autres tests en conservant cette limite dans vos notes.
 
 ## Lire un critère RGAA
 
 Ouvrez les [critères et tests](https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/). Pour une action impossible au clavier, cherchez **7.3**, puis son test **7.3.1**. Lisez les conditions du test et les cas particuliers, puis appliquez-le à la page. Expliquez ce que vous avez vérifié et le résultat observé.
-
-Utilisez ces repères pour trouver le critère, puis lisez son test avant de conclure.
 
 | Point à examiner | Critères RGAA |
 | --- | --- |
@@ -183,14 +164,9 @@ Dans un audit complet, le taux dépend des critères applicables à l’échanti
 
 ## Un constat utile
 
-> Sur la page locale a-corriger.html, après le champ e-mail, Tab passe directement à Recommencer. L’action Recevoir les informations est un div cliquable absent du parcours clavier. Une personne utilisant uniquement le clavier ne peut pas déclencher cette demande. Je propose un bouton submit et un gestionnaire submit sur le formulaire. Je retesterai avec Tab puis Entrée, y compris avec une saisie invalide.
-
 Une capture montre l’affichage à un instant donné. Pour expliquer le parcours du focus, ajoutez les touches utilisées et le résultat observé. Distinguez les corrections proposées sur un site externe de celles réalisées dans votre code.
 
-Notez vos constats dans votre dossier. Vous pouvez copier le [modèle de diagnostic](/ressources/ux-ui/a11y/audit.md) pour structurer vos notes. Ce diagnostic limité ne produit pas de taux de conformité. Un audit RGAA complet exige un échantillon et l’ensemble des critères applicables, avec la méthode prévue. [Méthode officielle](https://accessibilite.numerique.gouv.fr/methode/).
-
-<details class="course-details">
-<summary>Modèle : un ticket que quelqu’un peut reprendre</summary>
+Notez vos constats dans votre dossier. Vous pouvez copier le [modèle de diagnostic](/ressources/ux-ui/a11y/audit.md) pour structurer vos notes. Un constat que quelqu’un d’autre peut reprendre suit ce modèle de ticket, ici pour la page d’exercice :
 
 **Page et tâche** : `a-corriger.html`, demander les informations sur un atelier.
 
@@ -202,13 +178,11 @@ Notez vos constats dans votre dossier. Vous pouvez copier le [modèle de diagnos
 
 **Attendu et impact** : l’action d’envoi doit être atteignable et activable au clavier. La demande est actuellement impossible sans souris.
 
-**Référence à vérifier** : RGAA 7.3, test 7.3.1 pour cette action scriptée, et parcours clavier selon le cas.
+**Référence à vérifier** : RGAA 7.3, test 7.3.1 pour cette action scriptée.
 
 **Correction proposée** : remplacer le `div` par un bouton submit et traiter l’événement submit du formulaire.
 
 **Retest** : refaire le parcours avec Tab et Entrée, puis tester une adresse invalide et une adresse valide. Consigner le résultat réel et les points restants.
-
-</details>
 
 <aside class="course-note">
 

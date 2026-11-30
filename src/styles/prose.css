@@ -106,43 +106,6 @@ pre.astro-code {
     center / contain no-repeat;
 }
 
-.persona-examples {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 24px;
-  margin: 24px 0;
-}
-
-.persona-examples figure {
-  min-width: 0;
-  margin: 0;
-}
-
-.persona-examples img {
-  display: block;
-  width: auto;
-  height: 180px;
-  margin-bottom: 12px;
-  object-fit: contain;
-  object-position: left bottom;
-}
-
-.persona-examples figcaption {
-  line-height: 1.55;
-}
-
-.persona-examples strong {
-  display: block;
-  color: var(--heading);
-  font-size: 1.125rem;
-}
-
-@media (max-width: 600px) {
-  .persona-examples {
-    grid-template-columns: 1fr;
-  }
-}
-
 /* Tableau ouvert : filets horizontaux seulement */
 table {
   width: 100%;

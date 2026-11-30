@@ -2,23 +2,20 @@
 title: 'Accessibilité, HTML et ARIA'
 order: 15
 publishedAt: "2026-10-01"
-updatedAt: "2026-10-02"
+updatedAt: "2026-11-30"
 ---
 
 # Accessibilité, HTML et ARIA
 
 Pour la MJC, un parcours accessible permet de choisir une séance, de remplir le formulaire, de corriger une erreur et de comprendre le résultat. Vérifiez ces actions au clavier et avec un lecteur d’écran (*screen reader*), en plus de l’affichage.
 
-<div class="course-intro">
-<img src="/ressources/ux-ui/a11y/lecture.webp" alt="" width="528" height="488">
-<div>
+<aside class="course-note">
 
 **Votre objectif**
 
 Repérer ce qui empêche une personne d’utiliser la page, choisir le HTML adapté et tester la correction. Vous vérifierez aussi les informations reçues par les technologies d’assistance (*assistive technologies*), comme les lecteurs d’écran.
 
-</div>
-</div>
+</aside>
 
 ## Reconnaître une barrière
 
@@ -32,11 +29,11 @@ Repérer ce qui empêche une personne d’utiliser la page, choisir le HTML adap
 
 Un élément a le **focus** lorsqu’il reçoit les actions du clavier. Son contour visible permet de le repérer. Un **contacteur** (*switch*) est un dispositif qui permet de commander l’interface avec un geste adapté.
 
-Ces situations peuvent se combiner. Un simulateur montre un effet visuel, sans reproduire l’expérience complète d’une personne. Lors d’un test utilisateur, observez les obstacles du produit sans demander aux participants de révéler un handicap. [Exemples d’usages, W3C](https://www.w3.org/WAI/perspective-videos/fr).
+Ces situations peuvent se combiner. Un simulateur montre un effet visuel, sans reproduire l’expérience complète d’une personne. Lors d’un test utilisateur, observez les obstacles du produit sans demander aux participants de révéler un handicap. Les [vidéos du W3C sur les usages du Web](https://www.w3.org/WAI/perspective-videos/fr) montrent plusieurs de ces situations.
 
 > "Je passe parfois 1 heure à remplir un questionnaire et, arrivée à la fin, je ne peux pas cocher la case de consentement qui n’est pas accessible au clavier."
 >
-> Virginie, 49 ans, comédienne, malvoyante de naissance. [Baromètre de l’accessibilité numérique 2023](https://contentsquare.com/fr-fr/blog/actualite-digitale-novembre-2023/), page 22.
+> Virginie, 49 ans, comédienne, malvoyante de naissance. Contentsquare Foundation, "Baromètre de l’accessibilité numérique 2023", page 22 ([présentation par l’éditeur](https://contentsquare.com/fr-fr/blog/actualite-digitale-novembre-2023/)).
 
 Une seule case que Tab n’atteint pas suffit à bloquer toute la démarche.
 
@@ -47,7 +44,7 @@ Une personne qui utilise un contacteur, une personne avec une main immobilisée 
 
 Un lecteur d’écran peut produire de la parole ou alimenter une plage braille (*braille display*). Une personne malvoyante peut utiliser le zoom, des couleurs personnalisées ou plusieurs outils à la fois. La commande vocale (*voice control*) permet de piloter l’interface par la voix. Elle ne joue pas le même rôle que la synthèse vocale (*text-to-speech*).
 
-Pour comprendre un besoin, observez une tâche avec les personnes concernées. Un filtre de daltonisme aide à examiner une palette, mais ne remplace ni la mesure du contraste ni un test utilisateur. [Microsoft, conception inclusive](https://inclusive.microsoft.design/) et [W3C, outils et techniques](https://www.w3.org/WAI/people-use-web/tools-techniques/).
+Pour comprendre un besoin, observez une tâche avec les personnes concernées. Un filtre de daltonisme aide à examiner une palette, mais ne remplace ni la mesure du contraste ni un test utilisateur. Le W3C décrit ces [outils et techniques](https://www.w3.org/WAI/people-use-web/tools-techniques/), et Microsoft en tire une méthode de [conception inclusive](https://inclusive.microsoft.design/).
 
 </details>
 
@@ -56,7 +53,7 @@ Pour comprendre un besoin, observez une tâche avec les personnes concernées. U
 
 Dans le monde, l’OMS estime que **1,3 milliard de personnes**, soit une personne sur six, vivent avec un handicap important. [OMS, 2023](https://www.who.int/news-room/fact-sheets/detail/disability-and-health).
 
-Le WebAIM Million 2026 teste automatiquement les pages d’accueil du million de sites les plus visités : **95,9 %** ont au moins une erreur détectable. Les six erreurs les plus fréquentes sont le contraste trop faible (84 % des pages), l’image sans alternative (53 %), le champ sans étiquette (51 %), le lien vide (46 %), le bouton vide (31 %) et la langue absente (14 %). L’analyse automatique ne repère qu’une partie des problèmes possibles. Ces résultats ne constituent pas un audit complet. [WebAIM Million](https://webaim.org/projects/million/).
+En février 2026, le [WebAIM Million](https://webaim.org/projects/million/) a testé automatiquement les pages d’accueil du million de sites les plus visités : **95,9 %** ont au moins une erreur détectable. Les six erreurs les plus fréquentes sont le contraste trop faible (84 % des pages), l’image sans alternative (53 %), le champ sans étiquette (51 %), le lien vide (46 %), le bouton vide (31 %) et la langue absente (14 %). Comme l’analyse automatique ne repère qu’une partie des problèmes, la part réelle de pages en défaut est au moins aussi élevée.
 
 En France, la DREES indique qu’en 2022, **14,5 millions de personnes de 15 ans ou plus vivant à domicile en France métropolitaine** déclarent au moins une limitation fonctionnelle sévère. Pour les fortes restrictions dans les activités essentielles du quotidien, le nombre est de **5,4 millions**. Ces indicateurs décrivent des réalités différentes.
 
@@ -75,9 +72,9 @@ Le RGAA transpose les niveaux A et AA des WCAG 2.1, les recommandations internat
 <details class="course-details">
 <summary>Cadre légal : à quels services les obligations s’appliquent-elles ?</summary>
 
-L’obligation dépend de l’organisme et du service. L’article 47 concerne notamment le secteur public et certaines entreprises privées. Depuis le 28 juin 2025, d’autres exigences couvrent certains produits et services, dont le commerce électronique, avec des exceptions. "Tous les sites de plus de dix salariés" est une simplification incorrecte. Les micro-entreprises sont exemptées pour leurs services.
+L’obligation dépend de l’organisme et du service. L’article 47 concerne notamment le secteur public et certaines entreprises privées. Depuis le 28 juin 2025, d’autres exigences couvrent certains produits et services, dont le commerce électronique, avec des exceptions. Les micro-entreprises sont exemptées pour leurs services.
 
-L’Arcom peut sanctionner un service public non conforme jusqu’à 50 000 €, et jusqu’à 25 000 € pour les obligations de publication : mention, déclaration d’accessibilité, schéma pluriannuel. La sanction est renouvelable tous les six mois. Cherchez la déclaration d’accessibilité en bas de page d’un site. [Access42, contrôles de l’Arcom](https://access42.net/arcom-autorite-controle-accessibilite-numerique-missions-controles-sanctions/).
+Depuis l’ordonnance du 6 septembre 2023, l’Arcom contrôle ces obligations. Après une mise en demeure, elle peut prononcer une sanction financière, puis une nouvelle sanction si le manquement persiste. Les obligations de publication comptent aussi : mention, déclaration d’accessibilité, schéma pluriannuel. Cherchez la déclaration d’accessibilité en bas de page d’un site. [Access42, contrôles de l’Arcom](https://access42.net/arcom-autorite-controle-accessibilite-numerique-missions-controles-sanctions/).
 
 Consultez le [champ d’application RGAA](https://accessibilite.numerique.gouv.fr/obligations/) et les [explications de la DGCCRF](https://www.economie.gouv.fr/dgccrf/les-fiches-pratiques/professionnels-vos-produits-et-services-doivent-etre-conformes-la-directive-accessibilite).
 
@@ -100,9 +97,9 @@ Utilisez d’abord les éléments HTML adaptés : bouton, lien, champ. Le naviga
 
 > <span lang="en">“No ARIA is better than Bad ARIA.”</span>
 >
-> « Mieux vaut ne pas utiliser ARIA que de l’utiliser incorrectement. »
+> "Mieux vaut ne pas utiliser ARIA que de l’utiliser incorrectement."
 
-Avant d’utiliser ARIA, lisez [W3C, Read Me First (en anglais)](https://www.w3.org/WAI/ARIA/apg/practices/read-me-first/). La [page MDN « ARIA » (en français)](https://developer.mozilla.org/fr/docs/Web/Accessibility/ARIA#avant_dutiliser_laria) reprend ce principe et fournit la formulation française citée ici.
+Avant d’utiliser ARIA, lisez [W3C, Read Me First (en anglais)](https://www.w3.org/WAI/ARIA/apg/practices/read-me-first/). La [page MDN ARIA (en français)](https://developer.mozilla.org/fr/docs/Web/Accessibility/ARIA#avant_dutiliser_laria) reprend ce principe et fournit la formulation française citée ici.
 
 ## Commencer par le HTML
 
@@ -122,7 +119,7 @@ Pour choisir entre lien et bouton, demandez-vous si l’on va quelque part. Un l
 
 Un `div onclick="..."` ne fournit pas le comportement clavier d’un bouton. Ajouter `role="button"` décrit un rôle, mais ne programme ni l’activation ni le focus. Un `tabindex="0"` le rend atteignable, mais ne suffit toujours pas. Utilisez le bouton natif.
 
-Structurez la page avec des titres `h1` à `h6`, des listes et des régions (*landmarks*) comme `main` et `nav`. Agrandir un paragraphe `p` ne le transforme pas en titre pour un lecteur d’écran. Pour notre page, gardez un seul `h1`. C’est une convention de l’exercice, pas une obligation universelle du RGAA.
+Structurez la page avec des titres `h1` à `h6`, des listes et des régions (*landmarks*) comme `main` et `nav`. Agrandir un paragraphe `p` ne le transforme pas en titre pour un lecteur d’écran. Sur les pages de la MJC, gardez un seul `h1`. Le RGAA n’impose pas un `h1` unique : c’est une convention de ce cours.
 
 Un lien s’active avec Entrée. Un bouton natif s’active avec Entrée ou Espace. Tab parcourt les éléments interactifs, pas tous les textes. Évitez les `tabindex` positifs, qui modifient artificiellement l’ordre de tabulation (*tab order*). [Comportement des boutons, W3C](https://www.w3.org/WAI/ARIA/apg/patterns/button/).
 
@@ -154,7 +151,7 @@ Ce bouton `submit` appartient au formulaire de réservation. Si l’action n’e
 
 ## Nom, rôle, état
 
-Pour utiliser un contrôle, une personne doit pouvoir connaître son **nom** (*accessible name*), son **rôle** et les **états** utiles. Pour un composant piloté par JavaScript, le RGAA le vérifie avec le [critère 7.1](https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#7.1) : le test 7.1.1 demande que le nom, le rôle, la valeur et les changements d’état soient transmis aux technologies d’assistance. Sa méthodologie cite justement le bouton qui affiche ou masque une zone de contenu. Avec `<button aria-expanded="false">Afficher l’aide</button>`, le lecteur d’écran peut annoncer "Afficher l’aide, bouton, réduit". Les mots et leur ordre varient selon le lecteur d’écran et ses réglages.
+Pour utiliser un contrôle, une personne doit pouvoir connaître son **nom** (*accessible name*), son **rôle** et les **états** utiles. Pour un composant piloté par JavaScript, le RGAA le vérifie avec le [critère 7.1](https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#7.1) : le test 7.1.1 demande que le nom, le rôle, la valeur et les changements d’état soient transmis aux technologies d’assistance. Sa méthodologie prend l’exemple d’une fonctionnalité qui affiche ou masque une zone de contenu. Avec `<button aria-expanded="false">Afficher l’aide</button>`, le lecteur d’écran peut annoncer "Afficher l’aide, bouton, réduit". Les mots et leur ordre varient selon le lecteur d’écran et ses réglages.
 
 - Le nom "Afficher l’aide" vient du texte visible.
 - Le rôle "bouton" vient de la balise `button`.
@@ -168,7 +165,7 @@ Une **description** ajoute une précision, comme le format attendu ou une erreur
 <p id="aide-email">Exemple : prenom@exemple.fr</p>
 ```
 
-Ici, le nom est "Adresse e-mail". Le format est une description. `aria-describedby` ne remplace pas un `label`.
+Le `label` fournit le nom "Adresse e-mail", et `aria-describedby` ajoute le format comme description. L’un ne remplace pas l’autre.
 
 ### Quand utiliser aria-label
 
@@ -202,14 +199,6 @@ Le nom annoncé est "Supprimer", alors que l’écran affiche "Recommencer". La 
 
 </details>
 
-<aside class="course-note">
-
-**Avant d’ajouter aria-label**
-
-Un texte visible clair nomme déjà votre bouton. Pour une icône seule, fournissez un nom qui décrit l’action. Si du texte est visible, le nom accessible doit le contenir. Vérifiez le résultat dans l’arbre d’accessibilité.
-
-</aside>
-
 <details class="course-details">
 <summary>Aller plus loin : aria-labelledby et les sources du nom</summary>
 
@@ -240,7 +229,7 @@ Le formulaire réutilise un titre visible pour son nom. Cela ne nomme pas automa
 
 ### Un état qui change
 
-ARIA décrit l’état. Votre JavaScript doit le mettre à jour à chaque clic.
+Un *disclosure* est un bouton qui affiche et masque un contenu, comme l’aide d’un champ. ARIA décrit son état, mais c’est votre JavaScript qui doit le mettre à jour à chaque clic.
 
 ```html
 <button type="button" aria-expanded="false"
@@ -251,6 +240,9 @@ ARIA décrit l’état. Votre JavaScript doit le mettre à jour à chaque clic.
 ```
 
 ```js
+const bouton = document.querySelector('[aria-controls="aide"]');
+const aide = document.getElementById('aide');
+
 bouton.addEventListener('click', () => {
   const ouvert = bouton.getAttribute('aria-expanded') === 'true';
   bouton.setAttribute('aria-expanded', String(!ouvert));
@@ -258,9 +250,9 @@ bouton.addEventListener('click', () => {
 });
 ```
 
-`aria-expanded` doit toujours correspondre à ce qui est affiché. `aria-controls` pointe vers l’identifiant du panneau. `hidden` cache le panneau à tout le monde. Sans JavaScript, `<details>` et `<summary>` gèrent cet état à votre place.
+`aria-expanded` doit correspondre à ce qui est affiché, c’est pourquoi le script modifie l’attribut et `hidden` dans le même clic. `aria-controls` pointe vers l’identifiant du panneau, et `hidden` cache ce panneau à tout le monde. Sans JavaScript, `<details>` et `<summary>` gèrent cet état à votre place.
 
-Gardez un intitulé neutre, comme "Aide sur l’adresse e-mail". Changer aussi le texte du bouton n’est pas une non-conformité, mais le lecteur d’écran peut annoncer "Masquer l’aide, développé", ce qui est redondant. [Access42, afficher et masquer une zone](https://access42.net/developper-un-composant-accessible-pour-afficher-masquer-une-zone/), [RGAA, critère 7.1](https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#7.1), [motif disclosure, W3C](https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/).
+Gardez un intitulé neutre, comme "Aide sur l’adresse e-mail". Si le texte du bouton change aussi, le lecteur d’écran annonce "Masquer l’aide, développé", ce qui répète l’état. Access42 détaille ce composant dans [afficher et masquer une zone](https://access42.net/developper-un-composant-accessible-pour-afficher-masquer-une-zone/), et le W3C le décrit comme [motif disclosure](https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/). Le RGAA le vérifie avec le [critère 7.1](https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#7.1).
 
 ## Images, couleurs et zoom
 
@@ -273,13 +265,13 @@ Le **texte alternatif** (*alt text*), porté par l’attribut `alt`, dépend du 
 
 La même photo peut être informative dans une page et décorative dans une autre. Vérifiez le sens de son alternative, pas seulement sa présence. Le RGAA vérifie l’alternative d’une image porteuse d’information (1.1), l’image décorative ignorée (1.2), la pertinence de l’alternative (1.3) et la description détaillée (1.6). Pour une image seule dans un lien, voyez le test 6.1.2. [RGAA, thématique Images](https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#1).
 
-Mesurez le contraste du texte (critère 3.2) : au moins 4,5:1 pour le texte courant et 3:1 pour le grand texte, soit au moins 24 px, ou 18,5 px en gras. Les composants d’interface et les éléments graphiques porteurs d’information demandent au moins 3:1 (critère 3.3). L’information ne doit pas être donnée uniquement par la couleur (critère 3.1). Les cas particuliers se lisent dans chaque critère. [RGAA, thématique Couleurs](https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#3).
+Mesurez le contraste du texte (critère 3.2) : au moins 4,5:1 pour le texte courant et 3:1 pour le grand texte, soit au moins 24 px, ou 18,5 px en gras. Les composants d’interface et les éléments graphiques porteurs d’information demandent au moins 3:1 (critère 3.3). L’information ne doit pas être donnée uniquement par la couleur (critère 3.1). [RGAA, thématique Couleurs](https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#3).
 
-Faites deux tests : agrandissez le texte à 200 % (critère 10.4), puis réduisez la largeur de la fenêtre à 320 px CSS (critère 10.11). Le contenu doit se réorganiser sans perte d’information ni défilement horizontal. Les tableaux de données, les images et les graphiques font partie des cas particuliers qui peuvent défiler dans les deux directions.
+Faites deux tests : agrandissez le texte à 200 % (critère 10.4), puis réduisez la largeur de la fenêtre à 320 px CSS (critère 10.11). Le contenu doit se réorganiser sans perte d’information ni défilement horizontal.
 
 Cette réorganisation s’appelle le *reflow*. Un zoom navigateur à 400 % sur une fenêtre de 1280 px donne la même largeur de 320 px. [RGAA, critère 10.11](https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#10.11).
 
-44 × 44 px est un objectif de confort pour nos boutons. RGAA 4.1.2 ne fixe pas de taille minimale pour les cibles cliquables.
+Le RGAA 4.1.2 ne fixe pas de taille minimale pour les cibles cliquables. Les WCAG 2.2 demandent au moins 24 × 24 px, avec des exceptions ([critère 2.5.8](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html), niveau AA). Visez 44 × 44 px pour les boutons de la MJC : c’est le niveau AAA (critère 2.5.5).
 
 <details class="course-details">
 <summary>Écrire un alt selon la fonction de l’image</summary>
@@ -294,7 +286,7 @@ Cette réorganisation s’appelle le *reflow*. Un zoom navigateur à 400 % sur u
 </a>
 ```
 
-Pour un graphique, donnez une alternative courte qui identifie son sujet, puis les valeurs et la conclusion utile dans le texte ou un tableau. Une capture de code ne remplace pas un bloc de code sélectionnable. L’absence de `alt` et `alt=""` n’expriment pas la même intention. [RGAA, critères 1.6 et 1.8](https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#1.6).
+Pour un graphique, donnez une alternative courte qui identifie son sujet, puis les valeurs et la conclusion utile dans le texte ou un tableau. Sans `alt`, certains lecteurs d’écran lisent le nom du fichier. Avec `alt=""`, ils ignorent l’image. [RGAA, critères 1.2 et 1.6](https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#1.2).
 
 </details>
 
@@ -317,9 +309,9 @@ En arrivant sur le champ, vérifiez que le lecteur d’écran restitue "Adresse 
 
 Pour une confirmation ajoutée sans recharger la page, prévoyez une zone `role="status"` avant d’y insérer le message. C’est une **région live** (*live region*) : ses mises à jour peuvent être annoncées sans déplacer le focus. Avec ce rôle, l’annonce attend généralement que le lecteur d’écran ait fini de parler (`polite`).
 
-Pour un message qui signale une erreur ou propose une suggestion sans déplacer le focus, le RGAA demande `role="alert"`. Son annonce peut interrompre la lecture (`assertive`). Évitez une annonce à chaque frappe. `aria-live="off"` désactive ce mode d’annonce automatique, sans masquer le contenu au lecteur d’écran. [RGAA, critère 7.5](https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#7.5).
+Pour un message qui signale une erreur ou propose une suggestion sans déplacer le focus, le RGAA demande `role="alert"`. Son annonce peut interrompre la lecture (`assertive`). Évitez une annonce à chaque frappe. [RGAA, critère 7.5](https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#7.5).
 
-Pour un disclosure, un bouton qui affiche et masque un contenu, commencez par `<details><summary>…</summary>…</details>`. Pour une boîte de dialogue (*dialog*, ou modale), étudiez `<dialog>` avant de réinventer un composant. ARIA renseigne la sémantique, il ne crée pas les interactions. [Principes ARIA](https://www.w3.org/WAI/ARIA/apg/practices/read-me-first/).
+Pour un disclosure, un bouton qui affiche et masque un contenu, commencez par `<details><summary>…</summary>…</details>`. Pour une boîte de dialogue (*dialog*, ou modale), étudiez `<dialog>` avant de réinventer un composant.
 
 <details class="course-details">
 <summary>Exemple : un groupe de choix et son intitulé</summary>
@@ -346,7 +338,7 @@ Pour un disclosure, un bouton qui affiche et masque un contenu, commencez par `<
 </details>
 ```
 
-Le navigateur gère l’ouverture, la fermeture et l’état exposé. Testez avec Tab, Entrée ou Espace. Conservez un intitulé compréhensible quand le panneau est fermé. Les consignes indispensables avant la saisie restent visibles, même si les explications complémentaires sont repliées.
+Le navigateur gère l’ouverture, la fermeture et l’état exposé. Testez avec Tab, Entrée ou Espace. Conservez un intitulé compréhensible quand le panneau est fermé.
 
 </details>
 

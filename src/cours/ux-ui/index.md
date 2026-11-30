@@ -2,7 +2,7 @@
 title: 'Design UX et UI'
 order: 2
 publishedAt: "2026-09-27"
-updatedAt: "2026-10-02"
+updatedAt: "2026-11-30"
 ---
 
 # Design UX et UI
@@ -28,11 +28,11 @@ Les pages [UX et UI](/ux-ui/01-ux-et-ui/) et [Lois de l'UX](/ux-ui/02-lois-de-l-
 | --- | --- | --- |
 | [Roasting](/ux-ui/01-ux-et-ui/#le-roasting) | Examiner l'inscription sur un site de MJC ou de centre socioculturel | Une idée à reprendre, un problème à éviter et une capture |
 | [Audit UX](/ux-ui/03-audit-ux/) | Réaliser une tâche et repérer ce qui aide ou gêne | Des observations reliées aux lois UX, une capture et une amélioration |
-| [1–2. Préparer la réservation](/ux-ui/04-brief-et-entretiens/) | Choisir une activité, recueillir un récit d'inscription et en tirer les besoins | Une frame avec l'activité, les difficultés et les réponses prévues dans le site |
-| [3. Persona](/ux-ui/05-persona/) | Décrire un profil à partir du récit et du brief | Un persona et ses besoins pour l'inscription |
-| [4. Story map et user stories](/ux-ui/06-user-stories/) | Organiser les actions du persona et définir la première version | La story map, trois stories et deux critères pour la réservation |
-| [5. Journey](/ux-ui/07-journey/) | Dessiner le parcours, de la découverte de l'atelier à la séance | Le parcours, ses blocages et une amélioration |
-| [6. Sitemap](/ux-ui/08-architecture-de-l-information/) | Organiser les pages du site en arbre | Le sitemap avec des noms de pages compréhensibles |
+| [Préparer la réservation](/ux-ui/04-brief-et-entretiens/) | Choisir une activité, recueillir un récit d'inscription et en tirer les besoins | Une frame avec l'activité, les difficultés et les réponses prévues dans le site |
+| [Persona](/ux-ui/05-persona/) | Décrire un profil à partir du récit et du brief | Un persona et ses besoins pour l'inscription |
+| [Story map et user stories](/ux-ui/06-user-stories/) | Organiser les actions du persona et définir la première version | La story map, trois stories et deux critères pour la réservation |
+| [Journey](/ux-ui/07-journey/) | Dessiner le parcours, de la découverte de l'atelier à la séance | Le parcours, ses blocages et une amélioration |
+| [Sitemap](/ux-ui/08-architecture-de-l-information/) | Organiser les pages du site en arbre | Le sitemap avec des noms de pages compréhensibles |
 
 ## Les ateliers UI
 
@@ -49,7 +49,7 @@ Gardez le brief, le persona et les user stories à portée de main. Chaque écra
 | Atelier | Ce que vous faites | Rendu |
 | --- | --- | --- |
 | [Zoning](/ux-ui/09-zoning-et-wireframes/#le-zoning-1) | Placer les grandes zones de la fiche atelier selon les besoins du persona | Des rectangles nommés |
-| [Prise en main de Figma](/ux-ui/09-zoning-et-wireframes/#prendre-en-main-figma) | Créer un écran, ajouter des formes et du texte, essayer l'auto layout | Une fiche atelier en gris et un bouton qui s'adapte au texte |
+| [Prise en main de Figma](/ux-ui/09-2-prendre-en-main-figma/#atelier--prendre-en-main-figma) | Créer un écran, ajouter des formes et du texte, essayer l'auto layout | Une fiche atelier en gris et un bouton qui s'adapte au texte |
 | [Wireframes](/ux-ui/09-zoning-et-wireframes/#les-wireframes) | Dessiner la liste des ateliers, la fiche et la réservation | Trois écrans et leurs états : confirmation, erreur, accord parental, séance complète |
 | [Styles et variables](/ux-ui/13-style-guide-et-composants/#choisir-les-styles) | Appliquer la charte, nommer les tokens et vérifier que les éléments liés se mettent à jour | Quatre styles de texte, des variables et une carte d'atelier |
 | [Composants](/ux-ui/13-style-guide-et-composants/#creer-les-composants) | Créer un bouton et un champ, puis une carte si vous avez terminé | Les états, deux instances et une note d’utilisation |
@@ -62,7 +62,7 @@ Consultez [Hiérarchie visuelle](/ux-ui/11-hierarchie-visuelle/) et [Typographie
 
 Apprenez à repérer une barrière, à la tester et à vérifier la correction. Vous appliquerez ces tests à votre projet MJC et ajouterez les résultats au dossier.
 
-- [HTML, accessibilité et ARIA](/ux-ui/15-accessibilite-html-et-aria/)
+- [Accessibilité, HTML et ARIA](/ux-ui/15-accessibilite-html-et-aria/)
 - [Tester et documenter l’accessibilité](/ux-ui/16-tester-et-auditer/)
 - [Atelier : tester et corriger une page](/ux-ui/17-atelier-accessibilite/)
 
@@ -70,9 +70,9 @@ Apprenez à repérer une barrière, à la tester et à vérifier la correction. 
 
 | Atelier | Ce que vous faites | Rendu |
 | --- | --- | --- |
-| [10. Atelier en équipe : MJC Tilleul](/ux-ui/18-atelier-equipe-tilleul/) | Coder un parcours d’inscription simulée, tester son accessibilité et présenter le résultat | Les cinq pages reliées, les tests et les grilles d’appréciation individuelles |
-| 11. Référencer | Écrire le `title` et la meta description, mesurer avec Lighthouse | `seo.md` avec les mesures et les modifications |
-| [12. Présenter](/ux-ui/#presenter-le-projet) | Expliquer un choix de conception et montrer la page publiée | Une démonstration appuyée sur le prototype et les tests |
+| [Atelier en équipe : le site de la MJC des Tilleuls](/ux-ui/18-atelier-equipe-tilleul/) | Coder un parcours d’inscription simulée, tester son accessibilité et présenter le résultat | Les cinq pages reliées, les tests et les grilles d’appréciation individuelles |
+| [Référencer](/seo-geo/02-seo-technique/#que-mettre-dans-le-head-dune-page) | Écrire le `title` et la meta description, mesurer avec Lighthouse | `seo.md` avec les mesures et les modifications |
+| [Présenter](/ux-ui/#presenter-le-projet) | Expliquer un choix de conception et montrer le parcours codé | Une démonstration appuyée sur le prototype et les tests |
 
 ## Le dossier à rendre
 
@@ -85,7 +85,7 @@ Rassemblez les rendus dans un dossier "Projet UX/UI, accessibilité et SEO", dan
 ### UX
 
 1. [Audit UX](/ux-ui/03-audit-ux/) du site existant : captures annotées, [lois UX](/ux-ui/02-lois-de-l-ux/) et principes de la Gestalt utilisés
-2. Deux fiches [persona](/ux-ui/05-persona/) : besoins, motivations et difficultés
+2. Une fiche [persona](/ux-ui/05-persona/) : besoins, motivations et difficultés
 3. [User journey](/ux-ui/07-journey/) : reprendre et adapter celui de tldraw ou en créer un. Indiquez s'il décrit le parcours actuel ou le parcours proposé
 4. [User stories](/ux-ui/06-user-stories/) : "En tant que…, je veux…, afin de…"
 5. [Sitemap](/ux-ui/08-architecture-de-l-information/) du site de la MJC des Tilleuls
@@ -105,12 +105,17 @@ Rassemblez les rendus dans un dossier "Projet UX/UI, accessibilité et SEO", dan
 1. Les problèmes trouvés sur `a-corriger.html` et sur un site existant : où, qui est gêné, quelle correction.
 2. Trois corrections, avec le test avant et après.
 3. Votre fichier `corrige.html`.
+4. Les tests du [parcours de l’atelier en équipe](/ux-ui/18-atelier-equipe-tilleul/#les-verifications-avant-13-h) : clavier, formulaire, lecteur d’écran et Lighthouse, avec les points restants.
 
-Les [consignes de l’atelier](/ux-ui/17-atelier-accessibilite/) détaillent chaque étape.
+Les [consignes de l’atelier](/ux-ui/17-atelier-accessibilite/) détaillent les trois premiers points.
+
+### SEO
+
+- `seo.md` : le `title` et la meta description de vos pages, avec la [mesure Lighthouse](/seo-geo/02-seo-technique/#controler-une-page-avec-lighthouse-et-suivre-le-site-avec-search-console) avant et après.
 
 ## Présenter le projet
 
-Montrez un problème rencontré, votre solution et une correction issue d'un test. Appuyez-vous sur votre prototype et la page publiée.
+Montrez un problème rencontré, votre solution et une correction issue d'un test. Appuyez-vous sur votre prototype et le parcours codé.
 
 ## Le barème
 
@@ -121,7 +126,7 @@ Ce barème s'applique à chaque personne.
 | UI | 10 | Maquette adaptée au mobile, schéma, tokens appliqués, composants et états expliqués. Correspondance avec le CSS vérifiée dans la page codée |
 | Accessibilité | 30 | HTML correct, formulaire utilisable au clavier, problèmes et corrections notés dans le dossier avec l'avant et l'après |
 | SEO | 15 | `title` et description utiles, mesure Lighthouse avant et après |
-| Compréhension | 20 | Épreuve et réponses pendant la démonstration |
+| Compréhension | 20 | Réponses aux questions posées pendant la démonstration |
 
 ## Le lien avec le titre DWWM
 

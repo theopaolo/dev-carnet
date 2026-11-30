@@ -2,14 +2,14 @@
 title: 'La hiérarchie visuelle'
 order: 11
 publishedAt: "2026-09-28"
-updatedAt: "2026-09-30"
+updatedAt: "2026-11-30"
 ---
 
 # La hiérarchie visuelle
 
 L'UI design définit l'apparence d'une interface : ses boutons, ses champs et leurs états, comme une erreur ou une sélection. La taille, le contraste, la position et l'espacement guident la lecture. Sur la fiche d'un atelier, le bouton "Réserver" doit se distinguer des liens secondaires.
 
-Pour l'atelier, vérifiez l'ordre de lecture, l'association entre les champs et leurs libellés, et les contrastes. Les états doivent rester compréhensibles sans la couleur. Les exemples de composition permettent d'aller plus loin.
+Pour l'atelier, vérifiez l'ordre de lecture, l'association entre les champs et leurs libellés, et les contrastes. Les états doivent rester compréhensibles sans la couleur.
 
 ## Du wireframe au design
 
@@ -68,7 +68,10 @@ Le contraste joue sur les différences :
 
 Sur cette affiche de théâtre, le mot blanc occupe presque toute la largeur du fond rouge. Sa taille et sa couleur le font ressortir.
 
-<img src="/ressources/ux-ui/contraste-affiche.webp" alt="Affiche rouge du Young Vic : le mot CRACKING en très grandes lettres blanches barre toute la largeur." width="1166" height="824" loading="lazy">
+<figure class="course-figure">
+  <img src="/ressources/ux-ui/contraste-affiche.webp" alt="Affiche rouge du Young Vic : le mot CRACKING en très grandes lettres blanches barre toute la largeur." width="1166" height="824" loading="lazy">
+  <figcaption>Affiche du théâtre Young Vic, Londres. Source : <a href="https://www.youngvic.org/">Young Vic</a>.</figcaption>
+</figure>
 
 Un élément qui sort de la série attire aussi l'œil, comme une silhouette claire au milieu de silhouettes foncées. Les lois de l'UX appellent cela l'[effet Von Restorff](https://lawsofux.com/fr/effet-von-restorff/).
 
@@ -111,7 +114,10 @@ Essayez sur ces trois pages. Pour chacune, qu'est-ce que vous voyez en premier ?
 
 <img src="/ressources/ux-ui/site-twigs.webp" alt="Boutique twigs : un grand titre à gauche, un bouton Shop Now foncé en dessous, des cartes de vœux en photo à droite." width="1200" height="705" loading="lazy">
 
-<img src="/ressources/ux-ui/site-blue-marine.webp" alt="Blue Marine Foundation : une phrase centrée en capitales au-dessus d'une photo d'océan qui remplit l'écran." width="1200" height="701" loading="lazy">
+<figure class="course-figure">
+  <img src="/ressources/ux-ui/site-blue-marine.webp" alt="Blue Marine Foundation : une phrase centrée en capitales au-dessus d'une photo d'océan qui remplit l'écran." width="1200" height="701" loading="lazy">
+  <figcaption>Source : <a href="https://www.bluemarinefoundation.com/">Blue Marine Foundation</a>.</figcaption>
+</figure>
 
 ## Le contraste et la lisibilité
 
@@ -121,9 +127,9 @@ Le RGAA, le référentiel d'accessibilité utilisé en France, fixe des seuils :
 
 | Critère RGAA | Ce qu'il vérifie | Seuil |
 | --- | --- | --- |
-| 3.1 | L'information n'est pas donnée par la couleur seule. | Un texte ou une forme accompagne la couleur. |
-| 3.2 | Le contraste du texte avec son fond | 4,5:1 pour le texte courant. 3:1 pour le grand texte : 24 px, ou 18,5 px en gras. |
-| 3.3 | Le contraste des composants et des graphiques qui portent une information | 3:1, par exemple pour la bordure d'un champ ou le contour du focus |
+| [3.1](https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#3.1) | L'information n'est pas donnée par la couleur seule. | Un texte ou une forme accompagne la couleur. |
+| [3.2](https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#3.2) | Le contraste du texte avec son fond | 4,5:1 pour le texte courant. 3:1 pour le grand texte : 24 px, ou 18,5 px en gras. |
+| [3.3](https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#3.3) | Le contraste des composants et des graphiques qui portent une information | 3:1, par exemple pour la bordure d'un champ ou le contour du focus |
 
 Quelques mesures sur fond blanc :
 
@@ -139,9 +145,9 @@ Dans cet exemple, un texte rose sur un fond rose pâle obtient 1,49:1. Ce rappor
 
 Mesurez vos couleurs avec un plugin de contraste dans Figma ou avec le [Contrast Checker de WebAIM](https://webaim.org/resources/contrastchecker/). Vérifiez aussi ces critères sur la page codée.
 
-## À lire
+## Pour aller plus loin
 
-- [Attention web designers: You have 50 milliseconds to make a good first impression!](https://www.makinggood.ac.nz/media/1265/lindegaardetal_2006_attention.pdf), Gitte Lindgaard et son équipe, 2006. L'étude sur les premières impressions visuelles. PDF en anglais.
+- [Attention web designers: You have 50 milliseconds to make a good first impression!](https://doi.org/10.1080/01449290500330448), Gitte Lindgaard et son équipe, *Behaviour & Information Technology*, 2006. L'étude sur les premières impressions visuelles. En anglais.
 - [Visual Hierarchy in UX: Definition](https://www.nngroup.com/articles/visual-hierarchy-ux-definition/), Nielsen Norman Group, sur la taille, la couleur, le contraste et l'espacement. En anglais.
 - [F-Shaped Pattern of Reading on the Web](https://www.nngroup.com/articles/f-shaped-pattern-reading-web-content/), Nielsen Norman Group, sur le parcours en F. En anglais.
 - [Effet Von Restorff](https://lawsofux.com/fr/effet-von-restorff/), Laws of UX.

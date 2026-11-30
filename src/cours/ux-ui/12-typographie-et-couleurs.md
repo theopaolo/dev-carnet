@@ -2,14 +2,14 @@
 title: 'La typographie et les couleurs'
 order: 12
 publishedAt: "2026-09-28"
-updatedAt: "2026-10-01"
+updatedAt: "2026-11-30"
 ---
 
 # La typographie et les couleurs
 
 Les polices et les couleurs aident à distinguer les titres, les contenus et les actions. Elles donnent aussi un ton à l'interface. Pour la MJC, testez vos choix sur le nom d'un atelier, sa description et le bouton de réservation.
 
-Pour l’atelier, utilisez la police de la charte et les quatre styles ci-dessous. Les familles de polices, les harmonies et le moodboard restent des ressources complémentaires.
+Pour l'atelier, utilisez la police de la charte et les quatre styles ci-dessous. Les familles de polices, les harmonies et le moodboard restent des ressources complémentaires.
 
 ## Les familles de polices
 
@@ -32,7 +32,10 @@ Testez-les avec du vrai texte. "Menu étudiant à 6,50 €" en titre, suivi d'un
 
 Ces deux sites montrent l'effet d'un choix de police. Le Dansk Byplanlaboratorium utilise une seule sans-serif, en plusieurs tailles. Daisy associe des titres en serif à un texte en chasse fixe, ce qui distingue les titres des autres textes.
 
-<img src="/ressources/ux-ui/polices-byplanlab.webp" alt="Site du Dansk Byplanlaboratorium : de grands titres en sans-serif sur une photo aérienne de côte." width="935" height="549" loading="lazy">
+<figure class="course-figure">
+  <img src="/ressources/ux-ui/polices-byplanlab.webp" alt="Site du Dansk Byplanlaboratorium : de grands titres en sans-serif sur une photo aérienne de côte." width="935" height="549" loading="lazy">
+  <figcaption>Source : <a href="https://www.byplanlab.dk/">Dansk Byplanlaboratorium</a>.</figcaption>
+</figure>
 
 <img src="/ressources/ux-ui/polices-daisy.webp" alt="Site de Daisy : un titre en serif, une ligne en chasse fixe dessous, et des cartes colorées." width="953" height="560" loading="lazy">
 
@@ -61,13 +64,13 @@ Utilisez cette proposition si votre projet n'a pas encore de styles validés. El
 
 Dans le code, choisissez les balises `h1`, `h2` et suivantes selon le niveau du titre dans le document, puis appliquez le style. La taille du texte ne détermine pas la balise.
 
-Dans Figma, enregistrez chaque style dans **Typography** et appliquez-le à plusieurs textes. Changez temporairement sa taille : tous les textes liés doivent suivre. Testez les accents et le libellé "Réserver une séance d'essai" sur un écran étroit. Sur le site codé, vérifiez aussi le zoom et le redimensionnement du texte.
+Testez les accents et le libellé "Réserver une séance d'essai" sur un écran étroit. La page [Style guide, tokens et composants](/ux-ui/13-style-guide-et-composants/#enregistrer-les-styles-de-texte) montre comment enregistrer ces styles dans Figma.
 
 ### Un texte courant lisible
 
 - Partez de 16 px pour le texte courant, puis vérifiez la lisibilité avec votre police.
 - Essayez un interligne de 1,5 fois la taille du texte, soit 24 px pour un texte de 16 px.
-- Visez 45 à 75 caractères par ligne lorsque la largeur de l'écran le permet. Des lignes trop longues rendent le retour à la ligne suivante plus difficile.
+- Visez 45 à 75 caractères par ligne lorsque la largeur de l'écran le permet. Cette fourchette vient de Robert Bringhurst, reprise dans [The Elements of Typographic Style Applied to the Web](https://webtypography.net/2.1.2). Des lignes trop longues rendent le retour à la ligne suivante plus difficile.
 - Mesurez le contraste avec le fond en vous appuyant sur [les seuils de contraste](/ux-ui/11-hierarchie-visuelle/#le-contraste-et-la-lisibilite).
 
 Comparez ces deux versions du même texte. La seconde augmente l'interligne, raccourcit les lignes et sépare les paragraphes.
@@ -82,7 +85,7 @@ Comparez ces deux versions du même texte. La seconde augmente l'interligne, rac
 | --- | --- |
 | [Google Fonts](https://fonts.google.com/) | Un grand catalogue de polices libres, prêtes pour le web |
 | [Fontshare](https://www.fontshare.com/) | Des polices gratuites proposées par l'Indian Type Foundry |
-| [Collletivo](https://www.collletivo.it/) | Une sélection de polices libres |
+| [Collletttivo](https://collletttivo.it/) | Une sélection de polices libres |
 | [Velvetyne](https://velvetyne.fr/) | Une fonderie française de polices libres, plus expérimentales |
 | [Use & Modify](https://usemodify.com/) | Des polices libres que l'on peut modifier |
 | [Tunera](https://www.tunera.xyz/) | Une collection indépendante de polices libres |
@@ -162,13 +165,13 @@ Où chercher : [Pinterest](https://www.pinterest.fr/), [Dribbble](https://dribbb
 
 ### Le moodboard de votre atelier
 
-Cet atelier est facultatif. Le moodboard aide à choisir un style visuel. Le référentiel DWWM RNCP37674 demande de respecter la charte graphique, sans citer le moodboard comme livrable exigé. [Référentiel officiel, compétence 2](https://www.francecompetences.fr/wp-json/api/v1/activity/export/24208/465344).
+Cet atelier est facultatif. Le moodboard aide à choisir un style visuel.
 
 Rassemblez 6 à 8 images qui évoquent l'ambiance de votre atelier de la MJC, sur une page "Moodboard" de votre fichier. Tirez-en 3 à 5 couleurs. Testez la police de votre charte avec le nom de votre atelier.
 
 Rendu : le moodboard dans votre fichier de projet. Indiquez ce que vous retenez des références pour [choisir les styles](/ux-ui/13-style-guide-et-composants/#choisir-les-styles) : une couleur, un traitement des photos ou une association de polices.
 
-## À lire
+## Pour aller plus loin
 
 - [Google Fonts Knowledge](https://fonts.google.com/knowledge), des articles courts sur le choix et l'usage des polices. En anglais.
 - [Typescale](https://typescale.com/), pour calculer et essayer une échelle typographique.

@@ -2,7 +2,7 @@
 title: "Les lois de l'UX"
 order: 2
 publishedAt: "2026-09-27"
-updatedAt: "2026-09-30"
+updatedAt: "2026-11-30"
 ---
 
 # Les lois de l'UX
@@ -11,29 +11,25 @@ Les lois de l'UX décrivent comment les personnes perçoivent une interface, cho
 
 ## La loi de Fitts
 
-Plus une cible est grande et proche du pointeur, plus on l'atteint vite.
+Plus une cible est grande et proche du pointeur, plus on l'atteint vite, comme le résume la [fiche de Laws of UX sur la loi de Fitts](https://lawsofux.com/fr/loi-de-fitts/).
 
 Dans une interface :
 
 - Les boutons importants sont grands et faciles à atteindre.
 - Deux boutons trop proches augmentent le risque d'erreur.
-- Sur téléphone, chaque cible doit être assez grande pour un doigt.
+- Sur téléphone, chaque cible mesure au moins 24 × 24 pixels CSS, le minimum fixé par le [critère WCAG 2.5.8](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html). Une cible de 44 × 44 pixels laisse plus de marge au doigt.
 
-Paul Fitts a publié sa formule en 1954 : T = a + b × log₂(2D / L). T est le temps pour atteindre la cible, D la distance, L la largeur de la cible. a et b dépendent du pointeur : souris, doigt, pavé tactile.
-
-[Fiche Laws of UX : loi de Fitts](https://lawsofux.com/fr/loi-de-fitts/)
+Paul Fitts a publié sa formule en 1954 : T = a + b × log₂(2D / L). T est le temps pour atteindre la cible, D la distance, L la largeur de la cible. a et b dépendent du pointeur : souris, doigt, pavé tactile. À cause du logarithme, doubler la distance ajoute toujours le même temps b, et doubler la largeur de la cible retire ce même temps. Un bouton deux fois plus large compense donc un bouton deux fois plus loin.
 
 ## La loi de Hick
 
-Le temps de décision augmente avec le nombre et la complexité des choix.
+Le temps de décision augmente avec le nombre et la complexité des choix, d'après la [fiche de Laws of UX sur la loi de Hick](https://lawsofux.com/fr/loi-de-hick/).
 
 Dans une interface :
 
 - Les options d'un formulaire sont regroupées par sujet.
 - Un menu garde peu d'entrées, rangées en groupes.
 - Une longue liste a une recherche ou des filtres.
-
-[Fiche Laws of UX : loi de Hick](https://lawsofux.com/fr/loi-de-hick/)
 
 ## La loi de Jakob
 
@@ -45,13 +41,11 @@ Dans une interface :
 - Le panier est en haut à droite.
 - Un texte souligné dans un paragraphe est un lien.
 
-Si vous changez une convention, vérifiez que les utilisateurs comprennent la nouvelle interface.
-
-[Fiche Laws of UX : loi de Jakob](https://lawsofux.com/fr/loi-de-jakob/)
+Si vous changez une convention, vérifiez que les utilisateurs comprennent la nouvelle interface. La [fiche de Laws of UX sur la loi de Jakob](https://lawsofux.com/fr/loi-de-jakob/) donne d'autres exemples.
 
 ## L'effet de gradation du but
 
-Plus on se rapproche d'un but, plus on fait d'efforts pour l'atteindre. En anglais, on parle de _goal-gradient effect_.
+Plus on se rapproche d'un but, plus on fait d'efforts pour l'atteindre. En anglais, on parle de _goal-gradient effect_. La [fiche de Laws of UX](https://lawsofux.com/fr/effet-de-gradation-du-but/) retrace son origine, chez le psychologue Clark Hull en 1932.
 
 Dans une interface :
 
@@ -59,15 +53,13 @@ Dans une interface :
 - Un long formulaire est découpé en étapes, et chaque étape finie fait avancer la barre.
 - Un avantage réel déjà obtenu apparaît dès le départ, comme deux tampons offerts sur une carte de fidélité.
 
-En 2006, les chercheurs Joseph Nunes et Xavier Drèze ont distribué des cartes de fidélité dans une station de lavage. La première carte demandait 8 tampons. La seconde en demandait 10, dont 2 déjà offerts. Il fallait donc 8 lavages dans les deux cas. 19 % des clients ont rempli la première carte, et 34 % la seconde.
+En 2006, les chercheurs Joseph Nunes et Xavier Drèze ont distribué des cartes de fidélité dans une station de lavage. La première carte demandait 8 tampons. La seconde en demandait 10, dont 2 déjà offerts. Il fallait donc 8 lavages dans les deux cas. 19 % des clients ont rempli la première carte, et 34 % la seconde. Les auteurs ont appelé ce résultat l'effet de progression dotée (_endowed progress effect_) : une avance offerte au départ donne l'impression d'être déjà proche du but.
 
 La progression affichée doit correspondre aux étapes restantes. Une barre trompeuse conçue pour retenir l'utilisateur est un dark pattern.
 
-[Fiche Laws of UX : effet de gradation du but](https://lawsofux.com/fr/effet-de-gradation-du-but/)
-
 ## Les principes de la Gestalt
 
-Au début du XXe siècle, des psychologues ont étudié comment nous regroupons les formes que nous voyons. Leurs principes, dits de la Gestalt (*forme* en allemand), aident à organiser un écran.
+En 1923, le psychologue Max Wertheimer a décrit comment nous regroupons les formes que nous voyons, notamment par proximité et par similarité. Ces principes, dits de la Gestalt (*forme* en allemand), aident à organiser un écran.
 
 | Principe | Ce qu'il dit | Un exemple |
 | --- | --- | --- |
@@ -78,7 +70,7 @@ Au début du XXe siècle, des psychologues ont étudié comment nous regroupons 
 | Figure-fond | On sépare ce qui est devant de ce qui est derrière. | Une modale de connexion au-dessus d'une page assombrie. |
 | Destin commun | Des éléments qui bougent ensemble semblent aller ensemble. | Les films d'un carrousel qui défilent ensemble. |
 
-Fiches Laws of UX : [loi de proximité](https://lawsofux.com/fr/loi-de-proximit%C3%A9/), [loi de similarité](https://lawsofux.com/fr/loi-de-similarit%C3%A9/).
+Laws of UX consacre une fiche à la [loi de proximité](https://lawsofux.com/fr/loi-de-proximit%C3%A9/) et une autre à la [loi de similarité](https://lawsofux.com/fr/loi-de-similarit%C3%A9/).
 
 ## À lire et à regarder
 
@@ -87,11 +79,7 @@ Fiches Laws of UX : [loi de proximité](https://lawsofux.com/fr/loi-de-proximit
 - [Pourquoi le web est devenu si moche ?](https://www.youtube.com/watch?v=dPi-o1rsHpI), vidéo de Basti UI sur la ressemblance entre les sites web. Regardez-la avec la loi de Jakob en tête.
 - [The UX Psychology Behind Apps People Can't Stop Using](https://www.youtube.com/watch?v=2TlIg3VokY8), vidéo d'uxpeak. Six principes de psychologie, chacun avec un écran avant et après, dont une barre de progression qui ne part pas de zéro. En anglais, avec des sous-titres automatiques.
 
-## Repérer un principe UX
-
-Cette observation peut se faire pendant le roasting ou l'audit : repérez une loi UX sur le site choisi et expliquez son effet sur votre tâche.
-
 ## Pour la discussion
 
 - Quel principe avez-vous trouvé le plus souvent ?
-- Quel problème de ce site voulez-vous éviter dans votre page d'inscription ?
+- Quel problème du site observé pendant le roasting ou l'audit voulez-vous éviter dans votre page d'inscription ?

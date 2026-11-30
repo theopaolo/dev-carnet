@@ -2,12 +2,12 @@
 title: 'La maquette et le test'
 order: 14
 publishedAt: "2026-09-27"
-updatedAt: "2026-10-01"
+updatedAt: "2026-11-30"
 ---
 
 # La maquette et le test
 
-Transformez vos wireframes en maquettes, puis reliez les écrans pour créer un prototype. Faites tester la réservation et corrigez les difficultés observées. Chaque personne conçoit, corrige et rend son propre fichier.
+Transformez vos wireframes en maquettes, puis reliez les écrans pour créer un prototype. Faites tester la réservation et corrigez les difficultés observées.
 
 ## De la maquette au prototype
 
@@ -19,8 +19,8 @@ Précisez à la personne qui teste que la réservation est simulée : aucune pla
 
 Pour relier les écrans dans Figma :
 
-1. Ouvrez l'onglet Prototype, dans le panneau de droite.
-2. Sélectionnez le bouton, puis tirez la flèche vers l'écran qui doit s'afficher.
+1. Ouvrez l'onglet "Prototype", dans le panneau de droite.
+2. Sélectionnez le bouton. Au survol, un cercle "+" apparaît sur son bord : tirez-le jusqu'à l'écran qui doit s'afficher. Une flèche relie alors le bouton à cet écran.
 3. Gardez le déclencheur "On click" et l'action "Navigate to".
 4. Lancez le prototype avec le bouton de présentation, en haut à droite.
 
@@ -43,15 +43,15 @@ Près de votre maquette, indiquez :
 - Les réactions attendues au clavier et les messages à annoncer.
 - Le [schéma d'enchaînement](/ux-ui/10-user-flow-sequence-uml/#atelier--le-schema-denchainement) et les règles d'adaptation aux largeurs.
 
-Décrivez aussi un composant en deux phrases simples en anglais. Exemple : "The button label describes the action. Keyboard focus is shown with a visible outline." Vous vous entraînez ainsi à expliquer votre travail en anglais.
+Décrivez aussi un composant en deux phrases simples en anglais. Exemple : "The button label describes the action. Keyboard focus is shown with a visible outline."
 
-### Données, sécurité et éco-conception
+### Données et éco-conception
 
-Utilisez des données fictives et les champs du brief. Justifiez tout champ ajouté. Prévoyez près du formulaire une explication sur l'usage des données et un lien vers les informations de confidentialité. Pour un vrai service, il faut préciser qui est responsable, pourquoi les données sont collectées, sur quelle base légale, combien de temps elles sont conservées et comment exercer ses droits. N'inventez pas ces informations pour la MJC fictive. [Informer les personnes, CNIL](https://www.cnil.fr/fr/conformite-rgpd-information-des-personnes-et-transparence).
+Utilisez des données fictives et les champs du brief. Justifiez tout champ ajouté. Prévoyez près du formulaire une explication sur l'usage des données et un lien vers les informations de confidentialité, dont la CNIL décrit le contenu dans sa page [Informer les personnes](https://www.cnil.fr/fr/conformite-rgpd-information-des-personnes-et-transparence).
 
-Notez les contrôles à faire côté serveur : saisies, âges autorisés et places disponibles. Les contrôles dans Figma ou le navigateur ne suffisent pas. Prévoyez des messages distincts pour une réservation confirmée, une demande en attente et un échec d'envoi.
+Prévoyez des messages distincts pour une réservation confirmée, une demande en attente et un échec d'envoi.
 
-Expliquez un choix d'éco-conception : utiliser une police système, réduire la taille des images ou éviter les vidéos automatiques pour limiter les téléchargements. Vous mesurerez le poids des pages et le nombre de requêtes sur le site codé. [Référentiel général d'écoconception des services numériques](https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/).
+Expliquez un choix d'éco-conception : utiliser une police système, réduire la taille des images ou éviter les vidéos automatiques pour limiter les téléchargements. Le [Référentiel général d'écoconception des services numériques](https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/) propose d'autres critères. Vous mesurerez le poids des pages et le nombre de requêtes sur le site codé.
 
 ### Avant de faire tester
 
@@ -68,6 +68,8 @@ Comparez chaque règle du [brief MJC](/ux-ui/04-brief-et-entretiens/#les-regles-
 
 Le prototype simule ces résultats. Le code devra ensuite appliquer et tester les règles, notamment les âges autorisés et le nombre de places.
 
+Vérifiez aussi que :
+
 - Les écrans affichent les noms d'ateliers, les libellés et les messages prévus pour le site.
 - Les cas d'erreur, de confirmation, de séance complète et d'accord parental ont chacun un écran ou un message.
 - Le parcours permet de vérifier les critères de votre story de réservation.
@@ -76,14 +78,14 @@ Le prototype simule ces résultats. Le code devra ensuite appliquer et tester le
 
 ## Assembler la maquette
 
-Après la démonstration, travaillez dans votre fichier de projet.
+Travaillez dans votre fichier de projet.
 
 1. Gardez une copie de vos trois wireframes en gris.
 2. Choisissez les contenus à partir du brief et de la frame "1–2. Préparer la réservation".
 3. Appliquez vos styles et composants, puis reliez les écrans.
 4. Vérifiez les points de la liste "Avant de faire tester".
 
-Rendez le prototype avec ses trois écrans, les états du brief et le schéma d'enchaînement. Joignez la fiche atelier en mobile et en desktop, les règles pour le code et une note sur les données et l'éco-conception.
+Rendu : le prototype avec ses trois écrans et les états du brief, son schéma d'enchaînement et les notes pour le code. Ces notes comprennent la fiche atelier en mobile et en desktop, les règles d'adaptation, les données et le choix d'éco-conception.
 
 Si vous manquez de temps, terminez d'abord la fiche dans les deux formats, le formulaire et la confirmation. La liste peut rester en wireframe. Dessinez les messages d'erreur et de liste d'attente. Signalez les interactions manquantes : elles restent à terminer et à tester.
 
@@ -125,10 +127,7 @@ Ouvrez votre fichier et vérifiez qu'il contient :
 - Le parcours cliquable et son schéma.
 - La fiche atelier en mobile et en desktop, avec un contraste mesuré.
 - Votre observation de test, la correction et ce qui reste à vérifier.
-
-Ce rendu permet d'évaluer votre travail de maquettage. Le dossier du titre DWWM demandera aussi des réalisations codées, sécurisées et testées.
-
-## À lire
+## Pour aller plus loin
 
 - [Guide de prototypage dans Figma](https://help.figma.com/hc/fr/articles/360040314193-Guide-de-prototypage-dans-Figma), aide de Figma.
 - [Thinking Aloud: The #1 Usability Tool](https://www.nngroup.com/articles/thinking-aloud-the-1-usability-tool/), Nielsen Norman Group, sur le test où la personne pense à voix haute. En anglais.

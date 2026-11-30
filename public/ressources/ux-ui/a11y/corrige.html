@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="fr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Essayer l’atelier photo, MJC des Tilleuls</title>
+<style>
+body { font: 1.1rem/1.5 Arial, sans-serif; color: #222; background: #fff; margin: 2rem; }
+.content { max-width: 850px; }
+.hint { color: #595959; }
+input { display: block; padding: .6rem; margin: .5rem 0 1rem; }
+.erreur { color: #b00020; }
+button { font: inherit; padding: .7rem; margin: .5rem .5rem .5rem 0; }
+.action { background: #2a08b0; color: white; border: 0; }
+:focus-visible { outline: 3px solid #2a08b0; outline-offset: 2px; }
+</style>
+<body>
+<p>Version corrigée de l’exercice. Aucune donnée n’est envoyée.</p>
+<main class="content">
+<h1>Essayer l’atelier photo</h1>
+<p class="hint">Séance gratuite le 8 octobre à 17 h, MJC des Tilleuls. Téléphone suffisant.</p>
+<p>Places disponibles : oui, il reste des places.</p>
+<a href="#details">Recevoir les informations sur l’atelier photo</a>
+<h2 id="details">Recevoir les informations</h2>
+<p>Cette page d’exercice ne réalise pas une réservation.</p>
+<form id="infos" novalidate>
+<label for="email">Adresse e-mail</label>
+<button type="button" aria-expanded="false" aria-controls="aide">Aide sur l’adresse e-mail</button>
+<p id="aide" hidden>Utilisez une adresse comme prenom@exemple.fr. Démonstration locale.</p>
+<input id="email" name="email" type="email" autocomplete="email" aria-describedby="email-err">
+<p id="email-err" class="erreur" role="alert"></p>
+<button type="submit" class="action">Recevoir les informations</button>
+<button type="button" id="recommencer">Recommencer</button>
+<p id="resultat" role="status"></p>
+</form>
+</main>
+<script>
+const formulaire = document.getElementById('infos');
+const email = document.getElementById('email');
+const erreur = document.getElementById('email-err');
+const resultat = document.getElementById('resultat');
+const boutonAide = document.querySelector('[aria-controls="aide"]');
+const aide = document.getElementById('aide');
+
+boutonAide.addEventListener('click', () => {
+ const ouvert = boutonAide.getAttribute('aria-expanded') === 'true';
+ boutonAide.setAttribute('aria-expanded', String(!ouvert));
+ aide.hidden = ouvert;
+});
+
+function effacerErreur() {
+ email.removeAttribute('aria-invalid');
+ erreur.textContent = '';
+}
+
+formulaire.addEventListener('submit', (event) => {
+ event.preventDefault();
+ resultat.textContent = '';
+ if (!email.value.includes('@')) {
+  email.setAttribute('aria-invalid', 'true');
+  erreur.textContent = 'Il manque le @. Exemple : prenom@exemple.fr';
+  return;
+ }
+ effacerErreur();
+ resultat.textContent = 'Demande simulée. Aucun e-mail envoyé.';
+});
+
+document.getElementById('recommencer').addEventListener('click', () => {
+ formulaire.reset();
+ effacerErreur();
+ resultat.textContent = '';
+});
+</script>
+</body>
+</html>

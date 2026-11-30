@@ -2,7 +2,7 @@
 title: 'Style guide, tokens et composants'
 order: 13
 publishedAt: "2026-09-28"
-updatedAt: "2026-10-01"
+updatedAt: "2026-11-30"
 ---
 
 # Style guide, tokens et composants
@@ -13,7 +13,7 @@ Dans Figma, vous allez définir les couleurs, les styles de texte et les espacem
 
 Le style guide documente les règles visuelles de l'interface : polices, couleurs, espacements et exemples d'utilisation. Il traduit la charte graphique du projet pour les écrans.
 
-Ces règles donnent les mêmes repères d'un écran à l'autre : présentation des boutons, libellés et erreurs. Le **focus** indique quel élément reçoit les actions du clavier. Vérifiez que vos choix permettent d'accomplir les tâches des user stories et respectent le brief.
+Ces règles donnent les mêmes repères d'un écran à l'autre : présentation des boutons, libellés et erreurs.
 
 | Notion | Ce qu'elle contient | Exemple pour la MJC |
 | --- | --- | --- |
@@ -24,7 +24,7 @@ Ces règles donnent les mêmes repères d'un écran à l'autre : présentation d
 | Composant | Une structure réutilisable avec du contenu et des états | Un bouton avec un libellé et un état focus |
 | Design system | Des règles, des composants de design et de code, leur documentation et leur suivi | Une bibliothèque de boutons et de champs avec leurs usages, leurs états et leurs versions |
 
-Un token peut se retrouver dans une variable Figma et une variable CSS. Les variables peuvent aussi contenir d'autres valeurs, comme les données fictives d'un prototype.
+Un token peut se retrouver dans une variable Figma et une variable CSS.
 
 ## Les design tokens
 
@@ -47,7 +47,7 @@ Ces valeurs et les [quatre styles de texte](/ux-ui/12-typographie-et-couleurs/#q
 
 ### Token primitif, token sémantique et alias
 
-Un token primitif nomme une valeur, par exemple `color.orange.700 = #c2410c`. Un token sémantique nomme son usage, par exemple `color.action.primary`. Un **alias** fait référence à un autre token au lieu de recopier sa valeur.
+Un token primitif nomme une valeur, par exemple `color.orange.700 = #c2410c`. Un token sémantique nomme son usage, par exemple `color.action.primary`. Un *alias* fait référence à un autre token au lieu de recopier sa valeur.
 
 ```text
 color.orange.700 = #c2410c
@@ -65,17 +65,19 @@ Une variable contient une valeur d'un type donné, par exemple une couleur ou un
 
 ### Créer et appliquer les variables
 
-1. Ouvrez **Variables** dans la navigation de gauche. Dans une ancienne interface, désélectionnez les éléments et cherchez **Local variables** dans le panneau de droite.
-2. Créez une collection nommée `MJC`. Ajoutez les couleurs avec le type **Color** et les espacements avec le type **Number**.
+1. Appuyez sur `Échap` pour ne rien sélectionner. Dans le panneau de droite, section "Local variables", cliquez sur "Open variables". La fenêtre des variables s'ouvre. Si votre interface affiche une barre de navigation à gauche, son entrée "Variables" ouvre la même fenêtre.
+2. Créez une collection nommée `MJC`. Ajoutez les couleurs avec le type "Color" et les espacements avec le type "Number".
 3. Dans Figma, utilisez `/` pour regrouper les noms : `color/action/primary`, `space/m`. La notation avec des points dans ce cours désigne le même choix.
-4. Sélectionnez le fond du bouton. Dans **Fill**, ouvrez le sélecteur des styles et variables et choisissez `color/action/primary`.
-5. Dans le padding (espace intérieur) ou le gap (espace entre les éléments) d'un auto layout, utilisez **Apply variable** pour choisir `space/m`. Selon le champ, l'option apparaît au survol ou dans son menu contextuel.
+4. Sélectionnez le fond du bouton. Dans "Fill", ouvrez le sélecteur des styles et variables et choisissez `color/action/primary`.
+5. Dans le padding (espace intérieur) ou le gap (espace entre les éléments) d'un auto layout, utilisez "Apply variable" pour choisir `space/m`. Selon le champ, l'option apparaît au survol ou dans son menu contextuel.
 
-Modifier la valeur d'une variable met à jour les propriétés qui lui sont liées. Taper la même couleur hexadécimale à deux endroits ne crée aucun lien. [Créer des variables](https://help.figma.com/hc/en-us/articles/15145852043927-Create-and-manage-variables-and-collections) et [les appliquer](https://help.figma.com/hc/en-us/articles/15343107263511-Apply-variables-to-designs), aide officielle de Figma.
+Modifier la valeur d'une variable met à jour les propriétés qui lui sont liées. Taper la même couleur hexadécimale à deux endroits ne crée aucun lien. L'aide de Figma détaille comment [créer des variables](https://help.figma.com/hc/en-us/articles/15145852043927-Create-and-manage-variables-and-collections) et [les appliquer](https://help.figma.com/hc/en-us/articles/15343107263511-Apply-variables-to-designs).
 
 ### Enregistrer les styles de texte
 
-Sélectionnez un texte, réglez sa police, sa taille, sa graisse et son interligne. Ouvrez le sélecteur de styles de **Typography**, puis créez un style. Nommez les styles `text/page-title`, `text/section-title`, `text/body` et `text/label`. Appliquez-les aux textes de votre écran.
+Sélectionnez un texte, réglez sa police, sa taille, sa graisse et son interligne. Dans la section "Typography" du panneau de droite, ouvrez le sélecteur de styles, puis créez un style. Nommez les styles `text/page-title`, `text/section-title`, `text/body` et `text/label`. Appliquez-les aux textes de votre écran.
+
+Changez temporairement la taille d'un style : tous les textes liés doivent suivre. Rétablissez ensuite la taille prévue.
 
 ### Pourquoi réutiliser les styles
 
@@ -91,7 +93,7 @@ Faites le même essai avec `space/m`, de 16 à 20, puis revenez à 16. Le paddin
 
 ## Du style guide au CSS
 
-Dans cet exercice, nous nommons les propriétés personnalisées CSS (souvent appelées variables CSS) en remplaçant les points ou les `/` par des tirets, avec `--` au début.
+Dans cet exercice, une propriété personnalisée CSS (souvent appelée variable CSS) reprend le nom du token : les points ou les `/` deviennent des tirets, avec `--` au début.
 
 | Token | Variable Figma | Propriété CSS |
 | --- | --- | --- |
@@ -113,37 +115,35 @@ Dans cet exercice, nous nommons les propriétés personnalisées CSS (souvent ap
 }
 ```
 
-Avec une taille racine de 16 px, `0.5rem` correspond à 8 px et `1rem` à 16 px. Conservez les unités dans la documentation.
+Avec une taille racine de 16 px, `0.5rem` correspond à 8 px et `1rem` à 16 px. Dans votre documentation, notez les deux valeurs : 8 px dans Figma, `0.5rem` dans le CSS.
 
-Reportez les valeurs de Figma dans le CSS. Leur synchronisation nécessite un outil configuré pour le projet.
+Reportez ensuite les valeurs de Figma dans le CSS.
 
 ## Choisir les styles
-
-**Travail individuel, après la démonstration.**
 
 1. Reprenez la mini-charte fournie, ou votre charte déjà validée. Créez les quatre styles de texte et les variables de couleur et d'espacement.
 2. Appliquez-les à une carte d'atelier et à un bouton. Utilisez le vrai nom de l'atelier.
 3. Mesurez le contraste du texte sur le fond et du texte sur le bouton. Notez les deux couples de couleurs et leurs rapports.
 4. Faites l'essai de modification d'une couleur et d'un espacement sur deux éléments liés, puis rétablissez la charte.
 
-Rendu : votre planche de styles, les variables et une carte qui les utilise, dans la section "8. UI et maquette" de votre fichier personnel.
+Rendu : votre planche de styles, les variables et une carte qui les utilise, dans votre fichier de projet.
 
 ## Les composants
 
-Un composant Figma est un modèle réutilisable. Les exemplaires placés sur les écrans sont ses **instances**, qui conservent un lien avec le composant principal (*main component*).
+Un composant Figma est un modèle réutilisable. Les exemplaires placés sur les écrans sont ses *instances*, qui conservent un lien avec le composant principal (*main component*).
 
 | Décision | Dans Figma | Dans le code |
 | --- | --- | --- |
 | Une structure commune | Un composant principal "Bouton" | Un élément HTML stylé ou un composant de l'application |
 | Du contenu variable | Une propriété texte "Libellé" | Le texte ou une propriété du composant |
-| Un état prévu | Des variantes normal, focus, désactivé | `:focus-visible`, `disabled` ou l'état de l'application |
+| Un état prévu | Des variantes (*variants*) normal, focus, désactivé | `:focus-visible`, `disabled` ou l'état de l'application |
 | Plusieurs utilisations | Des instances | Plusieurs boutons construits avec les mêmes règles |
 
-"Réserver" et "Rejoindre la liste d'attente" peuvent utiliser le même composant avec des libellés différents. La logique métier décide quelle action déclencher. Créer un composant Figma ne génère pas cette logique.
+"Réserver" et "Rejoindre la liste d'attente" peuvent utiliser le même composant avec des libellés différents. La logique métier décide quelle action déclencher.
 
 ### Propriétés, variantes et surcharges
 
-Une propriété texte modifie un contenu. Une variante décrit une version prévue du composant, comme l'état désactivé. Une **surcharge**, ou *override*, remplace localement une propriété d'une instance.
+Une propriété (*property*) de type texte modifie un contenu. Une variante décrit une version prévue du composant, comme l'état désactivé. Une *surcharge*, ou *override*, remplace localement une propriété d'une instance.
 
 Une instance dont vous changez le libellé continue de suivre les couleurs du composant principal. Si vous changez aussi sa couleur, elle garde cette valeur locale. Réinitialisez cette propriété pour reprendre la couleur du composant principal.
 
@@ -151,13 +151,10 @@ Une instance dont vous changez le libellé continue de suivre les couleurs du co
 
 ### Créer un composant dans Figma
 
-1. Dessinez un bouton avec un libellé et ajoutez l'auto layout avec `Maj + A`. Réglez la largeur sur **Hug**, le padding avec vos variables et le texte avec votre style de libellé.
-2. Créez le composant avec `Ctrl + Alt + K`, ou `Cmd + Option + K` sur Mac.
-3. Dans les propriétés du composant, exposez le libellé comme propriété texte si possible. Vous pouvez aussi modifier le texte à l'intérieur de l'instance.
-4. Ajoutez les variantes et nommez leur propriété `État` : normal, focus, désactivé.
-5. Placez deux instances depuis **Assets**, avec des libellés différents. Modifiez le composant principal et observez les changements sur les deux instances.
-
-Un bouton en **Hug** s'adapte à son contenu. **Fill** lui fait occuper la largeur disponible dans son parent en auto layout.
+1. Dessinez un bouton avec un libellé et ajoutez l'auto layout avec `Maj + A`. Réglez la largeur sur "Hug", le padding avec vos variables et le texte avec votre style de libellé.
+2. Créez le composant avec `Ctrl + Alt + K`, ou `Cmd + Option + K` sur Mac.3. Sélectionnez le texte du bouton à l'intérieur du composant principal. Dans le champ de contenu du texte, dans le panneau de droite, créez une propriété de type texte et nommez-la `Libellé`. Sur une instance, un champ "Libellé" apparaît alors dans le panneau de droite.
+4. Sélectionnez le composant principal. À côté de "Add property", dans le panneau de droite, choisissez "Variant". Figma transforme le composant en ensemble de variantes (*component set*). Dans la section "Properties", double-cliquez sur le nom de la propriété et renommez-la `État`, puis ajoutez les valeurs normal, focus et désactivé. Sur une instance, un menu "État" permet alors de choisir la variante.
+5. Ouvrez l'onglet "Assets" du panneau de gauche et glissez deux instances sur l'écran, avec des libellés différents. Modifiez le composant principal et observez les changements sur les deux instances.
 
 ### Les états à prévoir
 
@@ -172,25 +169,23 @@ Un bouton en **Hug** s'adapte à son contenu. **Fill** lui fait occuper la large
 
 ## Créer les composants
 
-**Démonstration, puis travail individuel.**
-
 Créez un bouton et un champ réutilisables, puis placez des instances avec des contenus différents. Préparez les états normal, focus et désactivé du bouton. Si ces éléments fonctionnent, transformez aussi votre carte d'atelier en composant.
 
 Modifiez le padding du composant principal : les deux instances doivent suivre. Vérifiez ensuite qu'un libellé long tient sur un écran étroit.
 
 ## Le design system
 
-Un design system rassemble les styles visuels, les composants réutilisables et leurs règles d’usage. Il peut inclure une bibliothèque Figma, du code, des exemples et des consignes d’accessibilité.
+Un design system rassemble les styles visuels, les composants réutilisables et leurs règles d'usage. Il peut inclure une bibliothèque Figma, du code, des exemples et des consignes d'accessibilité.
 
-Avant de créer un élément, vérifiez s’il existe déjà dans le projet. Consultez ses usages, ses états et ses limites, puis réutilisez-le s’il convient.
+Avant de créer un élément, vérifiez s'il existe déjà dans le projet. Consultez ses usages, ses états et ses limites, puis réutilisez-le s'il convient.
 
-Le [DSFR, système de design de l’État](https://github.com/GouvernementFR/dsfr#readme), est un exemple à consulter : il propose du code et une documentation pour l’utiliser et y contribuer. Sa réutilisation dépend de ses conditions d’usage.
+Le [DSFR, système de design de l'État](https://github.com/GouvernementFR/dsfr#readme), est un exemple à consulter : il propose du code et une documentation pour l'utiliser et y contribuer. Ses modalités d'utilisation le réservent à l'administration : la MJC ne peut pas le reprendre pour son site.
 
-Dans cet atelier, vous créez une petite bibliothèque documentée. Pour l’utiliser comme design system sur plusieurs projets, il faudrait aussi du code, des tests et une personne chargée de gérer les changements et de publier les versions.
+Dans cet atelier, vous créez une petite bibliothèque documentée.
 
-### L’atomic design, pour approfondir
+### L'atomic design, pour approfondir
 
-Brad Frost propose de décomposer une interface en atomes, molécules, organismes, templates et pages. Pour cet atelier, aucun classement à mémoriser : expliquez simplement quels éléments vous réutilisez et ce qui change d’un usage à l’autre.
+Brad Frost propose de décomposer une interface en atomes, molécules, organismes, templates et pages. Pour cet atelier, aucun classement à mémoriser : expliquez quels éléments vous réutilisez et ce qui change d'un usage à l'autre.
 
 ## Vérifier votre compréhension
 
@@ -207,7 +202,7 @@ Brad Frost propose de décomposer une interface en atomes, molécules, organisme
 
 </details>
 
-## À lire
+## Pour aller plus loin
 
 - [Guide des composants dans Figma](https://help.figma.com/hc/fr/articles/360038662654-Guide-des-composants-dans-Figma).
 - [Design tokens](https://www.figma.com/resource-library/design-tokens/), Figma, en anglais.

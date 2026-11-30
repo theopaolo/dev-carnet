@@ -2,7 +2,7 @@
 title: 'Atelier : tester et corriger une page'
 order: 17
 publishedAt: "2026-10-01"
-updatedAt: "2026-10-01"
+updatedAt: "2026-11-30"
 ---
 
 # Atelier : tester et corriger une page
@@ -11,9 +11,7 @@ Vous testez une page qui pose des problèmes d’accessibilité, vous la corrige
 
 Pour cet atelier, préparez un navigateur, un éditeur de code et un lecteur d’écran. Les pages [HTML et ARIA](/ux-ui/15-accessibilite-html-et-aria/) et [méthode de test](/ux-ui/16-tester-et-auditer/) expliquent les notions et les manipulations utilisées. La page à corriger est fournie : vous pouvez suivre l’atelier sans avoir réalisé le projet MJC.
 
-<div class="course-intro">
-<img src="/ressources/ux-ui/a11y/atelier.webp" alt="" width="609" height="563">
-<div>
+<aside class="course-note">
 
 **Ce que vos notes doivent permettre de vérifier**
 
@@ -21,8 +19,7 @@ Pour cet atelier, préparez un navigateur, un éditeur de code et un lecteur d�
 
 Décrivez les manipulations et leurs résultats pour pouvoir reproduire chaque test.
 
-</div>
-</div>
+</aside>
 
 ## 1. Tester la page
 
@@ -54,6 +51,9 @@ Comparez vos observations avec la liste ci-dessous après votre premier passage.
 9. Le texte gris clair est trop peu contrasté.
 10. À 320 px de large, la page déborde à cause de sa largeur fixe de 850 px.
 11. Le titre visible n’est pas un `h1`, la langue est `en` et le titre de l’onglet est "Page".
+12. Le titre "Recevoir les informations" est un `h3` sans `h1` ni `h2` au-dessus.
+13. Le message "Demande simulée" s’affiche sans `role="status"` : le lecteur d’écran ne l’annonce pas.
+14. Le champ e-mail n’a ni `type="email"` ni `autocomplete="email"`.
 
 </details>
 
@@ -61,7 +61,7 @@ Comparez vos observations avec la liste ci-dessous après votre premier passage.
 
 Faites une copie nommée `corrige.html`. Corrigez un problème à la fois, puis refaites le même test. Commencez par ce qui bloque : le bouton d’envoi, le champ sans label, le message d’erreur.
 
-Le bouton "?" affiche et masque une aide : c’est un disclosure. Donnez-lui un nom clair, puis faites changer `aria-expanded` à chaque clic. La section [Un état qui change](/ux-ui/15-accessibilite-html-et-aria/#un-etat-qui-change) montre le code.
+Le bouton "?" affiche et masque une aide : c’est un *disclosure*. Remplacez "?" par un texte visible, comme "Aide sur l’adresse e-mail", puis faites changer `aria-expanded` à chaque clic. La section [Un état qui change](/ux-ui/15-accessibilite-html-et-aria/#un-etat-qui-change) montre le code.
 
 Pour trois corrections, notez dans votre dossier le test avant et après.
 
@@ -83,7 +83,18 @@ Votre dossier doit contenir une section Accessibilité avec :
 2. Trois corrections, avec le test avant et après.
 3. Votre fichier `corrige.html`.
 
-Pour chacune des trois corrections, vérifiez que vos notes indiquent les manipulations, le résultat avant modification et le résultat après. Signalez les points non testés ou encore à corriger. Le [modèle de diagnostic](/ressources/ux-ui/a11y/audit.md) peut vous servir de support.
+Vos notes indiquent, pour chaque correction, les manipulations, le résultat avant modification et le résultat après. Signalez les points non testés ou encore à corriger. Le [modèle de diagnostic](/ressources/ux-ui/a11y/audit.md) peut vous servir de support.
+
+<details class="course-details">
+<summary>Comparer avec une correction expliquée</summary>
+
+La [page corrigée](/ressources/ux-ui/a11y/corrige.html) règle les quatorze problèmes de la liste. Ouvrez-la à côté de votre `corrige.html` et refaites vos tests sur les deux pages : le résultat compte plus que l’écriture exacte du code.
+
+Le formulaire contient maintenant un vrai bouton `submit`, et le script écoute l’événement `submit` du formulaire. Tab atteint donc le bouton, et Entrée envoie la demande. Le champ a un `label`, un `type="email"` et un `autocomplete="email"`. En cas d’erreur, le script ajoute `aria-invalid="true"` et écrit le message dans une zone `role="alert"` reliée au champ par `aria-describedby`. Il retire les deux quand la saisie est corrigée ou quand on clique sur Recommencer.
+
+Le bouton d’aide affiche son intitulé et reprend le code de [Un état qui change](/ux-ui/15-accessibilite-html-et-aria/#un-etat-qui-change). La confirmation s’écrit dans une zone `role="status"` présente dès le chargement. Le reste se corrige en CSS et en HTML : un contour de focus visible, un gris plus foncé, une largeur maximale au lieu d’une largeur fixe, un `h1`, un `h2`, `lang="fr"`, un titre d’onglet qui nomme la page et une phrase qui donne la disponibilité sans passer par la couleur.
+
+</details>
 
 ## Vérifier votre compréhension
 

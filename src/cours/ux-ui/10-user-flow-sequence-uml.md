@@ -2,14 +2,14 @@
 title: 'User flow, séquence et UML'
 order: 10
 publishedAt: "2026-09-27"
-updatedAt: "2026-09-30"
+updatedAt: "2026-11-30"
 ---
 
 # User flow, séquence et UML
 
 Le journey raconte ce que vit une personne. Pour concevoir puis coder, il faut aussi décrire ce qui se passe dans le produit : les écrans, les choix, les échanges avec le serveur. Designers et développeurs utilisent ces schémas pour se mettre d'accord avant de coder.
 
-## Quel schéma pour quelle question
+## Choisir un schéma selon la question
 
 | Schéma | La question | Un exemple |
 | --- | --- | --- |
@@ -23,7 +23,7 @@ Le journey raconte ce que vit une personne. Pour concevoir puis coder, il faut a
 
 Un user flow représente les actions et les écrans nécessaires pour accomplir une tâche dans le produit. Il montre aussi les choix, les erreurs et les réponses de l'interface. Les pensées et les émotions figurent dans la journey map.
 
-Nielsen Norman Group compare le journey et le user flow :
+Ce tableau adapte au snack la comparaison de [Nielsen Norman Group](https://www.nngroup.com/articles/user-journeys-vs-user-flows/) entre le journey et le user flow :
 
 | | Journey | User flow |
 | --- | --- | --- |
@@ -32,7 +32,7 @@ Nielsen Norman Group compare le journey et le user flow :
 | Le moment | Avant, pendant et après l'usage du produit | Pendant l'usage du produit |
 | Ce qu'on note | Les actions, les pensées, les émotions | Les actions de l'utilisateur, les réponses du produit |
 | Le schéma | Une journey map | Un flowchart ou un wireflow |
-| D'où viennent les infos | Des entretiens et de l'observation | Du brief, des besoins recueillis et des tests |
+| D'où viennent les infos | Des observations sur le terrain, des carnets de bord et des entretiens | Des tests d'utilisabilité, puis des statistiques d'usage |
 
 Un user flow détaille une étape du parcours utilisateur. Celui-ci détaille l'étape "Commander" du [journey d'Inès](/ux-ui/07-journey/#un-exemple).
 
@@ -136,7 +136,7 @@ stateDiagram-v2
     Annulee --> [*]
 ```
 
-Certains états donnent lieu à un message, comme "Ta commande est prête". Le système garde aussi une trace de l'état de la commande.
+Certains états donnent lieu à un message, comme "Ta commande est prête".
 
 ## Atelier : le schéma d'enchaînement
 
@@ -150,11 +150,11 @@ Dans Figma, reliez des copies réduites de vos écrans ou des rectangles nommés
 
 Le message d'autorisation parentale apparaît dans le parcours d'une personne mineure. Il ne bloque pas sa réservation. Nommez les écrans et les états comme dans votre maquette.
 
-Placez le schéma dans "8. UI et maquette", à côté du prototype. Vous pouvez aussi le dessiner sur papier et le photographier, ou utiliser draw.io. Vérifiez le schéma, puis les connexions de l'onglet Prototype : les flèches dessinées ne rendent pas les écrans cliquables.
+Placez le schéma dans votre fichier de projet, à côté du prototype. Vous pouvez aussi le dessiner sur papier et le photographier, ou utiliser draw.io. Vérifiez le schéma, puis les connexions de l'onglet Prototype : les flèches dessinées ne rendent pas les écrans cliquables.
 
 Les diagrammes de séquence et d'états sont facultatifs. Ils peuvent vous aider à préparer le code.
 
-## À lire
+## Pour aller plus loin
 
 - [User Journeys vs. User Flows](https://www.nngroup.com/articles/user-journeys-vs-user-flows/), Nielsen Norman Group : les définitions, le tableau comparatif et l'exemple d'un patient qui cherche un médecin. En anglais.
 - [Wireflows](https://www.nngroup.com/articles/wireflows/), Nielsen Norman Group : dessiner un user flow avec des wireframes. En anglais.

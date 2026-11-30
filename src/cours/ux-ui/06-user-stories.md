@@ -2,7 +2,7 @@
 title: 'Les user stories'
 order: 6
 publishedAt: "2026-09-27"
-updatedAt: "2026-09-30"
+updatedAt: "2026-11-30"
 ---
 
 # Les user stories
@@ -23,11 +23,11 @@ Un critère d'acceptation précise ce qu'on doit pouvoir constater sur la page. 
 
 - Chaque menu affiche son prix et ce qu'il contient.
 - Un menu indisponible est signalé comme tel.
-- Si aucun menu n'est disponible, la page l'indique clairement.
+- Si aucun menu n'est disponible, la page affiche "Aucun menu disponible pour le moment".
 
 ## Une bonne story
 
-Les équipes vérifient leurs stories avec six critères, résumés par le mot anglais INVEST.
+En 2003, Bill Wake a proposé six critères pour vérifier une story, résumés par le mot anglais INVEST dans son article [INVEST in Good Stories, and SMART Tasks](https://xp123.com/invest-in-good-stories-and-smart-tasks/).
 
 | Lettre | Critère | La question |
 | --- | --- | --- |
@@ -63,13 +63,13 @@ Une équipe agile peut livrer un produit par petites versions, recueillir des re
 - Les étapes découpent chaque activité, dans l'ordre, de gauche à droite.
 - Les détails sont les actions précises de chaque étape. Ils s'empilent sous leur étape, le plus important en haut.
 
-Chaque carte décrit ce que fait l'utilisateur. On écrit "Payer par carte", pas "Appeler l'API de paiement". Chaque détail devient ensuite une story, avec ses critères d'acceptation. Dans le backlog, une étape peut correspondre à une *epic*, un ensemble de besoins à découper en plusieurs stories.
+Chaque carte décrit ce que fait l'utilisateur. On écrit "Payer par carte", pas "Appeler l'API de paiement". Chaque détail devient ensuite une story, avec ses critères d'acceptation.
 
 ### La ligne de version
 
 Une ligne horizontale, la *release line*, sépare la première version du reste. Au-dessus de la ligne, l'équipe place ce qu'elle livre d'abord. Cette première version doit permettre de faire tout le parcours, même simplement. On l'appelle le produit minimum viable, ou MVP (_minimum viable product_).
 
-Dans votre projet, la première version est la page de réservation à coder.
+Dans votre projet, la première version est le parcours de réservation, du choix de l'atelier à la confirmation.
 
 ### Un exemple
 
@@ -93,11 +93,7 @@ block-beta
   class v1,v2 ligne
 ```
 
-La première version permet à Inès de commander et de payer, sans photos ni points de fidélité. Elle règle les deux blocages de son [journey](/ux-ui/07-journey/#un-exemple) : le prix étudiant est affiché, et une confirmation suit le paiement.
-
-### Story map ou journey map
-
-La journey map suit la personne : ce qu'elle fait, pense et ressent, sur tous les canaux. La story map suit le produit : ce que l'équipe va construire, et dans quel ordre. Les étapes d'un journey peuvent servir de départ aux étapes d'une story map.
+La première version permet à Inès de commander et de payer, sans photos ni points de fidélité. Elle répond à trois des quatre blocages relevés dans le [parcours d'Inès](/ux-ui/07-journey/#un-exemple), présenté au chapitre suivant. Le prix étudiant est affiché, une confirmation suit le paiement, et le numéro de commande évite la file unique au comptoir.
 
 ## Atelier : écrire les besoins du persona
 
@@ -106,7 +102,7 @@ La journey map suit la personne : ce qu'elle fait, pense et ressent, sur tous l
 3. Tracez une ligne entre la première version et les améliorations futures. Vérifiez qu'avec les cartes au-dessus de la ligne, la personne peut aller du choix de l'atelier au résultat de sa réservation. Les règles du brief doivent être respectées dès cette version, y compris la liste d'attente et le message sur l'autorisation parentale.
 4. À partir des cartes de cette première version, écrivez trois user stories : une pour choisir un atelier, une pour réserver un créneau et une pour connaître le résultat. Utilisez la forme "En tant que…, je veux… afin de…".
 
-Pour la réservation, ajoutez deux critères qui permettront de vérifier qu'elle fonctionne. Gardez en tête la séance complète et l'accord parental.
+Pour la réservation, ajoutez deux critères qui permettront de vérifier qu'elle fonctionne.
 
 Rendu : la story map avec sa ligne de version, trois stories et deux critères dans la frame "4. Story map et user stories" de votre fichier de projet.
 

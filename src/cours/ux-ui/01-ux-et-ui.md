@@ -2,7 +2,7 @@
 title: "L'UX et l'UI"
 order: 1
 publishedAt: "2026-09-27"
-updatedAt: "2026-09-30"
+updatedAt: "2026-11-30"
 ---
 
 # L'UX et l'UI
@@ -63,7 +63,7 @@ La norme ISO 9241-11 mesure l'utilisabilité avec trois questions, pour des util
 - L'efficience : combien de temps et d'efforts lui a-t-il fallu ?
 - La satisfaction : comment l'a-t-elle vécu ?
 
-Une **affordance** est une possibilité d'action offerte par un objet à une personne. Une poignée permet par exemple de saisir une porte. Les indices qui font comprendre cette possibilité sont des **signifiants** (*signifiers*) : la forme de la poignée, le libellé d'un bouton ou le soulignement d'un lien. Sur le web, ces indices doivent correspondre à ce que l'élément permet de faire. [Don Norman explique cette distinction](https://jnd.org/signifiers-not-affordances/).
+Une **affordance** est une possibilité d'action offerte par un objet à une personne. Une poignée permet par exemple de saisir une porte. Les indices qui font comprendre cette possibilité sont des **signifiants** (*signifiers*) : la forme de la poignée, le libellé d'un bouton ou le soulignement d'un lien. Sur le web, ces indices doivent correspondre à ce que l'élément permet de faire. [Don Norman explique cette distinction](https://jnd.org/signifiers-not-affordances/), en anglais.
 
 ## Le design thinking
 
