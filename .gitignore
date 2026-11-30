@@ -1,5 +1,4 @@
 node_modules/
-.audit/
 dist/
 .astro/
 .DS_Store
