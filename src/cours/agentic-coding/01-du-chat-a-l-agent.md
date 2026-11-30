@@ -5,13 +5,21 @@ publishedAt: "2026-09-23"
 updatedAt: "2026-09-23"
 ---
 
-# Du chat à l’agent
+# Du Chat (interface conversationelle) à l’Agent
 
-Quand un chat vous propose du code, vous le copiez, l’ouvrez dans l’éditeur, le lancez, lisez l’erreur et redemandez. La boucle existe déjà. Elle passe par vos mains. Un agent de code automatise une partie de cette boucle, et ce cours montre laquelle.
+Dans le chat avec un llm (ex: chat-gpt, gemini, claude) pour du `code` on : 
+- copie la réponse
+- colle dans un éditeur de code - IDE
+- on execute, par exemple dans un navigateur
+- si erreur on relis et on copie-colle de nouveau dans le chat
+- et on recommence en boucle.  
+L'idée de l'agent de code, est d'automatise une partie de cette boucle.
 
-## Ce qu’est un LLM
+## C'est quoi un LLM
 
-Un **Large Language Model** est un modèle entraîné à prédire le token suivant. Un token est un mot, un morceau de mot, un signe de ponctuation ou un fragment de code. À partir du contexte `Le ciel est`, le modèle calcule une distribution de probabilités :
+Un **Large Language Model** (grand modèle de langage) est un programme "entraîné" sur de grande quantité de donnée textuelle capable de répondre à nombre varié de tâches. Il reçois en entrée des données, souvent sous la forme de texte, mouline l'entrée dans ce qu'on appel un "transformeur" puis ressort de la donnée qui serait la plus probablement alignée avec l'entrée. On parle aussi de token en entrée et en sortie.
+
+Un token, est un mot, un morceau de mot, un signe de ponctuation ou un fragment de code. À partir du contexte `Le ciel est`, le modèle calcule une distribution de probabilités :
 
 ```text
 bleu        0.63
@@ -20,26 +28,29 @@ couvert     0.07
 magnifique  0.03
 ```
 
-Il choisit un token, l’ajoute au contexte, puis recommence. Les modèles actuels sont bien plus complexes que cette description, mais elle suffit à en tirer les conséquences utiles pour un agent :
+Andrej Karpathy compare le LLM à un processeur et la fenêtre de contexte à sa mémoire de travail. L’analogie aide à séparer le calcul du modèle des informations dont il dispose.
 
+**Retenir**
 - le modèle produit une réponse probable, pas le résultat d’un programme déterministe
 - il ne garde rien entre deux appels, sauf si le programme lui renvoie l’historique
 - il ne lit pas vos fichiers, n’exécute pas de code et n’appelle pas d’API de lui-même
 - il ne peut pas vérifier une affirmation dans le monde réel sans outil ni source.
+ 
+## Agent
 
-Andrej Karpathy compare le LLM à un processeur et la fenêtre de contexte à sa mémoire de travail. L’analogie aide à séparer le calcul du modèle des informations dont il dispose. Sa limite : la fenêtre est reconstruite et renvoyée en entier à chaque appel.
+Revenons à notre Agent. Ce qui en permet à un LLM d'avoir de capacités dite Agentic sont : 
 
-## Les capacités qui rendent un agent possible
+1. La capacité de produire des **sorties structurées** en format JSON conforme à un schéma, lisible et prévisible, pouvant être lu par un autre programme :
 
-Deux capacités, apprises à l’entraînement, permettent de brancher un modèle sur un programme.
-
-La **sortie structurée** produit un JSON conforme à un schéma, qu’un programme lit sans interpréter du texte libre :
+Exemple : 
 
 ```json
 { "city": "Lyon", "temperature": 21 }
 ```
 
-Le **tool calling** produit une demande d’action :
+2. La capacité d'appeler des outils le **tool calling**, un outils est une demande d’action à un autre programme.
+
+Exemple :
 
 ```json
 {
@@ -49,23 +60,19 @@ Le **tool calling** produit une demande d’action :
 }
 ```
 
-À cet instant, le fichier n’est pas lu. Le modèle a écrit une demande. Un programme doit la recevoir, décider si elle est permise, lire le fichier et renvoyer le contenu au modèle. Ce programme est le harness.
+Dans notre exemple, le nom de l'outil est `read_file`, avec un argument qui indique le chemin vers un fichier à lire `README.md`. Cette réponse de réalise pas la tâche de lire, c'est une demande. Un autre programme peu la recevoir, lire le fichier et renvoyer le contenu au modèle. Ce programme qui exécute les demandes du LLM s'appel un **Harness** (atelage en français), c'est l'équipement utilisé pour lier un cheval à un dispositif de tractage, il peux comprendre : la sellette, la bride et plusieurs cordages.
 
-## Le vibe coding
+## Le vibe coding vs Agentic coding
+|                 | Vibe coding                        | Agentic coding                                           |
+| --------------- | ---------------------------------- | -------------------------------------------------------- |
+| Prochaine étape | Choisie par vous à chaque échange  | Choisie dans la boucle par le modèle et le harness       |
+| Votre rôle      | Guider et valider chaque itération | Définir l’objectif, les limites et les preuves attendues |
+| Durée           | Quelques échanges                  | Une suite d’actions qui peut durer des heures            |
+| Outils          | Utilisés par vous                  | Disponibles dans la boucle selon une politique d’accès   |
+| État            | La conversation en cours           | Géré par le harness, parfois conservé entre sessions     |
 
-Karpathy a popularisé l’expression *vibe coding* en 2025. Vous décrivez une intention, l’IA génère du code, vous testez et réorientez sans forcément lire chaque ligne. Il la présentait comme une pratique pour ses projets personnels du week-end.
-
-Le vibe coding convient aux prototypes, aux exercices et au code répétitif. Il devient difficile à tenir quand le projet a plusieurs services, des contraintes de sécurité ou des règles d’architecture, pour des raisons précises :
-
-- le contexte change d’une session à l’autre
-- une erreur reste invisible si aucun test ne la détecte
-- les décisions d’architecture ne sont écrites nulle part
-- le modèle peut inventer une dépendance ou une API
-- la vérification reste entièrement à votre charge.
-
-## L’agentic coding
-
-L’agentic coding confie un objectif à un système qui choisit et exécute plusieurs actions dans une boucle. Son autonomie reste bornée par les outils, les permissions, les budgets et les règles définies dans le harness.
+C'est l'ingénieur en IA Andrej Karpathy qui a popularisé l’expression de *vibe coding* en 2025. Il définit la pratique comme la description d'une intention, l’IA génère du code, vous testez et réorientez **sans** forcément lire les lignes de code produite par le LLM.
+L’agentic coding, c'est l'acte de confier un objectif à un système qui choisit et exécute plusieurs actions à l'intérieure de la boucle agentic.
 
 Une tâche d’agent ressemble à ceci :
 
@@ -77,19 +84,9 @@ Une tâche d’agent ressemble à ceci :
 6. relancer les tests
 7. montrer le diff.
 
-| | Vibe coding | Agentic coding |
-| --- | --- | --- |
-| Prochaine étape | Choisie par vous à chaque échange | Choisie dans la boucle par le modèle et le harness |
-| Votre rôle | Guider et valider chaque itération | Définir l’objectif, les limites et les preuves attendues |
-| Durée | Quelques échanges | Une suite d’actions qui peut durer des heures |
-| Outils | Utilisés par vous | Disponibles dans la boucle selon une politique d’accès |
-| État | La conversation en cours | Géré par le harness, parfois conservé entre sessions |
-
-La vérification ne disparaît pas avec l’agent. Elle change de forme : vous relisez un diff, des tests et des logs au lieu de relire chaque réponse.
-
 ## Choisir un modèle selon la tâche
 
-La taille du modèle, sa latence, son coût, sa fenêtre de contexte et sa fiabilité en tool calling changent le comportement du harness. Le modèle le plus capable n’est pas le meilleur choix pour chaque étape.
+La taille du modèle, sa latence, son coût, sa fenêtre de contexte et sa fiabilité en tool calling changent le comportement du harness.
 
 | Tâche | Type de modèle | Critère |
 | --- | --- | --- |
@@ -98,12 +95,6 @@ La taille du modèle, sa latence, son coût, sa fenêtre de contexte et sa fiabi
 | Tâche longue sur plusieurs fichiers | Grand modèle | Fiabilité sur de longues séquences d’outils |
 | Classement, routage | Petit modèle ou classifieur | Coût par appel |
 | Image, capture d’écran | Modèle multimodal | Entrée image |
-
-Les noms et les prix changent tous les trimestres. Vérifiez-les avant chaque session. Le 20 mai 2026, un banc d’essai interne sur le protocole du cours donnait 100 % d’appels d’outils valides pour `qwen/qwen3-coder-next`, `moonshotai/kimi-k2.6` et `deepseek/deepseek-v4-pro`, et 0 % pour `qwen/qwen-2.5-7b-instruct`. Deux modèles qui annoncent le tool calling ne se valent donc pas dans un harness.
-
-## Travailler en local
-
-[Ollama](https://ollama.com/) exécute des modèles sur votre machine. [Continue](https://docs.continue.dev/) et [Kilo Code](https://kilo.ai/) connectent VS Code à ces modèles. Avec Kilo Code, ajoutez un fournisseur personnalisé qui pointe vers `http://localhost:11434/v1/`. Un modèle comme `qwen2.5-coder:1.5b` suffit pour l’autocomplétion. Le site [Can I Run AI](https://www.canirun.ai/) indique ce que votre machine supporte.
 
 ## Sources
 

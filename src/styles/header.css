@@ -121,3 +121,11 @@
     display: none;
   }
 }
+
+/* Lien partagé (?shared, preferences-init.js) : rien qui mène au reste du carnet */
+html[data-shared] :is(.brand, .search-open, .pocket-card) {
+  display: none !important;
+}
+html[data-shared] .where-course::before {
+  content: none;
+}

@@ -65,7 +65,12 @@ document.addEventListener("keydown", (event) => {
   );
   const shortcut = event.key === "k" && (event.metaKey || event.ctrlKey);
   const slash = event.key === "/" && onPage && !event.metaKey && !event.ctrlKey && !event.altKey;
-  if (event.defaultPrevented || (!shortcut && !slash)) return;
+  if (
+    event.defaultPrevented ||
+    (!shortcut && !slash) ||
+    "shared" in document.documentElement.dataset
+  )
+    return;
   event.preventDefault();
   openSearch();
 });

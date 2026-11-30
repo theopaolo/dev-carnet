@@ -5,8 +5,9 @@ interface Props {
   course?: CollectionEntry<"cours">;
   showChapters?: boolean;
   navLabel: string;
+  printUrl?: string;
 }
-const { course, showChapters = false, navLabel } = Astro.props;
+const { course, showChapters = false, navLabel, printUrl } = Astro.props;
 ---
 
 <header class="topbar cluster" data-justify="between">
@@ -60,6 +61,40 @@ const { course, showChapters = false, navLabel } = Astro.props;
       </svg>
       Focus
     </button>
+    {printUrl && (
+      <a class="button" href={printUrl} aria-label="Mode impression" title="Tout le cours sur une page, à imprimer">
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+          <rect x="6" y="14" width="12" height="8" />
+        </svg>
+        <span class="tool-label">Impression</span>
+      </a>
+    )}
+    {showChapters && (
+      <button type="button" class="button" data-copy-link aria-label="Copier le lien de la page" title="Copier le lien de la page">
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7" />
+          <path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7" />
+        </svg>
+        <span class="tool-label" data-copy-label>Lien</span>
+      </button>
+    )}
     <button
       type="button"
       class="button"
@@ -69,7 +104,7 @@ const { course, showChapters = false, navLabel } = Astro.props;
     >
       <svg
         class="when-light"
-        viewBox="0 0 24 24"
+          viewBox="0 0 24 24"
         fill="none"
         stroke="currentColor"
         stroke-width="2"
@@ -81,7 +116,7 @@ const { course, showChapters = false, navLabel } = Astro.props;
       </svg>
       <svg
         class="when-dark"
-        viewBox="0 0 24 24"
+          viewBox="0 0 24 24"
         fill="none"
         stroke="currentColor"
         stroke-width="2"

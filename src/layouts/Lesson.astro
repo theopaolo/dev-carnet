@@ -40,7 +40,12 @@ const summary = text.length > 200 ? text.slice(0, cutoff > 0 ? cutoff : 199) + "
     <a class="skip-link" href="#contenu">
       Aller au contenu
     </a>
-    <SiteHeader course={course} showChapters={!!id} navLabel={navLabel} />
+    <SiteHeader
+      course={course}
+      showChapters={!!id}
+      navLabel={navLabel}
+      printUrl={group && pageUrl(`${group.course.id}/imprimer`)}
+    />
     <SearchDialog courseUrl={course && pageUrl(course.id)} />
     <div class:list={["shell", !id && "shell-home"]}>
       {id && <CourseNavigation id={id} group={group} sheets={sheets} navLabel={navLabel} />}

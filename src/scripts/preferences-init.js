@@ -18,4 +18,15 @@
   try {
     if (sessionStorage.getItem("present") === "1") document.documentElement.dataset.present = "";
   } catch {}
+  // Lien partagé (?shared) : le cours seul, sans recherche, accueil ni Pochette.
+  // Gardé pour l'onglet, pour passer d'un chapitre à l'autre
+  let shared = new URLSearchParams(location.search).has("shared");
+  try {
+    if (shared) sessionStorage.setItem("shared", "1");
+    else shared = sessionStorage.getItem("shared") === "1";
+  } catch {}
+  if (shared) {
+    document.documentElement.dataset.shared = "";
+    document.documentElement.dataset.notesHidden = "";
+  }
 })();

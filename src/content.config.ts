@@ -7,9 +7,10 @@ import { privateCourses } from "./lib/private-courses.mjs";
 
 // Un cours = un dossier avec index.md (page d'accueil du cours) et des chapitres.
 // ids : "docker", "documentation", "documentation/01-pourquoi-documenter"
+// Les .md à la racine de src/cours (notes Obsidian) ne sont pas des pages.
 const pages = glob({
   pattern: [
-    "**/[^_]*.md",
+    "*/**/[^_]*.md",
     ...(import.meta.env.DEV && import.meta.env.SHOW_PRIVATE_COURSES === "true"
       ? []
       : privateCourses.map((id) => `!${id}/**`)),

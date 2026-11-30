@@ -44,3 +44,16 @@ if (smaller && bigger) {
   smaller.addEventListener("click", () => setSize(Math.max(MIN, current() - 1)));
   bigger.addEventListener("click", () => setSize(Math.min(MAX, current() + 1)));
 }
+
+// Lien de la page : copie l'adresse sans l'ancre, en mode partagé (preferences-init.js)
+const copyLink = document.querySelector("[data-copy-link]");
+copyLink?.addEventListener("click", async () => {
+  const label = copyLink.querySelector("[data-copy-label]");
+  try {
+    await navigator.clipboard.writeText(location.origin + location.pathname + "?shared");
+    label.textContent = "Copié";
+  } catch {
+    label.textContent = "Échec";
+  }
+  setTimeout(() => (label.textContent = "Lien"), 1800);
+});
