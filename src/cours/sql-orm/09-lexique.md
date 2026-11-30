@@ -102,7 +102,7 @@ Les termes anglais permettent de retrouver les mêmes notions dans les documenta
 | Upsert | Insertion qui prévoit une mise à jour en cas de conflit sur une contrainte ciblée. | [Écritures](/sql-orm/03-ecrire-et-proteger/) |
 | Affinité de type | Règles par lesquelles une colonne SQLite ordinaire tente de convertir une valeur avant de la conserver. Elles n'imposent pas toutes les garanties d'une table STRICT. | [Types et validation](/sql-orm/03-types-et-validation/) |
 | STRICT, table stricte | Mode de table SQLite qui exige des types de stockage compatibles, en autorisant certaines conversions sans perte. | [Types et validation](/sql-orm/03-types-et-validation/) |
-| Coercition, conversion de type | Transformation d'une valeur vers une autre représentation, comme le texte « 1500 » vers le nombre 1500. Elle ne valide pas à elle seule le sens de la valeur. | [Types et validation](/sql-orm/03-types-et-validation/) |
+| Coercition, conversion de type | Transformation d'une valeur vers une autre représentation, comme le texte "1500" vers le nombre 1500. Elle ne valide pas à elle seule le sens de la valeur. | [Types et validation](/sql-orm/03-types-et-validation/) |
 | JSON | Format textuel de données qui peut représenter notamment des objets et des tableaux. Une colonne JSON ne remplace pas automatiquement une table liée. | [Types et validation](/sql-orm/03-types-et-validation/) |
 | json_each | Fonction SQLite qui expose en lignes les éléments d'un tableau ou d'un objet JSON. | [Paramètres et listes](/sql-orm/03-ecrire-et-proteger/) |
 | PRAGMA | Commande SQLite utilisée pour examiner ou régler des fonctions du moteur, comme le contrôle des clés étrangères. | [Écritures](/sql-orm/03-ecrire-et-proteger/) |

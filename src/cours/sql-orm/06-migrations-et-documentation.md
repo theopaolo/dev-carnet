@@ -147,7 +147,7 @@ Le schéma ORM décrit encore une autre correspondance, entre le code et la base
 
 ## Documenter le sens et la protection des données
 
-Le dictionnaire de données explique le sens des tables et des colonnes. Dans l'Atelier, écrire « identifiant du propriétaire » ne suffit pas à expliquer qui peut devenir propriétaire ou ce qui se passe lors d'une suppression.
+Le dictionnaire de données explique le sens des tables et des colonnes. Dans l'Atelier, écrire "identifiant du propriétaire" ne suffit pas à expliquer qui peut devenir propriétaire ou ce qui se passe lors d'une suppression.
 
 | Donnée | Sens et règle |
 | --- | --- |
@@ -156,7 +156,7 @@ Le dictionnaire de données explique le sens des tables et des colonnes. Dans l'
 | `contributions.role` | Rôle d'un membre dans un projet précis. Le même membre peut avoir d'autres rôles ailleurs. |
 | `members.invited_by` | Membre à l'origine de l'invitation. `NULL` signifie qu'aucun invitant n'est renseigné. |
 
-On documente ensuite où chaque règle est appliquée. La base protège l'existence du propriétaire avec une clé étrangère. Une règle comme « seul le propriétaire peut archiver le projet » dépend aussi de l'utilisateur connecté et relève du code applicatif.
+On documente ensuite où chaque règle est appliquée. La base protège l'existence du propriétaire avec une clé étrangère. Une règle comme "seul le propriétaire peut archiver le projet" dépend aussi de l'utilisateur connecté et relève du code applicatif.
 
 Le comportement de suppression mérite une explication. `RESTRICT` bloque la suppression d'un membre propriétaire d'un projet. `CASCADE` retire les contributions d'un membre supprimé. `SET NULL` efface sa référence comme invitant sans supprimer les membres invités.
 

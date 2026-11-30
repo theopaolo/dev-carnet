@@ -63,9 +63,9 @@ Le sujet peut apparaître naturellement dans le `title`, le `h1` et le texte. Il
 
 Les repères **E-E-A-T** désignent l'expérience, l'expertise, l'autorité et la fiabilité. Google précise qu'ils ne constituent pas un facteur de classement unique. Pour le lecteur, ils se traduisent par des éléments vérifiables : qui écrit, sur quelle expérience, avec quelles sources ? [Google, contenu utile et E-E-A-T](https://developers.google.com/search/docs/fundamentals/creating-helpful-content?hl=fr).
 
-Pour Prise d'Air, une page « L'équipe » peut présenter les moniteurs, leurs qualifications réelles et un moyen de contact. Un article peut renvoyer vers la personne qui l'a rédigé. Un compte rendu d'atelier peut préciser le public accueilli, l'objectif, le déroulement, les difficultés observées et les enseignements, avec des photos autorisées. Ces détails apportent davantage au lecteur qu'une galerie sans explication.
+Pour Prise d'Air, une page "L'équipe" peut présenter les moniteurs, leurs qualifications réelles et un moyen de contact. Un article peut renvoyer vers la personne qui l'a rédigé. Un compte rendu d'atelier peut préciser le public accueilli, l'objectif, le déroulement, les difficultés observées et les enseignements, avec des photos autorisées. Ces détails apportent davantage au lecteur qu'une galerie sans explication.
 
-Des articles comme « Que faut-il apporter pour sa première séance ? » ou « Comment se déroule une initiation au bloc ? » répondent aux questions de l'accueil. Rédigez-les à partir de l'expérience de l'équipe et vérifiez les conseils avant publication.
+Des articles comme "Que faut-il apporter pour sa première séance ?" ou "Comment se déroule une initiation au bloc ?" répondent aux questions de l'accueil. Rédigez-les à partir de l'expérience de l'équipe et vérifiez les conseils avant publication.
 
 ## Faire des liens entre les pages utiles
 

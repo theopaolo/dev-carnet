@@ -132,7 +132,7 @@ Le schéma utilise `INTEGER` pour les identifiants et `TEXT` pour les titres et 
 
 Les dates du jeu d'essai sont des textes au format `YYYY-MM-DD HH:MM:SS`, utilisés ici comme dates UTC. Une application doit préciser son format et son fuseau, puis les conserver à l'écriture. Un texte libre ne valide pas à lui seul une date.
 
-**NULL** indique une valeur absente ou inconnue selon le sens de la colonne. Pour `invited_by`, il signifie « aucun invitant renseigné ». Il diffère de `0` et de la chaîne vide. Le [chapitre de lecture](/sql-orm/02-lire-et-joindre/) montre pourquoi `= NULL` ne convient pas pour le chercher.
+**NULL** indique une valeur absente ou inconnue selon le sens de la colonne. Pour `invited_by`, il signifie "aucun invitant renseigné". Il diffère de `0` et de la chaîne vide. Le [chapitre de lecture](/sql-orm/02-lire-et-joindre/) montre pourquoi `= NULL` ne convient pas pour le chercher.
 
 Les contraintes du schéma ont des rôles distincts.
 

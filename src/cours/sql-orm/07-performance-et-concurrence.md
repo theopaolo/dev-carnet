@@ -140,7 +140,7 @@ ORDER BY created_at, id
 LIMIT 2;
 ```
 
-Cette page contient les projets 3 et 4. Dans le code de l'application, les deux valeurs du curseur passent par des paramètres. Un index sur `(created_at, id)` peut aider cet accès sur une grande table. Le curseur doit correspondre aux filtres et à l'ordre choisis. Il ne permet pas directement de demander « page 400 » et ne fige pas les données entre les requêtes.
+Cette page contient les projets 3 et 4. Dans le code de l'application, les deux valeurs du curseur passent par des paramètres. Un index sur `(created_at, id)` peut aider cet accès sur une grande table. Le curseur doit correspondre aux filtres et à l'ordre choisis. Il ne permet pas directement de demander "page 400" et ne fige pas les données entre les requêtes.
 
 ## Comprendre une mise à jour perdue
 
@@ -172,4 +172,4 @@ Dans SQLite, `BEGIN IMMEDIATE` tente de prendre le droit d'écrire dès le débu
 
 PostgreSQL propose notamment des niveaux d'isolation et des verrous de lignes. Une instruction `SELECT ... FOR UPDATE` existe dans ce moteur, mais ne se copie pas telle quelle dans SQLite. Une transaction assure l'atomicité sans rendre automatiquement correcte toute séquence de lectures et d'écritures.
 
-Une règle comme « ne pas dépasser le nombre de places » dépend de plusieurs lignes. Elle demande une stratégie adaptée au moteur, avec contrôle atomique ou verrouillage et traitement du conflit. Un simple test dans un formulaire ne couvre pas deux demandes simultanées. Les [garanties d'isolation de SQLite](https://www.sqlite.org/isolation.html) et le [contrôle de concurrence de PostgreSQL](https://www.postgresql.org/docs/current/mvcc.html) permettent de vérifier cette stratégie.
+Une règle comme "ne pas dépasser le nombre de places" dépend de plusieurs lignes. Elle demande une stratégie adaptée au moteur, avec contrôle atomique ou verrouillage et traitement du conflit. Un simple test dans un formulaire ne couvre pas deux demandes simultanées. Les [garanties d'isolation de SQLite](https://www.sqlite.org/isolation.html) et le [contrôle de concurrence de PostgreSQL](https://www.postgresql.org/docs/current/mvcc.html) permettent de vérifier cette stratégie.
