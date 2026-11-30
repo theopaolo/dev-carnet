@@ -115,6 +115,63 @@
   .present-toggle {
     display: none;
   }
+  /* Rechercher, Chapitres et Plus forment un seul groupe de boutons */
+  .tools {
+    --cluster-space: 0;
+    border-radius: 6px;
+    box-shadow: 0 1px 0 var(--pill-shadow);
+  }
+  .tools > .button {
+    border-radius: 0;
+    box-shadow: none;
+  }
+  .tools > .button + .button {
+    margin-left: -1px;
+  }
+  .tools > .button:first-child,
+  html[data-shared] .tools > .chapters-link {
+    border-radius: 6px 0 0 6px;
+  }
+  .tools > .more-toggle {
+    border-radius: 0 6px 6px 0;
+  }
+  /* Impression, Lien et Thème passent dans le menu Plus */
+  .tool-menu:popover-open {
+    inset: calc(3.25rem - 4px) 16px auto auto;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin: 0;
+    padding: 6px;
+    background: var(--bg-desk);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    box-shadow: 0 6px 20px rgb(0 0 0 / 0.12);
+  }
+  /* Lignes de menu : sans la bordure ni l'ombre des boutons de la barre */
+  .tool-menu .button {
+    justify-content: flex-start;
+    width: 100%;
+    background: none;
+    border-color: transparent;
+    box-shadow: none;
+  }
+  .tool-menu .button:hover:not(:disabled) {
+    background: var(--pill-bg);
+    border-color: transparent;
+  }
+  .tool-menu :is(.tool-label, .menu-label) {
+    display: inline;
+  }
+}
+@media (min-width: 761px) {
+  .more-toggle,
+  .menu-label {
+    display: none;
+  }
+  .tool-menu {
+    display: contents;
+  }
 }
 @media (max-width: 480px) {
   .where-course {
