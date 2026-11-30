@@ -62,7 +62,12 @@ const { course, showChapters = false, navLabel, printUrl } = Astro.props;
       Focus
     </button>
     {printUrl && (
-      <a class="button" href={printUrl} aria-label="Mode impression" title="Tout le cours sur une page, à imprimer">
+      <a
+        class="button"
+        href={printUrl}
+        aria-label="Mode impression"
+        title="Tout le cours sur une page, à imprimer"
+      >
         <svg
           viewBox="0 0 24 24"
           fill="none"
@@ -79,7 +84,13 @@ const { course, showChapters = false, navLabel, printUrl } = Astro.props;
       </a>
     )}
     {showChapters && (
-      <button type="button" class="button" data-copy-link aria-label="Copier le lien de la page" title="Copier le lien de la page">
+      <button
+        type="button"
+        class="button"
+        data-copy-link
+        aria-label="Copier le lien de la page"
+        title="Copier le lien de la page"
+      >
         <svg
           viewBox="0 0 24 24"
           fill="none"
@@ -92,7 +103,9 @@ const { course, showChapters = false, navLabel, printUrl } = Astro.props;
           <path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7" />
           <path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7" />
         </svg>
-        <span class="tool-label" data-copy-label>Lien</span>
+        <span class="tool-label" data-copy-label>
+          Lien
+        </span>
       </button>
     )}
     <button
@@ -104,7 +117,7 @@ const { course, showChapters = false, navLabel, printUrl } = Astro.props;
     >
       <svg
         class="when-light"
-          viewBox="0 0 24 24"
+        viewBox="0 0 24 24"
         fill="none"
         stroke="currentColor"
         stroke-width="2"
@@ -116,7 +129,7 @@ const { course, showChapters = false, navLabel, printUrl } = Astro.props;
       </svg>
       <svg
         class="when-dark"
-          viewBox="0 0 24 24"
+        viewBox="0 0 24 24"
         fill="none"
         stroke="currentColor"
         stroke-width="2"
