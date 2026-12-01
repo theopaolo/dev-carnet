@@ -57,6 +57,12 @@ const summary = text.length > 200 ? text.slice(0, cutoff > 0 ? cutoff : 199) + "
           tabindex="-1"
           data-page={id || undefined}
         >
+          {course?.data.status === "draft" && (
+            <p class="course-note">
+              <strong>Brouillon.</strong> Ce cours est en cours d'écriture et peut changer. Il n'est
+              pas encore listé sur le site.
+            </p>
+          )}
           {toc.length > 0 && <TableOfContents headings={toc} inline />}
           <slot />
         </main>
