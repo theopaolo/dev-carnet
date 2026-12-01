@@ -1,10 +1,11 @@
 import { pageUrl } from "../lib/urls";
 // Index de recherche statique : une entrée par section de page, lu par src/scripts/search.js
-import { getCollection, render } from "astro:content";
+import { render } from "astro:content";
+import { getCourses } from "../lib/courses";
 import { splitSections } from "../lib/sections.mjs";
 
 export async function GET() {
-  const all = await getCollection("cours", (c) => !c.data.hidden);
+  const { listed: all } = await getCourses();
   const title = new Map(all.map((c) => [c.id, c.data.title]));
 
   const index = [];

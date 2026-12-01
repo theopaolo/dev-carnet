@@ -15,4 +15,19 @@ for (const path of readdirSync(dist, { recursive: true })) {
     assert(!content.includes(`/${id}/`), `Lien privé dans ${path}`);
   }
 }
-console.log("Cours privés : pages, recherche et ressources absentes du build.");
+
+// Brouillons (status: draft) : pages construites en noindex, citées nulle part ailleurs
+const cours = new URL("../src/cours/", import.meta.url);
+const drafts = readdirSync(cours).filter((id) => {
+  const index = new URL(`${id}/index.md`, cours);
+  return existsSync(index) && /^status: draft$/m.test(readFileSync(index, "utf8").split("---")[1]);
+});
+for (const id of drafts) {
+  const html = readFileSync(new URL(`${id}/index.html`, dist), "utf8");
+  assert(html.includes('<meta name="robots" content="noindex">'), `${id} : noindex manquant`);
+  for (const path of readdirSync(dist, { recursive: true })) {
+    if (path.startsWith(`${id}/`) || !/\.(html|json)$/.test(path)) continue;
+    assert(!readFileSync(new URL(path, dist), "utf8").includes(`"/${id}/`), `${id} cité dans ${path}`);
+  }
+}
+console.log(`Cours privés absents du build, ${drafts.length} brouillon(s) en noindex et non listé(s).`);

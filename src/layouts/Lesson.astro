@@ -18,10 +18,10 @@ interface Props {
 }
 
 const { title, id = "", headings = [], description } = Astro.props;
-const { all, courses, sheets } = await getCourses();
+const { all, groups, sheets } = await getCourses();
 const page = all.find((entry) => entry.id === id);
 const course = all.find((entry) => entry.id === id.split("/")[0]);
-const group = courses.find((group) => group.course === course);
+const group = groups.find((group) => group.course === course && group.chapters.length > 0);
 const glossary = group?.chapters.find((entry) => /(?:lexique|glossaire)$/.test(entry.id));
 const definitions = glossary && glossary.id !== id ? await readGlossary(glossary.body ?? "") : [];
 const navLabel = group ? "Chapitres" : "Fiches";
@@ -35,6 +35,7 @@ const summary = text.length > 200 ? text.slice(0, cutoff > 0 ? cutoff : 199) + "
 <html lang="fr">
   <head>
     <PageHead title={title} pageTitle={id ? `${title} | Carnet` : title} summary={summary} />
+    {course?.data.status === "draft" && <meta name="robots" content="noindex" />}
   </head>
   <body>
     <a class="skip-link" href="#contenu">

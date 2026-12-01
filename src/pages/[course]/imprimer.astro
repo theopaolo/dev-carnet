@@ -8,8 +8,10 @@ import "../../styles/theme.css";
 // Un cours entier sur une page, pour l'imprimer ou l'enregistrer en PDF : le sommaire en
 // première page, puis la présentation et chaque chapitre à partir d'une nouvelle page
 export async function getStaticPaths() {
-  const { courses } = await getCourses();
-  return courses.map((group) => ({ params: { course: group.course.id }, props: { group } }));
+  const { groups } = await getCourses();
+  return groups
+    .filter((group) => group.chapters.length > 0)
+    .map((group) => ({ params: { course: group.course.id }, props: { group } }));
 }
 
 const { group } = Astro.props;

@@ -7,6 +7,8 @@ export interface CourseGroup {
 
 // Un cours = son index.md (id sans "/") et ses chapitres, triés par `order`.
 // Un cours sans chapitre est une fiche d'une page.
+// Un brouillon (status: draft sur l'index.md) est construit mais absent des listes :
+// `all` et `groups` le contiennent, `listed`, `courses` et `sheets` non.
 export async function getCourses() {
   const all = (await getCollection("cours", (c) => !c.data.hidden)).sort(
     (a, b) => a.data.order - b.data.order,
@@ -14,10 +16,16 @@ export async function getCourses() {
   const groups = all
     .filter((c) => !c.id.includes("/"))
     .map((course) => ({ course, chapters: all.filter((x) => x.id.startsWith(course.id + "/")) }));
+  const drafts = new Set(
+    groups.filter((g) => g.course.data.status === "draft").map((g) => g.course.id),
+  );
+  const visible = groups.filter((g) => !drafts.has(g.course.id));
   return {
     all,
-    courses: groups.filter((g) => g.chapters.length > 0),
-    sheets: groups.filter((g) => g.chapters.length === 0),
+    groups,
+    listed: all.filter((c) => !drafts.has(c.id.split("/")[0])),
+    courses: visible.filter((g) => g.chapters.length > 0),
+    sheets: visible.filter((g) => g.chapters.length === 0),
   };
 }
 
