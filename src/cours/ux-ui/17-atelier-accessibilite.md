@@ -1,8 +1,9 @@
 ---
 title: 'Atelier : tester et corriger une page'
 order: 17
+annexe: true
 publishedAt: "2026-10-01"
-updatedAt: "2026-11-30"
+updatedAt: "2026-12-06"
 ---
 
 # Atelier : tester et corriger une page
@@ -67,7 +68,7 @@ Pour trois corrections, notez dans votre dossier le test avant et après.
 
 ## 3. Tester un vrai site
 
-Choisissez une page d’un site existant, par exemple celui de votre audit UX, ou la [démonstration du W3C](https://www.w3.org/WAI/demos/bad/before/home.html). Faites les cinq étapes. Notez un ou deux problèmes dans votre dossier, avec la personne gênée et la correction que vous proposez.
+Choisissez une page d’un site existant, par exemple un site que vous utilisez souvent, ou la [démonstration du W3C](https://www.w3.org/WAI/demos/bad/before/home.html). Faites les cinq étapes. Notez un ou deux problèmes dans votre dossier, avec la personne gênée et la correction que vous proposez.
 
 Ne remplissez aucun formulaire réel.
 

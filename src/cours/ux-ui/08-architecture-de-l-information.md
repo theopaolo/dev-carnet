@@ -1,11 +1,14 @@
 ---
 title: "L'architecture de l'information"
 order: 8
+niveau: fondamental
 publishedAt: "2026-09-27"
-updatedAt: "2026-11-30"
+updatedAt: "2026-12-06"
 ---
 
 # L'architecture de l'information
+
+**Question du chapitre : comment organiser et nommer les pages d'un site pour que les personnes trouvent ce qu'elles cherchent ?**
 
 L'architecture de l'information organise et nomme les contenus pour aider les personnes à les trouver.
 
@@ -82,11 +85,11 @@ La navigation relie les pages entre elles. Un site combine en général plusieur
 | Linéaire | Guide étape par étape vers un but | Choix de la séance, puis formulaire, puis confirmation |
 | Fil d'Ariane | Montre où l'on est et permet de remonter | Accueil › Menu › Plats › Tacos poulet |
 
-## Atelier : organiser les pages du site
+## Exercice
 
-Dessinez l'arbre des pages de votre site. Donnez-leur des noms clairs et indiquez où se trouvent les informations nécessaires à l'inscription.
+Dessinez l'arbre des pages du site de la MJC des Tilleuls. Donnez-leur des noms clairs et indiquez où se trouvent les informations nécessaires à l'inscription.
 
-Vérifiez que votre persona peut trouver un atelier et réserver. Distinguez les pages de leur contenu : une confirmation peut être un état du formulaire.
+Vérifiez qu'un ou une jeune qui découvre la MJC peut trouver un atelier et réserver. Distinguez les pages de leur contenu : une confirmation peut être un état du formulaire.
 
 Rendu : le sitemap dans votre fichier de projet. Un schéma simple suffit.
 
@@ -99,3 +102,9 @@ Rendu : le sitemap dans votre fichier de projet. Un schéma simple suffit.
 
 - Quelle page a été la plus difficile à ranger ? Pourquoi ?
 - En combien de clics votre persona arrive-t-il à la réservation depuis l'accueil ?
+
+## À retenir
+
+1. L'architecture de l'information organise et nomme les contenus pour aider les personnes à les trouver, au croisement des utilisateurs, du contenu et du contexte.
+2. Un sitemap montre comment les pages d'un site sont regroupées : un sitemap plat convient à un petit site, et un sitemap profond à un site avec beaucoup de contenus, comme une boutique.
+3. Un site combine en général plusieurs types de navigation, comme la navigation globale, locale, contextuelle ou linéaire et le fil d'Ariane.

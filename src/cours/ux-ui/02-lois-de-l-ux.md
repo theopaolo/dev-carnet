@@ -1,11 +1,14 @@
 ---
 title: "Les lois de l'UX"
 order: 2
+niveau: fondamental
 publishedAt: "2026-09-27"
-updatedAt: "2026-11-30"
+updatedAt: "2026-12-06"
 ---
 
 # Les lois de l'UX
+
+**Question du chapitre : quelles lois de l'UX et quels principes de la Gestalt expliquent comment une personne perçoit une interface et y agit ?**
 
 Les lois de l'UX décrivent comment les personnes perçoivent une interface, choisissent et agissent. Voici quatre lois et des principes de la Gestalt à utiliser dans l'[audit UX](/ux-ui/03-audit-ux/). Vous trouverez d'autres lois sur [Laws of UX](https://lawsofux.com/fr/).
 
@@ -82,4 +85,10 @@ Laws of UX consacre une fiche à la [loi de proximité](https://lawsofux.com/fr/
 ## Pour la discussion
 
 - Quel principe avez-vous trouvé le plus souvent ?
-- Quel problème du site observé pendant le roasting ou l'audit voulez-vous éviter dans votre page d'inscription ?
+- Quel problème repéré sur un site que vous utilisez voulez-vous éviter dans votre page d'inscription ?
+
+## À retenir
+
+1. La loi de Fitts dit qu'une cible grande et proche s'atteint plus vite, et la loi de Hick dit que le temps de décision augmente avec le nombre et la complexité des choix.
+2. La loi de Jakob rappelle que les gens s'attendent à ce qu'un site fonctionne comme ceux qu'ils connaissent déjà, et l'effet de gradation du but montre qu'on fait plus d'efforts quand on se rapproche d'un but.
+3. Les principes de la Gestalt, comme la proximité et la similarité, décrivent comment nous regroupons les éléments que nous voyons, ce qui aide à organiser un écran.

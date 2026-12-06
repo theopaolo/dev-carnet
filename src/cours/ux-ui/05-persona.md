@@ -1,11 +1,14 @@
 ---
 title: 'Le persona'
 order: 5
+niveau: fondamental
 publishedAt: "2026-09-27"
-updatedAt: "2026-11-30"
+updatedAt: "2026-12-06"
 ---
 
 # Le persona
+
+**Question du chapitre : comment construire un persona qui aide vraiment à prendre des décisions de conception ?**
 
 Un persona est un profil fictif construit à partir de besoins, d'objectifs et de difficultés observés. L'équipe s'y réfère pour choisir les contenus, les fonctionnalités et l'ordre des écrans. Sa fiche résume le brief et les entretiens, sans remplacer les échanges avec les utilisateurs.
 
@@ -51,9 +54,9 @@ Pour que Pierre comprenne la fiche d'un atelier de la MJC, les images qui porten
 
 Un persona rend un obstacle concret, mais vos entretiens ne couvrent pas tous les besoins d'accessibilité. Pensez aussi aux personnes qui lisent difficilement, distinguent mal les couleurs ou utilisent seulement le clavier. Les [cinq personas d'Orange](https://a11y-guidelines.orange.com/fr/persona/) montrent d'autres situations à examiner. Si vous ajoutez un besoin que personne n'a exprimé, marquez-le "à vérifier", puis vérifiez-le sur votre page codée.
 
-## Atelier : créer un persona
+## Exercice
 
-Reprenez la frame "1–2. Préparer la réservation". Créez un seul profil à partir du brief et du récit entendu : son objectif et ses principaux freins. Signalez ce que vous supposez avec "à vérifier". Notez ce que ce profil vous conduit à prévoir sur la page.
+Créez un seul profil pour le site de la MJC des Tilleuls, à partir du [brief](/ux-ui/04-brief-et-entretiens/#le-brief) et d'un récit d'inscription recueilli auprès d'une personne réelle, avec les [questions à poser en entretien](/ux-ui/04-brief-et-entretiens/#les-questions-a-poser). Notez son objectif et ses principaux freins. Signalez ce que vous supposez avec "à vérifier". Notez ce que ce profil vous conduit à prévoir sur la page.
 
 Rendu : une fiche persona dans votre fichier de projet.
 
@@ -68,3 +71,9 @@ Rendu : une fiche persona dans votre fichier de projet.
 - Dans votre persona, qu'est-ce qui vient des entretiens ? Qu'est-ce qui reste à vérifier ?
 - Quelle décision de votre page vient d'un besoin du persona ?
 - Un persona inventé par une IA, sans entretien, est-ce de la recherche ?
+
+## À retenir
+
+1. Un persona est un profil fictif construit à partir de besoins, d'objectifs et de difficultés observés, auquel l'équipe se réfère pour choisir les contenus, les fonctionnalités et l'ordre des écrans.
+2. Une fiche persona garde seulement les détails qui peuvent changer une décision de conception, et elle indique si chaque information vient d'un entretien, du brief ou d'une hypothèse à vérifier.
+3. Un persona rend concret un obstacle d'accessibilité, mais il ne couvre pas tous les besoins, et un besoin que personne n'a exprimé reste marqué "à vérifier" jusqu'à son test sur la page codée.

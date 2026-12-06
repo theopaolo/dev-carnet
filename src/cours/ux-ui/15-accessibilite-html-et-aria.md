@@ -1,11 +1,14 @@
 ---
 title: 'Accessibilité, HTML et ARIA'
 order: 15
+niveau: fondamental
 publishedAt: "2026-10-01"
-updatedAt: "2026-11-30"
+updatedAt: "2026-12-06"
 ---
 
 # Accessibilité, HTML et ARIA
+
+**Question du chapitre : comment construire une page que chacun peut utiliser, au clavier comme avec un lecteur d’écran ?**
 
 Pour la MJC, un parcours accessible permet de choisir une séance, de remplir le formulaire, de corriger une erreur et de comprendre le résultat. Vérifiez ces actions au clavier et avec un lecteur d’écran (*screen reader*), en plus de l’affichage.
 
@@ -357,3 +360,9 @@ Pour réduire l’effort de compréhension, donnez une consigne par étape, util
 Pourquoi un bouton natif ? D’où vient son nom ? Comment tester son état ? Quelle personne rencontre une barrière si le contrôle est mal construit ? Passez ensuite à la [méthode de test](/ux-ui/16-tester-et-auditer/).
 
 </aside>
+
+## À retenir
+
+1. Les éléments HTML adaptés, comme le bouton, le lien et le champ avec son label, fournissent un comportement natif, alors que les attributs ARIA complètent seulement les informations transmises aux technologies d’assistance.
+2. Pour être utilisable, un contrôle expose un nom, un rôle et les états utiles, et son nom accessible contient au moins l’intitulé visible.
+3. Le RGAA, référentiel officiel français de l’accessibilité, vérifie par des critères et des tests le contraste, les alternatives des images, l’usage au clavier et les messages des formulaires.

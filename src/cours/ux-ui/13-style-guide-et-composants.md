@@ -1,11 +1,14 @@
 ---
 title: 'Style guide, tokens et composants'
 order: 13
+niveau: fondamental
 publishedAt: "2026-09-28"
-updatedAt: "2026-11-30"
+updatedAt: "2026-12-06"
 ---
 
 # Style guide, tokens et composants
+
+**Question du chapitre : comment rendre les choix visuels réutilisables, de Figma jusqu'au CSS ?**
 
 Dans Figma, vous allez définir les couleurs, les styles de texte et les espacements du projet, puis créer des boutons et des champs réutilisables. Vous pourrez ainsi les modifier sur plusieurs écrans à la fois.
 
@@ -93,7 +96,7 @@ Faites le même essai avec `space/m`, de 16 à 20, puis revenez à 16. Le paddin
 
 ## Du style guide au CSS
 
-Dans cet exercice, une propriété personnalisée CSS (souvent appelée variable CSS) reprend le nom du token : les points ou les `/` deviennent des tirets, avec `--` au début.
+Dans ce cours, une propriété personnalisée CSS (souvent appelée variable CSS) reprend le nom du token : les points ou les `/` deviennent des tirets, avec `--` au début.
 
 | Token | Variable Figma | Propriété CSS |
 | --- | --- | --- |
@@ -119,15 +122,6 @@ Avec une taille racine de 16 px, `0.5rem` correspond à 8 px et `1rem` à 16 px.
 
 Reportez ensuite les valeurs de Figma dans le CSS.
 
-## Choisir les styles
-
-1. Reprenez la mini-charte fournie, ou votre charte déjà validée. Créez les quatre styles de texte et les variables de couleur et d'espacement.
-2. Appliquez-les à une carte d'atelier et à un bouton. Utilisez le vrai nom de l'atelier.
-3. Mesurez le contraste du texte sur le fond et du texte sur le bouton. Notez les deux couples de couleurs et leurs rapports.
-4. Faites l'essai de modification d'une couleur et d'un espacement sur deux éléments liés, puis rétablissez la charte.
-
-Rendu : votre planche de styles, les variables et une carte qui les utilise, dans votre fichier de projet.
-
 ## Les composants
 
 Un composant Figma est un modèle réutilisable. Les exemplaires placés sur les écrans sont ses *instances*, qui conservent un lien avec le composant principal (*main component*).
@@ -152,7 +146,8 @@ Une instance dont vous changez le libellé continue de suivre les couleurs du co
 ### Créer un composant dans Figma
 
 1. Dessinez un bouton avec un libellé et ajoutez l'auto layout avec `Maj + A`. Réglez la largeur sur "Hug", le padding avec vos variables et le texte avec votre style de libellé.
-2. Créez le composant avec `Ctrl + Alt + K`, ou `Cmd + Option + K` sur Mac.3. Sélectionnez le texte du bouton à l'intérieur du composant principal. Dans le champ de contenu du texte, dans le panneau de droite, créez une propriété de type texte et nommez-la `Libellé`. Sur une instance, un champ "Libellé" apparaît alors dans le panneau de droite.
+2. Créez le composant avec `Ctrl + Alt + K`, ou `Cmd + Option + K` sur Mac.
+3. Sélectionnez le texte du bouton à l'intérieur du composant principal. Dans le champ de contenu du texte, dans le panneau de droite, créez une propriété de type texte et nommez-la `Libellé`. Sur une instance, un champ "Libellé" apparaît alors dans le panneau de droite.
 4. Sélectionnez le composant principal. À côté de "Add property", dans le panneau de droite, choisissez "Variant". Figma transforme le composant en ensemble de variantes (*component set*). Dans la section "Properties", double-cliquez sur le nom de la propriété et renommez-la `État`, puis ajoutez les valeurs normal, focus et désactivé. Sur une instance, un menu "État" permet alors de choisir la variante.
 5. Ouvrez l'onglet "Assets" du panneau de gauche et glissez deux instances sur l'écran, avec des libellés différents. Modifiez le composant principal et observez les changements sur les deux instances.
 
@@ -167,12 +162,6 @@ Une instance dont vous changez le libellé continue de suivre les couleurs du co
 | Désactivé | Une action est indisponible | La raison et la suite possible sont compréhensibles. |
 | Erreur | Une saisie doit être corrigée | Un message près du champ explique quoi faire. |
 
-## Créer les composants
-
-Créez un bouton et un champ réutilisables, puis placez des instances avec des contenus différents. Préparez les états normal, focus et désactivé du bouton. Si ces éléments fonctionnent, transformez aussi votre carte d'atelier en composant.
-
-Modifiez le padding du composant principal : les deux instances doivent suivre. Vérifiez ensuite qu'un libellé long tient sur un écran étroit.
-
 ## Le design system
 
 Un design system rassemble les styles visuels, les composants réutilisables et leurs règles d'usage. Il peut inclure une bibliothèque Figma, du code, des exemples et des consignes d'accessibilité.
@@ -181,11 +170,11 @@ Avant de créer un élément, vérifiez s'il existe déjà dans le projet. Consu
 
 Le [DSFR, système de design de l'État](https://github.com/GouvernementFR/dsfr#readme), est un exemple à consulter : il propose du code et une documentation pour l'utiliser et y contribuer. Ses modalités d'utilisation le réservent à l'administration : la MJC ne peut pas le reprendre pour son site.
 
-Dans cet atelier, vous créez une petite bibliothèque documentée.
+Dans l'exercice de ce chapitre, vous créez une petite bibliothèque documentée.
 
 ### L'atomic design, pour approfondir
 
-Brad Frost propose de décomposer une interface en atomes, molécules, organismes, templates et pages. Pour cet atelier, aucun classement à mémoriser : expliquez quels éléments vous réutilisez et ce qui change d'un usage à l'autre.
+Brad Frost propose de décomposer une interface en atomes, molécules, organismes, templates et pages. Pour l'exercice, aucun classement à mémoriser : expliquez quels éléments vous réutilisez et ce qui change d'un usage à l'autre.
 
 ## Vérifier votre compréhension
 
@@ -202,8 +191,33 @@ Brad Frost propose de décomposer une interface en atomes, molécules, organisme
 
 </details>
 
+## Exercice
+
+Les deux exercices suivants portent sur la fiche d'un atelier de la MJC des Tilleuls.
+
+### Choisir les styles
+
+1. Reprenez la mini-charte fournie, ou votre charte déjà validée. Créez les quatre styles de texte et les variables de couleur et d'espacement.
+2. Appliquez-les à une carte d'atelier et à un bouton. Utilisez le vrai nom de l'atelier.
+3. Mesurez le contraste du texte sur le fond et du texte sur le bouton. Notez les deux couples de couleurs et leurs rapports.
+4. Faites l'essai de modification d'une couleur et d'un espacement sur deux éléments liés, puis rétablissez la charte.
+
+Rendu : votre planche de styles, les variables et une carte qui les utilise, dans votre fichier de projet.
+
+### Créer les composants
+
+Créez un bouton et un champ réutilisables, puis placez des instances avec des contenus différents. Préparez les états normal, focus et désactivé du bouton. Si ces éléments fonctionnent, transformez aussi votre carte d'atelier en composant.
+
+Modifiez le padding du composant principal : les deux instances doivent suivre. Vérifiez ensuite qu'un libellé long tient sur un écran étroit.
+
 ## Pour aller plus loin
 
 - [Guide des composants dans Figma](https://help.figma.com/hc/fr/articles/360038662654-Guide-des-composants-dans-Figma).
 - [Design tokens](https://www.figma.com/resource-library/design-tokens/), Figma, en anglais.
 - [Atomic Design Methodology](https://atomicdesign.bradfrost.com/chapter-2/), Brad Frost, en anglais.
+
+## À retenir
+
+1. Un design token associe un nom, comme `color.action.primary`, à une valeur de design, et ce nom reste le même quand la valeur change.
+2. Dans Figma, modifier une variable ou un style de texte met à jour toutes les propriétés qui lui sont liées, alors qu'une même couleur tapée à deux endroits ne crée aucun lien.
+3. Un composant Figma est un modèle réutilisable dont les instances gardent un lien avec le composant principal, avec des propriétés pour le contenu variable et des variantes pour les états.

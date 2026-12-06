@@ -1,11 +1,14 @@
 ---
 title: 'La maquette et le test'
 order: 14
+niveau: fondamental
 publishedAt: "2026-09-27"
-updatedAt: "2026-11-30"
+updatedAt: "2026-12-06"
 ---
 
 # La maquette et le test
+
+**Question du chapitre : comment transformer des wireframes en prototype et vérifier par un test qu'une personne arrive à réserver ?**
 
 Transformez vos wireframes en maquettes, puis reliez les écrans pour créer un prototype. Faites tester la réservation et corrigez les difficultés observées.
 
@@ -28,7 +31,7 @@ Penpot a un mode Prototype qui fonctionne de la même façon.
 
 ## Une page en mobile et en desktop
 
-Créez le parcours mobile dans une frame de 390 px de large. Adaptez ensuite la fiche atelier à une frame de 1280 px pour l'ordinateur. Si vous avez le temps, essayez-la aussi à 320 px. Ces largeurs servent à tester la mise en page. Dans le code, les *breakpoints* sont les largeurs auxquelles la disposition change. Choisissez-les selon l'espace nécessaire au contenu.
+Créez le parcours mobile dans une frame de 390 px de large. Adaptez ensuite la fiche atelier à une frame de 1280 px pour l'ordinateur. Essayez-la aussi à 320 px si possible. Ces largeurs servent à tester la mise en page. Dans le code, les *breakpoints* sont les largeurs auxquelles la disposition change. Choisissez-les selon l'espace nécessaire au contenu.
 
 Vérifiez les titres longs, les boutons, les messages d'erreur et l'ordre des informations. Sur grand écran, limitez la largeur du texte. Sur petit écran, empilez les éléments et laissez le texte passer à la ligne.
 
@@ -41,7 +44,7 @@ Près de votre maquette, indiquez :
 - Les styles, les tokens et les composants utilisés.
 - Ce qui varie dans chaque composant : texte, disponibilité, sélection, erreur.
 - Les réactions attendues au clavier et les messages à annoncer.
-- Le [schéma d'enchaînement](/ux-ui/10-user-flow-sequence-uml/#atelier--le-schema-denchainement) et les règles d'adaptation aux largeurs.
+- Le [schéma d'enchaînement](/ux-ui/10-user-flow-sequence-uml/#exercice) et les règles d'adaptation aux largeurs.
 
 Décrivez aussi un composant en deux phrases simples en anglais. Exemple : "The button label describes the action. Keyboard focus is shown with a visible outline."
 
@@ -76,19 +79,6 @@ Vérifiez aussi que :
 - Le texte courant atteint le contraste minimal de 4,5:1.
 - Un titre d'atelier long tient dans sa carte.
 
-## Assembler la maquette
-
-Travaillez dans votre fichier de projet.
-
-1. Gardez une copie de vos trois wireframes en gris.
-2. Choisissez les contenus à partir du brief et de la frame "1–2. Préparer la réservation".
-3. Appliquez vos styles et composants, puis reliez les écrans.
-4. Vérifiez les points de la liste "Avant de faire tester".
-
-Rendu : le prototype avec ses trois écrans et les états du brief, son schéma d'enchaînement et les notes pour le code. Ces notes comprennent la fiche atelier en mobile et en desktop, les règles d'adaptation, les données et le choix d'éco-conception.
-
-Si vous manquez de temps, terminez d'abord la fiche dans les deux formats, le formulaire et la confirmation. La liste peut rester en wireframe. Dessinez les messages d'erreur et de liste d'attente. Signalez les interactions manquantes : elles restent à terminer et à tester.
-
 ## Le test d'utilisabilité
 
 Un test d'utilisabilité consiste à observer une personne qui essaie d'accomplir une tâche avec le prototype.
@@ -106,7 +96,22 @@ La consigne "Réserve une séance" permet de vérifier si la personne trouve com
 
 Un seul essai peut révéler une difficulté, mais ne suffit pas à repérer tous les problèmes.
 
-## Tester l'inscription
+## Exercice
+
+### Assembler la maquette
+
+Travaillez dans votre fichier de projet.
+
+1. Partez de vos trois wireframes en gris de la MJC des Tilleuls et gardez-en une copie. Si vous n'en avez pas, dessinez rapidement la liste des ateliers, la fiche et la réservation.
+2. Choisissez les contenus à partir du [brief](/ux-ui/04-brief-et-entretiens/#le-brief) et des besoins recueillis en entretien.
+3. Appliquez vos styles et composants, puis reliez les écrans.
+4. Vérifiez les points de la liste "Avant de faire tester".
+
+Rendu : le prototype avec ses trois écrans et les états du brief, son schéma d'enchaînement et les notes pour le code. Ces notes comprennent la fiche atelier en mobile et en desktop, les règles d'adaptation, les données et le choix d'éco-conception.
+
+Pour une première version, terminez d'abord la fiche dans les deux formats, le formulaire et la confirmation. La liste peut rester en wireframe. Dessinez les messages d'erreur et de liste d'attente. Signalez les interactions manquantes : elles restent à terminer et à tester.
+
+### Tester l'inscription
 
 Faites tester votre prototype par une personne qui n'a pas participé à sa conception. Donnez cette tâche, puis observez sans guider :
 
@@ -118,7 +123,7 @@ Notez dans votre rendu la tâche donnée, une action ou une hésitation observé
 
 Ce test porte sur la compréhension des écrans et du parcours. Vérifiez ensuite la navigation au clavier et le fonctionnement réel du formulaire sur la page codée.
 
-## Vérifier votre rendu individuel
+### Vérifier votre rendu individuel
 
 Ouvrez votre fichier et vérifiez qu'il contient :
 
@@ -127,6 +132,7 @@ Ouvrez votre fichier et vérifiez qu'il contient :
 - Le parcours cliquable et son schéma.
 - La fiche atelier en mobile et en desktop, avec un contraste mesuré.
 - Votre observation de test, la correction et ce qui reste à vérifier.
+
 ## Pour aller plus loin
 
 - [Guide de prototypage dans Figma](https://help.figma.com/hc/fr/articles/360040314193-Guide-de-prototypage-dans-Figma), aide de Figma.
@@ -137,3 +143,9 @@ Ouvrez votre fichier et vérifiez qu'il contient :
 - Quel choix UI aide votre persona à décider de s'inscrire ?
 - Quel état manquait dans vos wireframes ?
 - Qu'avez-vous changé après avoir vu quelqu'un utiliser la maquette ?
+
+## À retenir
+
+1. Une maquette ajoute aux wireframes les styles et les composants choisis, et un prototype relie les écrans pour essayer le parcours.
+2. Avant de faire tester une maquette, on vérifie que chaque règle du brief correspond à un contenu ou à un état des écrans.
+3. Un test d'utilisabilité donne une tâche sans dire où cliquer, invite la personne à penser à voix haute et l'observe sans la guider.

@@ -1,15 +1,18 @@
 ---
 title: 'La typographie et les couleurs'
 order: 12
+niveau: fondamental
 publishedAt: "2026-09-28"
-updatedAt: "2026-11-30"
+updatedAt: "2026-12-06"
 ---
 
 # La typographie et les couleurs
 
+**Question du chapitre : comment choisir des polices et des couleurs qui restent lisibles et distinguent les titres, les contenus et les actions ?**
+
 Les polices et les couleurs aident à distinguer les titres, les contenus et les actions. Elles donnent aussi un ton à l'interface. Pour la MJC, testez vos choix sur le nom d'un atelier, sa description et le bouton de réservation.
 
-Pour l'atelier, utilisez la police de la charte et les quatre styles ci-dessous. Les familles de polices, les harmonies et le moodboard restent des ressources complémentaires.
+Pour le projet de la MJC, utilisez la police de la charte et les quatre styles ci-dessous. Les familles de polices, les harmonies et le moodboard restent des ressources complémentaires.
 
 ## Les familles de polices
 
@@ -163,9 +166,9 @@ Dans cet exemple, le moodboard rassemble des photos, des palettes et des capture
 
 Où chercher : [Pinterest](https://www.pinterest.fr/), [Dribbble](https://dribbble.com/), [Awwwards](https://www.awwwards.com/), [Designspiration](https://www.designspiration.com/) et [Mobbin](https://mobbin.com/) pour les applis mobiles.
 
-### Le moodboard de votre atelier
+## Exercice
 
-Cet atelier est facultatif. Le moodboard aide à choisir un style visuel.
+Construire le moodboard d'un atelier de la MJC est un exercice facultatif. Le moodboard aide à choisir un style visuel.
 
 Rassemblez 6 à 8 images qui évoquent l'ambiance de votre atelier de la MJC, sur une page "Moodboard" de votre fichier. Tirez-en 3 à 5 couleurs. Testez la police de votre charte avec le nom de votre atelier.
 
@@ -182,3 +185,9 @@ Rendu : le moodboard dans votre fichier de projet. Indiquez ce que vous retenez 
 - Quelle ambiance correspond à votre atelier ? Quelles images la montrent ?
 - Votre couleur d'action se voit-elle sans être partout ?
 - Votre police reste-t-elle lisible en petit, sur un téléphone ?
+
+## À retenir
+
+1. Une échelle typographique modulaire part d'une taille de base, par exemple 16 px, et la multiplie par un même ratio à chaque niveau.
+2. Un texte courant lisible part de 16 px, avec un interligne d'environ 1,5 fois la taille du texte et des lignes de 45 à 75 caractères quand la largeur le permet.
+3. Les couleurs d'une interface reçoivent des noms qui décrivent leur rôle, comme l'action principale ou l'erreur, et un message explicite accompagne toujours la couleur d'un état.

@@ -1,29 +1,20 @@
 ---
 title: "L'audit UX"
 order: 3
+niveau: fondamental
 publishedAt: "2026-09-27"
-updatedAt: "2026-11-30"
+updatedAt: "2026-12-06"
 ---
 
 # L'audit UX
 
+**Question du chapitre : comment repérer ce qui aide ou gêne une personne quand elle utilise une interface ?**
+
 Un audit UX repère ce qui aide ou gêne une personne lorsqu'elle utilise une interface.
 
-1. Choisissez un site ci-dessous et faites la tâche proposée.
+1. Choisissez un site et faites une tâche précise.
 2. Notez ce qui vous aide ou vous gêne, en vous appuyant sur [les lois de l'UX](/ux-ui/02-lois-de-l-ux/).
 3. Ajoutez une capture pour illustrer vos remarques et proposez une amélioration.
-
-Déposez le tout dans la section "Audit UX" de votre fichier Figma ou Penpot.
-
-## Les sites au choix
-
-| Site | La tâche |
-| --- | --- |
-| [Hacker News](https://news.ycombinator.com/) | Ouvrir les commentaires du troisième article qui en a, sans ouvrir l'article. |
-| [Wikipédia](https://www.wikipedia.org/) | Trouver l'article "volcan" en français depuis le portail. |
-| [Photopea](https://www.photopea.com/) | Entrer dans l'éditeur, puis trouver comment démarrer un projet vide. |
-
-Ne créez pas de compte et ne publiez rien.
 
 ## Les lois et les principes pour vous guider
 
@@ -45,6 +36,20 @@ Exemple pour l'appli d'un snack imaginaire :
 
 Décrivez l'action et l'obstacle observés : "J'ai appuyé sur Annuler en voulant commander" permet de comprendre le problème.
 
+## Exercice
+
+Choisissez un des sites suivants et faites la tâche proposée. Suivez les trois étapes de l'audit : faire la tâche, noter ce qui aide ou gêne en vous appuyant sur les lois de l'UX, puis illustrer vos remarques par une capture et proposer une amélioration.
+
+| Site | La tâche |
+| --- | --- |
+| [Hacker News](https://news.ycombinator.com/) | Ouvrir les commentaires du troisième article qui en a, sans ouvrir l'article. |
+| [Wikipédia](https://www.wikipedia.org/) | Trouver l'article "volcan" en français depuis le portail. |
+| [Photopea](https://www.photopea.com/) | Entrer dans l'éditeur, puis trouver comment démarrer un projet vide. |
+
+Ne créez pas de compte et ne publiez rien.
+
+Déposez vos remarques, vos captures et vos propositions dans la section "Audit UX" de votre fichier Figma ou Penpot.
+
 ## Pour la discussion
 
 - Une interface dense gêne-t-elle forcément la lecture ?
@@ -56,3 +61,9 @@ Décrivez l'action et l'obstacle observés : "J'ai appuyé sur Annuler en voulan
 
 - Choisissez une autre loi sur [Laws of UX](https://lawsofux.com/fr/) et cherchez un exemple sur votre site.
 - Lisez les [10 heuristiques de Nielsen](https://www.nngroup.com/articles/ten-usability-heuristics/), une autre grille d'audit très utilisée. En anglais.
+
+## À retenir
+
+1. Un audit UX consiste à réaliser une tâche sur une interface, à noter ce qui aide ou gêne, puis à proposer une amélioration illustrée par une capture.
+2. Les lois de Fitts, de Hick et de Jakob et les principes de proximité et de similarité fournissent des questions précises pour examiner une interface pendant un audit UX.
+3. Une remarque d'audit utile décrit l'action tentée et l'obstacle observé, par exemple : "J'ai appuyé sur Annuler en voulant commander."

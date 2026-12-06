@@ -2,7 +2,7 @@
 title: 'Design UX et UI'
 order: 2
 publishedAt: "2026-09-27"
-updatedAt: "2026-11-30"
+updatedAt: "2026-12-06"
 ---
 
 # Design UX et UI
@@ -49,7 +49,7 @@ Gardez le brief, le persona et les user stories à portée de main. Chaque écra
 | Atelier | Ce que vous faites | Rendu |
 | --- | --- | --- |
 | [Zoning](/ux-ui/09-zoning-et-wireframes/#le-zoning-1) | Placer les grandes zones de la fiche atelier selon les besoins du persona | Des rectangles nommés |
-| [Prise en main de Figma](/ux-ui/09-2-prendre-en-main-figma/#atelier--prendre-en-main-figma) | Créer un écran, ajouter des formes et du texte, essayer l'auto layout | Une fiche atelier en gris et un bouton qui s'adapte au texte |
+| [Prise en main de Figma](/ux-ui/09-2-prendre-en-main-figma/#exercice) | Créer un écran, ajouter des formes et du texte, essayer l'auto layout | Une fiche atelier en gris et un bouton qui s'adapte au texte |
 | [Wireframes](/ux-ui/09-zoning-et-wireframes/#les-wireframes) | Dessiner la liste des ateliers, la fiche et la réservation | Trois écrans et leurs états : confirmation, erreur, accord parental, séance complète |
 | [Styles et variables](/ux-ui/13-style-guide-et-composants/#choisir-les-styles) | Appliquer la charte, nommer les tokens et vérifier que les éléments liés se mettent à jour | Quatre styles de texte, des variables et une carte d'atelier |
 | [Composants](/ux-ui/13-style-guide-et-composants/#creer-les-composants) | Créer un bouton et un champ, puis une carte si vous avez terminé | Les états, deux instances et une note d’utilisation |
@@ -105,7 +105,7 @@ Rassemblez les rendus dans un dossier "Projet UX/UI, accessibilité et SEO", dan
 1. Les problèmes trouvés sur `a-corriger.html` et sur un site existant : où, qui est gêné, quelle correction.
 2. Trois corrections, avec le test avant et après.
 3. Votre fichier `corrige.html`.
-4. Les tests du [parcours de l’atelier en équipe](/ux-ui/18-atelier-equipe-tilleul/#les-verifications-avant-13-h) : clavier, formulaire, lecteur d’écran et Lighthouse, avec les points restants.
+4. Les tests du [parcours de l’atelier en équipe](/ux-ui/18-atelier-equipe-tilleul/#les-verifications-avant-la-demonstration) : clavier, formulaire, lecteur d’écran et Lighthouse, avec les points restants.
 
 Les [consignes de l’atelier](/ux-ui/17-atelier-accessibilite/) détaillent les trois premiers points.
 

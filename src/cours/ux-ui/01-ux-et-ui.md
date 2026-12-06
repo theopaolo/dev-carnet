@@ -1,11 +1,14 @@
 ---
 title: "L'UX et l'UI"
 order: 1
+niveau: fondamental
 publishedAt: "2026-09-27"
-updatedAt: "2026-11-30"
+updatedAt: "2026-12-06"
 ---
 
 # L'UX et l'UI
+
+**Question du chapitre : qu'est-ce qui distingue l'UX de l'UI, et comment les deux travaillent-elles ensemble ?**
 
 UX veut dire _user experience_, l'expérience utilisateur. UI veut dire _user interface_, l'interface utilisateur.
 
@@ -104,7 +107,9 @@ flowchart TD
 - Ce problème vient-il de l'UX ou de l'UI ?
 - Une appli conçue pour qu'on y passe le plus de temps possible offre-t-elle une bonne expérience ? Bonne pour qui ?
 
-## Le roasting
+## Exercice
+
+### Le roasting
 
 Un roasting consiste ici à examiner une interface et à expliquer ce qui aide ou gêne son utilisation.
 
@@ -115,3 +120,9 @@ Gardez une idée à reprendre et un problème à éviter dans votre projet, avec
 Arrêtez-vous avant tout envoi de formulaire. Ne créez pas de compte et ne payez rien.
 
 Appuyez vos critiques sur un élément de l'interface et son effet sur la tâche. Par exemple : "Le bouton d'inscription est caché sous la photo, je ne l'ai pas trouvé." Respectez les personnes qui ont conçu le site et choisissez des captures adaptées à un cours.
+
+## À retenir
+
+1. L'UX couvre ce que vit une personne avant, pendant et après l'utilisation d'un produit, alors que l'UI désigne la partie visible du produit : couleurs, polices, mise en page et éléments sur lesquels on agit.
+2. Dans les cinq plans de conception de Jesse James Garrett, l'UX travaille surtout la stratégie, le périmètre et la structure, et l'UI travaille surtout le squelette et la surface.
+3. Un site utile répond à un besoin, et un site utilisable permet d'accomplir une tâche avec efficacité, efficience et satisfaction, selon la norme ISO 9241-11.

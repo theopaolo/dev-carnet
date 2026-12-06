@@ -1,11 +1,14 @@
 ---
 title: 'Tester et documenter l’accessibilité'
 order: 16
+niveau: fondamental
 publishedAt: "2026-10-01"
-updatedAt: "2026-11-30"
+updatedAt: "2026-12-06"
 ---
 
 # Tester et documenter l’accessibilité
+
+**Question du chapitre : comment tester l’accessibilité d’une page et décrire un problème pour qu’il soit corrigé ?**
 
 Un constat d’accessibilité doit permettre à quelqu’un de reproduire le problème et de le corriger. Indiquez la page, les étapes du test, la difficulté rencontrée et le résultat attendu.
 
@@ -19,7 +22,7 @@ Un constat d’accessibilité doit permettre à quelqu’un de reproduire le pro
 
 ## Comparer des exemples
 
-Ces sites servent de terrain pour l’[étape 3 de l’atelier](/ux-ui/17-atelier-accessibilite/#3-tester-un-vrai-site). Choisissez-en un, faites la tâche indiquée et notez un résultat que vous avez reproduit.
+Les sites du tableau suivant servent de terrain pour [tester un vrai site](/ux-ui/17-atelier-accessibilite/#3-tester-un-vrai-site) dans l’atelier d’accessibilité. Choisissez-en un, faites la tâche indiquée et notez un résultat que vous avez reproduit.
 
 | Exemple | Ce que vous examinez | Ce que vous pouvez conclure |
 | --- | --- | --- |
@@ -158,7 +161,7 @@ Ouvrez les [critères et tests](https://accessibilite.numerique.gouv.fr/methode/
 - **Non applicable** : le critère ne s’applique pas à ce contenu, avec une justification. Une page sans vidéo ne permet pas de conclure que ses sous-titres sont conformes.
 - **Non testé** : vous n’avez pas effectué les vérifications nécessaires. Ce statut de suivi pédagogique n’est ni une conformité ni une exemption.
 
-Dans un audit complet, le taux dépend des critères applicables à l’échantillon et des règles de la méthode. Dans cet atelier, vous ne calculez aucun taux global. [RGAA, méthode de test](https://accessibilite.numerique.gouv.fr/methode/).
+Dans un audit complet, le taux dépend des critères applicables à l’échantillon et des règles de la méthode. Dans les exercices de ce cours, vous ne calculez aucun taux global. [RGAA, méthode de test](https://accessibilite.numerique.gouv.fr/methode/).
 
 </details>
 
@@ -191,3 +194,9 @@ Notez vos constats dans votre dossier. Vous pouvez copier le [modèle de diagnos
 Traitez d’abord ce qui bloque la tâche, puis les difficultés qui la rendent pénible ou ambiguë. Indiquez aussi la fréquence et le périmètre. La priorité de correction et le statut de conformité sont deux informations distinctes.
 
 </aside>
+
+## À retenir
+
+1. Un test d’accessibilité suit cinq étapes : le clavier, le lecteur d’écran, l’affichage et les médias, l’analyse automatique, puis la documentation et le nouveau test.
+2. Un outil automatique comme axe, WAVE ou Lighthouse ne vérifie pas qu’une personne peut terminer le parcours, et un score de 100 ne certifie pas le site.
+3. Un constat d’accessibilité utile indique la page, l’environnement, les étapes, le résultat observé, le résultat attendu et la correction proposée, pour que quelqu’un d’autre puisse le reproduire.

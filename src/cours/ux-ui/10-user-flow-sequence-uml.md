@@ -1,11 +1,14 @@
 ---
 title: 'User flow, séquence et UML'
 order: 10
+niveau: fondamental
 publishedAt: "2026-09-27"
-updatedAt: "2026-11-30"
+updatedAt: "2026-12-06"
 ---
 
 # User flow, séquence et UML
+
+**Question du chapitre : quel schéma utiliser pour décrire ce qui se passe dans le produit, des écrans aux échanges avec le serveur ?**
 
 Le journey raconte ce que vit une personne. Pour concevoir puis coder, il faut aussi décrire ce qui se passe dans le produit : les écrans, les choix, les échanges avec le serveur. Designers et développeurs utilisent ces schémas pour se mettre d'accord avant de coder.
 
@@ -138,7 +141,7 @@ stateDiagram-v2
 
 Certains états donnent lieu à un message, comme "Ta commande est prête".
 
-## Atelier : le schéma d'enchaînement
+## Exercice
 
 Le titre DWWM demande un schéma d'enchaînement des maquettes. C'est le user flow de votre réservation : ses étapes et ses choix possibles. Il fait partie du rendu individuel, avec la maquette. Le sitemap décrit, lui, l'organisation des pages du site.
 
@@ -148,7 +151,7 @@ Dans Figma, reliez des copies réduites de vos écrans ou des rectangles nommés
 - Le formulaire, la correction d'une saisie et la confirmation.
 - Une séance complète, puis l'inscription sur liste d'attente avec un résultat distinct.
 
-Le message d'autorisation parentale apparaît dans le parcours d'une personne mineure. Il ne bloque pas sa réservation. Nommez les écrans et les états comme dans votre maquette.
+Le message d'autorisation parentale apparaît dans le parcours d'une personne mineure. Il ne bloque pas sa réservation. Si vous avez une maquette, nommez les écrans et les états comme dans celle-ci.
 
 Placez le schéma dans votre fichier de projet, à côté du prototype. Vous pouvez aussi le dessiner sur papier et le photographier, ou utiliser draw.io. Vérifiez le schéma, puis les connexions de l'onglet Prototype : les flèches dessinées ne rendent pas les écrans cliquables.
 
@@ -166,3 +169,9 @@ Les diagrammes de séquence et d'états sont facultatifs. Ils peuvent vous aider
 
 - Quel schéma vous aiderait à dessiner vos wireframes ?
 - Quel schéma un développeur back-end voudrait-il recevoir ?
+
+## À retenir
+
+1. Un user flow représente les écrans, les choix et les erreurs nécessaires pour accomplir une tâche dans le produit, sans les pensées ni les émotions de la journey map.
+2. Un diagramme de séquence montre, de haut en bas, les messages échangés dans l'ordre du temps entre des acteurs comme l'utilisateur, l'appli et le serveur.
+3. Un diagramme d'états UML montre les états d'un objet, comme une commande reçue, en préparation puis prête, et ce qui le fait passer d'un état à l'autre.

@@ -1,11 +1,14 @@
 ---
 title: 'Le parcours utilisateur'
 order: 7
+niveau: fondamental
 publishedAt: "2026-09-27"
-updatedAt: "2026-11-30"
+updatedAt: "2026-12-06"
 ---
 
 # Le parcours utilisateur
+
+**Question du chapitre : comment représenter ce que vit une personne, étape par étape, pour atteindre son objectif ?**
 
 Le parcours utilisateur, ou *user journey*, décrit les étapes suivies par une personne pour atteindre un objectif. Il inclut ses actions, ses pensées et ses émotions, y compris avant et après la visite du site. La *journey map* représente ce parcours sous forme de carte.
 
@@ -75,9 +78,9 @@ Inès est surtout inquiète après le paiement : elle ne sait pas si sa commande
 
 La journey map suit la personne : ce qu'elle fait, pense et ressent, sur tous les canaux. La [story map](/ux-ui/06-user-stories/#la-story-map) suit le produit : ce que l'équipe va construire, et dans quel ordre. Les étapes d'un journey peuvent servir de départ aux étapes d'une story map. Par exemple, les étapes "Choisir", "Commander" et "Récupérer" d'Inès deviennent "Trouver un plat", "Composer son menu", "Payer" et "Récupérer" dans la story map du snack.
 
-## Atelier : dessiner le parcours du persona
+## Exercice
 
-Dessinez le parcours de votre persona, de la découverte de l'atelier à sa première séance. Pour chaque étape, notez ce qu'il fait, ce qu'il ressent et ce qui peut le bloquer.
+Choisissez un persona pour le site de la MJC des Tilleuls, le vôtre si vous en avez construit un, ou un ou une jeune de 17 ans qui veut essayer un atelier. Dessinez son parcours, de la découverte de l'atelier à sa première séance. Pour chaque étape, notez ce qu'il fait, ce qu'il ressent et ce qui peut le bloquer.
 
 Repérez le principal blocage et proposez une amélioration. Marquez "à vérifier" ce que vous supposez.
 
@@ -95,3 +98,9 @@ Rendu : un schéma dans votre fichier de projet. Un dessin sur papier pris en ph
 
 - Quel est le moment le plus difficile de votre journey ?
 - Ce moment se passe-t-il sur la page, ou avant, ou après ?
+
+## À retenir
+
+1. Une journey map suit un seul persona vers un but précis et décrit, pour chaque étape, ses actions, le point de contact, ses pensées, ses émotions et ce qui le bloque.
+2. La courbe des émotions d'une journey map signale les difficultés à examiner, et le point le plus bas reçoit en premier une piste d'amélioration.
+3. La journey map suit la personne sur tous les canaux, alors que la story map suit le produit que l'équipe va construire et que le user flow montre les écrans à l'intérieur du produit.

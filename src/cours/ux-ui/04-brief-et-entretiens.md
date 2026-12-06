@@ -1,11 +1,14 @@
 ---
 title: 'Préparer la réservation'
 order: 4
+niveau: fondamental
 publishedAt: "2026-09-27"
-updatedAt: "2026-09-30"
+updatedAt: "2026-12-06"
 ---
 
 # Préparer la réservation
+
+**Question du chapitre : quelles informations réunir avant de concevoir un parcours de réservation, et comment les recueillir ?**
 
 ## Le brief
 
@@ -26,19 +29,21 @@ Ces règles sont fixées pour l'exercice :
 
 Choisissez une date, un horaire et un lieu fictifs pour votre séance. Si une autre information manque, proposez une solution et notez votre hypothèse.
 
-## Préparer votre parcours de réservation
+## Les questions à poser
 
-1. Choisissez une activité pour votre MJC : photo, escalade, musique…
-2. Interrogez une personne sur une inscription à une activité qu'elle a réellement vécue. Utilisez les questions ci-dessous et notez les difficultés qu'elle décrit.
-3. À partir de ce récit et du brief, notez les informations à afficher et les actions à permettre.
-
-### Les questions à poser
+Pour recueillir un besoin, demandez à une personne de raconter une inscription à une activité qu'elle a réellement vécue. Posez-lui ces questions :
 
 - "Raconte la dernière fois que tu t'es inscrit à une activité."
 - "Comment as-tu choisi et trouvé les informations nécessaires ?"
 - "Qu'est-ce qui t'a compliqué la tâche ou fait hésiter ?"
 
-Pour préciser une réponse, demandez un exemple : "À quel endroit as-tu cherché cette information ?" ou "Qu'as-tu fait quand tu n'as pas trouvé ?" Un récit suffit pour cet exercice.
+Pour préciser une réponse, demandez un exemple : "À quel endroit as-tu cherché cette information ?" ou "Qu'as-tu fait quand tu n'as pas trouvé ?"
+
+## Exercice
+
+1. Choisissez une activité pour votre MJC : photo, escalade, musique…
+2. Interrogez une personne sur une inscription à une activité qu'elle a réellement vécue. Utilisez les questions à poser en entretien et notez les difficultés qu'elle décrit. Un récit suffit pour cet exercice.
+3. À partir de ce récit et du brief, notez les informations à afficher et les actions à permettre.
 
 ### Rendu
 
@@ -59,3 +64,9 @@ Exemple fictif :
 Séparez ce que la personne a raconté de ce que vous supposez. Marquez vos suppositions "à vérifier". Notez seulement un prénom ou une initiale pour identifier le récit, sans coordonnées personnelles. Ce témoignage ne représente pas tous les utilisateurs.
 
 Gardez cette frame pour construire ensuite votre persona et vos user stories.
+
+## À retenir
+
+1. Le brief de la MJC des Tilleuls fixe les règles du parcours de réservation : les âges acceptés, les informations demandées, les dix places par séance avec une liste d'attente et le contenu de la confirmation.
+2. Pour recueillir un besoin, on demande à une personne de raconter une inscription qu'elle a réellement vécue, puis on lui demande des exemples pour préciser ses réponses.
+3. Dans les notes d'un entretien, on sépare ce que la personne a raconté de ce que l'on suppose, et on marque chaque supposition "à vérifier".

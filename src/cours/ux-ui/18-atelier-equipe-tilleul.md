@@ -1,19 +1,20 @@
 ---
 title: "Atelier en équipe : le site de la MJC des Tilleuls"
 order: 18
+annexe: true
 publishedAt: "2026-10-02"
-updatedAt: "2026-11-30"
+updatedAt: "2026-12-06"
 ---
 
 # Atelier en équipe : le site de la MJC des Tilleuls
 
-En équipe, reprenez votre travail précédent et réalisez un parcours d’inscription en HTML, CSS et JavaScript. Utilisez des données fictives : l’inscription est une simulation.
+En équipe, réalisez un parcours d’inscription en HTML, CSS et JavaScript pour le site de la MJC des Tilleuls. Appuyez-vous sur les documents de conception du projet si vous en avez : persona, user stories, wireframes ou maquette. Utilisez des données fictives : l’inscription est une simulation.
 
-La démonstration collective commence à **13 h**.
+L’atelier se termine par une démonstration collective.
 
 ## Le parcours à réaliser
 
-Choisissez une *user story* (US) de votre travail précédent : une phrase qui décrit le besoin d’un utilisateur.
+Choisissez une *user story* (US) : une phrase qui décrit le besoin d’un utilisateur. Le [chapitre sur les user stories](/ux-ui/06-user-stories/) explique comment l’écrire.
 
 Exemple : "En tant que parent, je souhaite inscrire mon enfant à une activité adaptée à son âge."
 
@@ -37,9 +38,9 @@ Ajoutez un ou plusieurs composants accessibles, là où ils aident l’utilisate
 - Un accordéon : des sections que l’on ouvre et ferme, par exemple des questions fréquentes. Chaque section est un [disclosure sans JavaScript](/ux-ui/15-accessibilite-html-et-aria/#formulaires-et-messages) avec `<details>` et `<summary>`, ou un bouton avec `aria-expanded` comme dans [Un état qui change](/ux-ui/15-accessibilite-html-et-aria/#un-etat-qui-change).
 - Des onglets : plusieurs panneaux de contenu, dont un seul est affiché à la fois. Suivez le [motif Tabs du W3C](https://www.w3.org/WAI/ARIA/apg/patterns/tabs/) : les rôles `tablist`, `tab` et `tabpanel`, `aria-selected` sur l’onglet actif et les flèches pour passer d’un onglet à l’autre.
 
-## Les vérifications avant 13 h
+## Les vérifications avant la démonstration
 
-Gardez les 30 à 40 dernières minutes de la matinée pour tester et corriger le parcours complet.
+Avant la démonstration, gardez du temps pour tester et corriger le parcours complet.
 
 - Faites le parcours sans souris : Tab et Maj+Tab pour vous déplacer, Entrée pour activer un lien, Entrée ou Espace pour un bouton. Le focus indique quel élément reçoit les actions du clavier : il doit avoir un repère visible. Testez aussi Échap pour fermer une modale ou les flèches pour changer d’onglet.
 - Testez une erreur de formulaire, puis corrigez-la. Chaque champ doit avoir un libellé clair et l’erreur doit expliquer quoi corriger.
@@ -49,9 +50,9 @@ Gardez les 30 à 40 dernières minutes de la matinée pour tester et corriger le
 
 Si vous n’avez pas terminé, indiquez ce qui fonctionne, ce qui reste à faire et les tests que vous n’avez pas pu effectuer.
 
-## La démonstration à 13 h
+## La démonstration
 
-Présentez votre US, le parcours au clavier, une erreur de formulaire et sa correction. Montrez le ou les composants choisis et expliquez vos tests et les difficultés restantes.
+Pendant la démonstration, présentez votre US, le parcours au clavier, une erreur de formulaire et sa correction. Montrez le ou les composants choisis et expliquez vos tests et les difficultés restantes.
 
 Chaque membre de l’équipe explique au moins un choix ou une correction qu’il a réalisé.
 

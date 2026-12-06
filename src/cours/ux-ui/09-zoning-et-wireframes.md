@@ -1,11 +1,14 @@
 ---
 title: 'Le zoning et les wireframes'
 order: 9
+niveau: fondamental
 publishedAt: "2026-09-27"
-updatedAt: "2026-11-30"
+updatedAt: "2026-12-06"
 ---
 
 # Le zoning et les wireframes
+
+**Question du chapitre : quel livrable choisir, du zoning au prototype, pour examiner un choix de conception ?**
 
 Inès ouvre l'appli du snack pour trouver un repas à moins de 7 €. Pour concevoir cet écran, il faut choisir où placer les plats et leurs prix, quelles informations afficher et comment passer une commande.
 
@@ -23,7 +26,7 @@ Un test peut vous amener à revoir le contenu ou l'ordre des écrans. Le [style 
 
 ## Du zoning au prototype
 
-Ces représentations de l'interface sont des livrables : des dessins ou des fichiers que l'on partage pour discuter des choix de conception.
+Le zoning, le wireframe, le mockup et le prototype sont des livrables : des dessins ou des fichiers que l'on partage pour discuter des choix de conception.
 
 | Livrable | Ce qu'on représente | La question à vérifier |
 | --- | --- | --- |
@@ -70,7 +73,7 @@ Un autre exemple montre une page d'accueil en zoning, en wireframe puis en proto
 
 ## Le wireframe
 
-Un wireframe, ou *maquette fil de fer*, détaille le contenu des zones : titres, textes, champs et boutons. Dans cet atelier, il reste en gris pour concentrer la discussion sur ce que la personne comprend et peut faire.
+Un wireframe, ou *maquette fil de fer*, détaille le contenu des zones : titres, textes, champs et boutons. Dans ce cours, il reste en gris pour concentrer la discussion sur ce que la personne comprend et peut faire.
 
 Vérifiez d'abord si les horaires sont faciles à trouver, les libellés compris et les actions complètes.
 Voici le wireframe de la même page :
@@ -111,7 +114,7 @@ La fidélité désigne le degré de ressemblance avec le produit prévu. L'appar
 
 Dans cette illustration, *haute fidélité* désigne le wireframe plus détaillé du milieu. Le niveau de détail visuel ne dit pas si un écran est interactif : une image très soignée peut être statique, et un croquis peut servir à tester un parcours. [Nielsen Norman Group distingue ces dimensions de la fidélité](https://www.nngroup.com/articles/ux-prototype-hi-lo-fidelity/).
 
-Pour cet atelier, restez en basse fidélité, avec de vrais libellés. Les styles se travaillent dans la [maquette](/ux-ui/14-maquette-et-test/).
+Pour l'exercice de ce chapitre, restez en basse fidélité, avec de vrais libellés. Les styles se travaillent dans la [maquette](/ux-ui/14-maquette-et-test/).
 
 ### Pourquoi faire des wireframes
 
@@ -192,9 +195,9 @@ Pour chaque cas, nommez le livrable et dites ce qu'il permet de vérifier :
 
 </details>
 
-## Ateliers : dessiner les écrans de la MJC
+## Exercice
 
-Travaillez dans votre fichier Figma ou Penpot. Si vous découvrez Figma, faites l'atelier [Prendre en main Figma](/ux-ui/09-2-prendre-en-main-figma/#atelier--prendre-en-main-figma) entre le zoning et les wireframes. Si vous reprenez des documents UX réalisés en groupe, copiez-les et indiquez leur origine. Concevez vos propres écrans. Un camarade peut les tester.
+Dessinez les écrans du site de la MJC des Tilleuls. Travaillez dans votre fichier Figma ou Penpot. Si vous découvrez Figma, faites l'exercice du chapitre [Prendre en main Figma](/ux-ui/09-2-prendre-en-main-figma/#exercice) entre le zoning et les wireframes. Si vous reprenez des documents UX réalisés en groupe, copiez-les et indiquez leur origine. Concevez vos propres écrans. Un camarade peut les tester. Si vous n'avez pas construit de persona, partez du [brief de la MJC](/ux-ui/04-brief-et-entretiens/#le-brief) et d'un ou une jeune de 17 ans qui découvre la MJC.
 
 ### Le zoning
 
@@ -249,3 +252,9 @@ Rendu : le zoning et les trois écrans avec leurs états, dans votre fichier de 
 
 - Qu'est-ce qui a changé entre votre zoning et vos wireframes ?
 - Que peut-on apprendre en faisant essayer un prototype en gris ? Que reste-t-il à vérifier sur le site codé ?
+
+## À retenir
+
+1. Le zoning place les grandes zones d'un écran, le wireframe détaille leur contenu en gris, le mockup montre l'apparence prévue et le prototype simule les réactions aux actions.
+2. Un wireframe utilise les vrais libellés plutôt que du faux texte, ce qui permet de vérifier si une personne comprend quoi faire et de révéler les problèmes de longueur.
+3. On choisit le livrable selon la question à résoudre, et des wireframes en gris reliés en prototype suffisent déjà pour tester un parcours avant de travailler les styles.

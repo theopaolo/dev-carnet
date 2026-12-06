@@ -1,15 +1,18 @@
 ---
 title: 'La hiérarchie visuelle'
 order: 11
+niveau: fondamental
 publishedAt: "2026-09-28"
-updatedAt: "2026-11-30"
+updatedAt: "2026-12-06"
 ---
 
 # La hiérarchie visuelle
 
+**Question du chapitre : comment guider le regard pour qu'une personne repère d'abord ce qui compte sur un écran ?**
+
 L'UI design définit l'apparence d'une interface : ses boutons, ses champs et leurs états, comme une erreur ou une sélection. La taille, le contraste, la position et l'espacement guident la lecture. Sur la fiche d'un atelier, le bouton "Réserver" doit se distinguer des liens secondaires.
 
-Pour l'atelier, vérifiez l'ordre de lecture, l'association entre les champs et leurs libellés, et les contrastes. Les états doivent rester compréhensibles sans la couleur.
+Pour le projet de la MJC, vérifiez l'ordre de lecture, l'association entre les champs et leurs libellés, et les contrastes. Les états doivent rester compréhensibles sans la couleur.
 
 ## Du wireframe au design
 
@@ -158,3 +161,9 @@ Mesurez vos couleurs avec un plugin de contraste dans Figma ou avec le [Contrast
 - Sur votre wireframe de la fiche atelier, qu'est-ce que votre persona doit voir en premier ?
 - Quel élément attire l'œil alors qu'il n'est pas important ?
 - Une interface très contrastée partout est-elle plus lisible ?
+
+## À retenir
+
+1. La hiérarchie visuelle indique quoi lire en premier grâce à quatre leviers : la taille, le contraste, la position et l'espacement.
+2. Le squint test, qui consiste à plisser les yeux ou à flouter une capture, permet de repérer les éléments qui dominent une page.
+3. Le RGAA demande un contraste d'au moins 4,5:1 pour le texte courant et de 3:1 pour le grand texte, et il interdit de donner une information par la couleur seule.

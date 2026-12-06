@@ -1,11 +1,14 @@
 ---
 title: 'Prendre en main Figma'
 order: 9.5
+niveau: fondamental
 publishedAt: "2026-11-30"
-updatedAt: "2026-11-30"
+updatedAt: "2026-12-06"
 ---
 
 # Prendre en main Figma
+
+**Question du chapitre : comment construire un premier écran dans Figma avec des frames et l'auto layout ?**
 
 Vos [wireframes](/ux-ui/09-zoning-et-wireframes/#les-wireframes) de la fiche atelier se dessinent dans Figma. Cette page présente l'interface, les frames et l'auto layout, puis vous fait construire une première fiche en gris avec un bouton qui s'adapte à son libellé.
 
@@ -123,11 +126,11 @@ Pour construire le vôtre, réglez d'abord un bouton. Placez-le ensuite dans une
 | Section | Maj + S | Ranger les écrans par étape |
 | Actions | Ctrl + K, ou Cmd + K sur Mac | Chercher une commande, un plugin ou un composant |
 
-## Atelier : prendre en main Figma
+## Exercice
 
 1. Ouvrez votre fichier de projet dans Figma. Si vous n'en avez pas, créez un fichier de design nommé "MJC des Tilleuls, votre prénom".
 2. Avec l'outil Frame (`F`), créez un écran au format téléphone. Nommez-le "Fiche atelier".
-3. Avec Rectangle (`R`) et Texte (`T`), reproduisez les zones de votre [zoning](/ux-ui/09-zoning-et-wireframes/#le-zoning-1). Ajoutez le nom de l'atelier, une description et le texte "Réserver une séance d'essai".
+3. Avec Rectangle (`R`) et Texte (`T`), placez les grandes zones de la fiche atelier, en suivant votre [zoning](/ux-ui/09-zoning-et-wireframes/#le-zoning-1) si vous en avez dessiné un. Ajoutez le nom de l'atelier, une description et le texte "Réserver une séance d'essai".
 4. Sélectionnez le texte du bouton et appliquez l'auto layout (`Maj + A`). Réglez la largeur sur "Hug". Ajoutez un fond gris dans "Fill" et du padding autour du texte dans "Layout".
 5. Changez le libellé du bouton : sa frame doit s'adapter au texte. Renommez vos éléments dans le panneau des calques pour les retrouver.
 
@@ -137,3 +140,9 @@ Rendu : une fiche atelier en gris, avec un bouton qui s'adapte à son libellé. 
 
 - [Guide de l'auto layout](https://help.figma.com/hc/fr/articles/360040451373-Guide-de-l-auto-layout), aide de Figma.
 - [What is a wireframe and how to make one](https://penpot.app/blog/what-is-a-wireframe-and-how-to-make-one/), Penpot, l'équivalent libre de Figma. En anglais.
+
+## À retenir
+
+1. Dans Figma, une frame est un cadre qui contient des éléments et qui peut représenter un écran entier, un bouton ou une carte.
+2. L'auto layout organise les éléments d'une frame, et le réglage "Hug" permet à un bouton de s'adapter à la longueur de son libellé.
+3. Les réglages "Fixed", "Hug" et "Fill" de Figma décident si un élément garde la dimension choisie, s'ajuste à son contenu ou occupe l'espace disponible dans sa frame parente.
