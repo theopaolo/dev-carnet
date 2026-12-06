@@ -61,7 +61,8 @@ export function checkPage(md, { index = false } = {}) {
       if (pattern.test(plain)) report(number, message);
     }
   }
-  if (index) return errors;
+  // L'accueil et les annexes n'ont pas la structure d'un chapitre
+  if (index || fields.annexe === "true") return errors;
 
   if (!levels.includes(fields.niveau)) {
     report(1, `frontmatter niveau manquant ou invalide (${levels.join(", ")})`);

@@ -76,6 +76,8 @@ export const collections = {
         status: z.enum(["draft", "published"]).default("published"),
         // Sur l'index.md d'un cours : projet guidé, listé dans la section Ateliers de l'accueil
         atelier: z.boolean().default(false),
+        // Sur une page de référence ou de pratique : pas de structure de chapitre, voir REDACTION.md
+        annexe: z.boolean().default(false),
         // Sur un chapitre : niveau de base, voir REDACTION.md
         niveau: z.enum(["fondamental", "approfondissement", "avancé"]).optional(),
       })

@@ -66,6 +66,12 @@ test("l'accueil d'un cours n'est contrôlé que pour les expressions interdites"
   assert.deepEqual(checkPage("# Cours\n\nTexte.", { index: true }), []);
 });
 
+test("une annexe n'est contrôlée que pour les expressions interdites", () => {
+  const annexe = (body) => `---\ntitle: "Lexique"\nannexe: true\n---\n\n# Lexique\n\n${body}`;
+  assert.deepEqual(checkPage(annexe("## Cache\n\nCela désigne une copie.")), []);
+  assert.match(messages(annexe("Voir le chapitre 3."))[0], /numéro de chapitre/);
+});
+
 test("les liens internes gardent leur ancre", () => {
   assert.deepEqual(internalLinks("Voir [A](/a/b/#c) et [B](https://x.dev)."), [
     { line: 1, path: "/a/b/", hash: "c" },

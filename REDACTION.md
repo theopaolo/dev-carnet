@@ -12,6 +12,11 @@ Les cours modulaires sont listés dans `src/lib/writing-rules.mjs`. Le script `s
 - **[vérifié]** Une section plus exigeante que le chapitre porte un marqueur seul sur la ligne qui suit son titre : `*Approfondissement*` ou `*Avancé*`. Une section sans marqueur a le niveau du chapitre.
 - **[vérifié]** Une section d'exercice s'intitule exactement `## Exercice`. Ce nom fixe permet d'exclure les exercices quand on alimente un RAG.
 
+## Annexes
+
+- **[vérifié]** Une page de référence ou de pratique porte `annexe: true` dans son frontmatter. Ce sont les lexiques, glossaires, aide-mémoire, cheat-sheets, ressources, crédits, pages d'exercices, de quiz, d'atelier et d'exemples corrigés. Une annexe n'enseigne pas une notion : elle n'a ni `niveau`, ni question de chapitre, ni section « À retenir ». Les règles sur les renvois, les liens et les séances s'appliquent à elle comme à un chapitre.
+- Une annexe peut être exclue d'un RAG, comme une section d'exercice.
+
 ## Chaque section se lit seule
 
 - **[vérifié]** Une section ne commence pas par un pronom comme « Cette », « Ces », « Il » ou « Cela ». Sa première phrase nomme son sujet.
