@@ -1,13 +1,14 @@
 ---
 title: 'Exercice : justifier ses choix'
 order: 7
+annexe: true
 publishedAt: "2026-09-23"
-updatedAt: "2026-09-25"
+updatedAt: "2026-12-06"
 ---
 
 # Exercice : justifier ses choix techniques
 
-> Objectif : représenter le projet, inventorier ses choix techniques, vérifier les arguments qui les soutiennent et documenter deux décisions dans des ADR.
+> Objectif : choisir un projet, par exemple une application que vous utilisez ou que vous aimeriez construire, puis le représenter, inventorier ses choix techniques, vérifier les arguments qui les soutiennent et documenter deux décisions dans des ADR.
 
 ## À produire
 

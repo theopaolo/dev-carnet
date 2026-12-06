@@ -1,11 +1,14 @@
 ---
 title: 'Préparer et recevoir une review'
 order: 4
+niveau: fondamental
 publishedAt: "2026-09-23"
-updatedAt: "2026-09-24"
+updatedAt: "2026-12-06"
 ---
 
 # Préparer et recevoir une review
+
+**Question du chapitre : comment présenter une pull request pour qu'elle se relise bien, et comment répondre aux remarques reçues ?**
 
 > La qualité d'une review dépend aussi de la façon dont le changement est présenté. Ce travail revient à l'auteur·rice, avant le·la relecteur·rice.
 
@@ -19,7 +22,7 @@ Une PR qui mélange "je corrige un bug", "je renomme trois variables" et "j'ajou
 
 ### Se relire avant de faire relire
 
-Avant de demander une review, lis ton propre diff comme si c'était celui de quelqu'un d'autre. Tu attraperas la moitié des `nitpick` toi-même : le `console.log` oublié, la variable `tmp` jamais renommée, le commentaire mort. C'est l'exercice de "relire son vieux code", mais à chaud.
+Avant de demander une review, lis ton propre diff comme si c'était celui de quelqu'un d'autre. Tu attraperas la moitié des `nitpick` toi-même : le `console.log` oublié, la variable `tmp` jamais renommée, le commentaire mort. C'est l'exercice de "[relire son vieux code](/lire-une-codebase/01-lire-du-code/#relire-son-vieux-code)", mais à chaud.
 
 Tu respectes ainsi le temps de l'autre, et la review ne porte pas un travail que tu pouvais faire seul·e.
 
@@ -63,7 +66,7 @@ Tu diriges l'attention là où elle sert et tu réduis les allers-retours : le·
 
 ### Le code n'est pas toi
 
-C'est le pendant de "on parle du code, pas de la personne", dans l'autre sens : une remarque sur ton code n'est pas une remarque sur toi. La review sert à rendre le code plus clair et plus sûr, pas à établir qui a raison.
+Le principe "on parle du code, pas de la personne", qui guide la [revue de code constructive](/lire-une-codebase/05-revue-constructive/), vaut aussi dans l'autre sens : une remarque sur ton code n'est pas une remarque sur toi. La review sert à rendre le code plus clair et plus sûr, pas à établir qui a raison.
 
 Si une remarque te pique, il y a souvent quelque chose à regarder, parfois dans le code, parfois dans sa formulation. Relis-la à froid avant de répondre.
 
@@ -84,3 +87,9 @@ Le format conventional comments te dit quoi faire de chaque remarque :
 Une remarque traitée se clôt : un commit qui répond, ou une réponse argumentée si tu déclines. Ne laisse pas un fil ouvert sans réponse : c'est ce qui fait traîner une review pendant des jours.
 
 Décliner une suggestion est légitime : "je garde comme ça parce que X" est une réponse valable.
+
+## À retenir
+
+1. Une pull request porte une seule intention que l'on peut résumer en une phrase, et une pull request trop grosse pour être relue en une passe est à découper.
+2. Avant de demander une review, l'auteur·rice relit son propre diff et rédige une description qui dit ce que change la pull request, pourquoi, et comment la tester.
+3. Une remarque de review parle du code sans juger la personne qui l'a écrit, et chaque fil de discussion se clôt par un commit qui répond à la remarque ou par une réponse argumentée qui la décline.

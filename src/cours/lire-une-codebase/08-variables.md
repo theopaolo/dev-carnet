@@ -1,8 +1,9 @@
 ---
 title: 'Catégories des variables'
 order: 8
+annexe: true
 publishedAt: "2026-09-23"
-updatedAt: "2026-09-24"
+updatedAt: "2026-12-06"
 ---
 
 # Catégories des variables

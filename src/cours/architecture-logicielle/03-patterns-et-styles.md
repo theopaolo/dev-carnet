@@ -1,11 +1,14 @@
 ---
 title: 'Patterns, styles et abstractions'
 order: 3
+niveau: fondamental
 publishedAt: "2026-09-23"
-updatedAt: "2026-09-24"
+updatedAt: "2026-12-06"
 ---
 
 # Patterns, styles et abstractions
+
+**Question du chapitre : quels problèmes résolvent les patterns d'architecture courants, et à quel niveau d'une application chacun s'applique-t-il ?**
 
 ### Client-serveur et séparation frontend/backend
 
@@ -69,3 +72,9 @@ Ces patterns se situent à des niveaux différents : déploiement, organisation 
 ---
 
 D'autres patterns existent : Jamstack, backend for frontend, microservices. Chacun répond à un problème et ajoute ses propres contraintes. Le nom du pattern ne suffit pas à justifier un choix : la décision décrit aussi le contexte dans lequel il s'applique.
+
+## À retenir
+
+1. Les patterns d'architecture se situent à des niveaux différents, comme le déploiement avec le monolithe modulaire, l'organisation interne avec les couches ou MVC, l'interface avec REST et l'accès aux données avec un ORM, et ils se combinent dans une même application.
+2. Chaque pattern d'architecture apporte un bénéfice et un coût : MVC permet de modifier l'affichage sans réécrire les règles métier mais ajoute de l'indirection, et un ORM automatise la conversion entre objets et tables mais peut masquer le coût des requêtes générées.
+3. Le nom d'un pattern ne suffit pas à justifier un choix technique, car la décision décrit aussi le contexte dans lequel le pattern s'applique.

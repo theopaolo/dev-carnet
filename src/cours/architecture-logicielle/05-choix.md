@@ -1,11 +1,14 @@
 ---
 title: 'Faire des choix techniques'
 order: 5
+niveau: fondamental
 publishedAt: "2026-09-23"
-updatedAt: "2026-09-24"
+updatedAt: "2026-12-06"
 ---
 
 # Comment faire des choix
+
+**Question du chapitre : quand un choix technique devient-il une décision d'architecture, et comment l'argumenter ?**
 
 _Tout choix comporte un compromis. Si une option semble n’avoir aucun inconvénient, alors son coût n’a pas encore été identifié (Fundamentals of Software Architecture, 2020)._
 
@@ -61,3 +64,9 @@ Le même raisonnement s'applique aux critères de valeur. "Je ne veux pas de pro
 ## Documenter les raisons
 
 La deuxième loi de Richards et Ford dit que le _pourquoi_ compte plus que le _comment_. Le code montre comment la solution fonctionne, mais il ne conserve pas les alternatives écartées ni les contraintes du moment. Un [ADR](/architecture-logicielle/06-adr/) enregistre ces raisons au moment de la décision.
+
+## À retenir
+
+1. Une décision d'architecture est un choix technique qui touche la structure, une qualité, une dépendance, une interface ou le déploiement, et dont les effets sont étendus, durables ou coûteux à inverser.
+2. Une préférence technique devient une décision argumentée quand ses critères, les observations qui la soutiennent et le seuil qui ferait réexaminer le choix sont écrits.
+3. Le code montre comment une solution fonctionne mais ne conserve ni les alternatives écartées ni les contraintes du moment, c'est pourquoi un ADR (Architecture Decision Record) enregistre les raisons d'une décision d'architecture au moment où elle est prise.

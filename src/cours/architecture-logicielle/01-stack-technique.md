@@ -1,11 +1,14 @@
 ---
 title: 'Comprendre une stack technique'
 order: 1
+niveau: fondamental
 publishedAt: "2026-09-23"
-updatedAt: "2026-09-24"
+updatedAt: "2026-12-06"
 ---
 
 # Comprendre une stack technique
+
+**Question du chapitre : qu'est-ce qu'une stack technique et comment la décrire de façon exploitable ?**
 
 Une stack technique est l'ensemble des briques technologiques utilisées pour construire, exécuter et livrer une application. Chaque technologie remplit un rôle dans une couche du système, par exemple l'interface, le backend, les données ou l'hébergement.
 
@@ -122,3 +125,9 @@ Une stack n'a pas besoin d'un acronyme. Un projet peut annoncer simplement : Vue
 - TALL stack, [Reactive Laravel Apps with the TALL stack](https://tallstack.dev/), composition de l'acronyme.
 - Laravel Livewire, [Hydration](https://livewire.laravel.com/docs/4.x/quickstart), échanges entre les composants PHP et le navigateur.
 - Ubuntu Server, [How to install Apache2](https://ubuntu.com/server/docs/how-to/web-services/install-apache2/), composition courante de LAMP.
+
+## À retenir
+
+1. Une stack technique est l'ensemble des technologies qui servent à construire, exécuter et livrer une application, et chacune remplit un rôle dans une couche comme l'interface, le backend, les données ou l'hébergement.
+2. La stack technique dit quelles technologies un projet utilise, alors que l'architecture dit comment ses parties sont organisées, reliées et déployées, si bien que deux applications de même stack peuvent avoir des architectures différentes.
+3. Un acronyme de stack comme MEAN, TALL ou LAMP laisse des couches ouvertes, comme l'hébergeur, le serveur web ou les versions, donc une description exploitable précise pour chaque couche la technologie, sa version et son rôle dans le projet.

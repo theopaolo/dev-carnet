@@ -1,11 +1,14 @@
 ---
 title: 'Lire du code'
 order: 1
+niveau: fondamental
 publishedAt: "2026-09-23"
-updatedAt: "2026-09-24"
+updatedAt: "2026-12-06"
 ---
 
 # Lire du code
+
+**Question du chapitre : comment entrer dans du code inconnu, ou oublié, sans s'y perdre ?**
 
 Les développeur·ses passent près de 60 % de leur temps à comprendre du code, et bien moins à en écrire (Xia et al., "Measuring Program Comprehension", _IEEE Transactions on Software Engineering_, 2018).
 
@@ -54,3 +57,9 @@ L'erreur classique : entrer dans une fonction, puis dans ses dépendances, puis 
 ### Modifier pour mieux comprendre
 
 Renomme une variable floue, simplifie une condition, supprime du code mort. Ces petits gestes aident à s'approprier le code autant qu'à l'améliorer. Si tu casses quelque chose, Git te ramène au dernier commit.
+
+## À retenir
+
+1. Felienne Hermans distingue trois sources de confusion à la lecture du code : une syntaxe ou un concept inconnus, un bout de code qui demande de tenir trop d'informations en tête, et une exécution globale qui sature la mémoire de travail.
+2. Pour relire du code avec un regard critique, on le cartographie d'abord, on repère ensuite les beacons, c'est-à-dire les noms qui signalent l'intention du code, puis on lit en surface avant de modifier pour comprendre.
+3. Renommer une variable floue, simplifier une condition ou supprimer du code mort aide à s'approprier un code, et Git permet de revenir au dernier commit si une de ces modifications casse quelque chose.

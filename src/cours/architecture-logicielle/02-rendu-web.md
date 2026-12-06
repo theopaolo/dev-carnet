@@ -1,11 +1,14 @@
 ---
 title: 'Frontend, backend et rendu'
 order: 2
+niveau: fondamental
 publishedAt: "2026-09-23"
-updatedAt: "2026-09-24"
+updatedAt: "2026-12-06"
 ---
 
 # Frontend, backend et stratégies de rendu
+
+**Question du chapitre : où et quand le HTML d'une page web est-il produit, et comment choisir entre rendu côté client, rendu côté serveur et génération statique ?**
 
 Une application web répartit le travail entre le navigateur et un ou plusieurs serveurs. La stratégie de rendu indique où et quand le HTML d'une page est produit.
 
@@ -149,3 +152,9 @@ Un site d'actualité n'a donc pas besoin de rendre toutes ses pages sur le serve
 - React, [Server React DOM APIs](https://react.dev/reference/react-dom/server).
 - React, `hydrateRoot`, attachement de React à un HTML produit sur le serveur.
 - Vue, [Server-Side Rendering](https://vuejs.org/guide/scaling-up/ssr).
+
+## À retenir
+
+1. La stratégie de rendu d'une page web indique où et quand son HTML est produit : dans le navigateur avec le rendu côté client (CSR), sur un serveur au moment de la requête avec le rendu côté serveur (SSR), ou pendant le build avec la génération statique (SSG).
+2. Une single-page application (SPA) change de vue sans charger un nouveau document HTML complet, et elle peut le faire après un premier affichage rendu sur le serveur ou au build, si bien que SPA et rendu côté client ne sont pas synonymes.
+3. Le choix d'une stratégie de rendu dépend du caractère public, personnalisé ou protégé du contenu, de sa fréquence de mise à jour et de la capacité de l'équipe à exploiter un serveur de rendu, et une même application peut combiner plusieurs stratégies selon ses routes.

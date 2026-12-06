@@ -1,11 +1,14 @@
 ---
 title: 'Dockerfile multi-stage'
 order: 1
+niveau: fondamental
 publishedAt: "2026-09-23"
-updatedAt: "2026-09-24"
+updatedAt: "2026-12-06"
 ---
 
 # Dockerfile multi-stage
+
+**Question du chapitre : comment un seul Dockerfile peut-il servir au développement et produire une image de production légère ?**
 
 Un Dockerfile multi-stage déclare plusieurs étapes (stages) dans un seul fichier. Chaque environnement construit l’étape dont il a besoin.
 
@@ -130,7 +133,7 @@ COPY . .
 CMD ["npm", "run", "dev"]
 ```
 
-Cette image peut contenir :
+L’image du stage `dev` peut contenir :
 
 - dépendances de développement ;
 - TypeScript ;
@@ -206,3 +209,9 @@ Résultat :
 - moins de surface d’attaque ;
 - des démarrages et transferts plus rapides ;
 - une séparation claire entre build et runtime.
+
+## À retenir
+
+1. Un Dockerfile multi-stage déclare plusieurs étapes nommées dans un seul fichier, et chaque environnement construit l’étape dont il a besoin, par exemple avec l’option `target` de Docker Compose en développement local.
+2. Dans un Dockerfile multi-stage, l’instruction `COPY --from=build` copie dans l’image de production le seul résultat de l’étape de build, sans les sources, les outils de build ni les dépendances de développement.
+3. Séparer le build et l’exécution dans un Dockerfile multi-stage donne des images de production plus petites, avec moins de surface d’attaque et des démarrages et transferts plus rapides.

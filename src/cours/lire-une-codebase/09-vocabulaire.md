@@ -1,8 +1,9 @@
 ---
 title: 'Vocabulaire'
 order: 9
+annexe: true
 publishedAt: "2026-09-23"
-updatedAt: "2026-09-24"
+updatedAt: "2026-12-06"
 ---
 
 # Vocabulaire
@@ -43,7 +44,7 @@ Si seulement 95 % de tes tests passent, ton code a un problème. Si ta couvertur
 
 _Traduit et adapté de [Refactoring.Guru](https://refactoring.guru/refactoring/technical-debt)._
 
-Presque personne n'écrit du code sale exprès. Le code propre se dégrade pourtant, pour des raisons listées plus bas.
+Presque personne n'écrit du code sale exprès. Le code propre se dégrade pourtant, sous l'effet de causes comme la pression commerciale, le manque de tests ou le couplage fort entre les composants.
 
 La métaphore de la "dette technique" appliquée au code sale a été proposée à l'origine par _Ward Cunningham_.
 

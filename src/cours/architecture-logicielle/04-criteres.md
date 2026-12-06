@@ -1,11 +1,14 @@
 ---
 title: 'Critères d’un choix technique'
 order: 4
+niveau: fondamental
 publishedAt: "2026-09-23"
-updatedAt: "2026-09-24"
+updatedAt: "2026-12-06"
 ---
 
 # Les critères d'un choix technique
+
+**Question du chapitre : quels critères utiliser pour comparer des options techniques, et dans quel ordre les appliquer ?**
 
 Compare les options à partir de critères définis avant l'évaluation. Sinon, il devient facile d'adapter les critères à l'option que l'on préfère déjà.
 
@@ -77,3 +80,9 @@ Un critère de valeur doit être évalué comme les autres. Une option auto-héb
 
 - Software Engineering Institute, [Deriving Architectural Tactics: A Step Toward Methodical Architectural Design](https://www.sei.cmu.edu/documents/704/2003_005_001_14213.pdf), annexe sur les scénarios de qualité.
 - ISO, [ISO/IEC 25010:2023](https://www.iso.org/standard/78176.html), modèle de qualité des produits logiciels et systèmes informatiques.
+
+## À retenir
+
+1. Dans un choix technique, une contrainte élimine les options incompatibles, et un critère sert ensuite à comparer les options qui restent.
+2. Les critères d'un choix technique et leurs poids se fixent avant d'évaluer les options, sinon il devient facile de les adapter à l'option que l'on préfère déjà.
+3. Une grille de comparaison pondérée donne une source à chaque note ou la marque comme hypothèse, et quand la modification d'un seul poids suffit à inverser le résultat, la décision se tranche avec le client.

@@ -1,11 +1,14 @@
 ---
 title: 'Docker, Git et les environnements'
 order: 2
+niveau: fondamental
 publishedAt: "2026-09-23"
-updatedAt: "2026-09-24"
+updatedAt: "2026-12-06"
 ---
 
 # Docker, Git et les environnements
+
+**Question du chapitre : comment livrer la même image Docker dans chaque environnement, du staging à la production ?**
 
 Un projet a en général trois environnements :
 
@@ -37,7 +40,7 @@ La CI construit l’image une seule fois, puis cette même image part dans chaqu
 
 ---
 
-# Registry
+## Registry
 
 Un registry est un serveur qui stocke des images Docker.
 
@@ -53,17 +56,17 @@ GitHub ou Forgejo peuvent donc fournir deux services différents : un dépôt Gi
 
 Par exemple, `git.example.org/theo/monapp` peut stocker le code Git, et `git.example.org/theo/monapp:abc123` peut désigner une image dans le registry Forgejo.
 
-## Push
+### Push
 
 Après un build avec `docker build -t git.example.org/theo/monapp:abc123 .`, envoyez l’image avec `docker push git.example.org/theo/monapp:abc123`.
 
-## Pull
+### Pull
 
 Un serveur récupère ensuite cette image précise : `docker pull git.example.org/theo/monapp:abc123`
 
 ---
 
-# CI/CD
+## CI/CD
 
 Un pipeline classique :
 
@@ -78,7 +81,7 @@ Les serveurs de staging et de production ne reconstruisent pas l’application. 
 
 ---
 
-# Développement local
+## Développement local
 
 En local, les besoins changent. On veut :
 
@@ -94,7 +97,7 @@ Un `docker compose up --build` suffit. Le registry n’intervient pas dans la bo
 
 ---
 
-# Staging et production
+## Staging et production
 
 Staging et production diffèrent par leur **configuration**. Le code est le même.
 
@@ -118,7 +121,7 @@ L’image reste la même.
 
 ---
 
-# Git et versions
+## Git et versions
 
 Trois branches `develop -> staging -> production` ne sont pas nécessaires.
 
@@ -130,7 +133,7 @@ Une fois `E` validé, la production passe à l’image `app:E`, celle que stagin
 
 ---
 
-# Tags
+## Tags
 
 Pour les releases, on peut associer un tag Git à une image Docker.
 
@@ -145,3 +148,9 @@ app:1.4.0
 On peut aussi taguer par SHA : `app:a81f25d`.
 
 Ne dépendez pas uniquement de `app:latest` : ce tag ne dit pas quelle version tourne.
+
+## À retenir
+
+1. Selon le principe "build once, deploy many", la CI construit l’image Docker une seule fois à partir d’un commit et la pousse dans un registry, puis le staging et la production déploient cette même image sans la reconstruire.
+2. Le staging et la production exécutent la même image Docker et diffèrent seulement par leur configuration, comme l’URL de l’application, la base de données et les secrets.
+3. Les environnements de déploiement ne demandent pas une branche Git chacun, car chaque déploiement s’identifie par le commit ou le tag Git qui nomme son image, ce que le seul tag `latest` ne permet pas.

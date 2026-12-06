@@ -1,11 +1,14 @@
 ---
 title: 'ADR'
 order: 6
+niveau: fondamental
 publishedAt: "2026-09-23"
-updatedAt: "2026-09-24"
+updatedAt: "2026-12-06"
 ---
 
 # ADR
+
+**Question du chapitre : comment garder une trace écrite des décisions d'architecture et de leurs raisons ?**
 
 ## Documenter les décisions techniques
 
@@ -91,7 +94,7 @@ stateDiagram-v2
 
 ### Décrire le contexte
 
-SQLite répond ici à un usage depuis un seul poste, avec environ 400 enregistrements et sans administrateur système. Un service qui reçoit de nombreuses écritures simultanées et exige une haute disponibilité poserait d'autres contraintes. Sans volume, mode d'accès, compétences disponibles et exigences d'exploitation, le nom de la technologie ne suffit pas à juger le choix.
+Dans l'ADR-007 donné en exemple, SQLite répond à un usage depuis un seul poste, avec environ 400 enregistrements et sans administrateur système. Un service qui reçoit de nombreuses écritures simultanées et exige une haute disponibilité poserait d'autres contraintes. Sans volume, mode d'accès, compétences disponibles et exigences d'exploitation, le nom de la technologie ne suffit pas à juger le choix.
 
 ### Rester court
 
@@ -128,3 +131,9 @@ Quand une revue de code soulève un choix structurant, par exemple "pourquoi un 
 - Clements et al., _Documenting Software Architectures_ (SEI) : une méthode plus détaillée pour documenter une architecture.
 - [Architecture Decision Record](https://martinfowler.com/bliki/ArchitectureDecisionRecord.html) - Martin Fowler
 - SQLite, [Appropriate Uses For SQLite](https://www.sqlite.org/whentouse.html) : limites liées aux accès réseau et aux écritures concurrentes.
+
+## À retenir
+
+1. Un ADR (Architecture Decision Record) est un fichier court, rangé dans le dépôt avec le code, qui enregistre une décision technique avec son contexte, la décision elle-même et ses conséquences.
+2. Un ADR nomme au moins une conséquence négative et sépare les faits observés des hypothèses, en indiquant comment vérifier chaque hypothèse qui peut changer la décision.
+3. Quand une décision d'architecture change, on rédige un nouvel ADR et on marque l'ancien comme remplacé au lieu de le réécrire, ce qui garde le contexte dans lequel chaque décision s'appliquait.

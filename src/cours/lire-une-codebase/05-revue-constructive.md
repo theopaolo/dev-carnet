@@ -1,11 +1,14 @@
 ---
 title: 'Faire une revue de code constructive'
 order: 5
+niveau: fondamental
 publishedAt: "2026-09-23"
-updatedAt: "2026-09-25"
+updatedAt: "2026-12-06"
 ---
 
 # Faire une revue de code constructive
+
+**Question du chapitre : comment relire le code de quelqu'un d'autre et formuler des remarques utiles ?**
 
 > Une bonne review demande autant de compétences en communication qu'en technique.
 
@@ -147,3 +150,9 @@ Un commentaire comme _"ce n'est pas formulé correctement"_ laisse l'auteur·ric
 Utilise cette grille pour relire un changement de code, seul ou avec une autre personne.
 
 Une revue de code ne cherche pas à montrer qu'un développeur s'est trompé. Elle rend le code plus facile à comprendre, plus sûr et plus simple à faire évoluer, et l'équipe en sort avec une meilleure connaissance du projet.
+
+## À retenir
+
+1. Une revue de code sert à améliorer la qualité du logiciel à plusieurs et à partager la connaissance de la codebase, en vérifiant la lisibilité, la cohérence, la maintenabilité et la sécurité du changement.
+2. Une remarque de review utile décrit ce que la personne qui relit observe ou propose, donne du contexte, et peut aussi féliciter ce qui est réussi.
+3. Le format Conventional Comments fait précéder chaque remarque d'un label comme `issue`, `suggestion` ou `question`, éventuellement suivi d'une décoration comme `(blocking)`, pour que l'auteur·rice sache tout de suite quel poids donner à la remarque.

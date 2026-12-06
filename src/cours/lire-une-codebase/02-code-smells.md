@@ -1,11 +1,14 @@
 ---
 title: 'Code smells'
 order: 2
+niveau: fondamental
 publishedAt: "2026-09-23"
-updatedAt: "2026-09-24"
+updatedAt: "2026-12-06"
 ---
 
 # Smells
+
+**Question du chapitre : quels signaux dans le code annoncent un problème, et par lesquels commencer ?**
 
 Tufano et al. ont étudié l'historique de 200 projets open source, soit environ 500 000 commits (["When and Why Your Code Starts to Smell Bad"](https://doi.org/10.1109/ICSE.2015.59), ICSE 2015). La plupart des smells sont présents **dès la création du fichier**. Ils n'apparaissent pas peu à peu. Le smell que tu trouves dans ton code vient souvent d'une décision de design prise le premier jour.
 
@@ -74,3 +77,9 @@ git commit -m "remplace 42 par MAX_RETRY_COUNT, nombre magique sans contexte"
 - [Concept de code smell](https://en.wikipedia.org/wiki/Code_smell)
 - [The .NET Core Podcast, épisode 96 avec Felienne Hermans](https://dotnetcore.show/episode-96-the-programmers-brain-with-felienne-hermans/)
 - [Refactoring.Guru](https://refactoring.guru/refactoring)
+
+## À retenir
+
+1. Les code smells vont des plus simples à repérer, comme un nom opaque ou du code dupliqué, à ceux qui touchent l'architecture, comme un fichier fourre-tout ou un couplage fort.
+2. D'après l'étude de Tufano et al. sur 200 projets open source, la plupart des code smells sont présents dès la création du fichier, et une bonne partie apparaît juste avant une échéance.
+3. Pour nettoyer un code, on commence par les smells les plus simples, comme les noms opaques et les blocs dupliqués, et on commite après chaque modification qui fonctionne pour pouvoir revenir en arrière.
