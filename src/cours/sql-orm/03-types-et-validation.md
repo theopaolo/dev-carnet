@@ -1,11 +1,14 @@
 ---
 title: "Types et validation des données"
 order: 3.5
+niveau: fondamental
 publishedAt: "2026-10-30"
-updatedAt: "2026-10-30"
+updatedAt: "2026-12-06"
 ---
 
 # Types et validation des données
+
+**Question du chapitre : comment l'application, le pilote et la base se partagent-ils le contrôle des valeurs reçues ?**
 
 Le formulaire d'un projet peut recevoir un budget, une échéance et une adresse de contact. Une requête paramétrée protège sa structure SQL, mais elle peut encore recevoir un montant négatif ou une date impossible. Pour protéger les données, l'application, le pilote et le SGBD réalisent des contrôles complémentaires.
 
@@ -156,3 +159,9 @@ Ici, `due_at` demande un texte ISO avec le suffixe UTC `Z`. Après validation, `
 PostgreSQL propose notamment `integer`, `numeric`, `timestamptz`, `boolean`, des tableaux et `jsonb`. Ces types offrent des contrôles que SQLite ordinaire ne réalise pas. Il faut néanmoins vérifier les conversions autorisées, le fuseau de l'application et les contraintes de sens.
 
 Un `CAST` n'est pas une validation universelle. Dans SQLite, `CAST('douze' AS INTEGER)` produit 0. Dans PostgreSQL, la conversion d'un texte non numérique vers `integer` échoue. Une contrainte `CHECK` et la validation de l'application doivent exprimer la règle attendue, plutôt que compter sur une conversion implicite. L'[aide-mémoire](/sql-orm/10-aide-memoire/) rassemble les différences de dialectes.
+
+## À retenir
+
+1. La validation vérifie la forme et le sens d'une saisie, le pilote convertit les valeurs du langage en valeurs SQL, et les contraintes de la base protègent toutes les écritures.
+2. Dans une table SQLite ordinaire, une colonne déclarée `INTEGER` peut stocker du texte, alors qu'une table `STRICT` refuse les valeurs qu'elle ne peut pas convertir sans perte.
+3. Une conversion de type ne remplace pas une validation, car `CAST('douze' AS INTEGER)` produit 0 dans SQLite au lieu de signaler une erreur.

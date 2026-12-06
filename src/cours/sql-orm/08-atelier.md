@@ -1,8 +1,9 @@
 ---
 title: "Pratiquer sur l'Atelier et sur son projet"
 order: 8
+annexe: true
 publishedAt: "2026-10-30"
-updatedAt: "2026-10-30"
+updatedAt: "2026-12-06"
 ---
 
 # Pratiquer sur l'Atelier et sur son projet
@@ -114,7 +115,7 @@ Les couples de comptes sont `(2, 2)`, `(3, 2)`, `(1, 2)`, `(2, 1)` et `(2, 2)`. 
 
 ## Tester une écriture refusée
 
-Dans une nouvelle session de travail, active les clés étrangères. Essaie ensuite d'ajouter une contribution pour le membre 999. Observe l'erreur, puis vérifie que le nombre de contributions reste dix. La commande suivante est **volontairement invalide**. Avec `.bail on`, elle interrompt un script lu avec `.read`, ce qui permet de voir l'échec.
+Dans une nouvelle session `sqlite3`, active les clés étrangères. Essaie ensuite d'ajouter une contribution pour le membre 999. Observe l'erreur, puis vérifie que le nombre de contributions reste dix. La commande suivante est **volontairement invalide**. Avec `.bail on`, elle interrompt un script lu avec `.read`, ce qui permet de voir l'échec.
 
 ```sql
 INSERT INTO contributions (member_id, project_id, role, since)
@@ -174,7 +175,7 @@ Pour une liste de projets, teste enfin les identifiants `[1, 2, 5]` puis `[]`. L
 
 ## Enquêter sur son application
 
-Choisis une page de ton projet qui affiche des données liées, par exemple des articles et leurs auteurs. Produis une note courte accompagnée des extraits nécessaires. Utilise des données d'essai et masque les valeurs personnelles dans les journaux.
+Choisis une application que tu utilises et dont tu peux lire le code, par exemple un projet open source ou une application que tu as commencé à construire. Repère une page qui affiche des données liées, par exemple des articles et leurs auteurs. Produis une note courte accompagnée des extraits nécessaires. Utilise des données d'essai et masque les valeurs personnelles dans les journaux.
 
 1. Identifie le SGBD, le pilote et l'éventuel query builder ou ORM. Relève leurs versions dans les dépendances verrouillées du projet.
 2. Retrouve le schéma, ses contraintes et l'historique des migrations. Compare la structure attendue à la base de développement réellement utilisée.

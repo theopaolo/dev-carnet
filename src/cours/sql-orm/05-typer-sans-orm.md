@@ -1,11 +1,14 @@
 ---
 title: "Typer ses requêtes sans ORM"
 order: 5.5
+niveau: approfondissement
 publishedAt: "2026-10-30"
-updatedAt: "2026-10-30"
+updatedAt: "2026-12-06"
 ---
 
 # Typer ses requêtes sans ORM
+
+**Question du chapitre : comment vérifier les noms, les paramètres et les résultats d'une requête SQL sans passer par un ORM ?**
 
 Une lecture SQL peut être correcte sans que TypeScript connaisse les colonnes de son résultat. À l'inverse, un type déclaré dans le code peut sembler correct alors que la base a changé. Plusieurs outils rapprochent ces deux descriptions tout en laissant les requêtes SQL visibles.
 
@@ -152,3 +155,9 @@ Le [chapitre sur les types et la validation](/sql-orm/03-types-et-validation/) p
 | Contraintes SQL | Les règles appliquées aux écritures dans la base |
 
 Pour une petite application, SQL paramétré et validation aux frontières peuvent suffire. Quand les requêtes ou le schéma évoluent souvent, une génération ou une analyse SQL peut signaler les écarts plus tôt. Le choix se vérifie sur une lecture avec relation, une écriture et une migration, comme le propose l'[atelier](/sql-orm/08-atelier/).
+
+## À retenir
+
+1. Node.js exécute les fichiers TypeScript en retirant les types sans les vérifier, donc la vérification des types demande une commande comme `tsc --noEmit`.
+2. Les déclarations d'un pilote comme `node:sqlite` ne déduisent pas le type des lignes à partir du SQL, et un contrôle à l'exécution détecte une colonne absente qu'une simple assertion de type laisserait passer.
+3. Un query builder typé, un générateur comme sqlc ou un analyseur comme SafeQL rapprochent les types du code et le schéma de la base, sans remplacer la validation des entrées.

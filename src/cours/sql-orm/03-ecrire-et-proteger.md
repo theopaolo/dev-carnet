@@ -1,11 +1,14 @@
 ---
 title: "Écrire et protéger les données"
 order: 3
+niveau: fondamental
 publishedAt: "2026-10-30"
-updatedAt: "2026-10-30"
+updatedAt: "2026-12-06"
 ---
 
 # Écrire et protéger les données
+
+**Question du chapitre : comment écrire des données sans laisser une saisie modifier le SQL ni contourner les règles de la base ?**
 
 Une contribution relie un membre à un projet avec un rôle. Son enregistrement demande de contrôler la saisie, de transmettre les valeurs au moteur et de préserver les contraintes. Le SQL, le pilote et le code de l'application ont chacun une part de ce travail.
 
@@ -83,7 +86,7 @@ Un paramètre représente une **valeur**, pas un nom de table, une colonne ou un
 
 ## Préparer une instruction et observer ses paramètres
 
-`prepare()` prépare l'instruction. `run()`, `get()` et `all()` l'exécutent avec des valeurs. Une instruction préparée peut donc servir plusieurs fois, notamment dans un import. Dans le `try` du programme précédent, cet exemple ajoute deux étiquettes puis annule l'import.
+`prepare()` prépare l'instruction. `run()`, `get()` et `all()` l'exécutent avec des valeurs. Une instruction préparée peut donc servir plusieurs fois, notamment dans un import. Placé dans le `try` du programme autonome qui charge `schema.sql` et `seed.sql` dans une base en mémoire, cet exemple ajoute deux étiquettes puis annule l'import.
 
 ```ts
 const ajouterEtiquette = db.prepare("INSERT INTO tags (label) VALUES (?)");
@@ -165,7 +168,7 @@ Le code doit donc traiter aussi les erreurs de la base. Il traduit un conflit d'
 
 Une **transaction** rassemble des opérations qui doivent réussir ensemble. Pour créer un projet et sa première contribution, on veut soit conserver les deux lignes, soit n'en conserver aucune.
 
-Voici un fragment à placer dans le `try` du programme précédent, après le chargement des fichiers. La transaction est volontairement annulée pour garder le jeu initial.
+Voici un fragment à placer dans le `try` du programme autonome qui ouvre une base en mémoire, après le chargement de `schema.sql` et `seed.sql`. La transaction est volontairement annulée pour garder le jeu initial.
 
 ```ts
 db.exec("BEGIN");
@@ -224,3 +227,9 @@ Le couple existe déjà, donc le nombre ajouté vaut zéro. Cette instruction n'
 Un `ROLLBACK` annule une transaction encore ouverte. Une migration inverse modifie un schéma déjà validé. Une restauration recharge une sauvegarde. Ces opérations répondent à trois situations différentes, reprises dans le [chapitre sur les migrations](/sql-orm/06-migrations-et-documentation/).
 
 SQLite permet plusieurs lecteurs, mais un seul écrivain à la fois. Il faut garder les transactions courtes et traiter les conflits. Le [chapitre sur la concurrence](/sql-orm/07-performance-et-concurrence/) montre pourquoi lire une valeur puis la réécrire peut perdre une mise à jour. La [documentation SQLite des transactions](https://www.sqlite.org/lang_transaction.html) décrit notamment `BEGIN`, `COMMIT`, `ROLLBACK` et les points de sauvegarde `SAVEPOINT`.
+
+## À retenir
+
+1. Une requête paramétrée transmet les valeurs séparément de la structure SQL, ce qui empêche une saisie de devenir une injection SQL.
+2. Un paramètre SQL représente toujours une valeur, donc un nom de colonne ou un sens de tri doit être choisi par le code parmi une liste autorisée.
+3. Une transaction regroupe des écritures qui sont validées ou annulées ensemble, et le code doit gérer explicitement son annulation quand une opération échoue.

@@ -1,11 +1,14 @@
 ---
 title: "Comprendre le modèle relationnel"
 order: 1
+niveau: fondamental
 publishedAt: "2026-10-30"
-updatedAt: "2026-10-30"
+updatedAt: "2026-12-06"
 ---
 
 # Comprendre le modèle relationnel
+
+**Question du chapitre : comment une base relationnelle organise-t-elle les données de l'Atelier et fait-elle respecter leurs règles ?**
 
 L'Atelier doit retrouver le propriétaire d'un projet, ses contributeurs et ses étiquettes. On pourrait tout placer dans un fichier JSON. Une base relationnelle organise ces informations en tables et fait respecter des règles communes aux programmes qui y accèdent.
 
@@ -146,3 +149,9 @@ Les contraintes du schéma ont des rôles distincts.
 | `DEFAULT` | Fournit `draft` si l'insertion omet le statut |
 
 `DEFAULT` n'est pas une validation. Une contrainte d'unicité sur l'e-mail ne vérifie pas son format et ne définit pas à elle seule une comparaison sans distinction de casse. La validation de la saisie et les contraintes de la base se complètent.
+
+## À retenir
+
+1. Une base relationnelle range les données dans des tables de lignes et de colonnes, et son schéma décrit leurs noms, leurs types et leurs contraintes.
+2. Une clé primaire identifie chaque ligne d'une table, et une clé étrangère oblige une référence à désigner une ligne existante, ce qui protège l'intégrité référentielle.
+3. Un lien plusieurs-à-plusieurs se traduit par une table de liaison, qui peut porter ses propres propriétés comme le rôle d'une contribution.

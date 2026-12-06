@@ -1,11 +1,14 @@
 ---
 title: "Lire et joindre les données"
 order: 2
+niveau: fondamental
 publishedAt: "2026-10-30"
-updatedAt: "2026-10-30"
+updatedAt: "2026-12-06"
 ---
 
 # Lire et joindre les données
+
+**Question du chapitre : comment lire et relier des tables sans perdre les lignes qui n'ont pas de correspondance ?**
 
 Une page de l'Atelier affiche les projets actifs avec le nom de leur propriétaire. Le titre se trouve dans `projects`, le nom dans `members`. On commence par lire une table, puis on relie les deux sans perdre les membres qui n'ont encore aucun projet.
 
@@ -220,3 +223,9 @@ ORDER BY p.id, t.id;
 ```
 
 Chaque titre apparaît avec `audio`, puis avec `web`. Ces combinaisons ne décrivent pas les étiquettes enregistrées des projets. Pour lire celles-ci, il faut traverser `project_tags`. La [référence SQLite de `SELECT`](https://www.sqlite.org/lang_select.html) détaille les conditions et la conservation des lignes pour chaque jointure.
+
+## À retenir
+
+1. Une comparaison ordinaire avec `NULL` produit une valeur inconnue, donc on cherche une valeur absente avec `IS NULL` et jamais avec `= NULL`.
+2. `JOIN` garde seulement les lignes qui ont une correspondance, alors que `LEFT JOIN` conserve chaque ligne de la table de gauche et remplit les colonnes manquantes avec `NULL`.
+3. Avec un `LEFT JOIN`, une condition sur la table de droite placée dans `WHERE` retire les lignes sans correspondance, et elle doit aller dans `ON` pour les conserver.

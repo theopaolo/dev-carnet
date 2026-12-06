@@ -1,11 +1,14 @@
 ---
 title: "Migrations et documentation des données"
 order: 6
+niveau: fondamental
 publishedAt: "2026-10-30"
-updatedAt: "2026-10-30"
+updatedAt: "2026-12-06"
 ---
 
 # Migrations et documentation des données
+
+**Question du chapitre : comment faire évoluer le schéma d'une base déjà utilisée et documenter le sens de ses données ?**
 
 Ajouter `description` au modèle d'un projet ne crée pas la colonne dans les bases déjà utilisées. Une migration décrit cette transformation, et son historique indique quelles bases l'ont reçue. La documentation explique ensuite ce que contient la colonne et les règles qui l'accompagnent.
 
@@ -139,7 +142,7 @@ Le MLD relationnel traduit ces règles en tables et en clés. Il place `owner_id
 
 Le MPD précise les types, les contraintes et les index du moteur retenu. Il décide ici de `INTEGER`, de `ON DELETE RESTRICT` et de l'index sur `projects.owner_id`.
 
-Un ERD est un diagramme entité-relation. Selon sa notation et son niveau de détail, il peut montrer un modèle conceptuel ou un schéma relationnel. L'ERD du [premier chapitre](/sql-orm/01-modele-relationnel/) représente nos tables et leurs clés.
+Un ERD est un diagramme entité-relation. Selon sa notation et son niveau de détail, il peut montrer un modèle conceptuel ou un schéma relationnel. L'ERD du [chapitre sur le modèle relationnel](/sql-orm/01-modele-relationnel/) représente nos tables et leurs clés.
 
 Un diagramme de classes UML décrit des classes, leurs propriétés, leurs méthodes et leurs associations. Une collection `Project.tags` peut y remplacer le détail de la table `project_tags`. Les multiplicités et les cardinalités Merise se lisent selon leur notation respective.
 
@@ -171,3 +174,9 @@ Pour expliquer le choix d'une table de contributions explicite, une [ADR](/archi
 Une courte page sur la couche d'accès indique où ouvrir une transaction, comment observer les requêtes et comment charger les relations. Une procédure d'exploitation décrit enfin l'application des migrations et la marche à suivre en cas d'échec.
 
 Lorsqu'une colonne ou une règle change, la même revue vérifie la migration, le mapping, les requêtes qui la lisent et la documentation qui en explique le sens. L'[atelier](/sql-orm/08-atelier/) propose d'effectuer cette enquête sur un projet existant.
+
+## À retenir
+
+1. Une migration est un changement versionné et ordonné du schéma ou des données, et l'historique de chaque base indique quelles migrations elle a déjà reçues.
+2. Une migration inverse qui supprime une colonne efface aussi ses valeurs, donc un retour arrière du schéma ne remplace pas une sauvegarde vérifiée.
+3. Le dictionnaire de données explique le sens de chaque colonne et indique si chaque règle est appliquée par la base ou par le code de l'application.

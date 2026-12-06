@@ -1,11 +1,14 @@
 ---
 title: "SQL, query builder et ORM"
 order: 5
+niveau: fondamental
 publishedAt: "2026-10-30"
-updatedAt: "2026-10-30"
+updatedAt: "2026-12-06"
 ---
 
 # SQL, query builder et ORM
+
+**Question du chapitre : comment SQL direct, query builder et ORM se partagent-ils l'accès aux données, et comment choisir entre eux ?**
 
 Pour afficher les projets actifs de l'Atelier, l'application doit envoyer une requête à SQLite puis exploiter les lignes reçues. SQL direct, query builder et ORM répartissent ce travail différemment. Comprendre cette répartition aide à choisir un outil et à retrouver la cause d'une requête incorrecte.
 
@@ -214,3 +217,9 @@ Un ORM devient utile quand le mapping, les relations et les écritures répétit
 Le choix se justifie sur un cas concret. Compare une lecture avec relation, une écriture protégée par contrainte et une migration. Note le SQL produit, les erreurs possibles et le travail de maintenance demandé à l'équipe.
 
 Un ORM n'est pas nécessaire pour obtenir des résultats typés. Le chapitre [Typer le SQL sans ORM](/sql-orm/05-typer-sans-orm/) compare le contrôle des lignes reçues, les query builders typés, les générateurs et les outils d'analyse du SQL.
+
+## À retenir
+
+1. Le pilote exécute le SQL et renvoie les lignes, un query builder assemble le texte SQL et ses paramètres, et un ORM ajoute un mapping entre les objets du programme et les tables.
+2. Le modèle objet et le modèle relationnel n'organisent pas les données de la même façon, donc un ORM doit traduire les associations, l'identité des objets et l'héritage.
+3. Quel que soit l'outil d'accès aux données, on vérifie le SQL exécuté, ses paramètres et le nombre de requêtes avant de se fier au résultat.

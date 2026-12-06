@@ -1,8 +1,9 @@
 ---
 title: "Lexique SQL et ORM"
 order: 9
+annexe: true
 publishedAt: "2026-10-30"
-updatedAt: "2026-10-30"
+updatedAt: "2026-12-06"
 ---
 
 # Lexique SQL et ORM

@@ -1,11 +1,14 @@
 ---
 title: "Structurer les requêtes SQL"
 order: 4
+niveau: fondamental
 publishedAt: "2026-10-30"
-updatedAt: "2026-10-30"
+updatedAt: "2026-12-06"
 ---
 
 # Structurer les requêtes SQL
+
+**Question du chapitre : comment produire des comptes, des recherches d'absence et des comparaisons directement dans la base avec SQL ?**
 
 Une page de synthèse de l'Atelier compte les contributions, repère les membres sans projet et compare les arrivées dans le temps. SQL permet de produire ces résultats dans la base, sans charger toutes les lignes pour les parcourir dans le code.
 
@@ -328,3 +331,9 @@ La lecture renvoie les projets 1, 2 et 5, puis la dernière instruction retire s
 Une vue ordinaire ne met pas les résultats en cache, donc son nom ne garantit aucun gain de vitesse. Dans SQLite, elle est aussi en lecture seule. Pour traduire une écriture sur une vue en écritures sur ses tables, il faut définir un **trigger**, ou déclencheur, `INSTEAD OF`. PostgreSQL accepte au contraire certaines écritures sur des vues simples, selon leur définition.
 
 SQLite ne propose pas `CREATE OR REPLACE VIEW`. Une modification de définition passe par `DROP VIEW`, puis par une nouvelle création, en tenant compte des objets et requêtes qui utilisent la vue.
+
+## À retenir
+
+1. En SQL, `WHERE` filtre les lignes avant le regroupement, tandis que `HAVING` filtre les groupes après le calcul des agrégats.
+2. Pour chercher une absence de correspondance, `NOT EXISTS` est plus sûr que `NOT IN`, qui ne renvoie aucune ligne dès que sa sous-requête contient `NULL`.
+3. Une fonction de fenêtre ajoute un calcul à chaque ligne sans réduire le résultat, alors qu'un agrégat avec `GROUP BY` produit une ligne par groupe.

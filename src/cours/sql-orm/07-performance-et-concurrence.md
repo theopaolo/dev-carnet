@@ -1,11 +1,14 @@
 ---
 title: "Observer les performances et la concurrence"
 order: 7
+niveau: approfondissement
 publishedAt: "2026-10-30"
-updatedAt: "2026-10-30"
+updatedAt: "2026-12-06"
 ---
 
 # Observer les performances et la concurrence
+
+**Question du chapitre : comment repérer une requête trop coûteuse et empêcher deux écritures concurrentes de se remplacer ?**
 
 Une requête peut renvoyer le bon résultat tout en lisant beaucoup de données. Deux écritures correctes prises séparément peuvent aussi se remplacer. Pour comprendre ces situations, on observe le SQL exécuté, son plan, le nombre d'appels et les règles de concurrence du moteur.
 
@@ -173,3 +176,9 @@ Dans SQLite, `BEGIN IMMEDIATE` tente de prendre le droit d'écrire dès le débu
 PostgreSQL propose notamment des niveaux d'isolation et des verrous de lignes. Une instruction `SELECT ... FOR UPDATE` existe dans ce moteur, mais ne se copie pas telle quelle dans SQLite. Une transaction assure l'atomicité sans rendre automatiquement correcte toute séquence de lectures et d'écritures.
 
 Une règle comme "ne pas dépasser le nombre de places" dépend de plusieurs lignes. Elle demande une stratégie adaptée au moteur, avec contrôle atomique ou verrouillage et traitement du conflit. Un simple test dans un formulaire ne couvre pas deux demandes simultanées. Les [garanties d'isolation de SQLite](https://www.sqlite.org/isolation.html) et le [contrôle de concurrence de PostgreSQL](https://www.postgresql.org/docs/current/mvcc.html) permettent de vérifier cette stratégie.
+
+## À retenir
+
+1. Le problème N+1 apparaît quand une lecture de N objets déclenche une requête par objet, et un préchargement charge les relations nécessaires en une seule requête supplémentaire.
+2. Un index aide le moteur à retrouver certaines lignes mais ajoute du travail aux écritures, et le plan d'exécution, affiché par `EXPLAIN QUERY PLAN` dans SQLite, montre si le moteur s'en sert.
+3. Une mise à jour perdue survient quand une écriture remplace sans le signaler une modification faite depuis sa lecture, et le verrouillage optimiste la détecte en comparant une version à chaque écriture.
