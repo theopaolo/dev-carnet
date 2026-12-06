@@ -1,11 +1,14 @@
 ---
 title: "Bibliothèque, framework et inversion de contrôle"
 order: 9
+niveau: fondamental
 publishedAt: "2026-10-15"
-updatedAt: "2026-11-30"
+updatedAt: "2026-12-06"
 ---
 
 # Bibliothèque, framework et inversion de contrôle
+
+**Question du chapitre : qu'est-ce qui distingue un framework d'une bibliothèque ?**
 
 Dans le programme des ateliers, votre code appelle `inscriptions.reserver` au moment qu'il choisit. Dans une page web, c'est le navigateur qui déclenche cet appel après un clic. Ce chapitre explique ce changement de responsable, qui distingue un framework d'une bibliothèque.
 
@@ -90,3 +93,9 @@ sequenceDiagram
 La limite entre bibliothèque et framework dépend de la partie du programme que l'on observe. React se présente comme une bibliothèque, et votre code l'appelle bien pour démarrer le rendu. Pourtant, son moteur appelle ensuite vos composants pendant les phases de [rendu et de commit](https://react.dev/learn/render-and-commit). Pour cette partie de l'exécution, React se comporte comme un framework, tandis que d'autres choix, comme le routage, restent à votre charge.
 
 L'application garde ses décisions, mais confie certains déclenchements au framework. Suivre l'exécution demande alors de connaître ses points d'appel. Une erreur dans un composant peut apparaître dans une pile qui traverse le framework, et l'ordre des mises à jour ne se déduit plus du seul fichier du composant.
+
+## À retenir
+
+1. Une bibliothèque fournit des fonctions que l'application appelle au moment qu'elle choisit, alors qu'un framework appelle le code que l'application lui fournit aux moments qu'il a prévus.
+2. L'inversion de contrôle désigne ce transfert du moment de l'appel vers le navigateur ou le framework, comme lorsque `addEventListener` confie au navigateur le déclenchement d'une réaction à un clic.
+3. La frontière entre bibliothèque et framework dépend de la partie du programme observée, et React, qui se présente comme une bibliothèque, se comporte comme un framework quand son moteur appelle les composants.

@@ -1,11 +1,14 @@
 ---
 title: 'Ajouter un tarif avec Strategy'
 order: 5
+niveau: fondamental
 publishedAt: "2026-10-15"
-updatedAt: "2026-10-23"
+updatedAt: "2026-12-06"
 ---
 
 # Ajouter un tarif avec Strategy
+
+**Question du chapitre : comment ajouter une nouvelle façon de calculer un tarif sans modifier le code qui enregistre les réservations ?**
 
 Le programme des ateliers applique le prix du catalogue à chaque réservation. Vous allez y ajouter un tarif solidaire, égal à la moitié du prix normal arrondie au centime le plus proche. Pour un prix de 2 001 centimes, la réservation enregistre donc 1 001 centimes.
 
@@ -99,7 +102,7 @@ assert.equal(mia.montantCentimes, 1001);
 
 Fournir ainsi l'objet en paramètre s'appelle une **injection de dépendance**. Le [corrigé `ateliers-tarifs.ts`](/ressources/poo-patterns-frameworks/ateliers-tarifs.ts) contient le programme complet, avec d'autres vérifications.
 
-## À vous
+## Exercice
 
 Ajoutez un tarif étudiant, égal à 70 % du prix arrondi au centime, sans modifier la classe `Inscriptions`. `new TarifEtudiant().appliquer(2001)` doit valoir 1 401.
 
@@ -120,4 +123,10 @@ Les classes restent préférables quand une stratégie regroupe plusieurs opéra
 
 ## Pour réviser
 
-La [fiche Strategy](/ressources/poo-patterns-frameworks/fiches/strategy.html) résume le pattern sur un schéma, et la [fiche de Refactoring.Guru](https://refactoring.guru/fr/design-patterns/strategy) le présente avec d'autres exemples. Si plusieurs endroits du programme doivent choisir le même tarif, la séance [Factory](/poo-patterns-frameworks/04-factory/) regroupe ce choix.
+La [fiche Strategy](/ressources/poo-patterns-frameworks/fiches/strategy.html) résume le pattern sur un schéma, et la [fiche de Refactoring.Guru](https://refactoring.guru/fr/design-patterns/strategy) le présente avec d'autres exemples. Si plusieurs endroits du programme doivent choisir le même tarif, le chapitre sur [Factory](/poo-patterns-frameworks/04-factory/) regroupe ce choix.
+
+## À retenir
+
+1. Le pattern Strategy range chaque façon de calculer dans son propre objet, derrière un contrat commun comme l'interface `Tarif`.
+2. Avec Strategy, la méthode `reserver` reçoit le tarif en paramètre et lui confie le calcul, si bien qu'ajouter un tarif ne modifie pas la classe `Inscriptions`.
+3. En TypeScript, une stratégie qui ne contient qu'une opération peut s'écrire comme une simple fonction, à la manière de la fonction de comparaison passée à `sort`.

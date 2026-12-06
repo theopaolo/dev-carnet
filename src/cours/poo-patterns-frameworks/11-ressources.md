@@ -1,8 +1,9 @@
 ---
 title: 'Ressources et bibliographie'
 order: 13
+annexe: true
 publishedAt: "2026-10-15"
-updatedAt: "2026-10-16"
+updatedAt: "2026-12-06"
 ---
 
 # Ressources et bibliographie
@@ -14,7 +15,7 @@ Ces ressources aident à comprendre les exemples TypeScript du cours et à compa
 | Comprendre un mot ou une syntaxe | [Glossaire](/poo-patterns-frameworks/12-glossaire/), puis documentation du langage | Retrouver le mécanisme dans un petit exemple. |
 | Comprendre l'intention et la structure d'un pattern | Fiches et schémas de Refactoring.Guru | Nommer les rôles de notre application et comparer deux solutions. |
 | Lire des variantes JavaScript | Patterns.dev | Suivre les valeurs et distinguer le mécanisme des syntaxes employées. |
-| Faire évoluer le programme | [Situations](/poo-patterns-frameworks/09-situations/) et séances du parcours | Ajouter un tarif, un partenaire ou des notifications. |
+| Faire évoluer le programme | [Situations](/poo-patterns-frameworks/09-situations/) et chapitres sur les patterns | Ajouter un tarif, un partenaire ou des notifications. |
 
 ## POO, contrats et SOLID
 
@@ -73,7 +74,7 @@ La [fiche Repository de Martin Fowler](https://martinfowler.com/eaaCatalog/repos
 [Patterns.dev](https://www.patterns.dev/#patterns) couvre les mécanismes JavaScript, l'organisation des interfaces, le rendu et les performances. Ce périmètre dépasse celui des patterns orientés objet du GoF. Une fonction, un module ou une façon d'organiser les composants peut répondre au même problème sans reproduire une hiérarchie de classes.
 
 - [Observer Pattern](https://www.patterns.dev/vanilla/observer-pattern/) détaille l'abonnement, le nettoyage et la distinction avec un bus de publication et d'abonnement.
-- [Factory Pattern](https://www.patterns.dev/vanilla/factory-pattern/) montre des fonctions de création et leur configuration. Commencez par les [deux exemples JavaScript de la fiche Factory](/poo-patterns-frameworks/04-factory/), car l'article combine les fabriques avec des closures et plusieurs syntaxes compactes. Ses exemples HTTP et ses types TypeScript avancés servent à approfondir.
+- [Factory Pattern](https://www.patterns.dev/vanilla/factory-pattern/) montre des fonctions de création et leur configuration. Commencez par les [deux exemples JavaScript du chapitre sur Factory](/poo-patterns-frameworks/04-factory/), car l'article combine les fabriques avec des closures et plusieurs syntaxes compactes. Ses exemples HTTP et ses types TypeScript avancés servent à approfondir.
 - [Module Pattern](https://www.patterns.dev/vanilla/module-pattern/) traite des opérations exportées et de l'état interne d'un module.
 - [Container/Presentational Pattern](https://www.patterns.dev/react/presentational-container-pattern/) sépare l'obtention des données et leur présentation, avec des exemples React.
 

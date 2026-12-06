@@ -1,15 +1,18 @@
 ---
 title: 'Faire réagir les vues avec Observer'
 order: 8
+niveau: fondamental
 publishedAt: "2026-10-15"
-updatedAt: "2026-10-23"
+updatedAt: "2026-12-06"
 ---
 
 # Faire réagir les vues avec Observer
 
+**Question du chapitre : comment prévenir plusieurs parties de l'application d'un changement sans que l'objet qui change les connaisse toutes ?**
+
 Après chaque confirmation ou annulation, une vue des places disponibles doit se mettre à jour. Cette vue est la partie de l'interface qui affiche les places restantes. D'autres réactions viendront ensuite, comme l'envoi d'un courriel. Quand l'utilisateur ferme la vue, elle ne doit plus rien recevoir.
 
-Travaillez dans une copie d'[`ateliers.ts`](/ressources/poo-patterns-frameworks/ateliers.ts). Dans cette séance, un petit objet simule la vue, sans interface réelle.
+Travaillez dans une copie d'[`ateliers.ts`](/ressources/poo-patterns-frameworks/ateliers.ts). Dans ce chapitre, un petit objet simule la vue, sans interface réelle.
 
 ## Le problème
 
@@ -130,7 +133,7 @@ sequenceDiagram
   Note over Vue: La vue ne reçoit plus l'annulation
 ```
 
-## À vous
+## Exercice
 
 Ajoutez un observateur `CompteurAnnulations` qui compte les annulations, sans modifier la classe `Inscriptions`. Après une réservation puis son annulation, son compteur doit valoir 1.
 
@@ -164,8 +167,14 @@ inscriptions.annuler(mia.id);
 assert.deepEqual(changements, ["confirmation"]);
 ```
 
-Les stores de Svelte, la méthode `subscribe` de Redux et le store de [Mini-framework 2](/mini-framework/02-etat/) suivent cette forme. Le DOM garde l'autre forme, car [`removeEventListener`](https://developer.mozilla.org/fr/docs/Web/API/EventTarget/removeEventListener) doit recevoir la même fonction que `addEventListener`. On peut aussi transmettre un `AbortSignal` à `addEventListener`, puis appeler `abort()` sur son contrôleur.
+Les stores de Svelte, la méthode `subscribe` de Redux et le store du [chapitre du mini-framework sur l'état observé](/mini-framework/02-etat/) suivent cette forme. Le DOM garde l'autre forme, car [`removeEventListener`](https://developer.mozilla.org/fr/docs/Web/API/EventTarget/removeEventListener) doit recevoir la même fonction que `addEventListener`. On peut aussi transmettre un `AbortSignal` à `addEventListener`, puis appeler `abort()` sur son contrôleur.
 
 ## Pour réviser
 
-La [fiche Observer](/ressources/poo-patterns-frameworks/fiches/observer.html) résume le pattern sur un schéma, et la [fiche de Refactoring.Guru](https://refactoring.guru/fr/design-patterns/observer) le présente avec d'autres exemples. Le chapitre [Mini-framework 5](/mini-framework/05-nettoyage/) rattache la durée d'un abonnement à celle de la vue qui l'a créé.
+La [fiche Observer](/ressources/poo-patterns-frameworks/fiches/observer.html) résume le pattern sur un schéma, et la [fiche de Refactoring.Guru](https://refactoring.guru/fr/design-patterns/observer) le présente avec d'autres exemples. Le [chapitre du mini-framework sur le montage et le nettoyage](/mini-framework/05-nettoyage/) rattache la durée d'un abonnement à celle de la vue qui l'a créé.
+
+## À retenir
+
+1. Le pattern Observer permet à un objet de garder une liste d'abonnés et de les prévenir tous après chaque changement, en ne connaissant d'eux que leur contrat.
+2. Un observateur qui ne doit plus recevoir les changements, comme une vue fermée, doit se désabonner, car la liste des abonnés garde une référence vers lui.
+3. Dans le code web, un observateur est souvent une simple fonction, et la méthode d'abonnement peut renvoyer la fonction qui retire l'abonnement, comme le font les stores de Svelte.

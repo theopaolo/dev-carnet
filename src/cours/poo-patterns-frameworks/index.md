@@ -2,7 +2,7 @@
 title: 'POO, design patterns et frameworks'
 order: 4
 publishedAt: "2026-10-15"
-updatedAt: "2026-10-23"
+updatedAt: "2026-12-06"
 ---
 
 # POO, design patterns et frameworks
@@ -15,7 +15,7 @@ Les exemples utilisent TypeScript. Pour démarrer, il suffit de savoir écrire d
 
 Si vous écrivez du JavaScript pour le navigateur, vous utilisez déjà des objets, même sans les nommer ainsi. Un bouton de la page est une instance de `HTMLButtonElement`, une classe qui hérite de `HTMLElement`, puis de `Element`, `Node` et `EventTarget`. La méthode `addEventListener` vient de cette dernière classe et applique le pattern Observer, que le cours étudie. Angular, NestJS et Lit écrivent aussi leurs composants et leurs services en classes, comme Laravel et Symfony en PHP. La POO sert donc dans le développement web, et pas seulement en Java ou dans les applications de bureau.
 
-Contrairement à Java, TypeScript n'oblige pourtant pas à tout écrire en classes. Un module, un objet écrit avec des accolades ou une fonction suffisent souvent, et React, Vue ou Svelte décrivent leurs composants avec des fonctions ou des fichiers compilés. Le cours retient donc les idées de la POO qui servent dans les deux styles : protéger les règles d'un objet, faire dépendre le code d'un contrat, et assembler des objets qui collaborent au lieu de construire de longues chaînes d'héritage. Chaque séance de pattern montre d'abord une version en classes, puis la même idée écrite avec des fonctions.
+Contrairement à Java, TypeScript n'oblige pourtant pas à tout écrire en classes. Un module, un objet écrit avec des accolades ou une fonction suffisent souvent, et React, Vue ou Svelte décrivent leurs composants avec des fonctions ou des fichiers compilés. Le cours retient donc les idées de la POO qui servent dans les deux styles : protéger les règles d'un objet, faire dépendre le code d'un contrat, et assembler des objets qui collaborent au lieu de construire de longues chaînes d'héritage. Chaque chapitre sur un pattern montre d'abord une version en classes, puis la même idée écrite avec des fonctions.
 
 ## Le parcours essentiel
 
@@ -24,10 +24,10 @@ Ce parcours rassemble ce qu'un développeur TypeScript utilise le plus souvent d
 1. Lancez l'application de réservation et suivez une réservation dans son code avec [Démarrer](/poo-patterns-frameworks/10-exercice/).
 2. Lisez les [bases de la POO](/poo-patterns-frameworks/01-fondations/), qui expliquent l'encapsulation, les contrats, le typage structurel et la composition. Les sections sur l'écosystème et sur la classe abstraite peuvent attendre.
 3. Pratiquez ces notions en construisant une grenouille et un poisson avec les [exercices de créatures](/poo-patterns-frameworks/13-entrainement/#construire-des-creatures-en-trois-etapes).
-4. Faites évoluer l'application avec les cinq séances de patterns du tableau suivant. Les [mises en situation](/poo-patterns-frameworks/09-situations/) décrivent les demandes auxquelles elles répondent.
+4. Faites évoluer l'application avec les cinq chapitres sur les patterns du tableau suivant. Les [mises en situation](/poo-patterns-frameworks/09-situations/) décrivent les demandes auxquelles elles répondent.
 5. Lisez [Bibliothèque, framework et inversion de contrôle](/poo-patterns-frameworks/08-frameworks/), puis construisez une interface réactive avec l'[atelier mini-framework](/mini-framework/). Ses sept chapitres réutilisent Observer et l'injection de dépendances pour expliquer le fonctionnement de React, Vue, Svelte ou Angular.
 
-| Besoin dans l'application | Séance | Où vous retrouverez l'idée en web |
+| Besoin dans l'application | Chapitre | Où vous retrouverez l'idée en web |
 | --- | --- | --- |
 | Ajouter un tarif solidaire. | [Strategy](/poo-patterns-frameworks/02-strategy/) | La fonction de comparaison passée à `sort`, une règle de calcul reçue en paramètre. |
 | Lire les données d'un partenaire. | [Adapter](/poo-patterns-frameworks/05-adapter/) | La conversion d'une réponse JSON aux noms de l'application, après `fetch`. |
@@ -35,11 +35,11 @@ Ce parcours rassemble ce qu'un développeur TypeScript utilise le plus souvent d
 | Séparer les règles de réservation de leur stockage. | [Repository](/poo-patterns-frameworks/07-repository/) | Le module d'accès à la base de données d'un serveur Node. |
 | Prévenir plusieurs destinataires après une réservation. | [Observer](/poo-patterns-frameworks/03-observer/) | `addEventListener`, les stores et les signaux des frameworks. |
 
-Chaque séance sur un pattern utilise une copie du programme de départ. Les chapitres du mini framework se suivent et font évoluer les mêmes fichiers.
+Chaque chapitre sur un pattern utilise une copie du programme de départ. Les chapitres du mini framework se suivent et font évoluer les mêmes fichiers.
 
 ## Les fiches aide-mémoire
 
-Chaque fiche résume un pattern sur une page illustrée, avec son schéma, son code et une question pour vérifier que vous l'avez compris. Ouvrez-la à la fin de la séance, ou relisez-la avant un exercice.
+Chaque fiche résume un pattern sur une page illustrée, avec son schéma, son code et une question pour vérifier que vous l'avez compris. Ouvrez-la à la fin du chapitre, ou relisez-la avant un exercice.
 
 - [Strategy](/ressources/poo-patterns-frameworks/fiches/strategy.html) range plusieurs façons de faire la même chose derrière un même contrat.
 - [Observer](/ressources/poo-patterns-frameworks/fiches/observer.html) prévient tous les abonnés quand l'état d'un objet change.
@@ -51,7 +51,7 @@ Chaque fiche résume un pattern sur une page illustrée, avec son schéma, son c
 
 Les chapitres suivants restent utiles, mais ils peuvent attendre la fin du parcours. Lisez-les quand un problème précis se présente, ou pour préparer un entretien technique ou un jury, où l'on demande souvent ce vocabulaire et ces diagrammes.
 
-- [SOLID](/poo-patterns-frameworks/01-solid/) détaille cinq principes de conception. Dans un projet web, ce sont surtout S et D qui servent. S demande de séparer le code qui change pour des raisons différentes, comme le calcul d'un tarif et le texte d'une confirmation. D demande que les règles dépendent d'un contrat, puis qu'on leur fournisse le stockage ou le client d'API qui le respecte. Les séances Strategy et Repository appliquent déjà ces deux idées.
+- [SOLID](/poo-patterns-frameworks/01-solid/) détaille cinq principes de conception. Dans un projet web, ce sont surtout S et D qui servent. S demande de séparer le code qui change pour des raisons différentes, comme le calcul d'un tarif et le texte d'une confirmation. D demande que les règles dépendent d'un contrat, puis qu'on leur fournisse le stockage ou le client d'API qui le respecte. Les chapitres sur Strategy et Repository appliquent déjà ces deux idées.
 - [UML](/poo-patterns-frameworks/01-uml/) apprend à lire et à dessiner un diagramme de classes. Pour suivre le cours, savoir lire une classe et ses relations suffit.
 - [Factory](/poo-patterns-frameworks/04-factory/) distingue plusieurs façons de regrouper la création des objets. En TypeScript, une fonction qui renvoie un objet couvre la plupart des besoins.
 

@@ -1,13 +1,16 @@
 ---
 title: 'Préparer la persistance avec Repository'
 order: 7
+niveau: fondamental
 publishedAt: "2026-10-15"
-updatedAt: "2026-10-23"
+updatedAt: "2026-12-06"
 ---
 
 # Préparer la persistance avec Repository
 
-Pour retrouver les réservations après un redémarrage, l'application devra les enregistrer dans un stockage durable, par exemple une base de données. Cette séance prépare ce changement. Elle place les réservations derrière un contrat, puis vérifie les échanges avec un stockage simulé en mémoire. Travaillez dans une copie d'[`ateliers.ts`](/ressources/poo-patterns-frameworks/ateliers.ts).
+**Question du chapitre : comment séparer les règles de réservation de la façon dont les réservations sont stockées ?**
+
+Pour retrouver les réservations après un redémarrage, l'application devra les enregistrer dans un stockage durable, par exemple une base de données. Ce chapitre prépare ce changement. Il place les réservations derrière un contrat, puis vérifie les échanges avec un stockage simulé en mémoire. Travaillez dans une copie d'[`ateliers.ts`](/ressources/poo-patterns-frameworks/ateliers.ts).
 
 ## Le problème
 
@@ -64,7 +67,7 @@ La classe renvoie des copies, pour qu'un appelant ne puisse pas modifier une ré
 
 ### Étape 3, le code qui utilise le contrat
 
-Remplacez la classe `Inscriptions` par celle-ci. Elle reçoit le stockage dans son constructeur, ses trois méthodes deviennent asynchrones et le getter `reservations` disparaît. Les assertions de départ ne fonctionnent plus à cette étape, et l'étape 4 les remplace.
+Remplacez la classe `Inscriptions` par celle-ci. Elle reçoit le stockage dans son constructeur, ses trois méthodes deviennent asynchrones et le getter `reservations` disparaît. Les assertions de départ ne fonctionnent plus à cette étape, et le scénario du branchement les remplace.
 
 ```ts
 class Inscriptions {
@@ -139,7 +142,7 @@ console.log("Vérifications réussies.");
 
 `assert.rejects` vérifie qu'une promesse échoue, comme `assert.throws` le fait pour un appel synchrone. Le jour où un vrai stockage existera, seule la ligne qui crée `memoire` changera.
 
-## À vous
+## Exercice
 
 Écrivez une classe `StockageRefusant` qui implémente `Reservations` et reçoit `memoire` dans son constructeur. Sa méthode `lister` lit les réservations de `memoire`, `ajouter` lance l'erreur "Enregistrement refusé" et `retirer` lance "Retrait refusé". Ajoutez ensuite ces lignes à la fin du fichier, elles doivent passer.
 
@@ -184,4 +187,10 @@ function creerReservationsEnMemoire(): Reservations {
 
 ## Pour réviser
 
-Cette séance ne rend pas encore les réservations durables. Pour valider un vrai stockage, enregistrez une réservation, arrêtez le programme, puis retrouvez-la au redémarrage, sans que le compteur réattribue un identifiant déjà utilisé. Un [Adapter](/poo-patterns-frameworks/05-adapter/) peut traduire les appels vers le fournisseur de ce stockage. La [définition de Martin Fowler](https://martinfowler.com/eaaCatalog/repository.html) tient en une page et complète cette séance.
+`ReservationsEnMemoire` ne rend pas encore les réservations durables. Pour valider un vrai stockage, enregistrez une réservation, arrêtez le programme, puis retrouvez-la au redémarrage, sans que le compteur réattribue un identifiant déjà utilisé. Un [Adapter](/poo-patterns-frameworks/05-adapter/) peut traduire les appels vers le fournisseur de ce stockage. La [définition de Martin Fowler](https://martinfowler.com/eaaCatalog/repository.html) tient en une page et complète ce chapitre.
+
+## À retenir
+
+1. Le pattern Repository présente les objets enregistrés comme une collection derrière un contrat, si bien que le code des règles lit et ajoute des réservations sans savoir où elles sont rangées.
+2. Quand `Inscriptions` reçoit son Repository par son constructeur, passer d'un stockage en mémoire à un vrai stockage ne change que la ligne qui crée ce stockage.
+3. Un Repository en mémoire renvoie des copies pour protéger les réservations stockées, mais il perd ses données à l'arrêt du programme et sert seulement à vérifier les échanges.

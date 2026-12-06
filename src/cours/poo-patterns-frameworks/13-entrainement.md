@@ -1,15 +1,16 @@
 ---
 title: "S'entraîner et vérifier sa compréhension"
 order: 11.5
+annexe: true
 publishedAt: "2026-10-16"
-updatedAt: "2026-10-16"
+updatedAt: "2026-12-06"
 ---
 
 # S'entraîner et vérifier sa compréhension
 
 Construisez des créatures pour pratiquer les classes, l'encapsulation et les interfaces. Vous pourrez ensuite essayer les projets du restaurant ou du panier. Des questions avec leurs réponses permettent aussi de revoir les notions du cours.
 
-Les mini-exercices peuvent se faire après les [fondations](/poo-patterns-frameworks/01-fondations/). Les questions sur les choix de conception viennent après les séances concernées. Chaque correction des trois mini-exercices est un programme TypeScript autonome. On peut copier une correction complète dans `creature.ts`, puis l'exécuter avec `node creature.ts` sous Node.js 24. Les assertions vérifient les résultats attendus. Le programme se termine sans message si elles réussissent toutes, et s'arrête avec une erreur si l'une d'elles échoue.
+Les mini-exercices peuvent se faire après les [fondations](/poo-patterns-frameworks/01-fondations/). Les questions sur les choix de conception viennent après les chapitres concernés. Chaque correction des trois mini-exercices est un programme TypeScript autonome. On peut copier une correction complète dans `creature.ts`, puis l'exécuter avec `node creature.ts` sous Node.js 24. Les assertions vérifient les résultats attendus. Le programme se termine sans message si elles réussissent toutes, et s'arrête avec une erreur si l'une d'elles échoue.
 
 ## Construire des créatures en trois étapes
 
@@ -279,7 +280,7 @@ Un programme calcule deux tarifs stables au même endroit et ne prévoit aucune 
 
 Une condition peut suffire à ce besoin. Elle garde les deux cas près du calcul et reste facile à vérifier. La présence d'un `if` ne signale pas, à elle seule, un défaut de conception.
 
-Passer un objet de tarif devient intéressant lorsque plusieurs règles doivent être choisies indépendamment de la réservation, comparées ou remplacées dans les tests. La [séance Strategy](/poo-patterns-frameworks/02-strategy/) étudie ce changement précis.
+Passer un objet de tarif devient intéressant lorsque plusieurs règles doivent être choisies indépendamment de la réservation, comparées ou remplacées dans les tests. Le [chapitre sur Strategy](/poo-patterns-frameworks/02-strategy/) étudie ce changement précis.
 
 </details>
 
@@ -292,7 +293,7 @@ Une configuration indique quel fournisseur de notification utiliser. Ailleurs, u
 
 Une fabrique peut regrouper la création et la configuration du fournisseur. L'appelant demande alors un objet prêt à utiliser sans reproduire les détails de sa construction. Une stratégie porte le calcul interchangeable, par exemple un objet `TarifSolidaire` dont la méthode `appliquer` transforme un prix en montant.
 
-Si un seul fournisseur se construit en une ligne à un seul endroit, un appel direct peut suffire. Si une fonction avec une condition suffit à choisir entre deux objets à créer, elle peut déjà jouer le rôle d'une fabrique. La [séance Factory](/poo-patterns-frameworks/04-factory/) distingue cette forme du Factory Method GoF. Aucune de ces décisions n'impose une hiérarchie de classes.
+Si un seul fournisseur se construit en une ligne à un seul endroit, un appel direct peut suffire. Si une fonction avec une condition suffit à choisir entre deux objets à créer, elle peut déjà jouer le rôle d'une fabrique. Le [chapitre sur Factory](/poo-patterns-frameworks/04-factory/) distingue cette forme du Factory Method GoF. Aucune de ces décisions n'impose une hiérarchie de classes.
 
 </details>
 
@@ -303,9 +304,9 @@ Une vue s'abonne aux réservations, puis son HTML disparaît. Le mécanisme d'ab
 <details class="course-details">
 <summary>Lire l'explication</summary>
 
-Le code qui retire la vue doit aussi retirer son abonnement. Dans la séance Observer, il appelle la méthode de désabonnement avec l'observateur de cette vue. Retirer le HTML ne supprime pas la référence conservée par le mécanisme d'événements. On vérifie donc qu'après le désabonnement, les événements suivants ne déclenchent plus la réaction de cette vue.
+Le code qui retire la vue doit aussi retirer son abonnement. Dans le chapitre sur Observer, il appelle la méthode de désabonnement avec l'observateur de cette vue. Retirer le HTML ne supprime pas la référence conservée par le mécanisme d'événements. On vérifie donc qu'après le désabonnement, les événements suivants ne déclenchent plus la réaction de cette vue.
 
-Une réservation enregistrée et un courriel envoyé sont deux résultats distincts. Dans notre [séance Observer](/poo-patterns-frameworks/03-observer/), on garde l'erreur de réaction séparément et on poursuit les autres notifications. Au début de l'envoi d'un événement, le programme copie la liste des abonnés. Un désabonnement pendant cet envoi ne change donc pas cette copie. L'abonné peut encore recevoir l'événement en cours, mais ne recevra plus les suivants.
+Une réservation enregistrée et un courriel envoyé sont deux résultats distincts. Dans notre [chapitre sur Observer](/poo-patterns-frameworks/03-observer/), on garde l'erreur de réaction séparément et on poursuit les autres notifications. Au début de l'envoi d'un événement, le programme copie la liste des abonnés. Un désabonnement pendant cet envoi ne change donc pas cette copie. L'abonné peut encore recevoir l'événement en cours, mais ne recevra plus les suivants.
 
 </details>
 
@@ -324,13 +325,13 @@ La correction du [principe de Liskov](/poo-patterns-frameworks/01-solid/#annonce
 
 ## Réutiliser les acquis dans un autre projet
 
-Ces projets facultatifs permettent de reprendre les mêmes questions dans un restaurant ou un panier, avec des demandes fonctionnelles à satisfaire. On choisit un projet et on commence par quelques données en mémoire. Les montants sont des nombres entiers de centimes, les quantités sont des entiers strictement positifs et chaque opération refusée laisse l'état intact.
+Les projets facultatifs du restaurant et du panier permettent de reprendre les mêmes questions dans un restaurant ou un panier, avec des demandes fonctionnelles à satisfaire. On choisit un projet et on commence par quelques données en mémoire. Les montants sont des nombres entiers de centimes, les quantités sont des entiers strictement positifs et chaque opération refusée laisse l'état intact.
 
 ### Projet facultatif, suivre une commande au restaurant
 
 Un menu contient des plats et leurs prix. On prépare une commande en ajoutant des plats et des quantités, puis on la transmet à la cuisine. Les statuts se suivent dans cet ordre : brouillon, transmise, en préparation, puis servie. Une commande transmise n'accepte plus de modification de ses lignes dans cette première version.
 
-Le montant est figé au moment de la transmission. Modifier ensuite un prix du menu ne change donc pas le récapitulatif de cette commande. On commence sans réduction. Une seconde règle de calcul peut être ajoutée si on souhaite comparer les choix de la séance Strategy.
+Le montant est figé au moment de la transmission. Modifier ensuite un prix du menu ne change donc pas le récapitulatif de cette commande. On commence sans réduction. Une seconde règle de calcul peut être ajoutée si on souhaite comparer les choix du chapitre sur Strategy.
 
 On simule la cuisine et l'écran de suivi par un journal en mémoire. Le programme produit une notification uniquement lorsqu'il accepte un changement de statut ou une modification de la commande. Un plat inconnu, une quantité invalide ou un changement de statut interdit ne produit ni modification ni notification de réussite.
 

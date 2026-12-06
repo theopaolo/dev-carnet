@@ -1,11 +1,14 @@
 ---
 title: 'UML, lire et dessiner un diagramme de classes'
 order: 10.5
+niveau: approfondissement
 publishedAt: "2026-10-15"
-updatedAt: "2026-10-22"
+updatedAt: "2026-12-06"
 ---
 
 # UML, lire et dessiner un diagramme de classes
+
+**Question du chapitre : comment lire et dessiner un diagramme de classes, et quelles règles ce dessin ne suffit-il pas à exprimer ?**
 
 Une réservation concerne un atelier, mais un atelier peut recevoir plusieurs réservations. Un diagramme de classes rend cette différence visible, sans parcourir tous les fichiers du programme. On y choisit les éléments à montrer, leurs données, leurs opérations et les relations qui les unissent.
 
@@ -114,7 +117,7 @@ classDiagram
 
 Le rectangle de la réduction porte la mention "interface". Il annonce une opération de calcul, sans fournir ici son code. La flèche simple part de la commande et pointe vers ce contrat. La commande connaît donc les opérations à utiliser, sans avoir besoin de connaître la classe concrète choisie pour la réduction.
 
-Les traits pointillés partent des deux classes concrètes et se terminent par un triangle creux près de l'interface. Ils indiquent que ces classes réalisent le contrat, donc qu'elles fournissent le comportement attendu. Contrairement au trait plein de l'héritage, ils n'annoncent pas une reprise de code. La commande n'hérite pas de la réduction. La séance Strategy applique la même structure aux tarifs, avec l'interface `Tarif` et les classes `TarifNormal` et `TarifSolidaire`.
+Les traits pointillés partent des deux classes concrètes et se terminent par un triangle creux près de l'interface. Ils indiquent que ces classes réalisent le contrat, donc qu'elles fournissent le comportement attendu. Contrairement au trait plein de l'héritage, ils n'annoncent pas une reprise de code. La commande n'hérite pas de la réduction. Le [chapitre sur Strategy](/poo-patterns-frameworks/02-strategy/) applique la même structure aux tarifs, avec l'interface `Tarif` et les classes `TarifNormal` et `TarifSolidaire`.
 
 ### Le losange plein indique une propriété forte
 
@@ -132,7 +135,7 @@ Le losange plein est collé au panier, qui représente le tout, et non à la lig
 
 Ce dessin engage les règles du modèle, pas un mécanisme automatique de JavaScript ou de la base de données. Le programme doit appliquer la suppression prévue. Le fait de conserver des lignes dans un tableau ne suffit donc pas à justifier un losange plein.
 
-Dans le code, "préférer la composition à l'héritage" signifie souvent assembler des objets qui collaborent. Cela n'impose pas une composition UML avec un losange plein. Une règle de réduction fournie à une commande peut exister et servir ailleurs. L'association du diagramme précédent décrit ce cas.
+Dans le code, "préférer la composition à l'héritage" signifie souvent assembler des objets qui collaborent. Cela n'impose pas une composition UML avec un losange plein. Une règle de réduction fournie à une commande peut exister et servir ailleurs. L'association entre `Commande` et `Reduction` décrit ce cas.
 
 ## Lire les nombres aux extrémités
 
@@ -214,9 +217,9 @@ Il faut compléter le diagramme par les règles que les attributs et les liens n
 
 Ce modèle ne prescrit ni une table de base de données par rectangle ni une classe TypeScript par concept. L'[exercice du cours](/poo-patterns-frameworks/10-exercice/) représente ces données avec des objets. Le choix de leur organisation dans le programme vient après la clarification des règles.
 
-## À vous de compléter
+## Exercice
 
-Le modèle précédent ne traite pas encore l'annulation. Complétez-le avec les règles suivantes, qui demandent de conserver l'historique plutôt que de supprimer les réservations annulées :
+Le modèle des ateliers et des réservations ne traite pas encore l'annulation. Complétez-le avec les règles suivantes, qui demandent de conserver l'historique plutôt que de supprimer les réservations annulées :
 
 - Un participant possède une adresse de courriel.
 - Chaque réservation désigne un seul participant.
@@ -254,3 +257,9 @@ Le statut permet ici de distinguer une réservation active d'une réservation an
 Une association suffit pour les règles demandées, qui n'imposent ni propriété exclusive ni suppression commune. Le dessin ne décide pas ce qui doit se produire si l'on supprime un participant ou un atelier. Si cette opération devient nécessaire, il faudra préciser comment conserver ou supprimer les réservations concernées.
 
 Une classe, une interface ou une relation supplémentaire doit aider à répondre à la question posée. On peut enrichir le modèle à mesure que les règles se précisent. La [documentation Mermaid des diagrammes de classes](https://mermaid.js.org/syntax/classDiagram.html) fournit la syntaxe, tandis que la [spécification UML de l'OMG](https://www.omg.org/spec/UML/2.5.1/) définit le langage.
+
+## À retenir
+
+1. Un diagramme de classes UML décrit les types d'objets d'un modèle et les relations possibles entre leurs instances, en ne montrant que les éléments utiles à la question posée.
+2. Dans un diagramme de classes, le triangle creux pointe vers la classe parente ou vers l'interface réalisée, tandis que le losange plein de la composition indique qu'une partie appartient à un seul tout.
+3. Les liens et les multiplicités d'un diagramme de classes n'expriment pas toutes les règles, comme la capacité d'un atelier, qu'il faut préciser par écrit et vérifier dans le code.

@@ -1,8 +1,9 @@
 ---
 title: 'Mise en situation'
 order: 4
+annexe: true
 publishedAt: "2026-10-15"
-updatedAt: "2026-10-16"
+updatedAt: "2026-12-06"
 ---
 
 # Mise en situation
@@ -13,13 +14,13 @@ L'[application de réservation](/poo-patterns-frameworks/10-exercice/) permet de
 
 Ajoutez un tarif solidaire qui réduit le prix de moitié, arrondi au centime le plus proche. Pour un prix de 2 001 centimes, la réservation doit enregistrer 1 001 centimes. Son montant reste ensuite inchangé, même si le prix du catalogue évolue.
 
-La séance [Strategy](/poo-patterns-frameworks/02-strategy/) montre comment ajouter ce tarif à `reserver`, d'abord avec une condition, puis avec un objet qui calcule le montant. La séance [Factory](/poo-patterns-frameworks/04-factory/) regroupe le choix du tarif quand plusieurs endroits en ont besoin.
+Le chapitre sur [Strategy](/poo-patterns-frameworks/02-strategy/) montre comment ajouter ce tarif à `reserver`, d'abord avec une condition, puis avec un objet qui calcule le montant. Le chapitre sur [Factory](/poo-patterns-frameworks/04-factory/) regroupe le choix du tarif quand plusieurs endroits en ont besoin.
 
 ## Situation 2, une API externe et un enregistrement qui échoue
 
 Un partenaire fournit les places disponibles dans un champ `remaining_seats`. Branchez cette information sur la liste des ateliers avec [Adapter](/poo-patterns-frameworks/05-adapter/). Une réponse invalide ou une panne doit être signalée, sans être confondue avec un atelier complet.
 
-On souhaite aussi conserver les réservations après un redémarrage. La séance [Repository](/poo-patterns-frameworks/07-repository/) prépare les échanges avec le stockage et simule un échec d'écriture. La confirmation ne doit être envoyée qu'après un enregistrement réussi. Le stockage durable reste à ajouter.
+On souhaite aussi conserver les réservations après un redémarrage. Le chapitre sur [Repository](/poo-patterns-frameworks/07-repository/) prépare les échanges avec le stockage et simule un échec d'écriture. La confirmation ne doit être envoyée qu'après un enregistrement réussi. Le stockage durable reste à ajouter.
 
 ## Situation 3, plusieurs réactions puis une interface
 
@@ -29,7 +30,7 @@ Avec [Observer](/poo-patterns-frameworks/03-observer/), abonnez la vue et le cou
 
 ### Représenter les succès et les échecs séparément
 
-Cette séquence montre l'ordre des appels. L'enregistrement et l'envoi du courriel ont chacun leur résultat.
+Le diagramme de séquence suivant montre l'ordre des appels d'une réservation. L'enregistrement et l'envoi du courriel ont chacun leur résultat.
 
 ```mermaid
 sequenceDiagram

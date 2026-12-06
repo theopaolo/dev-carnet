@@ -1,13 +1,14 @@
 ---
 title: "Démarrer, lire une application qui fonctionne"
 order: 1
+annexe: true
 publishedAt: "2026-10-15"
-updatedAt: "2026-10-16"
+updatedAt: "2026-12-06"
 ---
 
 # Démarrer, lire une application qui fonctionne
 
-Lancez un programme d'inscription à des ateliers, puis suivez une réservation dans son code. Il utilise un tarif unique, garde les données en mémoire et simule les notifications. Vous le ferez évoluer dans les séances suivantes.
+Lancez un programme d'inscription à des ateliers, puis suivez une réservation dans son code. Il utilise un tarif unique, garde les données en mémoire et simule les notifications. Les chapitres sur les patterns le font évoluer.
 
 ## Exécuter le point de départ
 
@@ -77,7 +78,7 @@ Le fichier représente le participant par son adresse de courriel. Les ateliers 
 
 ## Introduire une variation
 
-Essayez d'[ajouter un tarif avec Strategy](/poo-patterns-frameworks/02-strategy/), puis relancez `node ateliers.ts` pour vérifier le résultat. Les [mises en situation](/poo-patterns-frameworks/09-situations/) proposent les évolutions suivantes. Repartez du programme initial pour chaque séance.
+Essayez d'[ajouter un tarif avec Strategy](/poo-patterns-frameworks/02-strategy/), puis relancez `node ateliers.ts` pour vérifier le résultat. Les [mises en situation](/poo-patterns-frameworks/09-situations/) proposent d'autres évolutions. Repartez du programme initial pour chaque chapitre sur un pattern.
 
 ## Limites de la simulation
 

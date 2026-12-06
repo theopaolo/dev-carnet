@@ -1,11 +1,14 @@
 ---
 title: 'Les bases de la programmation orientée objet'
 order: 2
+niveau: fondamental
 publishedAt: "2026-10-15"
-updatedAt: "2026-10-22"
+updatedAt: "2026-12-06"
 ---
 
 # Les bases de la programmation orientée objet
+
+**Question du chapitre : comment confier des règles à un objet, puis faire collaborer des objets à travers des contrats ?**
 
 <span id="poo-solid-et-responsabilites"></span>
 
@@ -56,9 +59,9 @@ Le second `new`, avec `"Mina"`, crée un autre objet et appelle à nouveau le co
 
 ### Protéger les règles de l'objet
 
-Dans le premier exemple, l'appelant peut lire ou remplacer le nom. Avec une énergie limitée, autoriser n'importe quelle affectation permettrait de donner une énergie négative à la créature. On va donc modifier son énergie uniquement en avançant ou en se reposant.
+Dans la classe `Creature` qui se présente, l'appelant peut lire ou remplacer le nom. Avec une énergie limitée, autoriser n'importe quelle affectation permettrait de donner une énergie négative à la créature. On va donc modifier son énergie uniquement en avançant ou en se reposant.
 
-Le code appelant passe alors par les opérations publiques de l'objet, sans devoir reproduire ses contrôles ni connaître son organisation interne. Les membres accessibles à l'appelant constituent son interface publique. Le mot *interface* désigne ici ce que l'objet expose, pas encore une déclaration de type TypeScript.
+Le code appelant passe alors par les opérations publiques de l'objet, sans avoir à reproduire ses contrôles ni connaître son organisation interne. Les membres accessibles à l'appelant constituent son interface publique. Le mot *interface* désigne ici ce que l'objet expose, pas encore une déclaration de type TypeScript.
 
 L'encapsulation consiste à contrôler les accès à l'état d'un objet pour préserver ses règles. Ici, une créature commence avec 100 points d'énergie et doit rester entre 0 et 100. Se déplacer lui coûte 10 points, tandis que se reposer lui en rend 20, sans dépasser 100.
 
@@ -108,7 +111,7 @@ La limite de 0 à 100 est un invariant, c'est-à-dire une règle vraie à la cr�
 
 Un *setter*, ou accesseur en écriture, exécute du code lors de l'affectation d'une propriété et peut contrôler la valeur reçue. S'il acceptait n'importe quel nombre, l'énergie pourrait devenir -50 ou 500. Ici, les méthodes de déplacement et de repos suffisent, sans setter pour choisir directement la nouvelle énergie.
 
-En TypeScript, une propriété ou une méthode est `public` par défaut, comme `nom` et `sePresenter()` dans le premier exemple. Le mot `private`, dans une déclaration telle que `private energie = 100`, réserve l'accès au code de cette classe pendant la vérification des types. `protected` autorise aussi le code des sous-classes, que l'on découvre [avec l'héritage](#lire-extends-super-et-implements).
+En TypeScript, une propriété ou une méthode est `public` par défaut, comme `nom` et `sePresenter()` dans la première classe `Creature`. Le mot `private`, dans une déclaration telle que `private energie = 100`, réserve l'accès au code de cette classe pendant la vérification des types. `protected` autorise aussi le code des sous-classes, que l'on découvre [avec l'héritage](#lire-extends-super-et-implements).
 
 Les modificateurs TypeScript `private` et `protected` disparaissent du JavaScript exécuté. Ils contrôlent les accès pendant la vérification des types. La syntaxe JavaScript `#energie` contrôle aussi l'accès au champ à l'exécution. Ce champ privé n'est pas une propriété publique nommée `energie` que l'on pourrait retrouver avec une chaîne de caractères.
 
@@ -152,7 +155,7 @@ La [syntaxe de décomposition `...`](https://developer.mozilla.org/fr/docs/Web/J
 
 Dans `atelier`, en revanche, la propriété `participants` contient une référence vers un tableau. La copie conserve cette référence, donc les deux objets partagent le même tableau. Ajouter Sam depuis la copie modifie ce tableau partagé, ce que vérifie la dernière assertion. *Superficielle* signifie que la copie s'arrête au premier niveau de propriétés, sans recopier les objets et les tableaux qu'elles désignent.
 
-Dans la [séance Repository](/poo-patterns-frameworks/07-repository/#etape-2-la-classe-qui-le-respecte), les champs d'une réservation sont tous primitifs, comme les nombres et les chaînes de cet exemple. Une copie superficielle suffit alors à éviter qu'un résultat reçu serve à modifier les enregistrements internes. Si on ajoute un tableau ou un objet imbriqué, il faudra revoir cette garantie.
+Dans le [chapitre sur Repository](/poo-patterns-frameworks/07-repository/#etape-2-la-classe-qui-le-respecte), les champs d'une réservation sont tous primitifs, comme les nombres et les chaînes de cet exemple. Une copie superficielle suffit alors à éviter qu'un résultat reçu serve à modifier les enregistrements internes. Si on ajoute un tableau ou un objet imbriqué, il faudra revoir cette garantie.
 
 ## Modéliser un écosystème
 
@@ -167,7 +170,7 @@ Murmur simule des écosystèmes, dont la forêt Plot ci-dessous. On peut s'en in
 
 ## Contrats et polymorphisme
 
-On a décrit ce qu'un déplacement peut faire à l'énergie de la créature et comment l'appelant sait s'il a réussi. Ces précisions forment un contrat. L'appelant peut demander un déplacement, mais celui-ci peut être refusé. En cas de refus, il sait que l'énergie reste inchangée. Un contrat indique donc les opérations disponibles, leurs conditions d'utilisation et les garanties sur leur résultat ou leurs effets.
+Pour une créature dont l'énergie est limitée, on peut décrire ce qu'un déplacement fait à son énergie et comment l'appelant sait s'il a réussi. Ces précisions forment un contrat. L'appelant peut demander un déplacement, mais celui-ci peut être refusé. En cas de refus, il sait que l'énergie reste inchangée. Un contrat indique donc les opérations disponibles, leurs conditions d'utilisation et les garanties sur leur résultat ou leurs effets.
 
 Une interface TypeScript décrit la partie que le système de types peut vérifier, comme les noms des méthodes et leurs types de retour. Dans l'exemple suivant, on veut décrire un animal qui sait nager. La fonction n'a besoin de connaître ni son espèce ni ses autres capacités. On nomme donc la capacité attendue plutôt qu'une classe particulière. L'interface déclare une méthode sans argument qui renvoie du texte, mais ne fournit pas le code de cette méthode.
 
@@ -229,7 +232,7 @@ assert.throws(() => decrire({ voler: () => "Je vole." }), TypeError);
 
 La première assertion vérifie la phrase renvoyée. La seconde vérifie qu'essayer d'appeler la méthode absente provoque une erreur. Le code ne rejette pas une espèce d'animal, il tente une opération que l'objet ne permet pas d'exécuter.
 
-Le typage structurel de l'exemple TypeScript précédent effectue une vérification avant l'exécution. Le duck typing désigne la manière d'utiliser l'objet, pas une vérification du compilateur. Les deux approches permettent d'utiliser des objets indépendants d'une hiérarchie de classes.
+Le typage structurel de TypeScript, qui accepte le canard et le poisson parce qu'ils possèdent tous deux `nager()`, effectue une vérification avant l'exécution. Le duck typing désigne la manière d'utiliser l'objet, pas une vérification du compilateur. Les deux approches permettent d'utiliser des objets indépendants d'une hiérarchie de classes.
 
 Même lorsque le compilateur accepte le code, la présence de `nager()` ne prouve pas le respect du contrat comportemental. Une méthode peut renvoyer une chaîne tout en produisant un effet interdit ou en levant une erreur inattendue. Le compilateur contrôle des types, tandis que la description du contrat et les tests précisent le comportement attendu.
 
@@ -387,3 +390,9 @@ assert.equal(observerNage(new Robot()), "Le robot avance à la surface.");
 Une interface décrit la capacité dont l'appelant a besoin. Une classe abstraite partage aussi un état et du code entre ses sous-classes. Ici, les créatures aquatiques partagent leur nom et leur présentation, tandis que l'interface `Nageur` permet d'observer aussi le robot.
 
 Pour pratiquer, [créez vos créatures en trois étapes](/poo-patterns-frameworks/13-entrainement/#construire-des-creatures-en-trois-etapes).
+
+## À retenir
+
+1. L'encapsulation contrôle l'accès à l'état d'un objet, par exemple avec un champ privé comme `#energie`, pour que ses méthodes publiques préservent ses invariants.
+2. En TypeScript, le typage structurel accepte tout objet qui possède les membres décrits par une interface, mais seuls la description du contrat et les tests précisent le comportement attendu.
+3. Pour faire varier un comportement, on fournit souvent un objet ou une fonction à la classe qui l'utilise, ce qui revient à composer, plutôt que de créer une sous-classe pour chaque variante.

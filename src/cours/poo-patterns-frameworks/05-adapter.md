@@ -1,13 +1,16 @@
 ---
 title: 'Lire les places du partenaire avec Adapter'
 order: 6
+niveau: fondamental
 publishedAt: "2026-10-15"
-updatedAt: "2026-10-23"
+updatedAt: "2026-12-06"
 ---
 
 # Lire les places du partenaire avec Adapter
 
-Un partenaire annonce lui aussi les places de nos ateliers, et l'application doit les afficher. Sa réponse utilise son propre vocabulaire, avec un champ `remaining_seats`, alors que notre code parle de *places*. Cette séance range la traduction entre les deux dans une seule classe. Elle utilise un partenaire simulé, dont vous choisissez les réponses sans contacter de service externe. Travaillez dans une copie d'[`ateliers.ts`](/ressources/poo-patterns-frameworks/ateliers.ts) et gardez ses assertions de départ.
+**Question du chapitre : comment lire les données d'un service externe sans que les règles de l'application dépendent de son format ?**
+
+Un partenaire annonce lui aussi les places de nos ateliers, et l'application doit les afficher. Sa réponse utilise son propre vocabulaire, avec un champ `remaining_seats`, alors que notre code parle de *places*. Ce chapitre range la traduction entre les deux dans une seule classe. Il utilise un partenaire simulé, dont vous choisissez les réponses sans contacter de service externe. Travaillez dans une copie d'[`ateliers.ts`](/ressources/poo-patterns-frameworks/ateliers.ts) et gardez ses assertions de départ.
 
 ## Le problème
 
@@ -113,7 +116,7 @@ for (const reponse of [null, {}, { remaining_seats: "3" }, { remaining_seats: -1
 
 Pour brancher le vrai service, seule la création de l'adaptateur changera. La liste annonce trois places pour Dessin alors que notre catalogue en prévoit deux, car le partenaire publie ses propres disponibilités sans connaître nos réservations.
 
-## À vous
+## Exercice
 
 Écrivez une classe `PartenaireEnPanne` dont `getAvailability` lance l'erreur "Partenaire indisponible". Ces lignes doivent alors passer, ce qui montre qu'une panne reste visible.
 
@@ -146,4 +149,10 @@ Les appels `places.disponibles(atelier.id)` deviennent `places(atelier.id)`, et 
 
 ## Pour réviser
 
-La [fiche Adapter et Facade](/ressources/poo-patterns-frameworks/fiches/adapter-facade.html) résume le pattern sur un schéma, et la [fiche Adapter de Refactoring.Guru](https://refactoring.guru/fr/design-patterns/adapter) le reprend avec d'autres exemples. La [séance Repository](/poo-patterns-frameworks/07-repository/) traite le besoin suivant, conserver les réservations après un redémarrage.
+La [fiche Adapter et Facade](/ressources/poo-patterns-frameworks/fiches/adapter-facade.html) résume le pattern sur un schéma, et la [fiche Adapter de Refactoring.Guru](https://refactoring.guru/fr/design-patterns/adapter) le reprend avec d'autres exemples. Le [chapitre sur Repository](/poo-patterns-frameworks/07-repository/) traite un autre besoin, conserver les réservations après un redémarrage.
+
+## À retenir
+
+1. Le pattern Adapter place un objet intermédiaire entre l'application et un service externe, pour traduire les demandes de l'application dans le vocabulaire de ce service.
+2. Un adaptateur vérifie la forme de la réponse externe et lance une erreur quand elle est invalide, au lieu de la transformer en une valeur trompeuse comme zéro place ou une liste vide.
+3. Dans un projet web, un adaptateur prend souvent la forme d'une fonction qui vérifie le JSON reçu après un `fetch` et renvoie un objet qui porte les noms de l'application.

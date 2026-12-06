@@ -1,17 +1,20 @@
 ---
 title: 'Choisir une création avec Factory'
 order: 11
+niveau: approfondissement
 publishedAt: "2026-10-15"
-updatedAt: "2026-10-22"
+updatedAt: "2026-12-06"
 ---
 
 # Choisir une création avec Factory
 
-Dans la [séance Strategy](/poo-patterns-frameworks/02-strategy/), un appel crée un `TarifNormal` ou un `TarifSolidaire` et fournit cet objet à `reserver`.
+**Question du chapitre : quand vaut-il la peine de regrouper la création des objets dans une fonction de fabrique ?**
+
+Dans le [chapitre sur Strategy](/poo-patterns-frameworks/02-strategy/), un appel crée un `TarifNormal` ou un `TarifSolidaire` et fournit cet objet à `reserver`.
 
 Si plusieurs parties du programme doivent choisir quel objet créer à partir du nom d'un tarif, ce choix risque d'être répété. Une fabrique peut le regrouper dans une fonction qui renvoie l'objet attendu.
 
-En TypeScript, une fonction qui renvoie un objet couvre la plupart des besoins de création, c'est pourquoi ce chapitre fait partie des approfondissements. Sa section sur [la fabrique qui garde une configuration](#lire-une-fabrique-qui-garde-une-configuration) explique pourtant la fermeture qu'utilise le store du chapitre [Mini-framework 2](/mini-framework/02-etat/).
+En TypeScript, une fonction qui renvoie un objet couvre la plupart des besoins de création, c'est pourquoi ce chapitre fait partie des approfondissements. Sa section sur [la fabrique qui garde une configuration](#lire-une-fabrique-qui-garde-une-configuration) explique pourtant la fermeture qu'utilise le store du [chapitre du mini-framework sur l'état observé](/mini-framework/02-etat/).
 
 ## Lire une fonction qui crée un objet
 
@@ -87,4 +90,10 @@ Les classes `TarifNormal` et `TarifSolidaire` existent déjà dans le corrigé. 
 
 ## Distinguer les noms des sources
 
-La fonction précédente est une fabrique simple, mais toutes les sources n'utilisent pas le mot Factory pour le même mécanisme. Avec Factory Method, des sous-classes redéfinissent la création des objets. Abstract Factory permet plutôt de créer des familles d'objets conçus pour fonctionner ensemble. Le [comparatif des fabriques](https://refactoring.guru/fr/design-patterns/factory-comparison) détaille ces différences.
+La fonction `creerTarif` est une fabrique simple, mais toutes les sources n'utilisent pas le mot Factory pour le même mécanisme. Avec Factory Method, des sous-classes redéfinissent la création des objets. Abstract Factory permet plutôt de créer des familles d'objets conçus pour fonctionner ensemble. Le [comparatif des fabriques](https://refactoring.guru/fr/design-patterns/factory-comparison) détaille ces différences.
+
+## À retenir
+
+1. Une fabrique est une fonction qui crée et renvoie un objet, et en TypeScript une telle fonction couvre la plupart des besoins de création.
+2. Une fabrique comme `creerTarif` devient utile quand plusieurs parties du programme doivent choisir le même objet à partir d'un nom, alors qu'un seul appel peut se contenter d'écrire directement `new`.
+3. Le mot Factory désigne plusieurs mécanismes, de la fabrique simple à Factory Method, où des sous-classes redéfinissent la création, et à Abstract Factory, qui crée des familles d'objets conçus pour fonctionner ensemble.

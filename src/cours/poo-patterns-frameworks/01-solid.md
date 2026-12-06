@@ -1,21 +1,24 @@
 ---
 title: 'SOLID, comprendre les cinq principes'
 order: 10
+niveau: approfondissement
 publishedAt: "2026-10-16"
-updatedAt: "2026-10-22"
+updatedAt: "2026-12-06"
 ---
 
 # SOLID, comprendre les cinq principes
+
+**Question du chapitre : comment les cinq principes SOLID aident-ils à décider quelle partie du code modifier quand une application évolue ?**
 
 Quand une application évolue, son organisation peut compliquer un changement pourtant limité. Modifier un tarif oblige parfois à relire le code des courriels, tandis qu'un écran de consultation exige inutilement des méthodes de suppression. Une sous-classe peut aussi refuser une opération promise par sa classe parente. Les cinq principes SOLID aident à comprendre ces difficultés et à choisir quelle partie du code modifier.
 
 Ces principes prolongent les [bases POO](/poo-patterns-frameworks/01-fondations/), mais concernent aussi les fonctions et les modules. Ils proposent des questions pour examiner une conception, pas des règles à appliquer à chaque classe. Une séparation se justifie si elle rend un changement plus compréhensible ou moins risqué, compte tenu du code supplémentaire à maintenir.
 
-Ce chapitre fait partie des approfondissements du cours, car les séances de patterns n'en ont pas besoin. Si vous manquez de temps, lisez S et D, puis la section [Choisir quel principe examiner](#choisir-quel-principe-examiner). Ces deux principes reviennent dans la plupart des projets web. O, L et I deviennent utiles plus tard, quand une hiérarchie de classes ou une interface trop large rend un changement difficile.
+Ce chapitre fait partie des approfondissements du cours, car les chapitres sur les patterns n'en ont pas besoin. Si vous manquez de temps, lisez S et D, puis la section [Choisir quel principe examiner](#choisir-quel-principe-examiner). Ces deux principes reviennent dans la plupart des projets web. O, L et I deviennent utiles plus tard, quand une hiérarchie de classes ou une interface trop large rend un changement difficile.
 
 Les exemples reprennent le domaine des [réservations d'ateliers](/poo-patterns-frameworks/10-exercice/). Pour chaque principe, les variantes avant et après traitent le même problème. Elles restent indépendantes des autres exemples, sans construire progressivement une nouvelle application. Les montants sont des nombres entiers de centimes.
 
-Exécutez chaque bloc dans un fichier séparé. Comme dans le premier atelier, un fichier `.ts` s'exécute avec Node.js 24 ou une version ultérieure. Les assertions comparent les résultats observés aux résultats attendus et lèvent une erreur en cas de différence. Une exécution réussie de ces extraits n'affiche rien.
+Exécutez chaque bloc dans un fichier séparé. Comme pour l'application de réservation, un fichier `.ts` s'exécute avec Node.js 24 ou une version ultérieure. Les assertions comparent les résultats observés aux résultats attendus et lèvent une erreur en cas de différence. Une exécution réussie de ces extraits n'affiche rien.
 
 La vérification des types par TypeScript examine le code avant son exécution. Node.js efface ici les annotations de type sans effectuer ce contrôle. Lorsque le chapitre indique que TypeScript refuse un appel, il parle donc du contrôle des types, pas de l'exécution des assertions.
 
@@ -312,7 +315,7 @@ Quand `annulerEtConfirmer` reçoit `ferme`, la même ligne `reservation.annuler(
 
 Le refus d'annuler une réservation ferme est une règle métier légitime. Il faut donc changer le contrat annoncé par le type, plutôt que permettre une annulation interdite. Les deux réservations peuvent être consultées, mais seule la réservation flexible peut être annulée.
 
-Le second extrait remplace le précédent. `ReservationConsultable` permet de lire l'état, et `ReservationAnnulable` y ajoute l'opération d'annulation. La classe `ReservationFerme` implémente donc seulement `ReservationConsultable`, si bien qu'elle expose son état, toujours confirmé, sans hériter d'une méthode impossible à respecter.
+Le second extrait remplace le modèle où `ReservationFerme` hérite de `Reservation`. `ReservationConsultable` permet de lire l'état, et `ReservationAnnulable` y ajoute l'opération d'annulation. La classe `ReservationFerme` implémente donc seulement `ReservationConsultable`, si bien qu'elle expose son état, toujours confirmé, sans hériter d'une méthode impossible à respecter.
 
 ```ts
 import assert from "node:assert/strict";
@@ -525,7 +528,7 @@ assert.equal(ecran.afficher(999), "Réservation introuvable");
 assert.equal(archive.lire(1)?.montantCentimes, 2000);
 ```
 
-`ArchiveReservations` reçoit ses réservations dans son constructeur et ne propose qu'une méthode publique. Lors de `lire(1)`, `find` parcourt le tableau et retrouve la réservation dont l'identifiant vaut `1`. La méthode renvoie alors une copie de cette réservation. `afficher` reçoit cette copie et renvoie la même adresse que précédemment.
+`ArchiveReservations` reçoit ses réservations dans son constructeur et ne propose qu'une méthode publique. Lors de `lire(1)`, `find` parcourt le tableau et retrouve la réservation dont l'identifiant vaut `1`. La méthode renvoie alors une copie de cette réservation. `afficher` reçoit cette copie et renvoie la même adresse qu'avec `ReservationsEnMemoire`.
 
 Lors de `lire(999)`, `find` ne trouve aucune réservation et renvoie `undefined`. La source renvoie donc `undefined`, puis l'écran produit le même message d'absence. Les premières assertions vérifient que le changement de contrat n'a pas changé ces résultats. La dernière retrouve le montant `2000` dans la réservation lue. Elle observe une donnée de l'archive, sans prouver que celle-ci est immuable.
 
@@ -700,7 +703,7 @@ Si un objet accepté par une fonction refuse une opération promise, écrivez le
 
 Une même modification peut concerner plusieurs principes. La séparation entre consultation et annulation répond à une promesse impossible dans l'exemple Liskov. Elle donne aussi aux clients des contrats adaptés à leurs besoins.
 
-## Exercice, une réservation ferme dans une liste
+## Exercice
 
 Une liste doit afficher le statut de toutes les réservations. Une nouvelle réservation ferme peut être consultée mais ne peut jamais être annulée. Une proposition consiste à la faire hériter de `ReservationFlexible`, puis à redéfinir `annuler()` pour ne rien faire.
 
@@ -708,8 +711,14 @@ La liste a-t-elle besoin d'une méthode d'annulation pour afficher ces deux type
 
 ### Réponse expliquée
 
-`ReservationFlexible` promet que l'annulation rend `annulee` vrai. Une méthode qui ne fait rien conserve la signature mais ne tient pas cette postcondition. La fonction d'annulation pourrait alors annoncer une réussite qui n'a pas eu lieu. Le problème principal relève donc de L, la substitution. Supprimer l'exception du premier contre-exemple ne corrige pas le modèle.
+`ReservationFlexible` promet que l'annulation rend `annulee` vrai. Une méthode qui ne fait rien conserve la signature mais ne tient pas cette postcondition. La fonction d'annulation pourrait alors annoncer une réussite qui n'a pas eu lieu. Le problème principal relève donc de L, la substitution. Retirer l'exception que levait `ReservationFerme` dans le contre-exemple Liskov ne corrige pas le modèle.
 
 La liste doit recevoir des objets `ReservationConsultable`, car elle n'a besoin que de lire `annulee`. Les réservations fermes et flexibles satisfont toutes deux ce contrat. La liste peut donc afficher les deux sans connaître leurs conditions d'annulation. Cette décision suit aussi I, car le client de consultation n'exige plus une opération dont il ne se sert pas.
 
 Les assertions de la solution Liskov vérifient que les deux réservations se consultent à l'état confirmé, puis que seule la flexible change après son annulation. La seconde annulation garde le même état. Le code qui annule reçoit `ReservationAnnulable`. Passer une réservation ferme à ce code doit être refusé par TypeScript, plutôt que conduire à une annulation silencieusement ignorée.
+
+## À retenir
+
+1. Les principes SOLID sont des questions pour examiner une conception à partir d'un changement qui pose problème, et une séparation se justifie seulement si elle rend ce changement plus compréhensible ou moins risqué.
+2. La responsabilité unique sépare le code qui change pour des raisons différentes, et l'inversion des dépendances fait dépendre les règles métier d'un contrat que le stockage satisfait.
+3. La substitution de Liskov demande qu'un objet accepté à la place d'un autre tienne les mêmes promesses, ce que la compatibilité des types TypeScript ne suffit pas à garantir.

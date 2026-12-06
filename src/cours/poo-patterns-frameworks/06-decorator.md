@@ -1,11 +1,14 @@
 ---
 title: 'Tracer une réservation avec Decorator'
 order: 6.5
+niveau: fondamental
 publishedAt: "2026-10-15"
-updatedAt: "2026-10-23"
+updatedAt: "2026-12-06"
 ---
 
 # Tracer une réservation avec Decorator
+
+**Question du chapitre : comment ajouter un comportement autour d'une réservation, comme une trace, sans modifier la méthode qui réserve ?**
 
 Après une réservation réussie, on veut garder une trace de son enregistrement, sans changer le résultat renvoyé à l'appelant. Travaillez dans une copie d'[`ateliers.ts`](/ressources/poo-patterns-frameworks/ateliers.ts).
 
@@ -86,7 +89,7 @@ assert.equal(tracee.traces.length, 1);
 
 Le second appel est refusé, et l'enveloppe n'ajoute aucune trace, car l'erreur interrompt sa méthode avant la ligne qui écrit la trace.
 
-## À vous
+## Exercice
 
 Écrivez une enveloppe `ReservationComptee` qui compte chaque appel à `reserver`, réussi ou refusé, puis placez-la autour de `tracee`. Après l'appel refusé `envoyerFormulaire(comptee, 2, "noa@example.test")`, `comptee.tentatives` doit valoir 1, et `tracee.traces` ne doit toujours contenir qu'une ligne.
 
@@ -118,3 +121,9 @@ On retrouve cette enveloppe dans le code web. Une fonction qui entoure `fetch` p
 ## Pour réviser
 
 La [fiche Decorator](/ressources/poo-patterns-frameworks/fiches/decorator.html) résume le pattern sur un schéma, et la [fiche de Refactoring.Guru](https://refactoring.guru/fr/design-patterns/decorator) le présente avec d'autres exemples. Decorator conserve le contrat de l'objet entouré, alors qu'un [Adapter](/poo-patterns-frameworks/05-adapter/) traduit un contrat différent.
+
+## À retenir
+
+1. Le pattern Decorator place autour d'un objet une enveloppe qui respecte le même contrat, transmet chaque appel et ajoute son comportement autour.
+2. Une enveloppe comme `ReservationTracee` s'utilise comme l'objet d'origine, si bien que le code qui dépend du contrat l'accepte sans changer.
+3. Dans le code web, une enveloppe prend souvent la forme d'une fonction qui reçoit une fonction et en renvoie une autre de même signature, comme une fonction qui entoure `fetch` ou un middleware de Hono.
