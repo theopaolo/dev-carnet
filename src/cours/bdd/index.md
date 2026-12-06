@@ -3,7 +3,7 @@ title: "Bases de données"
 order: 0
 status: draft
 publishedAt: "2026-12-01"
-updatedAt: "2026-12-03"
+updatedAt: "2026-12-06"
 ---
 
 # Bases de données
@@ -22,9 +22,9 @@ Les sections portent un niveau. Les sections **fondamentales** suffisent pour fa
 
 | Chapitre | Question | État |
 | --- | --- | --- |
-| 1. Décider avant de coder | Pourquoi le choix de la base se fait-il avant la première ligne de code ? | à écrire |
+| 1. [Décider avant de coder](/bdd/01-decider-avant-de-coder/) | Pourquoi le choix de la base se fait-il avant la première ligne de code ? | brouillon |
 | 2. Ce que fait un moteur | Que se passe-t-il entre `INSERT` et une donnée vraiment enregistrée ? | à écrire |
-| 3. Décrire un besoin | Quelles questions ton application posera-t-elle à ses données ? | à écrire |
+| 3. [Décrire un besoin](/bdd/03-decrire-un-besoin/) | Quelles questions ton application posera-t-elle à ses données ? | brouillon |
 | 4. [Les familles de bases](/bdd/04-familles-de-bases/) | Quelle famille répond facilement à tes questions, et laquelle y répond mal ? | brouillon |
 | 5. Où vit la base | La base tourne-t-elle dans ton programme, sur un serveur ou dans le navigateur ? | à écrire |
 | 6. Plusieurs copies des mêmes données | Que lis-tu juste après avoir écrit, quand les données existent en plusieurs exemplaires ? | à écrire |
