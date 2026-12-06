@@ -1,11 +1,14 @@
 ---
 title: 'Le contenu : répondre aux recherches des visiteurs'
 order: 3
+niveau: fondamental
 publishedAt: "2026-10-01"
-updatedAt: "2026-10-02"
+updatedAt: "2026-12-06"
 ---
 
 # Le contenu : répondre aux recherches des visiteurs
+
+**Question du chapitre : comment rédiger et organiser les pages d'un site pour qu'elles répondent aux recherches des visiteurs ?**
 
 Une personne qui cherche le prix d'une séance attend un prix. Si la page ne donne que des formules comme "une expérience unique", elle ne répond pas à sa question.
 
@@ -84,7 +87,7 @@ flowchart LR
 
 ## Garder les informations à jour
 
-Il n'est pas nécessaire de publier un article par semaine pour être bien référencé : Google recommande dans ses [conseils sur le contenu](https://developers.google.com/search/docs/fundamentals/creating-helpful-content?hl=fr) de privilégier l'utilité des pages plutôt que de chercher à faire paraître le site plus actif. De même, changer une date sans modifier le contenu ne constitue pas une mise à jour.
+Publier un article par semaine n'est pas nécessaire pour être bien référencé : Google recommande dans ses [conseils sur le contenu](https://developers.google.com/search/docs/fundamentals/creating-helpful-content?hl=fr) de privilégier l'utilité des pages plutôt que de chercher à faire paraître le site plus actif. De même, changer une date sans modifier le contenu ne constitue pas une mise à jour.
 
 Pour **Prise d'Air**, commencez par vérifier les prix, les horaires de vacances et les conditions des séances, puis ajoutez des articles s'ils répondent à des questions encore sans réponse sur le site. Un calendrier de publication peut aider à organiser ce travail, mais il ne remplace pas la vérification des informations.
 
@@ -110,3 +113,9 @@ Le rapport Performances indique quelles recherches font apparaître le site et l
 | **Position moyenne** | La position moyenne du premier résultat du site |
 
 Beaucoup d'impressions et peu de clics peuvent signaler un titre peu clair, mais aussi s'expliquer par une réponse déjà visible dans les résultats. Avant de modifier la page, examinez donc la recherche concernée et comparez des périodes assez longues pour observer une tendance.
+
+## À retenir
+
+1. Chaque page d'un site répond à une intention de recherche principale, comme comprendre une activité, trouver un lieu, comparer ou réserver, et donne la réponse dès ses premières lignes.
+2. Les textes d'un site reprennent aussi les mots que les visiteurs emploient dans leurs recherches, sans densité de mots-clés à atteindre ni nombre de mots idéal.
+3. Des informations vérifiées et à jour, un auteur identifiable et des liens utiles entre les pages et depuis des sites pertinents aident à la fois les visiteurs et les moteurs de recherche.

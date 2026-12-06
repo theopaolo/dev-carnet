@@ -1,11 +1,14 @@
 ---
 title: "Repères AI Act et RGPD"
 order: 1
+niveau: approfondissement
 publishedAt: "2026-09-24"
-updatedAt: "2026-09-25"
+updatedAt: "2026-12-06"
 ---
 
 # Repères AI Act et RGPD
+
+**Question du chapitre : quelles obligations le règlement européen sur l'IA et le RGPD imposent-ils à un développeur qui construit un produit avec de l'IA ?**
 
 Guide pratique pour les développeurs qui construisent un produit avec de l'IA ou des données personnelles : ce que disent les textes, les dates, les chiffres et ce que cela change dans le code.
 
@@ -356,3 +359,9 @@ Ouvrez le texte officiel quand une décision en dépend. Les articles de blog et
 - L'article 7 permet à la Commission d'ajouter ou de modifier des usages de l'annexe III par acte délégué, sans nouveau règlement.
 - L'article 6.5 prévoit des lignes directrices avec des exemples d'usages classés à haut risque ou non. Elles aident plus que le texte pour qualifier un produit.
 - Les normes harmonisées préparées par le CEN et le CENELEC donneront la façon technique de prouver la conformité d'un système à haut risque.
+
+## À retenir
+
+1. Le règlement européen sur l'IA classe un système d'IA selon son usage et ses risques, tandis que le RGPD encadre tout traitement de données personnelles, et un même produit doit souvent respecter les deux textes.
+2. Une entreprise qui vend un produit construit sur l'API d'un modèle d'IA est fournisseur de ce système au sens du règlement sur l'IA, et les obligations du fournisseur du modèle ne couvrent pas les siennes.
+3. Une bonne partie de la conformité au règlement sur l'IA et au RGPD se code : mention de l'IA dans l'interface, prompt minimal, purge planifiée, export et suppression de compte, journaux.

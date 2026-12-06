@@ -2,7 +2,7 @@
 title: 'Stories et backlog'
 order: 6
 publishedAt: "2026-09-23"
-updatedAt: "2026-09-25"
+updatedAt: "2026-12-06"
 ---
 
 # Stories et backlog
@@ -100,7 +100,7 @@ Les deux formes partent d'un persona précis et d'un objectif précis. Un user j
 
 1.  Identifiez 2 personas pour votre projet : prénom, âge, contexte, contrainte principale. Une ligne chacun.
 2.  Écrivez un scénario par persona : parcours principal pour le premier, cas limite pour le second.
-3.  Test croisé : échangez avec vos voisin·es et demandez : en lisant ce scénario, comprends-tu de quoi parle le projet, sans autre explication ?
+3.  Test croisé : faites lire vos scénarios à une autre personne et demandez-lui : en lisant ce scénario, comprends-tu de quoi parle le projet, sans autre explication ?
 
 ---
 
@@ -137,9 +137,9 @@ Le backlog évolue et demande de l'entretien. Une story qui reste en bas depuis 
 
 ### Sur votre projet
 
-1.  Posez toutes vos stories (celles de l'exercice 2 plus celles qui vous viennent maintenant) et classez-les en MoSCoW. Visez au moins 2 items en Won't : si vous n'en avez aucun, vous n'avez pas fait de choix.
+1.  Posez toutes vos stories (celles écrites à partir de vos scénarios, plus celles qui vous viennent maintenant) et classez-les en MoSCoW. Visez au moins 2 items en Won't : si vous n'en avez aucun, vous n'avez pas fait de choix.
 2.  Ordonnez les **Must**. Justifiez la position 1 en une phrase : valeur ou risque ?
-3.  Revue croisée avec une autre équipe. L'équipe qui écoute pose deux questions imposées : "pourquoi celle-là en premier ?" et "qu'avez-vous mis en Won't, et pourquoi ?"
+3.  Revue croisée : présentez votre backlog à une autre personne ou à une autre équipe, qui vous pose deux questions imposées : "pourquoi celle-là en premier ?" et "qu'avez-vous mis en Won't, et pourquoi ?"
 
 ---
 

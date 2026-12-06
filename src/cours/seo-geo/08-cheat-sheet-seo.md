@@ -1,8 +1,9 @@
 ---
 title: 'Annexe : cheat-sheet SEO'
 order: 8
+annexe: true
 publishedAt: "2026-10-02"
-updatedAt: "2026-10-02"
+updatedAt: "2026-12-06"
 ---
 
 # Annexe : cheat-sheet SEO

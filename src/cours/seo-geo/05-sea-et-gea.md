@@ -1,11 +1,14 @@
 ---
 title: 'SEA et GEA : les annonces dans la recherche'
 order: 5
+niveau: approfondissement
 publishedAt: "2026-10-01"
-updatedAt: "2026-10-02"
+updatedAt: "2026-12-06"
 ---
 
 # SEA et GEA : les annonces dans la recherche
+
+**Question du chapitre : comment reconnaître une annonce dans une recherche ou une réponse d'IA, et comment préparer la page qu'elle ouvre ?**
 
 Une salle peut payer pour afficher une annonce quand quelqu'un cherche une activité. Le **SEA** concerne les moteurs de recherche. Le **GEA** concerne les annonces affichées avec les réponses des IA.
 
@@ -54,9 +57,17 @@ Le **SEO** et le **GEO** demandent du travail sur le site, sans payer chaque cli
 
 La publicité peut amener des visiteurs, mais elle ne corrige pas une page confuse. Pour Prise d'Air, vérifiez les tarifs, les horaires et le parcours de réservation avant de financer une campagne.
 
+## Exercice
+
 <details class="course-details">
-<summary>Exercice complémentaire : vérifier la promesse d'une annonce</summary>
+<summary>Vérifier la promesse d'une annonce</summary>
 
 Pour une annonce "Séance découverte à 18 €", esquissez la page d'arrivée avec ses informations et son bouton de réservation.
 
 </details>
+
+## À retenir
+
+1. Une annonce dans Google ou dans une réponse d'IA se reconnaît à sa mention publicitaire, comme "Sponsorisé" ou "Pub", plutôt qu'à sa position dans la page.
+2. Payer une annonce achète un emplacement publicitaire, sans améliorer le classement naturel du site ni montrer que l'IA recommande l'entreprise dans sa réponse.
+3. La page d'arrivée d'une annonce doit tenir la promesse de l'annonce, et les traceurs publicitaires qui mesurent les conversions demandent le consentement préalable du visiteur.

@@ -2,7 +2,7 @@
 title: 'Méthodologie de projet numérique'
 order: 5
 publishedAt: "2026-09-23"
-updatedAt: "2026-09-24"
+updatedAt: "2026-12-06"
 ---
 
 # Méthodologie de projet numérique
@@ -286,7 +286,7 @@ Ces réponses sont votre critère de validation, à la place du taux de complét
 ### Ce que cette approche évite
 
 - Construire quelque chose de fonctionnel mais sans âme
-- Devoir justifier l'absence d'un "problème à résoudre"
+- Avoir à justifier l'absence d'un "problème à résoudre"
 - Traiter l'esthétique comme une couche de finition
 
 ### Sur l'esthétique

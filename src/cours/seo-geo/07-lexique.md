@@ -1,8 +1,9 @@
 ---
 title: 'Lexique'
 order: 7
+annexe: true
 publishedAt: "2026-10-01"
-updatedAt: "2026-10-02"
+updatedAt: "2026-12-06"
 ---
 
 # Lexique

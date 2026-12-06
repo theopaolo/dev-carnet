@@ -1,11 +1,14 @@
 ---
 title: 'Le SEO technique'
 order: 2
+niveau: fondamental
 publishedAt: "2026-10-01"
-updatedAt: "2026-10-02"
+updatedAt: "2026-12-06"
 ---
 
 # Le SEO technique
+
+**Question du chapitre : que doit vérifier un développeur pour que les robots puissent accéder à une page et lire son contenu ?**
 
 Le SEO technique permet aux robots d'accéder aux pages et d'en lire le contenu. Pour commencer, vérifiez le HTML, les liens et l'affichage sur téléphone.
 
@@ -123,7 +126,7 @@ Pour approfondir : [MDN, code 301](https://developer.mozilla.org/fr/docs/Web/HTT
 
 ## Distinguer robots.txt et noindex
 
-Ces deux instructions interviennent à des étapes différentes :
+Le fichier `robots.txt` et l'instruction `noindex` interviennent à des étapes différentes :
 
 | Instruction | Effet |
 | --- | --- |
@@ -276,3 +279,9 @@ Pour un site que vous gérez, suivez ces étapes après publication :
 5. Suivez les requêtes, impressions, clics et CTR dans le rapport Performances, détaillé au [chapitre sur le contenu](/seo-geo/03-contenu/#suivre-les-resultats-dans-search-console).
 
 Search Console et l'envoi du sitemap ne sont pas obligatoires pour apparaître dans Google. Ils facilitent le diagnostic et le suivi. [Google, démarrer avec Search Console](https://developers.google.com/search/docs/monitor-debug/search-console-start?hl=fr).
+
+## À retenir
+
+1. Une page bien préparée pour les robots a un `title` et une meta description qui lui sont propres, des titres `h1` et `h2` bien organisés et de vrais liens `<a href>` dont le texte annonce la destination.
+2. Le fichier `robots.txt` demande aux robots de ne pas explorer certaines adresses, tandis que l'instruction `noindex` demande de ne pas garder une page dans l'index, et aucun des deux ne protège des données privées.
+3. Les informations à référencer doivent figurer directement dans le HTML de la page, car tous les robots n'exécutent pas le JavaScript qui les ajouterait après le chargement.

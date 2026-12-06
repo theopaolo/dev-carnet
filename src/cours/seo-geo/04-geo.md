@@ -1,11 +1,14 @@
 ---
 title: 'Le GEO : être cité par une IA'
 order: 4
+niveau: fondamental
 publishedAt: "2026-10-01"
-updatedAt: "2026-10-02"
+updatedAt: "2026-12-06"
 ---
 
 # Le GEO : être cité par une IA
+
+**Question du chapitre : comment une IA choisit-elle ses sources, et comment préparer un site pour qu'elle puisse le citer ?**
 
 Une IA peut s'appuyer sur plusieurs pages pour rédiger une réponse et citer certaines d'entre elles. Le **GEO** consiste à préparer un site pour qu'il puisse faire partie de ces sources, sans permettre de choisir ce que l'IA écrira.
 
@@ -94,3 +97,9 @@ N'ajoutez pas de texte caché qui ordonne à une IA de recommander la salle. Cet
 Pour un premier contrôle, posez une question liée à l'activité et notez les sources citées, puis répétez la recherche avant d'en tirer une conclusion. Une seule réponse ne suffit pas à mesurer la visibilité d'un site.
 
 Sur un site publié, l'outil de statistiques peut montrer des visites provenant de services comme ChatGPT ou Perplexity, même si leur origine n'est pas toujours transmise. Une citation peut aussi faire connaître la salle sans produire de clic : distinguez donc les citations du site dans les réponses des visites qu'elles lui apportent.
+
+## À retenir
+
+1. Une IA qui utilise la recherche web lit des passages de pages trouvées en ligne pour rédiger sa réponse, et elle peut citer ces pages comme sources.
+2. Pour être cité par une IA, un site s'appuie sur les bases du SEO, avec des pages accessibles et indexées dont les informations sont écrites en texte et se comprennent seules.
+3. Le fichier `robots.txt` permet d'accepter les robots qui cherchent des sources pour les réponses d'IA tout en refusant ceux qui collectent des contenus pour l'entraînement, mais aucun réglage ne garantit qu'une IA citera le site.

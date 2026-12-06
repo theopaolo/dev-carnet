@@ -1,11 +1,14 @@
 ---
 title: 'Comment fonctionne un moteur de recherche'
 order: 1
+niveau: fondamental
 publishedAt: "2026-10-01"
-updatedAt: "2026-10-02"
+updatedAt: "2026-12-06"
 ---
 
 # Comment fonctionne un moteur de recherche
+
+**Question du chapitre : comment une page arrive-t-elle dans les résultats de Google, et qu'est-ce qui décide de sa place ?**
 
 Quand vous lancez une recherche, Google consulte son **index**, une base de données constituée à partir des pages que ses robots ont visitées, sans parcourir à nouveau tout le web. Pour apparaître dans les résultats naturels, une page doit donc d'abord entrer dans cet index.
 
@@ -72,3 +75,9 @@ Payer une annonce Google Ads permet d'acheter un emplacement publicitaire, sans 
 Google précise que la balise [`meta keywords` n'aide pas au classement](https://developers.google.com/search/blog/2009/09/google-does-not-use-keywords-meta-tag) et qu'il n'existe pas de longueur de texte idéale. Ses [conseils sur le contenu utile](https://developers.google.com/search/docs/fundamentals/creating-helpful-content?hl=fr) invitent à fournir les informations nécessaires pour répondre à la recherche.
 
 L'expression "être premier sur Google" n'a de sens que pour une recherche et un contexte donnés : vérifiez donc les résultats pour plusieurs formulations. Une fois le site en ligne, **Search Console** permet de suivre sa visibilité.
+
+## À retenir
+
+1. Google répond à une recherche à partir de son index, si bien qu'une page doit d'abord être découverte, explorée puis indexée avant de pouvoir apparaître dans les résultats naturels.
+2. Google classe les pages selon le sens de la recherche, la pertinence et la fiabilité du contenu, le confort d'utilisation et le contexte, mais la liste complète de ses signaux et leur poids ne sont pas publics.
+3. Une page de résultats de Google peut mêler des annonces, des résultats naturels, des résultats locaux et un Aperçu IA, et ces éléments changent selon la recherche.

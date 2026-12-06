@@ -1,8 +1,9 @@
 ---
 title: "Atelier : corriger la page de Prise d'Air"
 order: 6
+annexe: true
 publishedAt: "2026-10-01"
-updatedAt: "2026-10-02"
+updatedAt: "2026-12-06"
 ---
 
 # Atelier : corriger la page de Prise d'Air
@@ -31,9 +32,9 @@ Gardez les informations de la salle : séance de 1 h 30 à 18 €, chaussons com
 
 Lighthouse analyse seulement les pages servies en **HTTP**. Ouvrez la page avec un serveur local, par exemple Live Server dans VS Code, `npx serve` ou `python3 -m http.server`. Lancez Lighthouse avant et après vos corrections, sur Mobile, avec les catégories SEO et Accessibilité. Lighthouse ne repère pas tout : lisez aussi le code et affichez la page à 360 px de large.
 
-## Le travail à rendre
+## Garder une trace des corrections
 
-Rendez votre page corrigée et un document de notes, par exemple un Google Doc, avec :
+Conservez votre page corrigée et rédigez un document de notes, par exemple un Google Doc, avec :
 
 - ce que vous avez observé sur Google et dans la réponse de l'IA,
 - les scores Lighthouse SEO et Accessibilité avant et après,
