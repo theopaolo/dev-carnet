@@ -58,7 +58,7 @@ Quand une donnée change, combien de temps peut-on accepter d'afficher l'ancienn
 - La **liste des projets** d'un visiteur peut avoir quelques secondes de retard.
 - La **dernière place** d'un concert ne peut pas être vendue deux fois. Ici, toutes les personnes qui achètent doivent voir la même valeur au même instant.
 
-Cette exigence s'appelle la **cohérence**. Une exigence forte coûte cher, parce qu'elle oblige les différentes copies d'une donnée à se mettre d'accord avant de répondre. Une exigence faible permet d'utiliser des caches et des copies qui répondent plus vite. Le chapitre sur les copies multiples des données explique ce compromis en détail.
+Cette exigence s'appelle la **cohérence**. Une exigence forte coûte cher, parce qu'elle oblige les différentes copies d'une donnée à se mettre d'accord avant de répondre. Une exigence faible permet d'utiliser des caches et des copies qui répondent plus vite. Le [chapitre sur les copies multiples des données](/bdd/06-plusieurs-copies/) explique ce compromis en détail.
 
 Pour ta fiche, repère les quelques données qui demandent une cohérence forte. Il y en a en général peu : un stock, un solde, une réservation, un vote. Pour tout le reste, un léger retard est acceptable.
 
@@ -66,7 +66,7 @@ Pour ta fiche, repère les quelques données qui demandent une cohérence forte.
 
 L'application doit-elle fonctionner sans connexion ? Pense à un carnet de notes utilisé dans le métro, à une application de chantier dans un sous-sol ou à un formulaire rempli dans une zone sans réseau.
 
-Si la réponse est oui, une partie des données doit vivre sur l'appareil de la personne, et il faudra synchroniser les modifications au retour du réseau. Ce besoin change profondément l'architecture. Le chapitre sur le local-first et la synchronisation lui est consacré.
+Si la réponse est oui, une partie des données doit vivre sur l'appareil de la personne, et il faudra synchroniser les modifications au retour du réseau. Ce besoin change profondément l'architecture. Le [chapitre sur le local-first et la synchronisation](/bdd/07-local-first/) lui est consacré.
 
 Même sans travail hors connexion, se poser la question aide à décider ce que la personne voit pendant que le serveur répond.
 

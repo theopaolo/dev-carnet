@@ -62,7 +62,7 @@ Les données sont rangées en **documents**, souvent au format JSON. Un document
 
 **Moteurs.** MongoDB et Firestore. PostgreSQL stocke aussi des documents dans des colonnes de type `jsonb`, qu'on peut indexer.
 
-**Quand la choisir.** Quand on lit presque toujours une même unité complète, quand la forme des données varie beaucoup, ou quand un service comme Firestore apporte en plus la synchronisation avec les clients. Le chapitre sur le local-first et la synchronisation revient sur ce point.
+**Quand la choisir.** Quand on lit presque toujours une même unité complète, quand la forme des données varie beaucoup, ou quand un service comme Firestore apporte en plus la synchronisation avec les clients. Le [chapitre sur le local-first et la synchronisation](/bdd/07-local-first/) revient sur ce point.
 
 ## Clé-valeur
 

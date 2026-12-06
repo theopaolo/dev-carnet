@@ -40,7 +40,7 @@ flowchart LR
 
 Chacune de ces copies pose une question. Que se passe-t-il si Chloé perd sa connexion avant que la base ait reçu la contribution ? Combien de temps la page du projet affiche-t-elle l'ancienne liste de contributeurs ? Si Chloé demande la suppression de son compte, faut-il aussi l'effacer de la sauvegarde ?
 
-Un petit projet n'a pas forcément toutes ces copies. Mais dès qu'il en a une deuxième, il faut savoir laquelle a raison quand elles ne disent pas la même chose. Les chapitres sur l'emplacement de la base, sur les copies multiples et sur la synchronisation expliquent comment garder ces copies cohérentes.
+Un petit projet n'a pas forcément toutes ces copies. Mais dès qu'il en a une deuxième, il faut savoir laquelle a raison quand elles ne disent pas la même chose. Les chapitres sur [l'emplacement de la base](/bdd/05-ou-vit-la-base/), sur [les copies multiples](/bdd/06-plusieurs-copies/) et sur [la synchronisation](/bdd/07-local-first/) expliquent comment garder ces copies cohérentes.
 
 ## Données sources et données dérivées
 
