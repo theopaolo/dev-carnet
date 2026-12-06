@@ -1,11 +1,14 @@
 ---
 title: Créer un skill
 order: 8
+niveau: fondamental
 publishedAt: "2026-09-23"
-updatedAt: "2026-09-24"
+updatedAt: "2026-12-06"
 ---
 
 # Créer un skill
+
+**Question du chapitre : comment donner à un agent une procédure qu’il ne charge que quand la tâche la demande ?**
 
 Votre harness sait agir : il a des outils. Il ne sait pas forcément bien agir dans un domaine précis. Une revue de code généraliste et une revue de sécurité, avec le même modèle et les mêmes outils, donnent des résultats très différents. La différence vient des instructions présentes dans le contexte au bon moment. C’est le rôle des skills.
 
@@ -65,7 +68,7 @@ sequenceDiagram
   %% note: Le format de la revue vient du skill : sévérité, extrait de code, suggestion.
 ```
 
-Avec 85 skills installés, la liste coûte environ 10 000 tokens (voir le [chapitre 5](../05-context-engineering/)). Chaque skill non utilisé ne coûte que sa description.
+Avec 85 skills installés, la liste coûte environ 10 000 tokens (voir le [chapitre sur le context engineering](/agentic-coding/05-context-engineering/)). Chaque skill non utilisé ne coûte que sa description.
 
 ## Anatomie
 
@@ -151,9 +154,9 @@ Un skill n’ajoute pas forcément un outil. Il apprend souvent une meilleure fa
 
 ## Deux façons de charger un skill
 
-Dans Claude Code ou OpenCode, le modèle appelle un outil qui lit `SKILL.md`, et le contenu arrive comme résultat d’outil. C’est la version du diagramme ci-dessus.
+Dans Claude Code ou OpenCode, le modèle appelle un outil qui lit `SKILL.md`, et le contenu arrive comme résultat d’outil. C’est ce qui se passe quand le modèle appelle `skill("code-review")` pendant une revue de sécurité.
 
-Dans l’exercice du workshop, le harness détecte le skill avant la boucle et injecte son contenu dans le prompt système :
+Un harness plus simple peut aussi détecter le skill avant la boucle et injecter son contenu dans le prompt système, comme dans cet exemple :
 
 ```typescript
 // src/skills.ts
@@ -208,3 +211,9 @@ Posez-vous la question pour chaque règle : doit-elle être chargée tout le tem
 - [Agent Skills, spécification du format](https://agentskills.io/)
 - [Anthropic, "Equipping agents for the real world with Agent Skills"](https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills)
 - [Claude Code, documentation des skills](https://code.claude.com/docs/en/skills)
+
+## À retenir
+
+1. Un skill est un dossier qui contient un fichier `SKILL.md`, une procédure en Markdown précédée d’un nom et d’une description, que le harness charge dans le contexte seulement quand la tâche le demande.
+2. Le modèle choisit un skill en lisant uniquement sa description, qui doit donc dire ce que fait le skill, quand l’utiliser et quand ne pas l’utiliser.
+3. Un skill se teste en vérifiant dans la trace que `SKILL.md` a bien été chargé, puis que l’agent suit ses étapes, rassemble les preuves demandées et respecte la condition d’arrêt.

@@ -1,11 +1,14 @@
 ---
 title: Permissions et prompt injection
 order: 10
+niveau: fondamental
 publishedAt: "2026-09-23"
-updatedAt: "2026-09-23"
+updatedAt: "2026-12-06"
 ---
 
 # Permissions et prompt injection
+
+**Question du chapitre : où placer la frontière de confiance entre ce que le modèle demande et ce que l’agent a le droit de faire ?**
 
 Un agent qui a un terminal a beaucoup de pouvoir : lire des fichiers, lancer des commandes, envoyer des requêtes. Le modèle peut demander une action. Le harness et l’environnement décident si elle est possible. Ce chapitre place cette frontière.
 
@@ -146,3 +149,9 @@ La validation limite le format de la sortie, pas les intentions du modèle. Ici,
 - [OWASP, "LLM01:2025 Prompt Injection"](https://genai.owasp.org/llmrisk/llm01-prompt-injection/)
 - [Simon Willison, "The lethal trifecta for AI agents"](https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/)
 - [Anthropic, "Trustworthy agents in practice"](https://www.anthropic.com/research/trustworthy-agents)
+
+## À retenir
+
+1. Le modèle peut seulement demander une action, et c’est une politique d’accès écrite dans le code du harness et dans l’environnement qui décide si cette action est autorisée.
+2. Une prompt injection indirecte se cache dans un contenu que l’agent lit, comme un README ou une page web, et ni un filtre de mots ni un prompt système plus ferme ne suffisent à l’arrêter.
+3. Pour réduire l’impact d’une prompt injection, on limite les outils et les permissions, on isole l’exécution, on garde les secrets hors du contexte et on demande une confirmation humaine avant une action sensible.

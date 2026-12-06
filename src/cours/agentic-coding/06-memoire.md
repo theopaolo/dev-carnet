@@ -1,11 +1,14 @@
 ---
 title: Mémoire et état
 order: 6
+niveau: approfondissement
 publishedAt: "2026-09-23"
-updatedAt: "2026-09-24"
+updatedAt: "2026-12-06"
 ---
 
 # Mémoire et état
+
+**Question du chapitre : comment un agent reprend-il un travail d’une session à l’autre ?**
 
 Toute session se termine. Le contexte est compacté, la conversation est fermée, une autre personne reprend la tâche. Sans mémoire, l’agent repart de zéro : il relit le README, redécouvre la structure du projet et retente la correction qui avait échoué la veille.
 
@@ -154,3 +157,9 @@ Le prompt système précise : *Memory is for YOU, write_document is for the USER
 - Packer et al., [MemGPT: Towards LLMs as Operating Systems](https://arxiv.org/abs/2310.08560)
 - Shinn et al., [Reflexion: Language Agents with Verbal Reinforcement Learning](https://arxiv.org/abs/2303.11366), 2023
 - Park et al., [Generative Agents: Interactive Simulacra of Human Behavior](https://arxiv.org/abs/2304.03442), 2023
+
+## À retenir
+
+1. L’état décrit l’avancement de la tâche en cours, le contexte est ce que le modèle reçoit pour un appel, et la mémoire conserve des informations hors de la fenêtre, qui n’entrent dans le contexte que lorsque le harness les relit.
+2. Pour reprendre un travail long d’une session à l’autre, un agent s’appuie d’abord sur le dépôt Git et sur un court fichier de progression qui note l’objectif, ce qui est fait, ce qui reste, les décisions et la prochaine étape.
+3. Une mémoire persistante peut conserver une prompt injection, donc un harness enregistre l’origine de chaque écriture et traite un souvenir relu comme une donnée plutôt que comme une instruction de confiance.

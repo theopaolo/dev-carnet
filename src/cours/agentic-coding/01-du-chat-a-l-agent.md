@@ -1,11 +1,14 @@
 ---
 title: Du chat à l’agent
 order: 1
+niveau: fondamental
 publishedAt: "2026-09-23"
-updatedAt: "2026-09-23"
+updatedAt: "2026-12-06"
 ---
 
 # Du Chat (interface conversationelle) à l’Agent
+
+**Question du chapitre : qu'est-ce qui sépare un LLM utilisé dans un chat d'un agent de code ?**
 
 Dans le chat avec un llm (ex: chat-gpt, gemini, claude) pour du `code` on : 
 - copie la réponse
@@ -38,7 +41,7 @@ Andrej Karpathy compare le LLM à un processeur et la fenêtre de contexte à sa
  
 ## Agent
 
-Revenons à notre Agent. Ce qui en permet à un LLM d'avoir de capacités dite Agentic sont : 
+Un LLM peut servir de base à un agent grâce à deux capacités :
 
 1. La capacité de produire des **sorties structurées** en format JSON conforme à un schéma, lisible et prévisible, pouvant être lu par un autre programme :
 
@@ -100,3 +103,9 @@ La taille du modèle, sa latence, son coût, sa fenêtre de contexte et sa fiabi
 
 - Andrej Karpathy, [message d’origine sur le vibe coding](https://x.com/karpathy/status/1886192184808149383), février 2025
 - [OpenAI, guide du function calling](https://developers.openai.com/api/docs/guides/function-calling)
+
+## À retenir
+
+1. Un LLM produit la suite de tokens la plus probable à partir de son contexte, et seul, il ne lit pas de fichiers, n'exécute pas de code et ne garde rien entre deux appels.
+2. Un agent de code s'appuie sur deux capacités du modèle, les sorties structurées en JSON et l'appel d'outils, et c'est un programme appelé harness qui reçoit ces demandes et les exécute.
+3. En agentic coding, la personne définit l'objectif, les limites et les preuves attendues, puis le modèle et le harness choisissent et exécutent les actions dans une boucle.

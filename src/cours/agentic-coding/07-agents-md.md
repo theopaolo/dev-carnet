@@ -1,11 +1,14 @@
 ---
 title: Écrire un AGENTS.md
 order: 7
+niveau: fondamental
 publishedAt: "2026-09-23"
-updatedAt: "2026-09-24"
+updatedAt: "2026-12-06"
 ---
 
 # Écrire un AGENTS.md
+
+**Question du chapitre : que mettre dans un AGENTS.md pour qu’il guide vraiment l’agent ?**
 
 `AGENTS.md` est un fichier Markdown à la racine du dépôt que l’agent lit au début de chaque session. Il contient ce qu’une nouvelle session ne peut pas deviner en lisant les fichiers : les commandes réelles, l’architecture peu visible, les conventions du projet, les opérations interdites et la façon de vérifier un travail.
 
@@ -34,7 +37,7 @@ Gardez les informations vraies pour presque toutes les tâches :
 
 | Contenu | Où le mettre |
 | --- | --- |
-| Une procédure pour un type de tâche | Un skill ([chapitre 8](../08-skills/)) |
+| Une procédure pour un type de tâche | Un skill (voir le [chapitre sur les skills](/agentic-coding/08-skills/)) |
 | La documentation technique détaillée | `docs/`, avec un lien depuis `AGENTS.md` |
 | Ce que le linter ou le formateur vérifie déjà | Nulle part, la configuration suffit |
 | Une règle qui concerne moins d’une tâche sur deux | Un skill ou un `AGENTS.md` de sous-dossier |
@@ -89,7 +92,7 @@ Typecheck et tests verts, diff relu, limites signalées.
 
 ## Deux harnesses dans la même pièce
 
-Pendant le TP 2, deux programmes travaillent sur le même dépôt :
+Quand vous utilisez OpenCode ou Pi pour ajouter un outil au mini-harness, comme dans l’exercice sur `AGENTS.md` et un nouvel outil de la page [Exercices et quiz](/agentic-coding/13-exercices/), deux programmes travaillent sur le même dépôt :
 
 ```text
 vous → OpenCode ou Pi → outils de modification → dépôt mini-harness
@@ -127,7 +130,7 @@ Une vérification exécutable vaut mieux qu’un rappel textuel. `npm run lint` 
 
 ## Faire relire
 
-À deux, le lecteur vérifie :
+Une autre personne qui relit `AGENTS.md` vérifie :
 
 - que les commandes existent et fonctionnent
 - que chaque règle concerne ce projet
@@ -139,3 +142,9 @@ Une vérification exécutable vaut mieux qu’un rappel textuel. `npm run lint` 
 - [agents.md](https://agents.md/), le format et la liste des outils qui le lisent
 - [Claude Code, gestion de la mémoire et CLAUDE.md](https://code.claude.com/docs/en/memory)
 - [OpenCode, règles de projet](https://opencode.ai/docs/rules/)
+
+## À retenir
+
+1. Un `AGENTS.md` est un fichier Markdown à la racine du dépôt que l’agent lit à chaque session, et il contient ce qu’une nouvelle session ne peut pas deviner : les commandes réelles, l’architecture peu visible, les conventions, les opérations interdites et le critère de fin.
+2. Un `AGENTS.md` utile reste court, souvent une trentaine de lignes, parce qu’il est envoyé à chaque appel et que chacune de ses règles doit pouvoir changer une décision de l’agent.
+3. Une règle écrite dans `AGENTS.md` guide le modèle sans rien empêcher, donc ce qui doit être imposé passe par du code comme un hook, une permission du harness, un test ou la CI.

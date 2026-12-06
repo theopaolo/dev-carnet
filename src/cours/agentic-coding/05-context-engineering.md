@@ -1,11 +1,14 @@
 ---
 title: Context engineering
 order: 5
+niveau: fondamental
 publishedAt: "2026-09-23"
-updatedAt: "2026-09-25"
+updatedAt: "2026-12-06"
 ---
 
 # Context engineering
+
+**Question du chapitre : comment choisir ce que le modèle voit à chaque appel ?**
 
 Le modèle ne voit que ce qui se trouve dans sa fenêtre de contexte. Un fichier sur disque, une décision prise hier ou une règle écrite dans un wiki n’existent pas pour lui tant que le harness ne les a pas lus et envoyés. Le context engineering consiste à choisir ce qui entre dans cette fenêtre à chaque appel.
 
@@ -85,11 +88,11 @@ C’est ainsi que travaille un développeur qui découvre un dépôt. Le harness
 
 ### Chargement au moment utile
 
-Gardez des pointeurs (chemins, liens, identifiants) et chargez les données au moment où l’agent en a besoin. Claude Code charge `CLAUDE.md` au démarrage, puis utilise `glob` et `grep` pour le reste. Les skills suivent le même principe : leur description est toujours présente, leur contenu arrive à la demande ([chapitre 8](../08-skills/)).
+Gardez des pointeurs (chemins, liens, identifiants) et chargez les données au moment où l’agent en a besoin. Claude Code charge `CLAUDE.md` au démarrage, puis utilise `glob` et `grep` pour le reste. Les skills suivent le même principe : leur description est toujours présente, leur contenu arrive à la demande (voir le [chapitre sur les skills](/agentic-coding/08-skills/)).
 
 ### Résultats d’outils courts
 
-Un outil qui renvoie 10 000 lignes remplit la fenêtre en un tour. Tronquez les sorties longues et dites-le au modèle (`[100 premiers fichiers sur 2 340]`). Proposez des filtres : une plage de lignes pour `read_file`, un motif pour `list_files`. Le TP 2 impose cette règle à `list_files` : 100 fichiers au maximum, avec une mention de troncature.
+Un outil qui renvoie 10 000 lignes remplit la fenêtre en un tour. Tronquez les sorties longues et dites-le au modèle (`[100 premiers fichiers sur 2 340]`). Proposez des filtres : une plage de lignes pour `read_file`, un motif pour `list_files`. L’exercice qui ajoute un outil `list_files` au mini-harness, dans la page [Exercices et quiz](/agentic-coding/13-exercices/), impose cette règle : 100 fichiers au maximum, avec une mention de troncature.
 
 ### Compaction
 
@@ -138,7 +141,7 @@ sequenceDiagram
   %% ctx: assistant 25 read_file("src/router.ts")
 ```
 
-La compaction a un défaut connu : le **summarization drift**. Chaque résumé élimine des détails rares. Après trois ou quatre passes, une consigne comme "ne jamais appeler la base de production" peut avoir disparu. Le résumé doit donc garder explicitement les décisions, les contraintes actives, les erreurs rencontrées et les tâches restantes. Pour un travail long, écrivez aussi ces éléments dans un fichier ([chapitre 6](../06-memoire/)).
+La compaction a un défaut connu : le **summarization drift**. Chaque résumé élimine des détails rares. Après trois ou quatre passes, une consigne comme "ne jamais appeler la base de production" peut avoir disparu. Le résumé doit donc garder explicitement les décisions, les contraintes actives, les erreurs rencontrées et les tâches restantes. Pour un travail long, écrivez aussi ces éléments dans un fichier (voir le [chapitre sur la mémoire et l’état](/agentic-coding/06-memoire/)).
 
 ### Notes structurées
 
@@ -175,7 +178,7 @@ sequenceDiagram
 
 Les sous-agents ne sont pas gratuits. Ils ajoutent des tokens, du temps, de la coordination et parfois des conclusions contradictoires. Un problème qui se règle avec un agent et trois outils n’a pas besoin de quatorze agents.
 
-## Exercice : choisir le contexte
+## Exercice
 
 L’agent doit corriger un test qui échoue. Parmi ces huit éléments, choisissez les quatre à envoyer au prochain appel. Pour les autres, dites s’ils restent consultables sur disque ou s’ils doivent être exclus.
 
@@ -203,3 +206,9 @@ La mission et l’erreur récente sont nécessaires. La règle, le chemin et la 
 - [Chroma Research, "Context Rot"](https://www.trychroma.com/research/context-rot), juillet 2025
 - Liu et al., [Lost in the Middle: How Language Models Use Long Contexts](https://arxiv.org/abs/2307.03172), 2023
 - [Anthropic, "Managing context on the Claude Developer Platform"](https://claude.com/blog/context-management)
+
+## À retenir
+
+1. Le context engineering consiste à choisir, à chaque appel, le plus petit ensemble d’informations utiles à placer dans la fenêtre de contexte, car le modèle ne voit rien d’autre.
+2. Un contexte trop chargé dégrade les réponses bien avant d’être plein, et il coûte de plus en plus cher puisque le harness renvoie et facture tout l’historique à chaque tour.
+3. Pour garder un contexte utile, un harness charge les données au moment où l’agent en a besoin, raccourcit les résultats d’outils, compacte l’historique, tient des notes hors du contexte et confie des recherches à des sous-agents.

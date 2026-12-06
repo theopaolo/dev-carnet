@@ -1,13 +1,16 @@
 ---
 title: Vers l’AI engineering
 order: 12
+niveau: approfondissement
 publishedAt: "2026-09-23"
-updatedAt: "2026-09-23"
+updatedAt: "2026-12-06"
 ---
 
 # Vers l’AI engineering
 
-Jusqu’ici, le modèle servait à écrire votre code. L’AI engineering consiste à construire des logiciels dont le modèle fait partie : un support client qui répond à partir de la documentation, un outil qui classe des tickets, un assistant intégré à un produit. Les briques sont celles de ce cours : contexte, outils, boucles, évaluations. Ce chapitre ouvre sur ce qui vient après les deux jours.
+**Question du chapitre : comment les briques d’un agent de code servent-elles à construire des applications dont le modèle fait partie ?**
+
+Dans un agent de code, le modèle sert à écrire votre code. L’AI engineering consiste à construire des logiciels dont le modèle fait partie : un support client qui répond à partir de la documentation, un outil qui classe des tickets, un assistant intégré à un produit. Les briques sont les mêmes que pour un agent de code : contexte, outils, boucles, évaluations.
 
 ## Un autre métier que le machine learning
 
@@ -123,7 +126,7 @@ Claude Code n’indexe pas votre dépôt dans une base vectorielle. Il cherche a
 
 ## Évaluer une application IA
 
-Une application IA a besoin d’évaluations comme un harness ([chapitre 4](../04-anatomie-harness/)) :
+Une application IA a besoin d’évaluations comme un harness (voir les évaluations dans le [chapitre sur l’anatomie d’un harness](/agentic-coding/04-anatomie-harness/#8-évaluations)) :
 
 - un jeu de questions représentatives avec les réponses attendues
 - des vérifications en code quand c’est possible : format JSON, présence d’une citation, montant exact
@@ -162,3 +165,9 @@ Construisez d’abord la version minimale : un modèle, une boucle, quelques out
 - [Anthropic, "Introducing Contextual Retrieval"](https://www.anthropic.com/news/contextual-retrieval)
 - Lewis et al., [Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks](https://arxiv.org/abs/2005.11401), 2020
 - Geoffrey Huntley, [Ralph Wiggum as a software engineer](https://ghuntley.com/ralph/)
+
+## À retenir
+
+1. L’AI engineering consiste à construire des logiciels dont fait partie un modèle existant, appelé par API, avec les mêmes briques qu’un agent de code : contexte, outils, boucles et évaluations.
+2. Un workflow, dont le chemin est écrit dans le code, est plus prévisible, moins cher et plus facile à tester qu’un agent qui choisit lui-même ses actions, donc on commence par le motif le plus simple qui résout le problème.
+3. Le RAG ajoute au contexte du modèle des extraits retrouvés dans des documents, et sa qualité dépend surtout de la segmentation, du tri des résultats et d’une évaluation séparée de la récupération et de la génération.

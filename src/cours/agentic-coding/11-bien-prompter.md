@@ -1,11 +1,14 @@
 ---
 title: Formuler une tâche
 order: 11
+niveau: fondamental
 publishedAt: "2026-09-23"
-updatedAt: "2026-09-23"
+updatedAt: "2026-12-06"
 ---
 
 # Formuler une tâche
+
+**Question du chapitre : comment formuler une tâche pour qu’un agent sache quoi faire et quand s’arrêter ?**
 
 Un agent fonctionne mieux quand il connaît le résultat attendu et la preuve qui le valide. "Améliore cette application" l’oblige à deviner. Il devinera avec assurance, et vous lirez "Done!" à propos de quelque chose que vous n’aviez pas demandé.
 
@@ -122,9 +125,15 @@ Les modèles écrivent des phrases convaincantes. "J’ai soigneusement vérifi�
 
 ## Exercice
 
-Réécrivez "Améliore mon code" pour votre projet avec les quatre éléments. Faites relire la demande à une autre personne : peut-elle dire, sans vous poser de question, quand la tâche sera terminée ?
+Réécrivez "Améliore mon code" pour une application que vous utilisez ou que vous aimeriez construire, avec les quatre éléments : l’objectif, le contexte, les contraintes et le critère de fin. Faites relire la demande à une autre personne : peut-elle dire, sans vous poser de question, quand la tâche sera terminée ?
 
 ## Sources
 
 - [OpenAI, guide de prompting pour Codex](https://developers.openai.com/cookbook/examples/gpt-5/codex_prompting_guide)
 - [Anthropic, "Claude Code best practices"](https://www.anthropic.com/engineering/claude-code-best-practices)
+
+## À retenir
+
+1. Une demande utile à un agent de code contient quatre éléments : l’objectif, le contexte, les contraintes et le critère de fin, qui est la preuve observable que la tâche est terminée.
+2. Pour un problème complexe, on sépare la recherche, le plan et l’implémentation, et on relit le plan de l’agent avant de le laisser modifier les fichiers.
+3. Le travail d’un agent de code se juge sur le diff, le comportement, les tests et les logs, et jamais sur les phrases convaincantes de sa réponse finale.

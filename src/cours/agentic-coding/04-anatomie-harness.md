@@ -1,23 +1,26 @@
 ---
 title: Anatomie d’un harness
 order: 4
+niveau: approfondissement
 publishedAt: "2026-09-23"
-updatedAt: "2026-09-24"
+updatedAt: "2026-12-06"
 ---
 
 # Anatomie d’un harness
 
-La boucle du chapitre précédent tient en trente lignes. Un harness utilisable en demande beaucoup plus. Ce chapitre découpe le travail en huit responsabilités. Chacune répond à une panne observable : une boucle infinie, un outil mal choisi, un secret qui fuit, une tâche déclarée finie sans preuve.
+**Question du chapitre : quelles responsabilités un harness doit-il assumer autour de la boucle pour être utilisable ?**
+
+La boucle du mini-harness, présentée dans le [chapitre sur la boucle agentique](/agentic-coding/03-boucle-agentique/), tient en trente lignes. Un harness utilisable en demande beaucoup plus. Ce chapitre découpe le travail en huit responsabilités. Chacune répond à une panne observable : une boucle infinie, un outil mal choisi, un secret qui fuit, une tâche déclarée finie sans preuve.
 
 ## 1. Orchestration et arrêt
 
-L’orchestrateur appelle le modèle et les outils, puis transmet leurs résultats à l’étape suivante. Il gère les erreurs, les nouvelles tentatives, les délais et les budgets. Les conditions d’arrêt du [chapitre 3](../03-boucle-agentique/) en font partie.
+L’orchestrateur appelle le modèle et les outils, puis transmet leurs résultats à l’étape suivante. Il gère les erreurs, les nouvelles tentatives, les délais et les budgets. Les [conditions d’arrêt de la boucle agentique](/agentic-coding/03-boucle-agentique/#conditions-darrêt), comme le nombre maximal de tours ou le budget, en font partie.
 
 Une nouvelle tentative automatique demande de la prudence. Relancer une lecture est sans risque. Relancer une écriture après un délai dépassé peut l’exécuter deux fois, car la première a pu réussir alors que la réponse s’est perdue.
 
 ## 2. Construction du contexte
 
-Le harness choisit ce que le modèle voit à chaque appel : instructions système, règles du projet, demande de l’utilisateur, extraits de fichiers, résultats récents, plan en cours, souvenirs relus depuis un stockage externe. La fenêtre est limitée, donc le harness sélectionne, résume ou compacte. Le [chapitre 5](../05-context-engineering/) y est consacré.
+Le harness choisit ce que le modèle voit à chaque appel : instructions système, règles du projet, demande de l’utilisateur, extraits de fichiers, résultats récents, plan en cours, souvenirs relus depuis un stockage externe. La fenêtre est limitée, donc le harness sélectionne, résume ou compacte. Le [chapitre sur le context engineering](/agentic-coding/05-context-engineering/) y est consacré.
 
 ## 3. Interface des outils
 
@@ -63,7 +66,7 @@ Après une action, l’agent a besoin d’une observation exploitable. `commande
 
 ## 5. État, mémoire et sessions
 
-L’état représente l’avancement : messages, actions exécutées, résultats, plan, budget restant. La mémoire conserve ce qui doit servir plus tard. Pour reprendre une tâche, le harness enregistre un point de contrôle. Le [chapitre 6](../06-memoire/) détaille ces mécanismes.
+L’état représente l’avancement : messages, actions exécutées, résultats, plan, budget restant. La mémoire conserve ce qui doit servir plus tard. Pour reprendre une tâche, le harness enregistre un point de contrôle. Le [chapitre sur la mémoire et l’état](/agentic-coding/06-memoire/) détaille ces mécanismes.
 
 ## 6. Isolation, permissions et secrets
 
@@ -75,7 +78,7 @@ Les outils donnent à l’agent un effet sur le monde. Le harness limite cet eff
 - confirmation humaine avant une action destructive, coûteuse ou externe
 - secrets gardés hors de la fenêtre de contexte.
 
-Le modèle peut demander une action. Une politique extérieure au modèle décide si elle est autorisée. Le [chapitre 10](../10-securite/) en fait le tour.
+Le modèle peut demander une action. Une politique extérieure au modèle décide si elle est autorisée. Le [chapitre sur les permissions et la prompt injection](/agentic-coding/10-securite/) en fait le tour.
 
 ## 7. Observabilité
 
@@ -113,7 +116,7 @@ Gardez chaque échec comme test de régression. Vous saurez ainsi distinguer une
 
 ## Prompt, contexte et harness
 
-Ces trois niveaux se complètent. Ils ne forment pas une chronologie où l’un remplacerait l’autre.
+Le prompt engineering, le context engineering et le harness engineering se complètent. Ils ne forment pas une chronologie où l’un remplacerait l’autre.
 
 | Niveau | Question | Exemple |
 | --- | --- | --- |
@@ -141,3 +144,9 @@ Les modèles progressent plus vite que l’orchestration. En 2024, un agent pouv
 - [OpenAI, "Harness engineering: leveraging Codex in an agent-first world"](https://openai.com/index/harness-engineering/)
 - [Anthropic, "Building effective agents"](https://www.anthropic.com/engineering/building-effective-agents)
 - [Anthropic, "Writing effective tools for agents"](https://www.anthropic.com/engineering/writing-tools-for-agents)
+
+## À retenir
+
+1. Un harness utilisable assume huit responsabilités autour de la boucle : l’orchestration et l’arrêt, la construction du contexte, l’interface des outils, la vérification, l’état et la mémoire, l’isolation et les permissions, l’observabilité et les évaluations.
+2. Un outil bien conçu pour un agent porte un nom et une description précis, un schéma d’arguments simple, un résultat limité et un message d’erreur qui aide à corriger l’appel, mais son schéma ne remplace ni la validation des valeurs reçues ni une permission.
+3. Un harness se construit petit, avec un modèle, quelques outils et une boucle, puis chaque couche supplémentaire s’ajoute en réponse à une panne observée.

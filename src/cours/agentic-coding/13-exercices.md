@@ -1,8 +1,9 @@
 ---
 title: Exercices et quiz
 order: 13
+annexe: true
 publishedAt: "2026-09-23"
-updatedAt: "2026-09-25"
+updatedAt: "2026-12-06"
 ---
 
 # Exercices et quiz
@@ -55,25 +56,25 @@ Si vous étudiez `run_js`, lisez le filtre et testez seulement une opération di
 Fichier : `exercises/tp-2.md`.
 
 1. Demandez à l’agent un plan sans écriture pour ajouter un outil `list_files(path)`. Gardez ce plan.
-2. Écrivez un `AGENTS.md` pour le mini-harness ([chapitre 7](../07-agents-md/)). Rechargez la session et prouvez que le fichier est chargé.
-3. Rédigez votre prompt d’implémentation ([chapitre 11](../11-bien-prompter/)). L’outil liste récursivement les fichiers visibles, trie les chemins, refuse de sortir du projet, y compris par un lien symbolique, et s’arrête à 100 fichiers en signalant la troncature.
+2. Écrivez un `AGENTS.md` pour le mini-harness (voir le [chapitre sur AGENTS.md](/agentic-coding/07-agents-md/)). Rechargez la session et prouvez que le fichier est chargé.
+3. Rédigez votre prompt d’implémentation (voir le [chapitre sur la formulation d’une tâche](/agentic-coding/11-bien-prompter/)). L’outil liste récursivement les fichiers visibles, trie les chemins, refuse de sortir du projet, y compris par un lien symbolique, et s’arrête à 100 fichiers en signalant la troncature.
 4. Relisez le diff, lancez `bun run typecheck` et `bun run test`, et testez les cas limites : chemin hors du projet, lien symbolique, fichier caché, argument invalide, plus de 100 fichiers.
 
 Pour l’argument invalide, distinguez le schéma JSON présenté au modèle et la validation locale dans `executeTool`.
 
-## TP 3 : un skill pour votre projet
+## TP 3 : un skill pour une application que vous utilisez
 
 Fichier : `exercises/tp-3.md`.
 
-Dans votre propre projet, déjà installé, avec une commande de vérification qui fonctionne :
+Choisissez une application que vous utilisez ou que vous aimeriez construire, dont le dépôt a une commande de vérification qui fonctionne. Dans ce dépôt :
 
 1. Écrivez ou améliorez `AGENTS.md` : seulement ce qu’une nouvelle session ne peut pas deviner.
 2. Choisissez une tâche récurrente.
-3. Écrivez `.agents/skills/<nom>/SKILL.md` : entrées, étapes, preuves, format du résultat, condition d’arrêt, actions interdites ([chapitre 8](../08-skills/)).
+3. Écrivez `.agents/skills/<nom>/SKILL.md` : entrées, étapes, preuves, format du résultat, condition d’arrêt, actions interdites (voir le [chapitre sur les skills](/agentic-coding/08-skills/)).
 4. Vérifiez le chargement du skill avec une demande naturelle, puis une invocation explicite si besoin. Corrigez au moins une instruction.
 5. Utilisez le skill sur une tâche réelle et validez le résultat avec les commandes du projet.
 
-Une relecture à deux vérifie quand le skill se déclenche, si ses étapes se suivent sans explication orale et si sa condition d’arrêt est observable.
+Une relecture par une autre personne vérifie quand le skill se déclenche, si ses étapes se suivent sans explication orale et si sa condition d’arrêt est observable.
 
 ## Quiz
 

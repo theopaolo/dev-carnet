@@ -1,10 +1,13 @@
 ---
 title: Les harnesses de code
 order: 2
+niveau: fondamental
 publishedAt: "2026-09-23"
-updatedAt: "2026-09-25"
+updatedAt: "2026-12-06"
 ---
 # Les harnesses de code
+
+**Question du chapitre : qu’est-ce qu’un harness de code et comment choisir celui qu’on utilise ?**
 
 Claude Code, Cursor, OpenCode, Cline et Goose partagent tous la même architecture tout en existant dans des endroits  différents : une application graphique, un IDE ou dans un terminal.
 
@@ -120,3 +123,9 @@ Pour un projet d’équipe, un SDK fournit une partie des briques : [Vercel AI S
 - [Anthropic, "Trustworthy agents in practice"](https://www.anthropic.com/research/trustworthy-agents)
 - [Liste d’agents harnesses maintenue par la communauté](https://github.com/RyanAlberts/best-of-Agent-Harnesses)
 - [Learn Claude Code, ShareAI Lab](https://learn.shareai.run/en/)
+
+## À retenir
+
+1. Un système agentique se compose d’un modèle qui propose une action, d’un harness qui orchestre la boucle et applique les règles, d’outils qui exposent des actions précises et d’un environnement qui détermine les ressources accessibles.
+2. Les harnesses de code comme Claude Code, Codex CLI, OpenCode, Cursor ou Cline partagent la même architecture et se distinguent surtout par l’endroit où ils vivent : le terminal, l’IDE ou une application graphique.
+3. Pour choisir un harness de code, on regarde où s’exécute l’agent, qui choisit le modèle, ce que l’agent peut faire sans demander, si le code du harness est lisible et comment relire ce qu’il a fait.

@@ -1,11 +1,14 @@
 ---
 title: MCP
 order: 9
+niveau: approfondissement
 publishedAt: "2026-09-23"
-updatedAt: "2026-09-25"
+updatedAt: "2026-12-06"
 ---
 
 # MCP : Model Context Protocol
+
+**Question du chapitre : comment brancher des outils et des services externes sur un harness avec MCP ?**
 
 Le **Model Context Protocol** permet à une application d’IA de découvrir et d’utiliser les outils, les données et les modèles de prompts fournis par un serveur. Un harness peut ainsi appeler un outil de recherche documentaire sans connaître l’API du service qui se trouve derrière.
 
@@ -19,7 +22,7 @@ Sans protocole commun, chaque application écrit son propre connecteur pour chaq
 
 MCP n’est pas obligatoire. Si le service a déjà une CLI, une API ou une bibliothèque simple, l’agent peut l’utiliser avec son shell. `gh pr list` ne demande aucun serveur MCP. MCP devient utile pour partager un connecteur entre plusieurs applications ou pour brancher un service qui n’a pas d’autre interface.
 
-Chaque outil MCP a aussi un coût en contexte : son nom, sa description et son schéma sont envoyés à chaque appel. Une session Claude Code avec 126 outils MCP aurait occupé 62 500 tokens si tous les schémas avaient été chargés ([chapitre 5](../05-context-engineering/)).
+Chaque outil MCP a aussi un coût en contexte : son nom, sa description et son schéma sont envoyés à chaque appel. Une session Claude Code avec 126 outils MCP aurait occupé 62 500 tokens si tous les schémas avaient été chargés (voir le [chapitre sur le context engineering](/agentic-coding/05-context-engineering/)).
 
 ## Hôte, client et serveur
 
@@ -177,9 +180,9 @@ La révision `2026-07-28` supprime cette négociation. Chaque requête porte sa 
 
 **Streamable HTTP.** Le client envoie ses messages par `POST` sur un endpoint, souvent `/mcp`. La réponse est du JSON ou un flux SSE. Ce transport remplace l’ancien HTTP+SSE de `2024-11-05`.
 
-## Exercice : un serveur et un client TypeScript
+## Exercice
 
-Le serveur expose un outil qui compte les points de code Unicode d’un texte. Il ne demande ni réseau, ni fichiers, ni clé de modèle. Exemples vérifiés avec `@modelcontextprotocol/sdk` 1.30.0, Zod 3.25.76 et Bun 1.3.11.
+L’exercice construit un serveur et un client MCP en TypeScript. Le serveur expose un outil qui compte les points de code Unicode d’un texte. Il ne demande ni réseau, ni fichiers, ni clé de modèle. Exemples vérifiés avec `@modelcontextprotocol/sdk` 1.30.0, Zod 3.25.76 et Bun 1.3.11.
 
 ```bash
 mkdir mcp-workshop && cd mcp-workshop
@@ -263,7 +266,7 @@ npx @modelcontextprotocol/inspector bun run server.ts
 
 ## Sécurité
 
-La description d’un outil et ses résultats peuvent contenir des instructions malveillantes. Une page récupérée peut demander à l’agent de lire un secret et de l’envoyer ailleurs. Traitez ces contenus comme des données externes ([chapitre 10](../10-securite/)).
+La description d’un outil et ses résultats peuvent contenir des instructions malveillantes. Une page récupérée peut demander à l’agent de lire un secret et de l’envoyer ailleurs. Traitez ces contenus comme des données externes (voir le [chapitre sur les permissions et la prompt injection](/agentic-coding/10-securite/)).
 
 - Pour un serveur local, limitez les permissions du processus et les fichiers accessibles. Les `roots` annoncées par le client indiquent un périmètre, elles n’isolent rien.
 - Pour un serveur HTTP, contrôlez l’origine des requêtes et appliquez une authentification. Ne retransmettez pas un jeton reçu pour un service à un autre service.
@@ -289,3 +292,9 @@ La description d’un outil et ses résultats peuvent contenir des instructions 
 - [SDK TypeScript v1](https://ts.sdk.modelcontextprotocol.io/)
 - [Recommandations de sécurité](https://modelcontextprotocol.io/docs/2025-11-25/tutorials/security/security_best_practices)
 - [Serveurs de référence](https://github.com/modelcontextprotocol/servers) et [MCP Registry](https://registry.modelcontextprotocol.io/)
+
+## À retenir
+
+1. Le Model Context Protocol permet à une application d’IA de découvrir et d’utiliser les outils, les ressources et les prompts d’un serveur, tandis que le harness reste responsable de la boucle, du contexte et des autorisations.
+2. Un appel d’outil MCP suit le même chemin qu’un outil local avec le client MCP comme intermédiaire : le modèle propose l’appel, le harness le vérifie et l’autorise, puis il associe le résultat à l’identifiant de l’appel.
+3. Les descriptions et les résultats des outils MCP sont des données externes qui peuvent contenir des instructions malveillantes, et ni les annotations d’un serveur ni MCP lui-même ne remplacent une autorisation ou une isolation.

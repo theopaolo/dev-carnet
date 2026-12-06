@@ -1,13 +1,16 @@
 ---
 title: La boucle agentique
 order: 3
+niveau: fondamental
 publishedAt: "2026-09-23"
-updatedAt: "2026-09-23"
+updatedAt: "2026-12-06"
 ---
 
 # La boucle agentique
 
-Derrière les interfaces des chapitres précédents, la boucle est la même :
+**Question du chapitre : comment le harness enchaîne-t-il les appels au modèle et aux outils jusqu’à la réponse finale ?**
+
+Derrière les interfaces des [harnesses de code](/agentic-coding/02-harnesses/), qu’ils vivent dans le terminal, l’IDE ou une application graphique, la boucle est la même :
 
 > exécuter un outil, récupérer son résultat, l’ajouter au contexte, rappeler le modèle.
 
@@ -85,11 +88,11 @@ messages.push(turn.message);
 messages.push({ role: "tool", tool_call_id: toolUse.id, content: result });
 ```
 
-La condition de sortie vient du modèle : quand sa réponse ne contient plus de demande d’outil, il a terminé. Le harness ajoute ses propres limites, décrites plus bas.
+La condition de sortie vient du modèle : quand sa réponse ne contient plus de demande d’outil, il a terminé. Le harness ajoute ses propres limites, comme un nombre maximal de tours ou un budget.
 
 ## Une erreur est aussi une observation
 
-Si `README.md` n’existe pas, le harness ne s’arrête pas. Il renvoie l’erreur comme résultat de l’outil. Le modèle peut alors chercher le fichier ailleurs, demander une précision ou expliquer l’échec. Il ne doit pas inventer le contenu.
+Quand le modèle demande `read_file("README.md")` et que le fichier n’existe pas, le harness ne s’arrête pas. Il renvoie l’erreur comme résultat de l’outil. Le modèle peut alors chercher le fichier ailleurs, demander une précision ou expliquer l’échec. Il ne doit pas inventer le contenu.
 
 ```animated
 sequenceDiagram
@@ -212,7 +215,7 @@ Le mini-harness fixe 15 tours, 120 secondes par appel au modèle et 60 secondes 
 
 ## ReAct
 
-[ReAct](https://arxiv.org/abs/2210.03629) (Yao et al., 2022) décrit cette alternance entre raisonnement, action et observation :
+[ReAct](https://arxiv.org/abs/2210.03629) (Yao et al., 2022) décrit l’alternance entre raisonnement, action et observation que suit la boucle agentique :
 
 ```text
 Tour 1 : raisonnement → "Je dois lire ce fichier"
@@ -260,3 +263,9 @@ bun run index.ts --debug "Lis README.md et résume le projet"
 - Yao et al., [ReAct: Synergizing Reasoning and Acting in Language Models](https://arxiv.org/abs/2210.03629), 2022
 - [Anthropic, "Building effective agents"](https://www.anthropic.com/engineering/building-effective-agents)
 - [OpenAI, guide du function calling](https://developers.openai.com/api/docs/guides/function-calling)
+
+## À retenir
+
+1. La boucle agentique consiste à appeler le modèle, exécuter l’outil qu’il demande, ajouter le résultat au tableau `messages[]` et rappeler le modèle, jusqu’à une réponse qui ne demande plus d’outil.
+2. Dans la boucle agentique, le message assistant garde ses `tool_calls` et chaque résultat d’outil porte le même identifiant que sa demande, pour que le modèle relie chaque observation à l’appel qui l’a produite.
+3. Un harness ajoute ses propres conditions d’arrêt, comme un nombre maximal de tours, un budget ou un délai, et il renvoie les erreurs d’outil au modèle comme des observations normales.
