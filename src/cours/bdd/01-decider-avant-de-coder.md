@@ -1,6 +1,7 @@
 ---
 title: "Décider avant de coder"
 order: 1
+niveau: fondamental
 publishedAt: "2026-12-06"
 updatedAt: "2026-12-06"
 ---

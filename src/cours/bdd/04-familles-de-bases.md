@@ -1,6 +1,7 @@
 ---
 title: "Les familles de bases"
 order: 4
+niveau: fondamental
 publishedAt: "2026-12-03"
 updatedAt: "2026-12-03"
 ---

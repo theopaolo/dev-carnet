@@ -1,6 +1,7 @@
 ---
 title: "Décrire un besoin"
 order: 3
+niveau: fondamental
 publishedAt: "2026-12-06"
 updatedAt: "2026-12-06"
 ---

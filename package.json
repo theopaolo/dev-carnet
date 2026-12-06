@@ -8,7 +8,7 @@
     "preview": "astro preview",
     "previews": "node scripts/update-link-previews.mjs",
     "test": "node --test src/lib/*.test.mjs",
-    "check": "npm run format:check && npm test && npm run build && node scripts/check-layout.mjs && node scripts/check-publication-dates.mjs && node scripts/check-private-courses.mjs && node scripts/check-threejs.mjs && node scripts/check-sql-orm.mjs",
+    "check": "npm run format:check && npm test && npm run build && node scripts/check-layout.mjs && node scripts/check-publication-dates.mjs && node scripts/check-private-courses.mjs && node scripts/check-threejs.mjs && node scripts/check-sql-orm.mjs && node scripts/check-writing.mjs",
     "format": "prettier --write \"src/{components,layouts,pages,scripts,styles,lib}/**/*.{astro,js,mjs,ts,css}\"",
     "format:check": "prettier --check \"src/{components,layouts,pages,scripts,styles,lib}/**/*.{astro,js,mjs,ts,css}\""
   },
