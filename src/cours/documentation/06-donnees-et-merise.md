@@ -1,11 +1,14 @@
 ---
 title: "Données et Merise"
 order: 6
+niveau: fondamental
 publishedAt: "2026-09-23"
-updatedAt: "2026-09-24"
+updatedAt: "2026-12-06"
 ---
 
 # Documenter les données avec Merise
+
+**Question du chapitre : comment expliquer ce que représentent les données d'une application et vérifier que la base respecte leurs règles ?**
 
 La page d'architecture indique où les données sont stockées. La documentation des données explique ce qu'elles représentent et quelles règles elles doivent respecter.
 
@@ -21,7 +24,7 @@ Merise est une méthode de conception des systèmes d'information. Ce chapitre e
 | Modèle logique des données (MLD) | L'organisation en tables et en clés dans le cas relationnel | La table des réservations contient l'identifiant de la personne |
 | Modèle physique des données (MPD) | Les colonnes, types, contraintes et index du moteur choisi | Dans PostgreSQL, `personne_id` est obligatoire et référence une personne existante |
 
-Le chapitre 1 du [cours de bases de données de l'Université Clermont Auvergne](https://sancy.iut.uca.fr/~lafourcade/PAPERS/PDF/Livret-Cours-BD-2021-2022.pdf) détaille le passage du MCD au modèle relationnel.
+Le premier chapitre du [cours de bases de données de l'Université Clermont Auvergne](https://sancy.iut.uca.fr/~lafourcade/PAPERS/PDF/Livret-Cours-BD-2021-2022.pdf) détaille le passage du MCD au modèle relationnel.
 
 ## Écrire les règles avant de dessiner
 
@@ -33,7 +36,7 @@ Dans notre exemple :
 - une personne ne peut avoir qu'une réservation par atelier, même après annulation,
 - une réservation possède un identifiant, une date de création et un statut : confirmée ou annulée.
 
-La quatrième règle empêche de créer une nouvelle réservation après annulation. Si ton application l'autorise, adapte la règle et sa contrainte d'unicité.
+La règle qui limite une personne à une réservation par atelier empêche de créer une nouvelle réservation après annulation. Si ton application l'autorise, adapte la règle et sa contrainte d'unicité.
 
 ## Construire le MCD et lire les cardinalités
 
@@ -124,7 +127,11 @@ Le [texte Mermaid ER](https://github.com/theopaolo/cours-documentation-web/blob/
 
 Les types du dictionnaire doivent préciser les unités et conventions. Une capacité est un entier de places. Une date de séance doit distinguer la date civile d’un instant avec fuseau. Le statut annulé conserve la réservation et ne consomme pas de place. Le kit JavaScript illustre cette dernière règle, mais ne met pas en œuvre les tables proposées.
 
-## Second terrain d’exercice : une bibliothèque d’objets
+Pour reproduire les schémas, utilise les commandes du [kit](/documentation/10-demonstration/). Mocodo génère depuis un modèle textuel. SchemaSpy inspecte une base existante. Leurs entrées et leurs questions sont différentes.
+
+## Exercice
+
+### Une bibliothèque d’objets
 
 La ressource [Bibi d’objets](https://docmost.ludique.dev/share/gcbrd7j46z/p/bibi-d-objets-5Sn6BRDnSM) présente notamment les données Adhérent, Objet, Emprunt et Catégorie. Le [mémento Merise](https://memento-dev.fr/docs/merise) permet de revoir le passage du dictionnaire au MCD puis au MLD et au MPD.
 
@@ -132,16 +139,20 @@ La ressource [Bibi d’objets](https://docmost.ludique.dev/share/gcbrd7j46z/p/bi
 
 Précise aussi si "date de retour" est la date prévue ou le retour effectivement constaté. Si les deux sont utiles, nomme-les séparément. Demande si un objet peut appartenir à plusieurs catégories avant de choisir la cardinalité. Ces réponses sont des décisions du métier, aucune génération de SQL ne les invente.
 
-Pour reproduire les schémas, utilise les commandes du [kit](/documentation/10-demonstration/). Mocodo génère depuis un modèle textuel. SchemaSpy inspecte une base existante. Leurs entrées et leurs questions sont différentes.
+### Vérifier une relation
 
-## Exercice : vérifier une relation
-
-1. Choisis trois objets de ton application et écris leurs règles en phrases.
+1. Choisis une application que tu as développée, que tu utilises ou que tu aimerais construire. Prends trois de ses objets et écris leurs règles en phrases.
 2. Dessine leurs liens et les cardinalités du MCD.
 3. Si la base est relationnelle, montre la traduction en tables et en clés.
-4. Retrouve une relation dans la base. Vérifie si elle peut être absente, dupliquée ou supprimée.
+4. Si tu as accès à sa base, retrouve une relation. Vérifie si elle peut être absente, dupliquée ou supprimée.
 5. Note les écarts entre la règle attendue et le comportement observé.
 
 À discuter : quelle règle est expliquée dans ta documentation mais n'est pas encore garantie par l'application ?
+
+## À retenir
+
+1. La méthode Merise distingue le modèle conceptuel des données (MCD), qui décrit les objets du métier et leurs liens, le modèle logique des données (MLD), qui les organise en tables et en clés, et le modèle physique des données (MPD), qui précise les colonnes, les types et les contraintes du moteur.
+2. Les règles du métier s'écrivent en phrases avant de dessiner le MCD, et chaque cardinalité indique le nombre minimal et maximal de participations d'un objet à une association.
+3. Une règle comme l'unicité d'une réservation par personne et par atelier demande une contrainte explicite dans la base, et il faut vérifier dans les migrations appliquées que cette contrainte existe vraiment.
 
 [Retour au sommaire](/documentation/)

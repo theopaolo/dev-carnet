@@ -1,11 +1,14 @@
 ---
 title: "Pourquoi documenter"
 order: 1
+niveau: fondamental
 publishedAt: "2026-09-23"
-updatedAt: "2026-09-24"
+updatedAt: "2026-12-06"
 ---
 
 # Pourquoi documenter un projet ?
+
+**Question du chapitre : quelles informations faut-il écrire pour qu'une autre personne puisse utiliser ou reprendre un projet ?**
 
 Une application s'exécute sur ton ordinateur. Tu connais la commande pour la démarrer, le compte de test et les raisons du choix de stockage. Quelqu'un qui découvre le dépôt ne connaît rien de tout cela.
 
@@ -77,18 +80,30 @@ flowchart LR
 
 Une réponse utilisable par le support serait : "Après une annulation, la place est disponible pour une autre personne. Une nouvelle réservation de la personne qui a annulé reste refusée pour cette séance." Ajoute le lien vers les exemples validés et le nom du rôle qui peut confirmer une évolution de cette règle.
 
-Vérifie cette réponse dans le [scénario exécutable](https://github.com/theopaolo/cours-documentation-web/blob/main/demo/features/reservations.feature). Le [chapitre 9](/documentation/09-documentation-vivante/) explique comment faire travailler ensemble les lecteurs métier et les développeurs.
+Vérifie cette réponse dans le [scénario exécutable](https://github.com/theopaolo/cours-documentation-web/blob/main/demo/features/reservations.feature). Le [chapitre sur la documentation vivante et le BDD](/documentation/09-documentation-vivante/) explique comment faire travailler ensemble les lecteurs métier et les développeurs.
 
-Pour ton projet, choisis une question souvent posée. Écris sa réponse en trois phrases, fais-la relire par la personne concernée et indique où elle sera retrouvée. Le critère de réussite est qu’elle puisse répondre à un cas concret sans appeler l’auteur.
+## Exercice
 
-## Exercice : répondre à une question sans aide orale
+Choisis une application que tu as développée, que tu utilises ou que tu aimerais construire.
 
-1. Note cinq questions qu'une personne te poserait pour reprendre ton projet.
+### Répondre à une question fréquente
+
+Choisis une question souvent posée sur cette application. Écris sa réponse en trois phrases, fais-la relire par la personne concernée et indique où elle sera retrouvée. Le critère de réussite est qu’elle puisse répondre à un cas concret sans appeler l’auteur.
+
+### Répondre à une question sans aide orale
+
+1. Note cinq questions qu'une personne te poserait pour reprendre cette application.
 2. Pour chacune, indique où trouver la réponse ou écris "pas encore documenté".
 3. Choisis la question qui bloque le plus le démarrage ou la compréhension du projet.
 4. Rédige une réponse à partir des informations vérifiées.
 5. Demande à quelqu'un de la reformuler. Précise les passages qu'il a mal compris.
 
 À discuter : quelle question revient souvent et pourrait être résolue par une page de documentation ?
+
+## À retenir
+
+1. La documentation d'un projet transmet ce qu'une personne qui découvre le dépôt ne peut pas deviner : comment lancer le projet, quels accès sont nécessaires et pourquoi certains choix techniques ont été faits.
+2. Une page de documentation s'écrit pour un lecteur et une tâche précis, et elle ne présente comme vérifié que ce qui a réellement été contrôlé.
+3. On commence par documenter l'information dont l'absence bloque quelqu'un, comme la commande de lancement, l'obtention d'un compte de test ou une règle difficile à comprendre.
 
 [Retour au sommaire](/documentation/)

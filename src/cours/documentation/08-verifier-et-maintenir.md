@@ -1,11 +1,14 @@
 ---
 title: "Vérifier et maintenir"
 order: 8
+niveau: fondamental
 publishedAt: "2026-09-23"
-updatedAt: "2026-09-25"
+updatedAt: "2026-12-06"
 ---
 
 # Vérifier et maintenir la documentation
+
+**Question du chapitre : comment s'assurer qu'une documentation permet vraiment de reprendre un projet et qu'elle reste à jour ?**
 
 Fais suivre le guide d'installation par une personne qui découvre le projet. Tu verras si les étapes suffisent sans ta propre configuration.
 
@@ -101,15 +104,15 @@ Associe une version du code et une date d’exécution au rapport que tu partage
 npm run demo:regression
 ~~~
 
-Cette démonstration prépare une copie temporaire du code, remplace le contrôle de capacité "supérieur ou égal" par "strictement supérieur" et exécute les tests. Deux tests doivent échouer dans la copie. Le script confirme ensuite que le défaut préparé a été détecté et termine avec succès. Le code de travail reste intact.
+La commande `npm run demo:regression` du kit prépare une copie temporaire du code, remplace le contrôle de capacité "supérieur ou égal" par "strictement supérieur" et exécute les tests. Deux tests doivent échouer dans la copie. Le script confirme ensuite que le défaut préparé a été détecté et termine avec succès. Le code de travail reste intact.
 
 Quelle phrase de la documentation devient fausse ? Une demande peut désormais dépasser la capacité. Un test qui vérifie uniquement la création de la première réservation ne détecterait pas ce défaut.
 
 Pour relier les tests aux discussions métier et aux pages consultées par les autres collègues, poursuis avec la [documentation vivante et le BDD](/documentation/09-documentation-vivante/).
 
-## Exercice : faire reprendre le projet
+## Exercice
 
-Donne ta documentation à une autre personne et demande-lui de :
+Choisis une application que tu as développée et dont tu as écrit la documentation. À défaut, prends le [kit de démonstration](/documentation/10-demonstration/) et son README. Donne cette documentation à une autre personne et demande-lui de :
 
 1. expliquer à qui sert l'application,
 2. la lancer dans l'environnement de test prévu,
@@ -130,5 +133,11 @@ Note les blocages, corrige les deux plus importants et fais reprendre les étape
 - Les résultats des essais sont distingués des vérifications restantes.
 
 À discuter : quel prochain changement du projet demandera une mise à jour de cette documentation ?
+
+## À retenir
+
+1. Pour vérifier une documentation, on demande à une personne qui découvre le projet de la suivre sans aide orale, et on note chaque étape où elle s'arrête.
+2. Une modification du projet qui change une information documentée s'accompagne de la correction des pages concernées dans la même proposition de changement.
+3. Les vérifications automatiques peuvent repérer des liens cassés ou tester des commandes, mais une relecture reste nécessaire pour vérifier que les explications correspondent au fonctionnement du projet.
 
 [Retour au sommaire](/documentation/)

@@ -1,11 +1,14 @@
 ---
 title: "README et guides"
 order: 4
+niveau: fondamental
 publishedAt: "2026-09-23"
-updatedAt: "2026-09-23"
+updatedAt: "2026-12-06"
 ---
 
 # Rédiger un README et des guides pratiques
+
+**Question du chapitre : que doivent contenir un README et un guide pratique pour qu'une personne lance le projet et accomplisse une tâche sans aide orale ?**
 
 Le README présente le projet et indique par où commencer. Un guide pratique décrit les étapes d'une tâche, comme lancer l'application ou exporter des réservations.
 
@@ -117,14 +120,24 @@ npm test
 
 La première commande affiche une création, une annulation et le refus d’une nouvelle réservation. La seconde doit réussir six tests. La construction du site et le BDD nécessitent l’installation supplémentaire décrite dans le README.
 
-À faire : cacher les explications de l’auteur, suivre la procédure et noter le premier blocage. Complète le README à partir de ce blocage. Si l’environnement ne correspond pas aux prérequis, note la différence au lieu de conclure que toutes les installations fonctionnent.
+## Exercice
 
-## Exercice : écrire et faire suivre un guide
+### Essayer le README de la démonstration
 
-Choisis une tâche de ton projet. Note son public, la situation de départ, les accès nécessaires et le signe de réussite.
+Ouvre le [README de la démonstration](/documentation/10-demonstration/). Cache les explications de l’auteur, suis la procédure et note le premier blocage. Complète le README à partir de ce blocage. Si l’environnement ne correspond pas aux prérequis, note la différence au lieu de conclure que toutes les installations fonctionnent.
+
+### Écrire et faire suivre un guide
+
+Choisis une application que tu as développée, que tu utilises ou que tu aimerais construire, puis une tâche que l'on y accomplit. Note son public, la situation de départ, les accès nécessaires et le signe de réussite.
 
 Rédige les étapes, puis demande à quelqu'un de les suivre sans aide orale. Note les arrêts et les erreurs. Corrige les informations manquantes et fais reprendre les étapes concernées.
 
 À discuter : à quel moment le lecteur peut-il affirmer qu'il a terminé la tâche ?
+
+## À retenir
+
+1. Un README présente d'abord ce que l'application permet de faire, pour qui et avec quelles limites, puis indique comment la lancer et mène vers les autres pages.
+2. Un guide pratique annonce son résultat dans son titre, précise la situation de départ et décrit des étapes qui se terminent par un résultat à contrôler.
+3. Les instructions de lancement d'un projet se testent dans l'ordre, et le premier blocage d'une personne qui les suit sans aide orale montre ce qu'il faut compléter.
 
 [Retour au sommaire](/documentation/)

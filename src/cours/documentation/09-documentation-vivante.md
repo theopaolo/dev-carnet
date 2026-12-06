@@ -1,11 +1,14 @@
 ---
 title: "Documentation vivante et BDD"
 order: 9
+niveau: approfondissement
 publishedAt: "2026-09-23"
-updatedAt: "2026-09-25"
+updatedAt: "2026-12-06"
 ---
 
 # Faire vivre la documentation avec le projet
+
+**Question du chapitre : comment garder une règle du projet cohérente entre les discussions, les tests, le code et la documentation ?**
 
 Une règle de réservation apparaît dans une discussion, un test, du code et un guide. Si ces représentations évoluent séparément, elles peuvent finir par se contredire. La Living Documentation cherche à conserver et partager cette connaissance avec un effort d’entretien adapté.
 
@@ -200,7 +203,9 @@ Discute ces questions, écris deux exemples et indique que le comportement est p
 
 Cette démarche complète la documentation extraite du code. L’une aide à concevoir un comportement, l’autre à consulter ce qui est décrit ou réalisé. Évite l’acronyme DDD sans précision : il désigne aussi le *Domain-Driven Design*, une autre approche centrée sur le domaine métier.
 
-## Exercice : faire évoluer une règle
+## Exercice
+
+Cet exercice se fait dans une copie du [kit de démonstration](/documentation/10-demonstration/) Réserve ta place.
 
 1. Décidez si une réservation annulée devrait pouvoir être réactivée.
 2. Écrivez un exemple accepté, un exemple refusé et une question non résolue.
@@ -211,6 +216,12 @@ Cette démarche complète la documentation extraite du code. L’une aide à con
 
 Le corrigé dépend de la règle choisie. Pour observer une régression plus courte, lance `npm run demo:regression` dans le kit : la commande prépare une copie temporaire et vérifie que les tests détectent un dépassement de capacité.
 
-À discuter : quelle information de ton projet peut être extraite automatiquement, et quelle information doit encore être expliquée par une personne ?
+À discuter : dans une application que tu as développée ou que tu aimerais construire, quelle information peut être extraite automatiquement, et quelle information doit encore être expliquée par une personne ?
+
+## À retenir
+
+1. La Living Documentation cherche à conserver et partager la connaissance d'un projet, en choisissant pour chaque information la source qui fait autorité et la façon d'entretenir son exactitude.
+2. Le développement guidé par le comportement (BDD) commence par une conversation sur des exemples concrets, que des scénarios Gherkin rendent ensuite exécutables en les reliant au vrai code.
+3. Une documentation extraite du code, comme une référence JSDoc ou un graphe d'imports, montre seulement ce que l'outil sait observer et ne prouve pas que les explications sont exactes.
 
 [Retour au sommaire](/documentation/)

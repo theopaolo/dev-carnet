@@ -1,11 +1,14 @@
 ---
 title: "Documentation dans l'éditeur"
 order: 12
+niveau: approfondissement
 publishedAt: "2026-09-23"
-updatedAt: "2026-09-25"
+updatedAt: "2026-12-06"
 ---
 
 # Documenter une fonction jusque dans l’éditeur
+
+**Question du chapitre : comment les commentaires placés près du code alimentent-ils l’aide de l’éditeur et une référence publiée ?**
 
 Les commentaires placés près du code peuvent alimenter l’aide au survol, l’assistance à la saisie et une référence publiée. Cette manipulation prolonge les chapitres [Décisions et code](/documentation/07-decisions-et-code/) et [Documentation vivante](/documentation/09-documentation-vivante/).
 
@@ -107,7 +110,7 @@ TypeDoc s’appuie sur une syntaxe inspirée de TSDoc, avec des différences et 
 
 ## Vérifier les types puis générer une référence TypeDoc
 
-Ces commandes constituent un prolongement optionnel. Les outils de base du kit restent suffisants pour le reste du cours. Depuis la racine, dans une copie de travail, installer les versions utilisées pour vérifier cet exemple :
+La vérification des types avec tsc et la génération d’une référence TypeDoc constituent un prolongement optionnel. Les outils de base du kit restent suffisants pour le reste du cours. Depuis la racine, dans une copie de travail, installer les versions utilisées pour vérifier cet exemple :
 
 ~~~sh
 npm install --save-dev --save-exact typescript@6.0.3 typedoc@0.28.20
@@ -133,10 +136,16 @@ La génération ne prouve pas l’exactitude des phrases. Un bloc @example n’e
 
 Documenter en priorité les points d’entrée utilisés par d’autres personnes, les effets et les limites. Pour un collègue du support, publier aussi les règles en langage métier et leurs exemples. Le survol aide surtout la personne qui travaille dans le code.
 
-## Exercice : vérifier un contrat dans l’éditeur
+## Exercice
 
-Choisis une fonction dont le contrat manque de précision. Écris le commentaire, puis utilise la fonction depuis un second fichier.
+Dans une application que tu as développée, ou à défaut dans le [kit de démonstration](/documentation/10-demonstration/), choisis une fonction dont le contrat manque de précision. Écris le commentaire, puis utilise la fonction depuis un second fichier.
 
 Vérifier que le survol explique le résultat et les effets. Passer volontairement une valeur du mauvais type et lire le diagnostic. Corriger l’appel, puis expliquer une contrainte que le type ne peut pas garantir, par exemple "capacité entière et positive ou nulle".
 
 Si rien ne s’affiche, vérifier le mode de langage du fichier, le réglage editor.hover.enabled et l’activation de la prise en charge intégrée JavaScript/TypeScript. Le commentaire doit être attaché à la déclaration ou à la propriété concernée. Un générateur HTML installé ne répare pas à lui seul un service de langage désactivé.
+
+## À retenir
+
+1. Les commentaires JSDoc ou TSDoc placés devant une déclaration alimentent l’aide au survol de l’éditeur, l’assistance à la saisie et une référence générée par un outil comme JSDoc ou TypeDoc.
+2. En JavaScript, la directive @ts-check permet à l’éditeur de signaler une valeur qui ne respecte pas les types annoncés dans les commentaires JSDoc.
+3. Un contrôle de types ne remplace pas la validation des données à l’exécution, et une référence générée ne prouve pas que les phrases de ses commentaires sont exactes.

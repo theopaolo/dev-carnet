@@ -1,8 +1,9 @@
 ---
 title: "Outils et sources"
 order: 14
+annexe: true
 publishedAt: "2026-09-23"
-updatedAt: "2026-09-24"
+updatedAt: "2026-12-06"
 ---
 
 # Choisir les outils et vérifier les sources
@@ -82,14 +83,14 @@ Un plan de réalisation et un ADR peuvent se compléter. Le premier organise des
 
 | Chapitre | Sources et intérêt |
 | --- | --- |
-| 1. Besoins | [Principes de documentation, Write the Docs](https://www.writethedocs.org/guide/writing/docs-principles/) |
-| 2. Organisation | [Diátaxis](https://diataxis.fr/start-here/), intentions des quatre types de pages |
-| 3. Rédaction | [Google Technical Writing One](https://developers.google.com/tech-writing/one), exercices sur la clarté |
-| 4. Guides | [Docs as Code, Write the Docs](https://www.writethedocs.org/guide/docs-as-code/), pratiques de maintenance |
-| 5. Architecture | [Modèle C4](https://c4model.com/diagrams), niveaux et choix des vues |
-| 6. Merise | [Mémento Merise](https://memento-dev.fr/docs/merise) et [Bibi d’objets](https://docmost.ludique.dev/share/gcbrd7j46z/p/bibi-d-objets-5Sn6BRDnSM), ressources pédagogiques à comparer au cas du cours |
-| 7. Décisions | [Michael Nygard, ADR](https://www.cognitect.com/blog/2011/11/15/documenting-architecture-decisions) et [git blame](https://git-scm.com/docs/git-blame) |
-| 8. Vérification | [Artefacts GitHub Actions](https://docs.github.com/en/actions/tutorials/store-and-share-data) et [configuration MkDocs](https://www.mkdocs.org/user-guide/configuration/) |
-| 9. Documentation vivante | [Livre de Cyrille Martraire](https://www.informit.com/store/living-documentation-continuous-knowledge-sharing-by-9780134689326), [Example Mapping](https://cucumber.io/docs/bdd/example-mapping/), [Gherkin](https://cucumber.io/docs/gherkin/reference/) |
+| [Pourquoi documenter](/documentation/01-pourquoi-documenter/) | [Principes de documentation, Write the Docs](https://www.writethedocs.org/guide/writing/docs-principles/) |
+| [Organiser les contenus](/documentation/02-organiser-les-contenus/) | [Diátaxis](https://diataxis.fr/start-here/), intentions des quatre types de pages |
+| [Écrire clairement](/documentation/03-ecrire-clairement/) | [Google Technical Writing One](https://developers.google.com/tech-writing/one), exercices sur la clarté |
+| [README et guides](/documentation/04-readme-et-guides-pratiques/) | [Docs as Code, Write the Docs](https://www.writethedocs.org/guide/docs-as-code/), pratiques de maintenance |
+| [Architecture C4](/documentation/05-architecture-c4/) | [Modèle C4](https://c4model.com/diagrams), niveaux et choix des vues |
+| [Données et Merise](/documentation/06-donnees-et-merise/) | [Mémento Merise](https://memento-dev.fr/docs/merise) et [Bibi d’objets](https://docmost.ludique.dev/share/gcbrd7j46z/p/bibi-d-objets-5Sn6BRDnSM), ressources pédagogiques à comparer au cas du cours |
+| [Décisions et code](/documentation/07-decisions-et-code/) | [Michael Nygard, ADR](https://www.cognitect.com/blog/2011/11/15/documenting-architecture-decisions) et [git blame](https://git-scm.com/docs/git-blame) |
+| [Vérifier et maintenir](/documentation/08-verifier-et-maintenir/) | [Artefacts GitHub Actions](https://docs.github.com/en/actions/tutorials/store-and-share-data) et [configuration MkDocs](https://www.mkdocs.org/user-guide/configuration/) |
+| [Documentation vivante et BDD](/documentation/09-documentation-vivante/) | [Livre de Cyrille Martraire](https://www.informit.com/store/living-documentation-continuous-knowledge-sharing-by-9780134689326), [Example Mapping](https://cucumber.io/docs/bdd/example-mapping/), [Gherkin](https://cucumber.io/docs/gherkin/reference/) |
 
-L’exercice sur les emprunts successifs part du dictionnaire de Bibi d’objets. Les règles complémentaires proposées au chapitre 6 restent à confirmer avec le métier.
+L’exercice sur les emprunts successifs part du dictionnaire de Bibi d’objets. Les règles complémentaires proposées dans le [chapitre sur les données et Merise](/documentation/06-donnees-et-merise/) restent à confirmer avec le métier.

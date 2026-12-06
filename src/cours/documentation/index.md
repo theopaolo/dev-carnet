@@ -2,7 +2,7 @@
 title: "Documenter son projet web"
 order: 0
 publishedAt: "2026-09-23"
-updatedAt: "2026-09-25"
+updatedAt: "2026-12-06"
 ---
 
 # Documenter son projet web
@@ -21,21 +21,21 @@ Le [kit de démonstration](/documentation/10-demonstration/) fournit les règles
 
 ## Parcours
 
-Chaque chapitre explique une méthode, l'illustre et propose un exercice sur ton projet.
+Chaque chapitre explique une méthode, l'illustre et propose un exercice sur une application de ton choix.
 
 | Chapitre | Ce que tu apprendras à faire |
 | --- | --- |
-| [1. Pourquoi documenter](/documentation/01-pourquoi-documenter/) | Repérer les informations qui manquent à une personne qui découvre le projet |
-| [2. Organiser les contenus](/documentation/02-organiser-les-contenus/) | Choisir où placer une procédure, une règle ou une explication |
-| [3. Écrire clairement](/documentation/03-ecrire-clairement/) | Remplacer les phrases vagues par des informations précises |
-| [4. README et guides pratiques](/documentation/04-readme-et-guides-pratiques/) | Présenter le projet et décrire les étapes d'une tâche |
-| [5. Architecture avec C4](/documentation/05-architecture-c4/) | Montrer les applications, les stockages et leurs échanges |
-| [6. Données et Merise](/documentation/06-donnees-et-merise/) | Expliquer les données et vérifier leur organisation dans la base |
-| [7. Décisions et code](/documentation/07-decisions-et-code/) | Conserver les raisons d'un choix et documenter ce que le code n'explique pas |
-| [8. Vérifier et maintenir](/documentation/08-verifier-et-maintenir/) | Faire tester la documentation et la mettre à jour avec le projet |
-| [9. Documentation vivante et BDD](/documentation/09-documentation-vivante/) | Décrire un comportement avec le métier, l’exécuter et publier les connaissances du projet |
+| [Pourquoi documenter](/documentation/01-pourquoi-documenter/) | Repérer les informations qui manquent à une personne qui découvre le projet |
+| [Organiser les contenus](/documentation/02-organiser-les-contenus/) | Choisir où placer une procédure, une règle ou une explication |
+| [Écrire clairement](/documentation/03-ecrire-clairement/) | Remplacer les phrases vagues par des informations précises |
+| [README et guides pratiques](/documentation/04-readme-et-guides-pratiques/) | Présenter le projet et décrire les étapes d'une tâche |
+| [Architecture avec C4](/documentation/05-architecture-c4/) | Montrer les applications, les stockages et leurs échanges |
+| [Données et Merise](/documentation/06-donnees-et-merise/) | Expliquer les données et vérifier leur organisation dans la base |
+| [Décisions et code](/documentation/07-decisions-et-code/) | Conserver les raisons d'un choix et documenter ce que le code n'explique pas |
+| [Vérifier et maintenir](/documentation/08-verifier-et-maintenir/) | Faire tester la documentation et la mettre à jour avec le projet |
+| [Documentation vivante et BDD](/documentation/09-documentation-vivante/) | Décrire un comportement avec le métier, l’exécuter et publier les connaissances du projet |
 
-Tu peux aussi consulter un chapitre seul. Pour améliorer l'installation, commence par le chapitre 4. Pour expliquer le trajet d'une demande entre le navigateur et la base, ouvre le chapitre 5.
+Tu peux aussi consulter un chapitre seul. Pour améliorer l'installation, commence par le chapitre sur le [README et les guides pratiques](/documentation/04-readme-et-guides-pratiques/). Pour expliquer le trajet d'une demande entre le navigateur et la base, ouvre le chapitre sur l'[architecture avec C4](/documentation/05-architecture-c4/).
 
 ## Ce que tu conserveras à la fin
 

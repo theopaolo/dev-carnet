@@ -1,11 +1,14 @@
 ---
 title: "Architecture C4"
 order: 5
+niveau: fondamental
 publishedAt: "2026-09-23"
-updatedAt: "2026-09-25"
+updatedAt: "2026-12-06"
 ---
 
 # Représenter l'architecture avec C4
+
+**Question du chapitre : comment dessiner l'architecture d'une application pour montrer ses parties et leurs échanges ?**
 
 Un schéma d'architecture montre les parties de l'application et leurs échanges, par exemple le trajet d'une réservation du navigateur à la base.
 
@@ -28,7 +31,7 @@ Pour **Réserve ta place**, l'application fictive de réservation d'ateliers de 
 - l'organisateur l'utilise pour publier un atelier et consulter les réservations,
 - l'application demande à un service externe d'envoyer les courriels de confirmation.
 
-Relie ces éléments avec des flèches nommées : "Réserve une place", "Publie un atelier", "Demande l'envoi d'une confirmation". La base de données et le serveur seront détaillés dans la vue suivante.
+Relie ces éléments avec des flèches nommées : "Réserve une place", "Publie un atelier", "Demande l'envoi d'une confirmation". La base de données et le serveur seront détaillés dans la vue des conteneurs.
 
 ## Montrer les applications et les stockages
 
@@ -69,7 +72,7 @@ Ajoute une description textuelle du fonctionnement. Les flèches d'une vue stati
 
 ## Deux vues prêtes à lire et à modifier
 
-Ces vues décrivent l’application web fictive. Le kit exécutable ne contient que ses règles en mémoire.
+Les deux vues C4 de Réserve ta place décrivent l’application web fictive. Le kit exécutable ne contient que ses règles en mémoire.
 
 ![Vue C4 de contexte avec participant, organisateur, application et service de courriel.](./visuels/c4-contexte.svg)
 
@@ -108,20 +111,30 @@ sequenceDiagram
 
 [Source de la séquence](https://github.com/theopaolo/cours-documentation-web/blob/main/cours-documentation/visuels/reservation-sequence.mmd). Ce dessin propose un comportement à discuter. La gestion transactionnelle des accès concurrents reste à concevoir dans une application réelle.
 
-Exercice : ajoute un service d’export aux deux vues C4, nomme son échange puis régénère les SVG avec `npm run docs:diagrams`. Vérifie qui utilise ce service et quelles données sortent de l’application.
-
 Un diagramme Mermaid écrit à la main reste un modèle à maintenir. Le [graphe des imports du kit](https://github.com/theopaolo/cours-documentation-web/blob/main/cours-documentation/visuels/dependances.svg), lui, est extrait du code. Il ne permet pas de déduire tous les utilisateurs, services externes ou raisons des choix d’architecture.
 
-## Exercice : suivre une action dans ton projet
+## Exercice
 
-Dessine une vue de contexte et une vue des conteneurs. Choisis ensuite une action, comme envoyer un formulaire.
+### Ajouter un service aux vues de Réserve ta place
 
-Retrouve dans le code les appels, les routes du serveur et les accès aux données qu'elle déclenche. Corrige les échanges du schéma si nécessaire.
+Dans le [kit de démonstration](/documentation/10-demonstration/), ajoute un service d’export aux deux vues C4 de Réserve ta place, nomme son échange puis régénère les SVG avec `npm run docs:diagrams`. Vérifie qui utilise ce service et quelles données sortent de l’application.
+
+### Suivre une action dans une application
+
+Choisis une application que tu as développée, que tu utilises ou que tu aimerais construire. Dessine une vue de contexte et une vue des conteneurs. Choisis ensuite une action, comme envoyer un formulaire.
+
+Si tu as accès au code, retrouve les appels, les routes du serveur et les accès aux données qu'elle déclenche. Corrige les échanges du schéma si nécessaire.
 
 Demande à quelqu'un de montrer où la demande est reçue, où elle est vérifiée et où les données sont conservées. Précise le dessin si ces réponses restent ambiguës.
 
-À discuter : quelle question nécessiterait une vue plus détaillée de ton projet ?
+À discuter : quelle question nécessiterait une vue plus détaillée de cette application ?
 
 Pour voir une présentation du modèle : [Visualising software architecture with the C4 model](https://www.youtube.com/watch?v=x2-rSnhpw0g).
+
+## À retenir
+
+1. Le modèle C4 propose quatre niveaux de détail pour décrire une architecture (contexte, conteneurs, composants et code), et les vues de contexte et de conteneurs suffisent à de nombreuses équipes.
+2. Dans le modèle C4, un conteneur désigne une application ou un stockage, comme un serveur applicatif ou une base de données, et ne correspond pas nécessairement à un conteneur Docker.
+3. Un schéma d'architecture lisible porte un titre qui précise la vue et l'état représenté, nomme chaque élément et chaque échange, trace les frontières du système et s'accompagne d'une description textuelle.
 
 [Retour au sommaire](/documentation/)

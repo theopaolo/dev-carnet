@@ -1,11 +1,14 @@
 ---
 title: "Décisions et code"
 order: 7
+niveau: fondamental
 publishedAt: "2026-09-23"
-updatedAt: "2026-09-25"
+updatedAt: "2026-12-06"
 ---
 
 # Documenter les décisions et le code
+
+**Question du chapitre : comment conserver les raisons d'un choix technique et documenter ce que le code n'explique pas ?**
 
 Une note de décision conserve les raisons d'un choix technique. Elle aide à comprendre les contraintes de l'équipe avant de modifier sa solution.
 
@@ -136,16 +139,26 @@ Ouvre ensuite le commit identifié avec `git show` suivi de son identifiant. Le 
 
 Pour la référence du code, lance npm run docs:api après installation. [reserver et annuler](https://github.com/theopaolo/cours-documentation-web/blob/main/demo/src/reservations.mjs) comportent des annotations JSDoc sur les paramètres, effets et erreurs. La génération extrait ces informations. Les tests vérifient les comportements couverts.
 
-Exercice : explique pourquoi le message "Réservation déjà existante" peut arriver alors qu’il reste une place. Le doublon est contrôlé indépendamment de la capacité et inclut les réservations annulées. Si ce choix ne convient plus au métier, propose une évolution de la règle et de l’ADR.
+## Exercice
 
-## Exercice : documenter un choix et une règle
+### Expliquer un refus de Réserve ta place
+
+Explique pourquoi le message "Réservation déjà existante" peut arriver dans Réserve ta place alors qu’il reste une place. Le doublon est contrôlé indépendamment de la capacité et inclut les réservations annulées. Si ce choix ne convient plus au métier, propose une évolution de la règle et de l’[ADR sur la conservation des annulations](/documentation/13-adr-001/).
+
+### Documenter un choix et une règle
 
 Pour apprendre à afficher les descriptions et les types directement au survol dans VS Code, suis la [manipulation JSDoc, TSDoc et TypeDoc](/documentation/12-documentation-editeur/). Elle fournit un appel JavaScript documenté, une variante TypeScript et un mauvais type à faire détecter. L’aide dans l’éditeur et la référence publiée réutilisent les informations placées près du code.
 
-Choisis une décision de ton projet. Retrouve ses raisons dans les échanges ou les fichiers conservés, puis rédige un ADR. Signale les raisons que tu n'as pas pu confirmer.
+Choisis une application que tu as développée, que tu utilises ou que tu aimerais construire, puis une décision technique prise pour elle. Retrouve ses raisons dans les échanges ou les fichiers conservés, puis rédige un ADR. Signale les raisons que tu n'as pas pu confirmer.
 
 Relis ensuite une fonction ou une route. Ajoute l'information qui manque pour la comprendre ou l'utiliser. Choisis son emplacement selon ce qu'elle décrit : un commentaire, une référence ou une page d'architecture.
 
 À discuter : quel changement dans le projet justifierait de réexaminer la décision documentée ?
+
+## À retenir
+
+1. Un Architecture Decision Record (ADR) est une courte note qui conserve une décision d'architecture avec son contexte, les alternatives envisagées et ses conséquences.
+2. Quand une décision technique change, l'ancien ADR est conservé, marqué comme remplacé et relié à la note qui décrit la nouvelle décision.
+3. Un commentaire de code explique une contrainte que les instructions ne montrent pas, et le contrat d'une fonction ou d'une route décrit ce qu'elle reçoit, ce qu'elle renvoie, ses erreurs et les données qu'elle modifie.
 
 [Retour au sommaire](/documentation/)

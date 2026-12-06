@@ -1,11 +1,14 @@
 ---
 title: "Écrire clairement"
 order: 3
+niveau: fondamental
 publishedAt: "2026-09-23"
-updatedAt: "2026-09-25"
+updatedAt: "2026-12-06"
 ---
 
 # Écrire clairement et nommer les choses
+
+**Question du chapitre : comment rédiger une consigne ou une explication que le lecteur peut appliquer sans deviner ce qui manque ?**
 
 Une consigne claire indique ce que le lecteur doit faire et comment reconnaître le résultat. Une explication claire nomme les éléments concernés et décrit leur fonctionnement.
 
@@ -88,9 +91,13 @@ Cette instruction donne un emplacement, un prérequis et un résultat observable
 
 Pour documenter une configuration inconnue, écris "Adresse du serveur de courriel de test à obtenir auprès de l’équipe" et indique le rôle de la variable. N’invente pas une valeur qui ressemble à une configuration vérifiée.
 
-Réécris : "Une réservation ne marche pas quand c’est plein". Corrigé possible : "Quand le nombre de réservations confirmées atteint la capacité de la séance, une nouvelle demande est refusée avec le message Atelier complet. L’historique ne change pas." Le test doit vérifier le refus et l’absence d’ajout.
+## Exercice
 
-## Exercice : préciser sans inventer
+### Réécrire une règle vague
+
+Réécris cette phrase sur Réserve ta place : "Une réservation ne marche pas quand c’est plein". Corrigé possible : "Quand le nombre de réservations confirmées atteint la capacité de la séance, une nouvelle demande est refusée avec le message Atelier complet. L’historique ne change pas." Le test doit vérifier le refus et l’absence d’ajout.
+
+### Préciser sans inventer
 
 Réécris ce passage :
 
@@ -99,10 +106,16 @@ Réécris ce passage :
 SMTP désigne ici le protocole d'envoi des courriels, et "backend" désigne le serveur de l'application.
 
 1. Liste les informations manquantes : paramètres, dossier, commande, comportement attendu et erreur concernée.
-2. Retrouve celles que ton projet permet de vérifier. Note les autres comme "à vérifier".
+2. Choisis une application que tu as développée, que tu utilises ou que tu aimerais construire. Retrouve les informations qu'elle permet de vérifier. Note les autres comme "à vérifier".
 3. Rédige les consignes avec ces informations.
-4. Applique la même relecture à un paragraphe de ta documentation.
+4. Applique la même relecture à un paragraphe de la documentation de cette application.
 
 À discuter : quelles informations connaissais-tu déjà sans les avoir écrites pour le lecteur ?
+
+## À retenir
+
+1. Une documentation claire remplace les appréciations comme "simple", "robuste" ou "normalement" par des actions et des comportements précis.
+2. Une phrase de documentation nomme la partie de l'application qui agit, et elle garde le même mot pour le même concept dans tout le document.
+3. Un acronyme s'écrit d'abord en toutes lettres avec une courte définition, et une information inconnue est signalée comme "à vérifier" au lieu d'être inventée.
 
 [Retour au sommaire](/documentation/)

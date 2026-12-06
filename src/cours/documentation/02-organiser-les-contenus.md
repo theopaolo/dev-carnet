@@ -1,11 +1,14 @@
 ---
 title: "Organiser les contenus"
 order: 2
+niveau: fondamental
 publishedAt: "2026-09-23"
-updatedAt: "2026-09-25"
+updatedAt: "2026-12-06"
 ---
 
 # Organiser les contenus selon les besoins
+
+**Question du chapitre : comment répartir la documentation d'un projet pour que chaque lecteur trouve la réponse à sa question ?**
 
 Une personne qui cherche la commande de lancement doit pouvoir la trouver sans lire les comptes rendus de réunion. Organise les pages selon les questions auxquelles elles répondent.
 
@@ -50,7 +53,7 @@ Quelques fichiers Markdown peuvent suffire si tes lecteurs peuvent les consulter
 
 ## Exemple d'organisation
 
-Ces chemins sont des exemples à adapter dans ton projet.
+Les chemins du tableau suivant sont des exemples d'organisation à adapter dans ton projet.
 
 | Emplacement | Question traitée |
 | --- | --- |
@@ -84,17 +87,21 @@ flowchart TB
 ```
 
 
-Dans le kit, "Réaliser sa première réservation pas à pas" serait un tutoriel. "Rejouer les scénarios BDD" est un guide pratique. La liste des paramètres de reserver est une référence. "Pourquoi conserver les annulations" est une explication appuyée sur un ADR.
+Dans le [kit de démonstration](/documentation/10-demonstration/), "Réaliser sa première réservation pas à pas" serait un tutoriel. "Rejouer les scénarios BDD" est un guide pratique. La liste des paramètres de reserver est une référence. "Pourquoi conserver les annulations" est une explication appuyée sur un ADR.
 
 Un rapport de tests peut alimenter la référence des règles. Il ne remplace pas le tutoriel qui accompagne une première utilisation. Évite de transformer le menu en liste d’outils : un collègue cherchera "Pourquoi la demande est refusée ?" avant de chercher "Cucumber".
 
 Pour un produit réel, crée des entrées selon les tâches des lecteurs : réserver, gérer les ateliers, intégrer l’API, intervenir en cas d’incident.
 
-Exercice court : classe une procédure d’installation, une liste de statuts et une décision de stockage. Corrigé : guide pratique, référence, explication. Une introduction peut renvoyer vers les trois sans les recopier.
+## Exercice
 
-## Exercice : réorganiser une page
+### Classer trois documents
 
-Choisis une page de ton projet et écris la question principale à laquelle elle doit répondre.
+Classe une procédure d’installation, une liste de statuts et une décision de stockage parmi les quatre types de Diátaxis. Corrigé : guide pratique, référence, explication. Une introduction peut renvoyer vers les trois sans les recopier.
+
+### Réorganiser une page
+
+Choisis une application que tu as développée, que tu utilises ou que tu aimerais construire. Prends une page de sa documentation, ou écris-en une courte, puis note la question principale à laquelle elle doit répondre.
 
 1. Pour chaque paragraphe, note s'il aide à apprendre, à agir, à consulter un fait ou à comprendre une raison.
 2. Repère un passage qui détourne le lecteur de sa tâche.
@@ -102,6 +109,12 @@ Choisis une page de ton projet et écris la question principale à laquelle elle
 4. Ajoute un lien si le lecteur peut avoir besoin de ce complément.
 5. Relis la page seule pour vérifier qu'aucune étape ou définition ne manque après le déplacement.
 
-À discuter : quelle information mérite une page séparée dans ton projet, et pourquoi ?
+À discuter : quelle information mérite une page séparée dans la documentation de cette application, et pourquoi ?
+
+## À retenir
+
+1. La méthode Diátaxis distingue quatre types de documentation selon le besoin du lecteur : le tutoriel pour apprendre, le guide pratique pour accomplir une tâche, la référence pour consulter une information exacte et l'explication pour comprendre une règle ou un choix.
+2. Une procédure reste facile à suivre quand les explications sur les raisons d'un choix sont placées dans une page dédiée, reliée par un lien qui annonce ce que le lecteur y trouvera.
+3. Dans la documentation d'un projet, chaque information garde une seule version à mettre à jour, et une nouvelle page se justifie lorsqu'elle contient une réponse utile.
 
 [Retour au sommaire](/documentation/)

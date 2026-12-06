@@ -1,8 +1,9 @@
 ---
 title: "Crédits des visuels"
 order: 16
+annexe: true
 publishedAt: "2026-09-23"
-updatedAt: "2026-09-25"
+updatedAt: "2026-12-06"
 ---
 
 # Crédits et sources des visuels
