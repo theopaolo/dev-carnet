@@ -9,19 +9,7 @@ updatedAt: "2026-12-03"
 
 **Question du chapitre : quelle famille de bases répond facilement aux questions de ton projet, et laquelle y répond mal ?**
 
-On entend souvent qu'une base est "rapide", "moderne" ou "faite pour le big data". Ces mots ne permettent pas de choisir. Chaque famille organise les données d'une certaine façon, et cette organisation rend certaines questions faciles et d'autres pénibles. Ce chapitre présente les principales familles avec la même grille, puis te fait appliquer cette grille à ton propre cas.
-
-| Section | Niveau | Durée indicative |
-| --- | --- | --- |
-| Partir des questions posées aux données | fondamental | 10 min |
-| Relationnel, document, clé-valeur | fondamental | 40 min |
-| Graphe | approfondissement | 15 min |
-| Analytique en colonnes, séries temporelles, recherche | approfondissement | 30 min |
-| Vectoriel | avancé | 15 min |
-| Les frontières se brouillent | fondamental | 15 min |
-| Mini-cas | fondamental | 25 min |
-
-La version fondamentale dure environ 1 h 30. Le calcul est le suivant : 10 minutes, plus 40 minutes, plus 15 minutes, plus 25 minutes, font 90 minutes. Pour les sections d'approfondissement, un tour rapide de 5 minutes par famille suffit à les reconnaître.
+On entend souvent qu'une base est "rapide", "moderne" ou "faite pour le big data". Ces mots ne permettent pas de choisir. Chaque famille organise les données d'une certaine façon, et cette organisation rend certaines questions faciles et d'autres pénibles. Ce chapitre présente les principales familles avec la même grille, puis propose un exercice pour l'appliquer à une application de ton choix.
 
 ## Partir des questions posées aux données
 
@@ -40,9 +28,9 @@ Une question "pénible" n'est pas impossible. Elle demande plus de code, plus de
 
 Les données sont rangées en **tables** reliées par des **clés**. Chaque fait est écrit une seule fois. Le projet "Typographie variable" connaît son propriétaire par `owner_id`, et la table `contributions` relie les membres aux projets. Le cours [SQL et ORM](/sql-orm/01-modele-relationnel/) détaille ce modèle.
 
-**Question facile.** Les questions 1 et 2 sont toutes les deux simples. Une jointure part du projet ou part du membre, et le résultat est le même dans les deux sens. Le relationnel ne favorise aucun point de départ, et c'est sa grande force quand on ne connaît pas encore toutes les questions futures.
+**Question facile.** Afficher la fiche d'un projet et lister les contributions d'un membre sont deux questions simples. Une jointure part du projet ou part du membre, et le résultat est le même dans les deux sens. Le relationnel ne favorise aucun point de départ, et c'est sa grande force quand on ne connaît pas encore toutes les questions futures.
 
-**Question pénible.** La question 4 demande une requête récursive, plus difficile à écrire et à lire. Le relationnel peine aussi quand chaque ligne a une forme différente, par exemple des fiches produit dont les caractéristiques changent d'une catégorie à l'autre.
+**Question pénible.** Trouver les membres qui ont travaillé avec quelqu'un qui a travaillé avec moi demande une requête récursive, plus difficile à écrire et à lire. Le relationnel peine aussi quand chaque ligne a une forme différente, par exemple des fiches produit dont les caractéristiques changent d'une catégorie à l'autre.
 
 **Moteurs.** SQLite, PostgreSQL, MySQL et MariaDB.
 
@@ -67,13 +55,13 @@ Les données sont rangées en **documents**, souvent au format JSON. Un document
 }
 ```
 
-**Question facile.** La question 1 se résout en une seule lecture. Le document a exactement la forme de la page à afficher, sans jointure.
+**Question facile.** Afficher la fiche complète d'un projet se fait en une seule lecture. Le document a exactement la forme de la page à afficher, sans jointure.
 
-**Question pénible.** La question 2 part du membre, alors que le document part du projet. Avec un index sur `contributors.handle`, la recherche reste rapide. Le vrai coût apparaît à l'écriture. Le pseudo `theo` est maintenant copié dans chaque projet auquel il contribue. S'il change de pseudo, il faut modifier tous ces documents. Si le programme en oublie un, les données se contredisent. Le modèle document échange une lecture simple contre des écritures plus délicates.
+**Question pénible.** Lister les contributions d'un membre part du membre, alors que le document part du projet. Avec un index sur `contributors.handle`, la recherche reste rapide. Le vrai coût apparaît à l'écriture. Le pseudo `theo` est maintenant copié dans chaque projet auquel il contribue. S'il change de pseudo, il faut modifier tous ces documents. Si le programme en oublie un, les données se contredisent. Le modèle document échange une lecture simple contre des écritures plus délicates.
 
 **Moteurs.** MongoDB et Firestore. PostgreSQL stocke aussi des documents dans des colonnes de type `jsonb`, qu'on peut indexer.
 
-**Quand la choisir.** Quand on lit presque toujours une même unité complète, quand la forme des données varie beaucoup, ou quand un service comme Firestore apporte en plus la synchronisation avec les clients. Le chapitre 7 revient sur ce dernier point.
+**Quand la choisir.** Quand on lit presque toujours une même unité complète, quand la forme des données varie beaucoup, ou quand un service comme Firestore apporte en plus la synchronisation avec les clients. Le chapitre sur le local-first et la synchronisation revient sur ce point.
 
 ## Clé-valeur
 
@@ -87,7 +75,7 @@ INCR views:project:2
 
 La première ligne enregistre une session qui expire après 3 600 secondes, soit une heure. La deuxième la relit. La troisième ajoute 1 au compteur de vues du projet 2.
 
-**Question facile.** La question 3 est le cas idéal. On connaît la clé, et la lecture est quasi immédiate.
+**Question facile.** Retrouver la session d'une personne à partir de son jeton est le cas idéal. On connaît la clé, et la lecture est quasi immédiate.
 
 **Question pénible.** "Quelles sessions appartiennent à Ada ?" Pour répondre, il faudrait parcourir toutes les clés, ou bien maintenir soi-même une deuxième clé qui liste les sessions d'Ada. Dès qu'on cherche par le contenu de la valeur, le modèle clé-valeur ne t'aide plus.
 
@@ -108,7 +96,7 @@ RETURN DISTINCT autre.handle
 
 Avec les données de l'Atelier, le résultat est `theo` et `chloe`.
 
-**Question facile.** La question 4 se résout en changeant une seule partie du motif. On écrit `-[:CONTRIBUE_A*1..6]-` pour suivre jusqu'à six relations, quel que soit le nombre d'étapes intermédiaires.
+**Question facile.** Trouver les membres qui ont travaillé avec quelqu'un qui a travaillé avec moi se résout en changeant une seule partie du motif. On écrit `-[:CONTRIBUE_A*1..6]-` pour suivre jusqu'à six relations, quel que soit le nombre d'étapes intermédiaires.
 
 **Question pénible.** Les calculs sur l'ensemble des données, comme "le nombre moyen de contributeurs par projet et par mois", ne profitent pas du modèle en graphe. Une base relationnelle ou analytique les traite plus simplement.
 
@@ -180,19 +168,13 @@ Un modèle d'intelligence artificielle peut transformer un texte ou une image en
 
 Le mot "NoSQL" date des années 2010. Il désignait les bases qui n'étaient pas relationnelles. Il est devenu peu utile. Les bases document acceptent maintenant des transactions sur plusieurs documents. Les bases relationnelles stockent du JSON, du texte indexé, des séries temporelles et des vecteurs grâce à leurs extensions.
 
-PostgreSQL couvre ainsi une grande partie des familles de ce chapitre. SQLite en couvre plusieurs avec ses extensions, à l'intérieur même du programme.
+PostgreSQL couvre ainsi, grâce à ses extensions, le document, la recherche plein texte, les séries temporelles et le vectoriel. SQLite en couvre plusieurs avec ses extensions, à l'intérieur même du programme.
 
-Cela compte pour une raison simple : **chaque base supplémentaire est un système de plus**. Il faut l'installer, la sauvegarder, la sécuriser, la surveiller et la garder cohérente avec les autres. Utiliser plusieurs bases spécialisées dans un même projet peut être le bon choix. Ce choix doit alors être justifié par une question précise que la base principale traite mal. C'est l'argument central de l'ADR du chapitre 9.
+Cela compte pour une raison simple : **chaque base supplémentaire est un système de plus**. Il faut l'installer, la sauvegarder, la sécuriser, la surveiller et la garder cohérente avec les autres. Utiliser plusieurs bases spécialisées dans un même projet peut être le bon choix. Ce choix doit alors être justifié par une question précise que la base principale traite mal. C'est l'argument central d'une décision d'architecture écrite, comme l'[ADR](/architecture-logicielle/06-adr/) présenté dans le cours d'architecture logicielle.
 
-## Mini-cas
+## Exercice
 
-Pour ton cas, remplis ce tableau. Écris trois questions que ton application posera souvent à ses données. Pour chacune, note la famille qui y répond facilement et celle qui y répondrait mal, avec une phrase d'explication.
-
-| Question posée aux données | Famille qui répond facilement | Famille qui répond mal, et pourquoi |
-| --- | --- | --- |
-| | | |
-| | | |
-| | | |
+Choisis une application que tu utilises ou que tu aimerais construire. Écris trois questions qu'elle posera souvent à ses données. Pour chacune, note la famille qui y répond facilement et celle qui y répondrait mal, avec une phrase d'explication.
 
 Termine par une phrase : "Ma base principale est … parce que …". Puis, si tu ajoutes une deuxième base, écris la question précise qui la justifie.
 

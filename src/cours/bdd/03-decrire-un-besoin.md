@@ -9,19 +9,7 @@ updatedAt: "2026-12-06"
 
 **Question du chapitre : quelles questions ton application posera-t-elle à ses données ?**
 
-Pour choisir une base, il faut d'abord savoir ce qu'on va lui demander. Ce chapitre donne une méthode pour décrire ce besoin : qui utilise les données, combien de fois on lit et on écrit, quel volume on stocke, ce que veut dire "à jour" et ce qui se passe sans réseau. À la fin, tu remplis une fiche de besoin pour ton cas. Le [chapitre sur les familles de bases](/bdd/04-familles-de-bases/) s'appuie directement sur cette fiche.
-
-| Section | Niveau | Durée indicative |
-| --- | --- | --- |
-| Partir des personnes et de leurs actions | fondamental | 10 min |
-| Compter les lectures et les écritures | fondamental | 10 min |
-| Estimer le volume | fondamental | 10 min |
-| Savoir ce que veut dire "à jour" | fondamental | 10 min |
-| Prévoir l'absence de réseau | fondamental | 5 min |
-| Lister les contraintes | fondamental | 5 min |
-| Remplir la fiche de besoin | fondamental | 20 min |
-
-La version complète dure environ 1 h 10. Le calcul est le suivant : quatre sections de 10 minutes font 40 minutes, deux sections de 5 minutes en font 10, et la fiche en ajoute 20. 40 plus 10 plus 20 font 70 minutes.
+Pour choisir une base, il faut d'abord savoir ce qu'on va lui demander. Ce chapitre donne une méthode pour décrire ce besoin : qui utilise les données, combien de fois on lit et on écrit, quel volume on stocke, ce que veut dire "à jour" et ce qui se passe sans réseau. Ces réponses se résument dans une fiche de besoin d'une page. Le [chapitre sur les familles de bases](/bdd/04-familles-de-bases/) montre comment s'en servir pour comparer les bases.
 
 ## Partir des personnes et de leurs actions
 
@@ -69,7 +57,7 @@ Quand une donnée change, combien de temps peut-on accepter d'afficher l'ancienn
 - La **liste des projets** d'un visiteur peut avoir quelques secondes de retard.
 - La **dernière place** d'un concert ne peut pas être vendue deux fois. Ici, toutes les personnes qui achètent doivent voir la même valeur au même instant.
 
-Cette exigence s'appelle la **cohérence**. Une exigence forte coûte cher, parce qu'elle oblige les différentes copies d'une donnée à se mettre d'accord avant de répondre. Une exigence faible permet d'utiliser des caches et des copies qui répondent plus vite. Le chapitre 6 explique ce compromis en détail.
+Cette exigence s'appelle la **cohérence**. Une exigence forte coûte cher, parce qu'elle oblige les différentes copies d'une donnée à se mettre d'accord avant de répondre. Une exigence faible permet d'utiliser des caches et des copies qui répondent plus vite. Le chapitre sur les copies multiples des données explique ce compromis en détail.
 
 Pour ta fiche, repère les quelques données qui demandent une cohérence forte. Il y en a en général peu : un stock, un solde, une réservation, un vote. Pour tout le reste, un léger retard est acceptable.
 
@@ -77,7 +65,7 @@ Pour ta fiche, repère les quelques données qui demandent une cohérence forte.
 
 L'application doit-elle fonctionner sans connexion ? Pense à un carnet de notes utilisé dans le métro, à une application de chantier dans un sous-sol ou à un formulaire rempli dans une zone sans réseau.
 
-Si la réponse est oui, une partie des données doit vivre sur l'appareil de la personne, et il faudra synchroniser les modifications au retour du réseau. Ce besoin change profondément l'architecture. Le chapitre 7 lui est consacré.
+Si la réponse est oui, une partie des données doit vivre sur l'appareil de la personne, et il faudra synchroniser les modifications au retour du réseau. Ce besoin change profondément l'architecture. Le chapitre sur le local-first et la synchronisation lui est consacré.
 
 Même sans travail hors connexion, se poser la question aide à décider ce que la personne voit pendant que le serveur répond.
 
@@ -90,7 +78,7 @@ Une contrainte élimine des options, alors qu'un critère sert à comparer celle
 - **Les compétences de l'équipe.** Une base que personne ne connaît coûte du temps d'apprentissage.
 - **L'hébergement imposé.** Une école ou un client peut exiger un serveur précis ou un hébergement en Europe.
 
-## Remplir la fiche de besoin
+## Résumer le besoin dans une fiche
 
 Voici la fiche remplie pour l'Atelier. Elle tient en une page, et c'est voulu : elle doit pouvoir se relire en deux minutes.
 
@@ -104,7 +92,9 @@ Voici la fiche remplie pour l'Atelier. Elle tient en une page, et c'est voulu : 
 | Hors connexion | Non nécessaire |
 | Contraintes | Adresses e-mail des membres, donc données personnelles. Petit budget. Équipe qui connaît SQL. |
 
-Remplis la même fiche pour ton cas. Pour chaque nombre, écris l'hypothèse qui le justifie, même si elle est approximative. Une estimation fausse mais expliquée se corrige facilement. Un nombre sans explication ne se discute pas.
+## Exercice
+
+Remplis la même fiche pour une application que tu utilises ou que tu aimerais construire. Pour chaque nombre, écris l'hypothèse qui le justifie, même si elle est approximative. Une estimation fausse mais expliquée se corrige facilement. Un nombre sans explication ne se discute pas.
 
 ## À retenir
 

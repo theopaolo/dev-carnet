@@ -11,16 +11,6 @@ updatedAt: "2026-12-06"
 
 Quand on commence un projet, on a envie d'ouvrir l'éditeur et de coder la première page. La base de données semble être un détail qu'on réglera plus tard. Ce chapitre montre pourquoi c'est l'inverse : le code se réécrit facilement, les données beaucoup moins. Il montre aussi ce qu'on peut laisser de côté au début, pour éviter de construire un système trop lourd.
 
-| Section | Niveau | Durée indicative |
-| --- | --- | --- |
-| Les données durent plus longtemps que le code | fondamental | 10 min |
-| Une même donnée vit à plusieurs endroits | fondamental | 10 min |
-| Données sources et données dérivées | fondamental | 10 min |
-| Ce qui coûte cher à changer | fondamental | 10 min |
-| Mini-cas | fondamental | 10 min |
-
-La version complète dure environ 50 minutes. Le calcul est le suivant : quatre sections de 10 minutes font 40 minutes, et le mini-cas en ajoute 10.
-
 ## Les données durent plus longtemps que le code
 
 Imagine une application de tournois de jeux vidéo pour ton lycée. La première version est codée en un mois. Deux ans plus tard, l'interface a été refaite deux fois, le serveur a changé de langage, mais les résultats de tous les tournois passés sont toujours là. Les élèves veulent retrouver leur historique et leur classement.
@@ -49,7 +39,7 @@ flowchart LR
 
 Chacune de ces copies pose une question. Que se passe-t-il si Chloé perd sa connexion avant que la base ait reçu la contribution ? Combien de temps la page du projet affiche-t-elle l'ancienne liste de contributeurs ? Si Chloé demande la suppression de son compte, faut-il aussi l'effacer de la sauvegarde ?
 
-Un petit projet n'a pas forcément toutes ces copies. Mais dès qu'il en a une deuxième, il faut savoir laquelle a raison quand elles ne disent pas la même chose. Les chapitres 5, 6 et 7 reviennent sur ces copies et sur la façon de les garder cohérentes.
+Un petit projet n'a pas forcément toutes ces copies. Mais dès qu'il en a une deuxième, il faut savoir laquelle a raison quand elles ne disent pas la même chose. Les chapitres sur l'emplacement de la base, sur les copies multiples et sur la synchronisation expliquent comment garder ces copies cohérentes.
 
 ## Données sources et données dérivées
 
@@ -87,9 +77,9 @@ On en tire une règle de travail. **Les choix coûteux à changer méritent d'ê
 
 La seconde moitié de la règle compte autant que la première. Un lycée de 800 élèves n'a pas besoin d'une base répartie sur dix serveurs. Préparer une charge qui n'arrivera peut-être jamais ajoute de la complexité tout de suite, pour un bénéfice incertain. Choisir simple, c'est souvent garder la possibilité de changer plus tard.
 
-## Mini-cas
+## Exercice
 
-Pour ton cas, réponds à ces trois questions en une ou deux phrases chacune.
+Choisis une application que tu utilises ou que tu aimerais construire. Réponds à ces trois questions en une ou deux phrases chacune.
 
 1. Quelles sont tes données sources ? Cite les deux ou trois informations que ton application ne doit jamais perdre.
 2. Quelles données dérivées pourrais-tu avoir ? Cite au moins une information qu'on pourrait recalculer.
