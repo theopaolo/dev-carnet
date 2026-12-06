@@ -2,7 +2,7 @@
 
 Un cours modulaire sert à plusieurs écoles, sur des durées différentes, et pourra alimenter un RAG. Le formateur choisit les chapitres qu'il garde, et un RAG découpe le texte par section. Chaque chapitre et chaque section doivent donc se comprendre seuls.
 
-Les cours modulaires sont listés dans `src/lib/writing-rules.mjs`. Le script `scripts/check-writing.mjs` vérifie automatiquement les règles marquées **[vérifié]** quand on lance `npm run check`. Les autres règles relèvent de la relecture. Un cours plus ancien entre dans la liste une fois relu avec ces règles.
+Les cours modulaires sont listés dans `src/lib/writing-rules.mjs`. Le script `scripts/check-writing.mjs` vérifie automatiquement les règles marquées **[vérifié]** quand on lance `npm run check`. Les autres règles relèvent de la relecture. Tous les cours publiés y figurent. Un nouveau cours y entre une fois relu avec ces règles.
 
 ## Structure d'un chapitre
 

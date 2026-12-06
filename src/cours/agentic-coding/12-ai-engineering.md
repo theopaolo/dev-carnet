@@ -126,7 +126,7 @@ Claude Code n’indexe pas votre dépôt dans une base vectorielle. Il cherche a
 
 ## Évaluer une application IA
 
-Une application IA a besoin d’évaluations comme un harness (voir les évaluations dans le [chapitre sur l’anatomie d’un harness](/agentic-coding/04-anatomie-harness/#8-évaluations)) :
+Une application IA a besoin d’évaluations comme un harness (voir les évaluations dans le [chapitre sur l’anatomie d’un harness](/agentic-coding/04-anatomie-harness/#8-evaluations)) :
 
 - un jeu de questions représentatives avec les réponses attendues
 - des vérifications en code quand c’est possible : format JSON, présence d’une citation, montant exact

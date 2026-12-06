@@ -1,7 +1,25 @@
 // Règles de rédaction des cours modulaires, décrites dans REDACTION.md.
 // Un cours modulaire se découpe par parcours et alimente un RAG : chaque chapitre et chaque
-// section doivent se lire seuls. Les autres cours entrent dans la liste une fois relus.
-export const modularCourses = ["bdd"];
+// section doivent se lire seuls. Un nouveau cours entre dans la liste une fois relu.
+export const modularCourses = [
+  "agentic-coding",
+  "architecture-logicielle",
+  "atelier-ssg",
+  "bdd",
+  "docker",
+  "documentation",
+  "internet",
+  "lire-une-codebase",
+  "methodologie-projet",
+  "mini-framework",
+  "poo-patterns-frameworks",
+  "rgpd",
+  "seo-geo",
+  "sql-orm",
+  "stories-backlog",
+  "ux-ui",
+  "veille",
+];
 
 export const levels = ["fondamental", "approfondissement", "avancé"];
 
@@ -40,7 +58,7 @@ function bodyLines(md) {
     .split("\n")
     .slice(offset)
     .map((text, i) => {
-      const fence = /^```/.test(text);
+      const fence = /^(```|~~~)/.test(text);
       const line = { number: offset + i + 1, text, code: code || fence };
       if (fence) code = !code;
       return line;
@@ -92,7 +110,7 @@ export function checkPage(md, { index = false } = {}) {
         report(line.number, "le marqueur de niveau suit directement le titre de section");
       }
     }
-    const first = body.find((l) => !sectionMarker.test(l.text) && !/^```/.test(l.text));
+    const first = body.find((l) => !sectionMarker.test(l.text) && !/^(```|~~~)/.test(l.text));
     if (first && pronounStart.test(first.text)) {
       report(first.number, "la section commence par un pronom : nomme son sujet");
     }

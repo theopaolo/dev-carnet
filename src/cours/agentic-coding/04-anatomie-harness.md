@@ -14,7 +14,7 @@ La boucle du mini-harness, présentée dans le [chapitre sur la boucle agentique
 
 ## 1. Orchestration et arrêt
 
-L’orchestrateur appelle le modèle et les outils, puis transmet leurs résultats à l’étape suivante. Il gère les erreurs, les nouvelles tentatives, les délais et les budgets. Les [conditions d’arrêt de la boucle agentique](/agentic-coding/03-boucle-agentique/#conditions-darrêt), comme le nombre maximal de tours ou le budget, en font partie.
+L’orchestrateur appelle le modèle et les outils, puis transmet leurs résultats à l’étape suivante. Il gère les erreurs, les nouvelles tentatives, les délais et les budgets. Les [conditions d’arrêt de la boucle agentique](/agentic-coding/03-boucle-agentique/#conditions-darret), comme le nombre maximal de tours ou le budget, en font partie.
 
 Une nouvelle tentative automatique demande de la prudence. Relancer une lecture est sans risque. Relancer une écriture après un délai dépassé peut l’exécuter deux fois, car la première a pu réussir alors que la réponse s’est perdue.
 

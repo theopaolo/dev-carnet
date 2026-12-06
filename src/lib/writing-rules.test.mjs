@@ -44,7 +44,9 @@ test("les renvois par numéro et les références de séance sont refusés", () 
 });
 
 test("le code et les liens ne déclenchent pas les expressions interdites", () => {
-  const md = chapter("## A\n\nVoir [la suite](/x/chapitre-2/).\n\n```text\nchapitre 3\n```");
+  const md = chapter(
+    "## A\n\nVoir [la suite](/x/chapitre-2/).\n\n```text\nchapitre 3\n```\n\n~~~text\nchapitre 4\n~~~",
+  );
   assert.deepEqual(checkPage(md), []);
 });
 
