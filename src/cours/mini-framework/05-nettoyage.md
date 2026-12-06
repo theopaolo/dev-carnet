@@ -1,19 +1,22 @@
 ---
 title: "Monter et nettoyer"
 order: 5
+niveau: fondamental
 publishedAt: "2026-10-21"
-updatedAt: "2026-10-21"
+updatedAt: "2026-12-06"
 ---
 
 # Monter et nettoyer
 
-Au [chapitre 4](/mini-framework/04-signaux/), les signaux ont permis de mettre à jour seulement les affichages qui en dépendent. Il leur manque pourtant une information. Quand une liste remplace ses lignes, les effets des anciennes lignes restent abonnés, car le framework ne sait pas qu'ils ne servent plus.
+**Question du chapitre : comment arrêter les effets et les écouteurs d'une vue quand elle est reconstruite ou démontée ?**
+
+Le [chapitre sur les signaux](/mini-framework/04-signaux/) a remplacé le store par des signaux, des valeurs qui enregistrent les effets qui les lisent et relancent seulement ces effets quand elles changent. Les signaux ont ainsi permis de mettre à jour seulement les affichages qui en dépendent. Il leur manque pourtant une information. Quand une liste remplace ses lignes, les effets des anciennes lignes restent abonnés, car le framework ne sait pas qu'ils ne servent plus.
 
 Un écouteur posé sur `document`, qui survit au composant, pose le même problème. Nous allons rattacher les effets et les nettoyages à une durée de vie pour les arrêter avant une reconstruction ou au démontage de la page.
 
 ## Ce que dit la définition
 
-Le **cycle de vie** d'un composant décrit les étapes de son existence. Après sa création, il est **monté**, c'est-à-dire inséré dans la page, puis son affichage se met à jour lorsque ses données changent. Il est enfin **démonté** quand l'application le retire. Ce retrait doit aussi arrêter les activités qui n'ont plus de raison de continuer, comme ses abonnements, ses écouteurs extérieurs ou ses minuteries. Une requête en cours peut également devoir être annulée pour ne pas agir sur un composant disparu.
+Le **cycle de vie** d'un composant décrit les étapes de son existence. Après sa création, il est **monté**, c'est-à-dire inséré dans la page, puis son affichage se met à jour lorsque ses données changent. Il est enfin **démonté** quand l'application le retire. Ce retrait doit aussi arrêter les activités qui n'ont plus de raison de continuer, comme ses abonnements, ses écouteurs extérieurs ou ses minuteries. Il faut parfois aussi annuler une requête en cours, pour qu'elle n'agisse pas sur un composant disparu.
 
 Solid range ces nettoyages dans des **portées**. Sa documentation de [`onCleanup`](https://docs.solidjs.com/reference/lifecycle/on-cleanup) explique que cette fonction "enregistre une fonction de nettoyage dans la portée réactive courante". La portée d'un composant est nettoyée quand le composant est démonté. La portée d'un effet est nettoyée avant chaque nouvelle exécution de cet effet.
 
@@ -33,7 +36,7 @@ Un écouteur posé sur un bouton du composant n'a généralement pas besoin d'ê
 
 ## Une liste de réservations qui fuit
 
-Pour observer les deux problèmes, on ajoute une liste de réservations et un raccourci clavier. Sous les ateliers, chaque réservation aura un bouton d'annulation. La liste masquera les réservations dont le courriel diffère de celui du champ, sans les supprimer de l'état. La touche `/` placera le curseur dans ce champ.
+Pour observer les effets qui restent abonnés et l'écouteur qui survit au composant, on ajoute une liste de réservations et un raccourci clavier. Sous les ateliers, chaque réservation aura un bouton d'annulation. La liste masquera les réservations dont le courriel diffère de celui du champ, sans les supprimer de l'état. La touche `/` placera le curseur dans ce champ.
 
 Ces deux composants construisent la liste. Ils seront assemblés après la correction du framework, avec l'état et l'action d'annulation dont ils ont besoin.
 
@@ -64,13 +67,13 @@ function ListeReservations(): HTMLElement {
 }
 ```
 
-`ListeReservations` reconstruit toutes ses lignes chaque fois que le signal `reservations` change. Chaque ligne crée un effet qui la masque si son adresse diffère du courriel saisi. Avec le framework du chapitre 4, remplacer les éléments ne retire pas les effets des anciennes lignes. Ils restent abonnés au courriel et conservent les lignes qu'ils modifient. Après plusieurs réservations et annulations, une seule frappe peut donc relancer de nombreux effets pour des lignes qui ne sont plus affichées. Le script `tests/fuite.ts` du chapitre 4 reproduit cette accumulation.
+`ListeReservations` reconstruit toutes ses lignes chaque fois que le signal `reservations` change. Chaque ligne crée un effet qui la masque si son adresse diffère du courriel saisi. Avec le framework construit dans le [chapitre sur les signaux](/mini-framework/04-signaux/), remplacer les éléments ne retire pas les effets des anciennes lignes. Ils restent abonnés au courriel et conservent les lignes qu'ils modifient. Après plusieurs réservations et annulations, une seule frappe peut donc relancer de nombreux effets pour des lignes qui ne sont plus affichées. Le script `tests/fuite.ts`, écrit avec les signaux, reproduit cette accumulation.
 
 Le raccourci clavier pose le second problème. Son écouteur sera inscrit sur `document`, qui survit à la page des ateliers. Si l'application retire cette page pour en afficher une autre, l'écouteur restera actif. Il conservera l'ancien champ et tentera encore de lui donner le focus à chaque appui sur la touche.
 
 ## Construire les portées
 
-Réorganisez `src/framework.ts` selon cette version, qui modifie `Effet` et `monter` et ajoute les portées. À l'emplacement indiqué, conservez la classe `Signal` du chapitre 4. Le commentaire abrège son corps, il ne le remplace pas.
+Réorganisez `src/framework.ts` selon cette version, qui modifie `Effet` et `monter` et ajoute les portées. À l'emplacement indiqué, conservez la classe `Signal` écrite dans le [chapitre sur les signaux](/mini-framework/04-signaux/). Le commentaire abrège son corps, il ne le remplace pas.
 
 ```ts
 type Portee = { parent: Portee | null; nettoyages: (() => void)[] };
@@ -116,7 +119,7 @@ export function monter(racine: HTMLElement, composant: Composant): () => void {
 }
 
 export class Signal<T> {
-  // Le code du chapitre 4 ne change pas.
+  // Le code du chapitre sur les signaux ne change pas.
 }
 
 class Effet {
@@ -167,7 +170,7 @@ export function effet(fonction: () => void): void {
 
 Une `Portee` contient une liste de fonctions de nettoyage et un lien vers sa portée parente. La variable `porteeCourante` désigne la portée qui reçoit les nouvelles inscriptions, comme `effetCourant` désigne l'effet qui reçoit les nouvelles dépendances. La fonction `dans` remplace cette portée le temps d'appeler une fonction, puis restaure la précédente dans son bloc `finally`.
 
-Ces deux variables ont des rôles distincts. L'effet courant indique à quel calcul rattacher une lecture de signal. La portée courante indique qui devra arrêter un nouvel effet ou appeler un nettoyage. Le lien parent servira au chapitre 6 pour rechercher des valeurs fournies par un ancêtre. Ce n'est pas lui qui déclenche le nettoyage des enfants.
+Ces deux variables ont des rôles distincts. L'effet courant indique à quel calcul rattacher une lecture de signal. La portée courante indique qui devra arrêter un nouvel effet ou appeler un nettoyage. Le lien parent servira dans le [chapitre sur l'injection de dépendances](/mini-framework/06-injection/) pour rechercher des valeurs fournies par un ancêtre. Ce n'est pas lui qui déclenche le nettoyage des enfants.
 
 `detruire` extrait les nettoyages et vide leur liste avec `splice(0)`, puis les appelle dans l'ordre inverse de leur inscription. Les opérations enregistrées en dernier sont ainsi défaites en premier. Comme la liste est déjà vide pendant les appels, une seconde demande de destruction ne rejoue pas les mêmes nettoyages.
 
@@ -196,7 +199,7 @@ flowchart TB
 
 ## Réécrire l'interface
 
-Dans `src/main.ts`, reprenez cette organisation en conservant la fonction `LigneAtelier` du chapitre 4. Ajoutez aussi les fonctions `LigneReservation` et `ListeReservations` présentées au début du chapitre, à la place des commentaires qui rappellent leur présence. La version ci-dessous ajoute le signal `reservations`, l'action `annuler` et le raccourci clavier.
+Dans `src/main.ts`, reprenez cette organisation en conservant la fonction `LigneAtelier` écrite dans le [chapitre sur les signaux](/mini-framework/04-signaux/). Ajoutez aussi les fonctions `LigneReservation` et `ListeReservations` présentées avec la liste de réservations qui fuit, à la place des commentaires qui rappellent leur présence. La version ci-dessous ajoute le signal `reservations`, l'action `annuler` et le raccourci clavier.
 
 ```ts
 import { Inscriptions, type Reservation } from "./inscriptions.ts";
@@ -231,8 +234,8 @@ function annuler(reservationId: number): void {
   message.ecrire(`Réservation ${reservationId} annulée`);
 }
 
-// LigneAtelier ne change pas depuis le chapitre 4.
-// LigneReservation et ListeReservations sont présentés plus haut.
+// LigneAtelier ne change pas depuis le chapitre sur les signaux.
+// LigneReservation et ListeReservations sont présentés avec la liste qui fuit.
 
 function PageAteliers(): HTMLElement {
   const page = document.createElement("main");
@@ -330,7 +333,7 @@ Relancez aussi `node tests/signaux.test.ts`, qui doit toujours réussir. Dans le
 
 Chaque framework propose sa façon de déclarer un nettoyage. Dans React, la fonction passée à [`useEffect`](https://react.dev/reference/react/useEffect) peut renvoyer une fonction de nettoyage. React appelle ce nettoyage avant de relancer l'effet avec de nouvelles dépendances, puis après le retrait du composant. En développement, le mode strict ajoute un cycle d'exécution puis de nettoyage avant l'exécution normale. Il permet ainsi de repérer les effets dont le nettoyage ne défait pas correctement les opérations.
 
-Vue propose [`onUnmounted`](https://vuejs.org/guide/essentials/lifecycle.html) pour le démontage d'un composant, et ses effets reçoivent une fonction pour inscrire leur propre nettoyage. Dans Svelte 5, un `$effect` peut renvoyer une fonction de nettoyage, appelée avant la nouvelle exécution et à la destruction de l'effet. Angular fournit [`DestroyRef`](https://angular.dev/api/core/DestroyRef), sur lequel on inscrit un nettoyage avec `onDestroy`. Solid propose `onCleanup`, dont notre `auNettoyage` reprend le fonctionnement. Les éléments personnalisés du [chapitre 3](/mini-framework/03-composants/) utilisent `disconnectedCallback`.
+Vue propose [`onUnmounted`](https://vuejs.org/guide/essentials/lifecycle.html) pour le démontage d'un composant, et ses effets reçoivent une fonction pour inscrire leur propre nettoyage. Dans Svelte 5, un `$effect` peut renvoyer une fonction de nettoyage, appelée avant la nouvelle exécution et à la destruction de l'effet. Angular fournit [`DestroyRef`](https://angular.dev/api/core/DestroyRef), sur lequel on inscrit un nettoyage avec `onDestroy`. Solid propose `onCleanup`, dont notre `auNettoyage` reprend le fonctionnement. Les éléments personnalisés du [chapitre sur les composants](/mini-framework/03-composants/) utilisent `disconnectedCallback`.
 
 Ces API confient au framework le moment du nettoyage. Le composant décrit comment retirer un écouteur ou arrêter une activité, sans demander à son appelant de conserver séparément chaque opération à défaire.
 
@@ -340,12 +343,18 @@ Le suivi automatique tient compte de l'exécution en cours, pas du nom de la fon
 
 Une réservation écrit d'abord les ateliers, puis les réservations. Avec cet abonnement involontaire, elle reconstruirait donc la liste deux fois au lieu d'une. La portée de nettoyage ne change pas cette règle de suivi. Quand un composant est appelé dans un effet, ses lectures faites hors de ses propres effets restent attribuées à l'effet parent.
 
-Le nettoyage ne résout pas non plus le coût de la reconstruction. Notre liste recrée toutes ses lignes à chaque changement des réservations. Un champ en cours de saisie perdrait ainsi son contenu et son focus, comme au chapitre 2. Même un bouton peut perdre le focus lorsqu'on le remplace. Les frameworks savent conserver l'identité des lignes, avec une **clé** comme l'attribut `key` de React, ou avec un mécanisme de liste comme le composant `For` de Solid. Ils peuvent ainsi réutiliser la ligne correspondant à une réservation au lieu de reconstruire son élément.
+Le nettoyage ne résout pas non plus le coût de la reconstruction. Notre liste recrée toutes ses lignes à chaque changement des réservations. Un champ en cours de saisie perdrait ainsi son contenu et son focus, comme avec le rendu par `innerHTML` du [chapitre sur l'état observé](/mini-framework/02-etat/). Même un bouton peut perdre le focus lorsqu'on le remplace. Les frameworks savent conserver l'identité des lignes, avec une **clé** comme l'attribut `key` de React, ou avec un mécanisme de liste comme le composant `For` de Solid. Ils peuvent ainsi réutiliser la ligne correspondant à une réservation au lieu de reconstruire son élément.
 
-Pour les requêtes et les écouteurs multiples, le navigateur propose [`AbortController`](https://developer.mozilla.org/fr/docs/Web/API/AbortController). Un seul `controleur.abort()`, inscrit avec `auNettoyage`, peut retirer plusieurs écouteurs déclarés avec l'option `signal` et annuler une requête `fetch` en cours. Ce mécanisme serait utile si la page interrogeait le partenaire de la séance [Adapter](/poo-patterns-frameworks/05-adapter/).
+Pour les requêtes et les écouteurs multiples, le navigateur propose [`AbortController`](https://developer.mozilla.org/fr/docs/Web/API/AbortController). Un seul `controleur.abort()`, inscrit avec `auNettoyage`, peut retirer plusieurs écouteurs déclarés avec l'option `signal` et annuler une requête `fetch` en cours. Ce mécanisme serait utile si la page interrogeait le partenaire qui annonce lui aussi les places des ateliers, présenté dans le chapitre sur [Adapter](/poo-patterns-frameworks/05-adapter/) du cours POO.
 
 La gestion des erreurs reste limitée. Si un nettoyage lève une erreur, `detruire` interrompt sa boucle. Les nettoyages restants, déjà retirés de la liste, ne seront pas appelés par une seconde destruction. De même, une erreur pendant la construction restaure la portée précédente grâce à `finally`, mais ne détruit pas automatiquement les ressources déjà créées. Cette version suppose donc que la construction et les nettoyages se terminent sans erreur.
 
 Un effet créé hors de toute portée parente n'a aucun propriétaire chargé de l'arrêter. Ses effets enfants sont nettoyés avant chaque nouvelle exécution, mais lui-même reste abonné. Solid [émet un avertissement en développement](https://github.com/solidjs/solid/blob/main/packages/solid/src/reactive/signal.ts) dans ce cas. Notre framework l'accepte. Créez donc les effets dans un composant monté ou dans une portée créée avec `creerPortee`.
 
-Le [chapitre 6](/mini-framework/06-injection/) range les composants dans leur propre fichier. Ils ne pourront plus lire les variables de `main.ts`, et il faudra leur fournir l'état autrement.
+Le [chapitre sur l'injection de dépendances](/mini-framework/06-injection/) range les composants dans leur propre fichier. Ils ne pourront plus lire les variables de `main.ts`, et il faudra leur fournir l'état autrement.
+
+## À retenir
+
+1. Une portée regroupe les effets et les nettoyages créés pendant une construction, afin que le framework les arrête ensemble quand la portée est détruite, par exemple au démontage de la page.
+2. Un effet possède sa propre portée, qu'il vide avant chaque nouvelle exécution pour arrêter les effets enfants et exécuter les nettoyages du passage précédent.
+3. Un écouteur posé sur `document` survit au composant qui l'a créé, et ce composant doit donc inscrire son retrait auprès du framework, avec une fonction comme `auNettoyage`.

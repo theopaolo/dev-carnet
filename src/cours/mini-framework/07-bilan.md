@@ -1,23 +1,26 @@
 ---
 title: "Comparer avec les frameworks réels"
 order: 7
+niveau: approfondissement
 publishedAt: "2026-10-21"
-updatedAt: "2026-10-21"
+updatedAt: "2026-12-06"
 ---
 
 # Comparer avec les frameworks réels
 
+**Question du chapitre : comment retrouver les mécanismes du mini-framework dans React, Vue, Svelte et Angular ?**
+
 Le fichier [`framework.ts` du corrigé](/ressources/poo-patterns-frameworks/mini-framework/src/framework.ts) rassemble les mécanismes construits depuis le début de la série. Il monte les composants, suit les données lues par les effets, organise les nettoyages et recherche les services fournis. On peut désormais suivre un clic depuis la demande de réservation jusqu'à la mise à jour de la page, sans attribuer ces étapes à un mécanisme invisible.
 
-Cette miniature aide à lire un framework réel, mais elle n'en remplace pas les garanties ni les outils. Ce dernier chapitre compare les mécanismes plutôt que la taille des implémentations. Il distingue notamment le suivi des données, le calcul du rendu et les modifications du DOM, avant de vous proposer la même enquête dans votre projet.
+Cette miniature aide à lire un framework réel, mais elle n'en remplace pas les garanties ni les outils. Ce chapitre compare les mécanismes plutôt que la taille des implémentations. Il distingue notamment le suivi des données, le calcul du rendu et les modifications du DOM, avant de vous proposer la même enquête sur une application que vous utilisez ou que vous aimeriez construire.
 
 ## Ce que vous avez construit
 
-Au démarrage, l'application passe une fonction composant à `monter`. Le framework appelle cette fonction dans une portée et conserve les nettoyages qu'elle déclare. L'application ne décide donc pas seule du contexte d'exécution de son composant. On retrouve l'inversion de contrôle du premier chapitre.
+Au démarrage, l'application passe une fonction composant à `monter`. Le framework appelle cette fonction dans une portée et conserve les nettoyages qu'elle déclare. L'application ne décide donc pas seule du contexte d'exécution de son composant. On retrouve l'inversion de contrôle du [chapitre sur la première interface](/mini-framework/01-monter/).
 
-Pendant la construction de la page, chaque effet lit les données dont son affichage dépend. La classe `Signal` enregistre ces lectures, puis prévient les effets concernés lors d'une écriture. Ce mécanisme reprend Observer, avec un abonnement automatique. Le store précédent utilisait au contraire des abonnements explicites. Dans les deux versions, conserver l'état et prévenir ses lecteurs sont deux responsabilités distinctes. `creerStore` garde cet état dans une fermeture, tandis que les signaux le conservent dans des champs privés.
+Pendant la construction de la page, chaque effet lit les données dont son affichage dépend. La classe `Signal` enregistre ces lectures, puis prévient les effets concernés lors d'une écriture. Ce mécanisme reprend Observer, avec un abonnement automatique. Le store, construit avant les signaux, utilisait au contraire des abonnements explicites. Dans les deux versions, conserver l'état et prévenir ses lecteurs sont deux responsabilités distinctes. `creerStore` garde cet état dans une fermeture, tandis que les signaux le conservent dans des champs privés.
 
-Lorsqu'un effet se relance, sa portée arrête les effets enfants et exécute les nettoyages du passage précédent. Au démontage, la portée de montage fait de même pour les ressources qui lui sont rattachées. Les éléments personnalisés du chapitre 3 recevaient leurs appels de cycle de vie du navigateur. Ce fonctionnement illustrait une inversion de contrôle comparable à celle de Template Method, sans reproduire exactement le pattern. Les fonctions composants ont besoin que notre framework organise explicitement ce cycle.
+Lorsqu'un effet se relance, sa portée arrête les effets enfants et exécute les nettoyages du passage précédent. Au démontage, la portée de montage fait de même pour les ressources qui lui sont rattachées. Les éléments personnalisés du [chapitre sur les composants](/mini-framework/03-composants/) recevaient leurs appels de cycle de vie du navigateur. Ce fonctionnement illustrait une inversion de contrôle comparable à celle de Template Method, sans reproduire exactement le pattern. Les fonctions composants ont besoin que notre framework organise explicitement ce cycle.
 
 Enfin, `fournir` et `injecter` séparent l'assemblage des objets de leur utilisation par les composants. Le contexte permet de retrouver un état sans le transmettre à chaque niveau. À l'intérieur de `EtatAteliers`, la réception d'`Inscriptions` par le constructeur reste un exemple d'injection de dépendances au sens strict de Fowler. Le contexte de recherche et le paramètre de constructeur résolvent donc un besoin voisin, mais ne rendent pas les dépendances visibles de la même manière.
 
@@ -38,7 +41,7 @@ Deux questions permettent de comparer les moteurs. Quelles données ont changé,
 
 ## Le DOM virtuel de React
 
-Au [chapitre 2](/mini-framework/02-etat/), on recalculait toute la page à chaque changement. Cette approche rendait le code de rendu lisible, mais l'affectation à `innerHTML` remplaçait les éléments existants et interprétait le texte comme du HTML. React permet lui aussi de recalculer une description de l'interface, sans remplacer pour autant tous les éléments de la page.
+Dans le [chapitre sur l'état observé](/mini-framework/02-etat/), on recalculait toute la page à chaque changement. Cette approche rendait le code de rendu lisible, mais l'affectation à `innerHTML` remplaçait les éléments existants et interprétait le texte comme du HTML. React permet lui aussi de recalculer une description de l'interface, sans remplacer pour autant tous les éléments de la page.
 
 Quand une mise à jour d'état déclenche un rendu, React rappelle la fonction du composant concerné et peut rendre ses descendants. La fonction décrit l'interface attendue au lieu de créer elle-même les éléments du DOM. Cette description forme un arbre d'objets JavaScript, couramment appelé **DOM virtuel**.
 
@@ -58,7 +61,7 @@ Cette séparation évite de recréer le champ à chaque frappe. Tant que son typ
 
 Les événements sont déclarés dans la description du composant et React gère leur association aux éléments. On n'a donc pas à réinstaller manuellement les écouteurs après une affectation à une chaîne HTML. Enfin, le texte inséré entre accolades dans JSX est échappé par défaut. L'API `dangerouslySetInnerHTML` permet au contraire de demander explicitement l'insertion de HTML, avec les précautions que ce choix exige.
 
-Notre framework évite cette comparaison en donnant à chaque effet la fonction qui modifie les éléments concernés. La taille d'une mise à jour dépend toutefois de ce qu'on met dans l'effet. Celui d'une ligne change un texte ou un bouton, tandis que celui des réservations reconstruit toute une liste. Utiliser des signaux ne garantit donc pas à lui seul des mises à jour élément par élément. L'endroit où une valeur est lue détermine aussi l'abonnement, comme l'a montré la nuance du [chapitre 5](/mini-framework/05-nettoyage/#nuance-ce-qui-reste-a-surveiller).
+Notre framework évite cette comparaison en donnant à chaque effet la fonction qui modifie les éléments concernés. La taille d'une mise à jour dépend toutefois de ce qu'on met dans l'effet. Celui d'une ligne change un texte ou un bouton, tandis que celui des réservations reconstruit toute une liste. Utiliser des signaux ne garantit donc pas à lui seul des mises à jour élément par élément. L'endroit où une valeur est lue détermine aussi l'abonnement, comme l'a montré la [nuance du chapitre sur le nettoyage](/mini-framework/05-nettoyage/#nuance-ce-qui-reste-a-surveiller).
 
 Vue illustre la combinaison des approches. Ses `ref` suivent les dépendances selon le principe des signaux, tandis que son moteur de rendu fondé sur le DOM virtuel compare les descriptions produites par les composants. Angular suit aussi les signaux lus par les gabarits, mais les utilise pour organiser ses mises à jour, sans reproduire notre boucle synchrone. Sa [documentation sur les signaux](https://angular.dev/guide/signals) explique ce lien avec le rendu. Le choix ne se réduit donc pas à opposer les signaux au DOM virtuel.
 
@@ -68,7 +71,7 @@ Nos composants créent leurs éléments avec `document.createElement`. Écrire c
 
 JSX, utilisé par React et Solid, ressemble à du HTML placé dans le code, comme `<button onClick={reserver}>Réserver</button>`. Cette ressemblance ne détermine pas le moteur de rendu. React et Solid acceptent une syntaxe voisine, mais la transforment pour des mécanismes différents. Vue et Svelte proposent aussi des fichiers qui regroupent le gabarit, le script et les styles.
 
-Dans Svelte 5 et Solid, le code compilé s'appuie sur le suivi réactif pour mettre à jour les parties variables du DOM. On peut y reconnaître le travail accompli à la main aux chapitres 4 et 5, sans y retrouver exactement les mêmes fonctions `effet` ou les mêmes affectations à `textContent`. Le compilateur et le moteur d'exécution se répartissent ce travail. La compilation réduit ainsi le code à écrire, mais ne supprime pas les questions de dépendances, d'identité des éléments et de nettoyage.
+Dans Svelte 5 et Solid, le code compilé s'appuie sur le suivi réactif pour mettre à jour les parties variables du DOM. On peut y reconnaître le travail accompli à la main dans les chapitres sur les [signaux](/mini-framework/04-signaux/) et le [nettoyage](/mini-framework/05-nettoyage/), sans y retrouver exactement les mêmes fonctions `effet` ou les mêmes affectations à `textContent`. Le compilateur et le moteur d'exécution se répartissent ce travail. La compilation réduit ainsi le code à écrire, mais ne supprime pas les questions de dépendances, d'identité des éléments et de nettoyage.
 
 ## Ce qui manque encore à notre framework
 
@@ -79,14 +82,14 @@ Notre version rend les mécanismes inspectables en laissant de côté plusieurs 
 - Les listes avec clés permettent de retrouver une ligne existante au lieu de la recréer. Cette identité devient visible lorsqu'une ligne contient un champ en cours de saisie.
 - Le rendu côté serveur produit un premier HTML sans attendre la construction complète de l'interface dans le navigateur. L'hydratation rattache ensuite à ce HTML les comportements de l'application. Le cours [Architecture logicielle](/architecture-logicielle/02-rendu-web/) présente ces stratégies de rendu.
 - Le routage associe les adresses aux pages à afficher. Selon la solution, il appartient au framework lui-même ou à une bibliothèque de son écosystème.
-- Le traitement des erreurs détermine ce qui continue à fonctionner après un échec. Dans notre version, un effet qui lève une erreur interrompt la boucle d'`ecrire`, et les effets suivants ne sont pas relancés. La séance [Observer](/poo-patterns-frameworks/03-observer/) a posé la même question pour les abonnés.
+- Le traitement des erreurs détermine ce qui continue à fonctionner après un échec. Dans notre version, un effet qui lève une erreur interrompt la boucle d'`ecrire`, et les effets suivants ne sont pas relancés. Le chapitre sur [Observer](/poo-patterns-frameworks/03-observer/) du cours POO a posé la même question pour les abonnés.
 - Les outils de développement rendent observables l'arbre des composants, leur état ou leurs mises à jour. Ils aident à expliquer un comportement que la seule lecture du composant ne révèle pas.
 
 Ces limites empêchent de traiter notre miniature comme un outil prêt pour la production. Elles donnent aussi des critères de lecture. Pour chaque mécanisme, on peut désormais demander qui déclenche le travail, quelles données il utilise et quel code en gère la fin.
 
-## Essayer dans votre projet
+## Exercice
 
-Suivez une réservation du clic jusqu'à l'affichage, comme dans le [trajet d'un clic](/mini-framework/01-monter/#le-trajet-dun-clic). Essayez ensuite ces situations dans votre projet ou dans notre mini framework :
+Suivez une réservation du clic jusqu'à l'affichage, comme dans le [trajet d'un clic](/mini-framework/01-monter/#le-trajet-dun-clic). Essayez ensuite ces situations dans notre mini framework, puis dans une application que vous utilisez ou que vous aimeriez construire avec un framework réel, en remplaçant la réservation par l'action principale de cette application :
 
 - Réservez une place et observez la mise à jour du nombre de places.
 - Réservez dans un atelier complet. Le refus doit s'afficher sans modifier les données.
@@ -121,14 +124,14 @@ Les boutons retirés du DOM peuvent, eux, être libérés avec leurs écouteurs 
 
 ### 3. Pourquoi la classe se désabonne-t-elle sans aide ?
 
-Au chapitre 3, `CarteAtelier` en classe se désabonne au démontage, alors que la version fonction a besoin que son appelant garde la fonction de désabonnement. D'où vient cette différence ?
+Dans le [chapitre sur les composants](/mini-framework/03-composants/), `CarteAtelier` en classe se désabonne au démontage, alors que la version fonction a besoin que son appelant garde la fonction de désabonnement. D'où vient cette différence ?
 
 <details class="course-details">
 <summary>Lire l'explication</summary>
 
 La différence vient du contrat avec le navigateur, pas d'une capacité automatique des classes à se nettoyer. Pour les éléments personnalisés, le navigateur appelle `disconnectedCallback` lorsque l'élément quitte le document, y compris après le retrait d'un ancêtre. La classe conserve son désabonnement dans un champ privé et l'exécute dans ce crochet. On retrouve l'inversion de contrôle, puisque le navigateur fixe le moment de l'appel. Le rapprochement avec Template Method ne signifie pas qu'une méthode de `HTMLElement` organise ces appels.
 
-La fonction du chapitre 3 ne possède pas ce contrat. Elle renvoie donc un nettoyage à son appelant, qui doit le conserver et l'appeler. Au chapitre 5, les portées donnent au framework la responsabilité de mémoriser ces nettoyages. Le composant les déclare, puis le framework les exécute au démontage.
+La version fonction de `CarteAtelier` ne possède pas ce contrat. Elle renvoie donc un nettoyage à son appelant, qui doit le conserver et l'appeler. Dans le [chapitre sur le nettoyage](/mini-framework/05-nettoyage/), les portées donnent au framework la responsabilité de mémoriser ces nettoyages. Le composant les déclare, puis le framework les exécute au démontage.
 
 </details>
 
@@ -147,7 +150,7 @@ Selon la distinction de Martin Fowler, notre fonction `injecter` relève-t-elle 
 
 ### 5. Comment le DOM virtuel et les signaux gardent-ils le focus ?
 
-Au chapitre 2, le champ perdait le focus à chaque frappe, alors que React et notre framework à signaux évitent tous deux ce défaut. Par quels moyens différents y parviennent-ils ?
+Avec le rendu par `innerHTML` du [chapitre sur l'état observé](/mini-framework/02-etat/), le champ perdait le focus à chaque frappe, alors que React et notre framework à signaux évitent tous deux ce défaut. Par quels moyens différents y parviennent-ils ?
 
 <details class="course-details">
 <summary>Lire l'explication</summary>
@@ -160,6 +163,12 @@ React rappelle la fonction du composant pour recalculer sa description. Si le ch
 
 ## Pour aller plus loin
 
-Le [dossier du corrigé](/ressources/poo-patterns-frameworks/mini-framework/package.json) contient l'application complète. Ses fichiers sont [`framework.ts`](/ressources/poo-patterns-frameworks/mini-framework/src/framework.ts), [`etat.ts`](/ressources/poo-patterns-frameworks/mini-framework/src/etat.ts), [`composants.ts`](/ressources/poo-patterns-frameworks/mini-framework/src/composants.ts), [`main.ts`](/ressources/poo-patterns-frameworks/mini-framework/src/main.ts), [`inscriptions.ts`](/ressources/poo-patterns-frameworks/mini-framework/src/inscriptions.ts) et [`index.html`](/ressources/poo-patterns-frameworks/mini-framework/index.html). Le fichier [`tests/framework.test.ts`](/ressources/poo-patterns-frameworks/mini-framework/tests/framework.test.ts) regroupe les vérifications des chapitres 4 à 6, et `npm test` l'exécute.
+Le [dossier du corrigé](/ressources/poo-patterns-frameworks/mini-framework/package.json) contient l'application complète. Ses fichiers sont [`framework.ts`](/ressources/poo-patterns-frameworks/mini-framework/src/framework.ts), [`etat.ts`](/ressources/poo-patterns-frameworks/mini-framework/src/etat.ts), [`composants.ts`](/ressources/poo-patterns-frameworks/mini-framework/src/composants.ts), [`main.ts`](/ressources/poo-patterns-frameworks/mini-framework/src/main.ts), [`inscriptions.ts`](/ressources/poo-patterns-frameworks/mini-framework/src/inscriptions.ts) et [`index.html`](/ressources/poo-patterns-frameworks/mini-framework/index.html). Le fichier [`tests/framework.test.ts`](/ressources/poo-patterns-frameworks/mini-framework/tests/framework.test.ts) regroupe les vérifications des signaux, des portées et de l'injection, et `npm test` l'exécute.
 
 Pour comparer vos choix avec ceux d'un auteur de framework, lisez l'article de Ryan Carniato [*Building a Reactive Library from Scratch*](https://dev.to/ryansolid/building-a-reactive-library-from-scratch-1i0p). La page de Vue sur la [réactivité en profondeur](https://fr.vuejs.org/guide/extras/reactivity-in-depth.html) explique le même mécanisme avec les `Proxy` de JavaScript. La [proposition TC39 sur les signaux](https://github.com/tc39/proposal-signals) montre ce qu'un standard commun pourrait offrir aux frameworks. Les [références du cours](/poo-patterns-frameworks/11-ressources/#frameworks-et-cycle-dexecution) rassemblent ces lectures.
+
+## À retenir
+
+1. Le suivi des dépendances décide quelle partie du programme recalcule l'affichage, le DOM virtuel est une façon de décider quels éléments du DOM modifier, et un framework comme Vue combine les deux.
+2. Le DOM virtuel de React compare la nouvelle description de l'interface avec la précédente lors de la réconciliation, puis applique au DOM seulement les changements nécessaires pendant le commit.
+3. Un compilateur comme celui de Svelte ou de Solid réduit le code à écrire, mais il ne supprime pas les questions de dépendances, d'identité des éléments et de nettoyage.

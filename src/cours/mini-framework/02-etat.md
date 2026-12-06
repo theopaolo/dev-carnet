@@ -1,13 +1,16 @@
 ---
 title: "Un état observé et un rendu naïf"
 order: 2
+niveau: fondamental
 publishedAt: "2026-10-21"
-updatedAt: "2026-10-23"
+updatedAt: "2026-12-06"
 ---
 
 # Un état observé et un rendu naïf
 
-À la fin du [chapitre 1](/mini-framework/01-monter/), la réservation réussit, mais la page affiche toujours le même nombre de places libres. `PageAteliers` n'a lu les ateliers qu'au montage. Nous allons ajouter un objet qui conserve l'état de l'interface et prévient les vues à chaque modification, puis remplacer toute la page pour afficher ce nouvel état.
+**Question du chapitre : comment un store fondé sur Observer met-il l'affichage à jour, et pourquoi le rendu par `innerHTML` pose-t-il problème ?**
+
+Le [chapitre sur la première interface](/mini-framework/01-monter/) a écrit une fonction `monter`, qui installe dans la page un composant `PageAteliers` relié aux règles de la classe `Inscriptions`. La réservation réussit, mais la page affiche toujours le même nombre de places libres, car `PageAteliers` n'a lu les ateliers qu'au montage. Nous allons ajouter un objet qui conserve l'état de l'interface et prévient les vues à chaque modification, puis remplacer toute la page pour afficher ce nouvel état.
 
 ## L'état de l'interface
 
@@ -19,7 +22,7 @@ Cet état ne remplace pas les données conservées par `Inscriptions`. La classe
 
 Un **store** est un objet qui conserve l'état de l'application et prévient les vues de ses changements. Le terme vient de l'architecture Flux, présentée par Facebook en 2014, et la bibliothèque Redux l'a diffusé à partir de 2015. Notre exemple en garde seulement le stockage et les notifications.
 
-Le store que l'on va écrire permet de lire l'état, de le remplacer et de s'abonner à ses changements. Il reprend l'organisation de la séance [Observer](/poo-patterns-frameworks/03-observer/). Le sujet est le store, et ses observateurs sont les fonctions qui mettent la page à jour. Au lieu de transmettre un événement comme *confirmation*, chaque notification leur fournit l'état complet. Tous les abonnés le reçoivent, même si seule une donnée qui ne les concerne pas a changé.
+Le store que l'on va écrire permet de lire l'état, de le remplacer et de s'abonner à ses changements. Il reprend l'organisation du chapitre sur [Observer](/poo-patterns-frameworks/03-observer/) du cours POO. Le sujet est le store, et ses observateurs sont les fonctions qui mettent la page à jour. Au lieu de transmettre un événement comme *confirmation*, chaque notification leur fournit l'état complet. Tous les abonnés le reçoivent, même si seule une donnée qui ne les concerne pas a changé.
 
 Ajoutez ce type et cette fonction à `src/framework.ts`, sous `monter`.
 
@@ -96,7 +99,7 @@ export function monterGabarit<E>(
 }
 ```
 
-On appelle ici **gabarit** une fonction qui reçoit l'état et renvoie le texte HTML correspondant. `monterGabarit` affiche d'abord l'état actuel, puis abonne sa fonction d'affichage aux écritures suivantes. Votre code fournit le gabarit, mais le framework décide quand l'appeler, selon l'inversion de contrôle du chapitre 1. La fonction renvoyée interrompt cet abonnement. Contrairement au démontage du chapitre 1, elle ne retire pas les éléments déjà affichés.
+On appelle ici **gabarit** une fonction qui reçoit l'état et renvoie le texte HTML correspondant. `monterGabarit` affiche d'abord l'état actuel, puis abonne sa fonction d'affichage aux écritures suivantes. Votre code fournit le gabarit, mais le framework décide quand l'appeler, selon l'inversion de contrôle déjà pratiquée avec `monter`. La fonction renvoyée interrompt cet abonnement. Contrairement à la fonction de démontage renvoyée par `monter`, elle ne retire pas les éléments déjà affichés.
 
 Remplacez `src/main.ts` par cette version.
 
@@ -200,7 +203,7 @@ Notre `main.ts` contourne ce problème par la **délégation d'événements**. U
 
 ## Troisième défaut, le texte saisi devient du HTML
 
-Les deux premiers défauts gênent la personne, tandis que le troisième ouvre une faille de sécurité. Collez cette adresse d'un seul coup dans le champ, puis cliquez sur Réserver :
+La perte du focus et la disparition des écouteurs gênent la personne, tandis que l'interprétation du texte saisi comme du HTML ouvre une faille de sécurité. Collez cette adresse d'un seul coup dans le champ, puis cliquez sur Réserver :
 
 ```text
 <img/src/onerror=alert(1)>@a.fr
@@ -210,12 +213,18 @@ Une fenêtre `alert` s'ouvre. L'adresse passe la validation d'`Inscriptions`, ca
 
 Cette attaque s'appelle une **injection de script**, ou XSS pour *cross-site scripting*. L'[OWASP](https://owasp.org/www-community/attacks/xss/) la décrit en détail. Ici, la personne s'attaque elle-même, mais le même gabarit afficherait une adresse enregistrée par quelqu'un d'autre, par exemple dans une liste de participants. Le code injecté s'exécuterait alors dans la page de chaque personne qui la consulte. La [documentation d'`innerHTML`](https://developer.mozilla.org/fr/docs/Web/API/Element/innerHTML) rappelle ce risque.
 
-On pourrait échapper les caractères `<`, `>`, `&` et les guillemets pour qu'ils soient affichés au lieu d'être interprétés. Il faudrait alors adapter cette protection à chaque emplacement, notamment le texte du message et la valeur d'un attribut. Un oubli laisserait de nouveau passer du HTML. La propriété [`textContent`](https://developer.mozilla.org/fr/docs/Web/API/Node/textContent) répond à un besoin plus précis. Elle affecte du texte à un élément sans le faire analyser comme du HTML. Le chapitre 3 l'utilise pour afficher le message de confirmation. Cette protection de l'affichage est distincte de la validation du courriel.
+On pourrait échapper les caractères `<`, `>`, `&` et les guillemets pour qu'ils soient affichés au lieu d'être interprétés. Il faudrait alors adapter cette protection à chaque emplacement, notamment le texte du message et la valeur d'un attribut. Un oubli laisserait de nouveau passer du HTML. La propriété [`textContent`](https://developer.mozilla.org/fr/docs/Web/API/Node/textContent) répond à un besoin plus précis. Elle affecte du texte à un élément sans le faire analyser comme du HTML. Le [chapitre sur les composants](/mini-framework/03-composants/) l'utilise pour afficher le message de confirmation. Cette protection de l'affichage est distincte de la validation du courriel.
 
 ## Nuance, l'idée reste bonne
 
 Décrire la page à partir de l'état rassemble les mises à jour dans le gabarit. Les trois défauts observés viennent du choix d'`innerHTML`, qui remplace les éléments existants et interprète la chaîne reçue comme du HTML.
 
-On peut conserver cette description à partir de l'état sans remplacer toute la page. React recalcule une description, la compare avec la précédente, puis détermine les modifications à appliquer aux éléments existants. Le DOM virtuel, présenté au [chapitre 7](/mini-framework/07-bilan/), repose sur cette approche. Les chapitres 3 et 4 explorent une autre solution. On crée les éléments au montage, puis on met à jour leur texte ou leurs propriétés sans les remplacer à chaque changement d'état.
+On peut conserver cette description à partir de l'état sans remplacer toute la page. React recalcule une description, la compare avec la précédente, puis détermine les modifications à appliquer aux éléments existants. Le DOM virtuel, présenté dans le [chapitre qui compare le mini-framework aux frameworks réels](/mini-framework/07-bilan/), repose sur cette approche. Les chapitres sur les [composants](/mini-framework/03-composants/) et sur les [signaux](/mini-framework/04-signaux/) explorent une autre solution. On crée les éléments au montage, puis on met à jour leur texte ou leurs propriétés sans les remplacer à chaque changement d'état.
 
-Avant de passer au [chapitre 3](/mini-framework/03-composants/), gardez `creerStore` dans `framework.ts`. Vous pouvez supprimer `monterGabarit`, qui ne servira plus.
+Avant de passer au [chapitre sur les composants](/mini-framework/03-composants/), gardez `creerStore` dans `framework.ts`. Vous pouvez supprimer `monterGabarit`, qui ne servira plus.
+
+## À retenir
+
+1. Un store est un objet qui conserve l'état de l'interface et prévient ses abonnés à chaque écriture, ce qui en fait le sujet du pattern Observer.
+2. Remplacer toute la page avec `innerHTML` à chaque changement d'état fait perdre le focus du champ, prive les nouveaux éléments des écouteurs posés sur les anciens et laisse le texte saisi devenir du HTML.
+3. Décrire l'affichage à partir de l'état reste une bonne idée quand le rendu conserve les éléments existants et insère le texte avec `textContent`, qui ne l'analyse pas comme du HTML.

@@ -1,13 +1,16 @@
 ---
 title: "Des signaux qui s'abonnent seuls"
 order: 4
+niveau: fondamental
 publishedAt: "2026-10-21"
-updatedAt: "2026-10-21"
+updatedAt: "2026-12-06"
 ---
 
 # Des signaux qui s'abonnent seuls
 
-Au [chapitre 3](/mini-framework/03-composants/), les composants conservaient leurs éléments au lieu de reconstruire la page. Leurs mises à jour restaient pourtant trop larges. Chaque carte s'abonnait au store entier, si bien que taper une lettre recalculait son texte alors que seul son bouton dépend du courriel.
+**Question du chapitre : comment un framework peut-il déduire les abonnements des valeurs que le code lit ?**
+
+Le [chapitre sur les composants](/mini-framework/03-composants/) a découpé la page des ateliers en composants qui conservent leurs éléments au lieu de reconstruire la page. Ces composants s'abonnent à un store, un objet qui conserve tout l'état de l'interface et prévient ses abonnés à chaque écriture. Leurs mises à jour restaient pourtant trop larges. Chaque carte s'abonnait au store entier, si bien que taper une lettre recalculait son texte alors que seul son bouton dépend du courriel.
 
 Nous allons remplacer le store par des signaux qui déduisent les abonnements des valeurs lues par le code. Le texte d'une carte ne sera ainsi plus recalculé pendant la saisie du courriel.
 
@@ -21,13 +24,13 @@ L'idée est ancienne. En 2010, la bibliothèque [Knockout](https://knockoutjs.co
 
 ## En clair
 
-On retrouve le pattern Observer, mais le framework se charge de l'inscription. Avec le store, une vue appelait `abonner` et précisait la fonction à rappeler. Avec un signal, elle déclare un effet qui lit la valeur dont elle a besoin. Pendant cette exécution, la lecture inscrit l'effet comme abonné. Une écriture qui change la valeur relance ensuite les effets inscrits auprès de ce signal, sans relancer ceux qui n'en dépendent pas.
+Les signaux reprennent le pattern Observer, mais le framework se charge de l'inscription. Avec le store, une vue appelait `abonner` et précisait la fonction à rappeler. Avec un signal, elle déclare un effet qui lit la valeur dont elle a besoin. Pendant cette exécution, la lecture inscrit l'effet comme abonné. Une écriture qui change la valeur relance ensuite les effets inscrits auprès de ce signal, sans relancer ceux qui n'en dépendent pas.
 
 Prenons le bouton d'une carte. Son état dépend du courriel et des places de l'atelier. L'effet qui calcule `disabled` s'abonne aux signaux qu'il lit effectivement pendant ce calcul. Il peut ne lire que le courriel si celui-ci est vide, car cela suffit déjà à désactiver le bouton. En revanche, l'effet qui écrit le titre et les places ne lit jamais le courriel. Taper une lettre ne le relance donc pas.
 
 ## Repérer le besoin
 
-Notre fonction `afficher` met à jour plusieurs éléments à chaque changement, même ceux qui ne dépendent pas de la donnée modifiée. Séparer ces mises à jour demanderait de gérer à la main leurs abonnements et leurs désabonnements. Un oubli dans la liste des dépendances laisserait alors un élément afficher une valeur périmée.
+Dans la version fondée sur le store, la fonction `afficher` de chaque carte met à jour plusieurs éléments à chaque changement, même ceux qui ne dépendent pas de la donnée modifiée. Séparer ces mises à jour demanderait de gérer à la main leurs abonnements et leurs désabonnements. Un oubli dans la liste des dépendances laisserait alors un élément afficher une valeur périmée.
 
 ## Construire Signal et effet
 
@@ -263,7 +266,7 @@ L'effet extérieur représente une liste de réservations, et chaque effet inté
 
 Le compteur est ensuite remis à zéro pour mesurer seulement les exécutions provoquées par le changement de courriel. Le programme en affiche 5, alors que la nouvelle liste ne demande que trois effets. Les deux anciens sont toujours abonnés au courriel, à côté des trois nouveaux.
 
-Dans une interface, un effet de ligne conserve les éléments qu'il doit mettre à jour. Le signal retient cet effet parmi ses lecteurs, même lorsque les éléments ont quitté la page. Il continue donc de les mettre à jour et empêche le navigateur de libérer leur mémoire. Le [chapitre 5](/mini-framework/05-nettoyage/) ajoute un lien entre la durée de vie d'un effet et celle du code qui l'a créé, afin d'arrêter ces anciens effets.
+Dans une interface, un effet de ligne conserve les éléments qu'il doit mettre à jour. Le signal retient cet effet parmi ses lecteurs, même lorsque les éléments ont quitté la page. Il continue donc de les mettre à jour et empêche le navigateur de libérer leur mémoire. Le [chapitre sur le nettoyage](/mini-framework/05-nettoyage/) ajoute un lien entre la durée de vie d'un effet et celle du code qui l'a créé, afin d'arrêter ces anciens effets.
 
 ## Les signaux dans les frameworks réels
 
@@ -281,4 +284,10 @@ Les frameworks proposent aussi des **valeurs calculées**, comme `computed` dans
 
 Le synchronisme impose aussi des limites. Un effet qui modifie un signal qu'il vient de lire peut se rappeler lui-même sans fin. La copie des abonnés protège le parcours de l'ensemble, mais pas contre cette récursion. De même, le bloc `finally` restaure l'effet courant après une erreur sans la traiter. Si un effet lève une erreur, celle-ci interrompt la boucle d'écriture, et les lecteurs suivants ne sont pas exécutés.
 
-Toute lecture faite pendant un effet crée un abonnement, y compris une lecture involontaire. Le chapitre 5 en montre un exemple, et Solid propose la fonction `untrack` pour lire une valeur sans s'y abonner.
+Toute lecture faite pendant un effet crée un abonnement, y compris une lecture involontaire. Le [chapitre sur le nettoyage](/mini-framework/05-nettoyage/) en montre un exemple, et Solid propose la fonction `untrack` pour lire une valeur sans s'y abonner.
+
+## À retenir
+
+1. Un signal contient une valeur, enregistre comme dépendance chaque effet qui la lit, puis relance seulement ces effets quand une écriture change la valeur.
+2. Les dépendances d'un effet sont reconstruites à chaque exécution à partir des lectures réellement faites, et une lecture faite hors d'un effet ne crée aucun abonnement.
+3. Un effet créé par un autre effet reste abonné à ses signaux après la disparition de l'affichage qu'il met à jour, ce qui crée une fuite tant que le framework ne sait pas arrêter les effets.

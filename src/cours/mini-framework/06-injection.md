@@ -1,13 +1,16 @@
 ---
 title: "Fournir les services"
 order: 6
+niveau: fondamental
 publishedAt: "2026-10-21"
-updatedAt: "2026-10-21"
+updatedAt: "2026-12-06"
 ---
 
 # Fournir les services
 
-Après le [chapitre 5](/mini-framework/05-nettoyage/), `src/main.ts` réunit le catalogue, quatre signaux, deux actions et quatre composants. Tant que tout reste dans ce fichier, les composants accèdent aux variables du module, comme `email` ou `reserver`. Si on les déplace, cet accès disparaît. Il faut alors décider quel code construit l'état de la page et comment les composants le reçoivent.
+**Question du chapitre : comment un composant placé dans son propre fichier obtient-il l'état dont il a besoin ?**
+
+Le [chapitre sur le nettoyage](/mini-framework/05-nettoyage/) a rattaché les effets et les écouteurs des composants à des portées, que le framework détruit avant une reconstruction ou au démontage. À ce stade, `src/main.ts` réunit le catalogue, quatre signaux, deux actions et quatre composants. Tant que tout reste dans ce fichier, les composants accèdent aux variables du module, comme `email` ou `reserver`. Si on les déplace, cet accès disparaît. Il faut alors décider quel code construit l'état de la page et comment les composants le reçoivent.
 
 Nous allons regrouper l'état et les actions dans une classe, puis transmettre une instance aux composants. Cet état jouera le rôle d'un **service**, un objet qui donne accès à des données et à des opérations communes. Après les paramètres, on essaiera un contexte qui partage une valeur avec les descendants d'une même portée.
 
@@ -67,9 +70,9 @@ La classe reçoit `Inscriptions` par son constructeur et conserve cette instance
 
 Les signaux restent publics. Le mot-clé `readonly` empêche de remplacer un signal par un autre, mais il ne rend pas son contenu immuable. On peut écrire dans `etat.email`, pas réaffecter `etat.email`. Cette classe organise donc les accès sans interdire toute modification extérieure de l'état.
 
-La méthode `titre` remplace la `Map` du chapitre 5. Elle lit le catalogue sans passer par un signal. Si une ligne l'appelle pendant l'effet qui reconstruit la liste des réservations, cet appel n'abonne donc pas l'effet au signal des ateliers. On conserve ainsi la séparation entre les données nécessaires à la création d'une ligne et celles dont on veut suivre les changements.
+La méthode `titre` remplace la `Map` `titres` du [chapitre sur le nettoyage](/mini-framework/05-nettoyage/). Elle lit le catalogue sans passer par un signal. Si une ligne l'appelle pendant l'effet qui reconstruit la liste des réservations, cet appel n'abonne donc pas l'effet au signal des ateliers. On conserve ainsi la séparation entre les données nécessaires à la création d'une ligne et celles dont on veut suivre les changements.
 
-La dernière ligne crée une clé pour demander cet état sans importer une instance particulière. Le type `Cle` sera ajouté au framework plus bas. D'ici là, TypeScript signale une erreur à cet endroit.
+La dernière ligne crée une clé pour demander cet état sans importer une instance particulière. Le type `Cle` sera ajouté au framework avec les fonctions `fournir` et `injecter`. D'ici là, TypeScript signale une erreur à cet endroit.
 
 Cette classe ne crée aucun élément HTML. On peut donc vérifier sans navigateur qu'une réservation met à jour les places, qu'un refus produit un message et qu'une annulation libère sa place. Créez `tests/etat.test.ts`.
 
@@ -136,7 +139,7 @@ Martin Fowler décrit l'**injection de dépendances** dans l'article [*Inversion
 
 Fowler compare deux façons d'obtenir une dépendance. Avec un **localisateur de services**, le code demande l'objet dont il a besoin à un mécanisme de recherche. Avec l'injection, un autre code lui transmet cet objet, par exemple par son constructeur. L'article présente trois formes d'injection, par le constructeur, par un mutateur et par une interface.
 
-En clair, l'injection de dépendances retire au composant la responsabilité de créer ou de choisir ses collaborateurs. Vous l'avez déjà pratiquée dans la séance [Strategy](/poo-patterns-frameworks/02-strategy/) : `reserver` recevait l'objet `Tarif` de son appelant. `EtatAteliers` la pratique aussi, puisqu'elle reçoit `Inscriptions` par son constructeur.
+En clair, l'injection de dépendances retire au composant la responsabilité de créer ou de choisir ses collaborateurs. Vous l'avez déjà pratiquée dans le chapitre sur [Strategy](/poo-patterns-frameworks/02-strategy/) du cours POO : `reserver` recevait l'objet `Tarif` de son appelant. `EtatAteliers` la pratique aussi, puisqu'elle reçoit `Inscriptions` par son constructeur.
 
 ## Fournir et injecter
 
@@ -182,7 +185,7 @@ export function injecter<T>(cle: Cle<T>): T {
 
 `fournir` range une valeur dans la portée courante, sous une clé. `injecter` cherche cette clé dans la portée courante, puis remonte vers les parents jusqu'à la racine. La première valeur trouvée est celle que la fonction renvoie. Une portée enfant peut donc masquer la valeur d'un parent sans modifier celle du parent. Si aucune portée ne contient la clé, l'erreur indique quelle dépendance manque.
 
-Le lien `parent` du chapitre 5 relie les contextes d'exécution. `PageAteliers` et `ListeReservations` partagent la portée créée par `monter`, puisque les fonctions composants ne créent pas chacune une portée. L'effet de la liste crée une portée enfant. Une ligne créée par cet effet y cherche l'état, puis le retrouve dans la portée de `monter`, où `main.ts` l'a fourni. La recherche suit donc les portées, plutôt que les éléments HTML.
+Le lien `parent` des portées, ajouté dans le [chapitre sur le nettoyage](/mini-framework/05-nettoyage/), relie les contextes d'exécution. `PageAteliers` et `ListeReservations` partagent la portée créée par `monter`, puisque les fonctions composants ne créent pas chacune une portée. L'effet de la liste crée une portée enfant. Une ligne créée par cet effet y cherche l'état, puis le retrouve dans la portée de `monter`, où `main.ts` l'a fourni. La recherche suit donc les portées, plutôt que les éléments HTML.
 
 ```mermaid
 flowchart BT
@@ -249,7 +252,7 @@ Ce fichier choisit le catalogue, construit `Inscriptions` puis `EtatAteliers`, e
 
 ## Vérifier
 
-Relancez la page : elle se comporte comme au chapitre 5. Relancez aussi `node tests/etat.test.ts`, `node tests/portees.test.ts` et `node tests/signaux.test.ts`.
+Relancez la page : elle se comporte comme à la fin du [chapitre sur le nettoyage](/mini-framework/05-nettoyage/). Relancez aussi `node tests/etat.test.ts`, `node tests/portees.test.ts` et `node tests/signaux.test.ts`.
 
 Ajoutez `tests/injection.test.ts` pour vérifier la recherche dans les portées.
 
@@ -295,4 +298,10 @@ Vue et React encadrent eux aussi l'endroit où ces fonctions peuvent être appel
 
 Un paramètre rend les besoins du composant visibles et permet de le tester sans contexte de montage. Lorsqu'une dépendance traverse plusieurs composants qui ne l'utilisent pas, le contexte partagé évite cette transmission répétée. En échange, il faut connaître la clé, le fournisseur et le moment où la recherche est autorisée. Fournir tout l'état expose aussi toutes ses opérations publiques, même à un composant qui n'en utilise qu'une partie.
 
-Le framework est complet pour cette série. Le [chapitre 7](/mini-framework/07-bilan/) le compare aux frameworks réels.
+Le framework est complet pour cette série. Le [chapitre de comparaison avec les frameworks réels](/mini-framework/07-bilan/) situe ses mécanismes par rapport à React, Vue, Svelte et Angular.
+
+## À retenir
+
+1. L'injection de dépendances retire à un objet la responsabilité de créer ou de choisir ses collaborateurs, qu'un autre code lui transmet, par exemple par son constructeur.
+2. Passer l'état en paramètre rend les besoins d'un composant visibles dans sa signature, mais cette transmission devient encombrante quand la valeur traverse des composants qui n'en ont pas besoin.
+3. Avec `fournir` et `injecter`, un ancêtre range une valeur sous une clé dans sa portée et un descendant la retrouve en remontant les portées, ce qui ressemble davantage à un localisateur de services qu'à l'injection au sens strict de Martin Fowler.

@@ -2,7 +2,7 @@
 title: "Construire un mini-framework"
 order: 1
 publishedAt: "2026-10-15"
-updatedAt: "2026-11-30"
+updatedAt: "2026-12-06"
 atelier: true
 ---
 
@@ -32,4 +32,4 @@ Les chapitres font évoluer les mêmes fichiers et se suivent dans l'ordre.
 6. [Fournir les services](/mini-framework/06-injection/) : séparer les composants du choix des objets qu'ils utilisent, avec l'injection de dépendances.
 7. [Comparer avec les frameworks réels](/mini-framework/07-bilan/) : situer le DOM virtuel et la compilation par rapport aux mécanismes construits.
 
-Le [corrigé final](/ressources/poo-patterns-frameworks/mini-framework/src/framework.ts) rassemble le framework obtenu à la fin du chapitre 6. Le dossier [`mini-framework`](/ressources/poo-patterns-frameworks/mini-framework/package.json) contient aussi l'application complète et ses vérifications.
+Le [corrigé final](/ressources/poo-patterns-frameworks/mini-framework/src/framework.ts) rassemble le framework obtenu à la fin du [chapitre sur l'injection de dépendances](/mini-framework/06-injection/). Le dossier [`mini-framework`](/ressources/poo-patterns-frameworks/mini-framework/package.json) contient aussi l'application complète et ses vérifications.

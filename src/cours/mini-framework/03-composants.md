@@ -1,13 +1,16 @@
 ---
 title: "Composants en fonctions ou en classes"
 order: 3
+niveau: fondamental
 publishedAt: "2026-10-21"
-updatedAt: "2026-10-21"
+updatedAt: "2026-12-06"
 ---
 
 # Composants en fonctions ou en classes
 
-Au [chapitre 2](/mini-framework/02-etat/), chaque écriture dans le store remplaçait toute la page. Ce remplacement faisait perdre le focus au champ et permettait au texte saisi d'être interprété comme du HTML. On va maintenant conserver les éléments pendant les mises à jour et modifier seulement leur contenu ou leurs propriétés.
+**Question du chapitre : faut-il écrire un composant comme une fonction ou comme une classe pour conserver ses éléments et nettoyer ses abonnements ?**
+
+Le [chapitre sur l'état observé](/mini-framework/02-etat/) a ajouté un store, un objet qui conserve l'état de l'interface et prévient les vues de ses changements. Chaque écriture dans ce store remplaçait toute la page avec `innerHTML`. Ce remplacement faisait perdre le focus au champ et permettait au texte saisi d'être interprété comme du HTML. On va maintenant conserver les éléments pendant les mises à jour et modifier seulement leur contenu ou leurs propriétés.
 
 Chaque ligne d'atelier deviendra un composant chargé de son affichage. On l'écrira comme une fonction, puis comme une classe dont le navigateur appelle les méthodes à l'insertion et au retrait. On pourra ainsi comparer le nettoyage des abonnements et retrouver l'idée des crochets de Template Method.
 
@@ -19,9 +22,9 @@ Ce regroupement convient aux éléments qui se répètent ou changent ensemble, 
 
 ## Écrire le composant comme une fonction
 
-Dans `src/main.ts`, conservez le catalogue, le type `Etat`, le store et l'action `reserver` du chapitre 2. Gardez les imports, sauf celui de `monterGabarit`, à remplacer par `monter`. Supprimez la fonction `gabarit`, la constante `racine`, l'appel à `monterGabarit` et les deux écouteurs posés sur la racine.
+Dans `src/main.ts`, conservez le catalogue, le type `Etat`, le store et l'action `reserver` écrits dans le [chapitre sur l'état observé](/mini-framework/02-etat/). Gardez les imports, sauf celui de `monterGabarit`, à remplacer par `monter`. Supprimez la fonction `gabarit`, la constante `racine`, l'appel à `monterGabarit` et les deux écouteurs posés sur la racine.
 
-Ajoutez ce composant. La page qui l'utilise sera écrite plus bas. Pour l'instant, le fichier ne contient donc plus de code de montage.
+Ajoutez ce composant. La page qui l'utilise sera écrite après la version en classe. Pour l'instant, le fichier ne contient donc plus de code de montage.
 
 ```ts
 function CarteAtelier(atelierId: number): [HTMLElement, () => void] {
@@ -52,7 +55,7 @@ La fonction ignore à quel moment son élément sera retiré de la page. Son app
 
 ## Le navigateur sait quand un élément est retiré
 
-Le navigateur peut prendre en charge ces moments grâce aux [éléments personnalisés](https://developer.mozilla.org/fr/docs/Web/API/Web_components/Using_custom_elements), une des technologies regroupées sous le nom **Web Components**. On écrit une classe qui hérite de `HTMLElement`, puis on l'enregistre sous un nom contenant un tiret, comme `carte-atelier`. Le navigateur reconnaît alors certaines méthodes de la classe et les appelle pendant le **cycle de vie** de l'élément, c'est-à-dire lors de sa connexion au document, de son retrait ou d'autres changements.
+Le navigateur peut signaler l'insertion et le retrait d'un élément grâce aux [éléments personnalisés](https://developer.mozilla.org/fr/docs/Web/API/Web_components/Using_custom_elements), une des technologies regroupées sous le nom **Web Components**. On écrit une classe qui hérite de `HTMLElement`, puis on l'enregistre sous un nom contenant un tiret, comme `carte-atelier`. Le navigateur reconnaît alors certaines méthodes de la classe et les appelle pendant le **cycle de vie** de l'élément, c'est-à-dire lors de sa connexion au document, de son retrait ou d'autres changements.
 
 - `connectedCallback()` s'exécute quand l'élément est connecté au document, directement ou avec l'un de ses ancêtres.
 - `disconnectedCallback()` s'exécute quand il est déconnecté du document, y compris au retrait de l'un de ses ancêtres.
@@ -141,7 +144,7 @@ La page s'abonne aussi pour écrire le message dans le paragraphe de statut. Ell
 
 Relancez la page et tapez une adresse complète. Vous pouvez saisir toutes les lettres sans cliquer de nouveau dans le champ, car les notifications ne le remplacent plus. Réservez ensuite l'atelier Dessin. Le message confirme la réservation et les places diminuent.
 
-Collez ensuite l'adresse piégée du chapitre 2, `<img/src/onerror=alert(1)>@a.fr`, puis réservez. Le message doit afficher la balise comme du texte, sans ouvrir de fenêtre. Le store et la classe de réservation n'ont pas changé. C'est la façon de reporter le message dans la page qui empêche son interprétation comme du HTML.
+Collez ensuite l'adresse piégée qui ouvrait une fenêtre avec le rendu par `innerHTML`, `<img/src/onerror=alert(1)>@a.fr`, puis réservez. Le message doit afficher la balise comme du texte, sans ouvrir de fenêtre. Le store et la classe de réservation n'ont pas changé. C'est la façon de reporter le message dans la page qui empêche son interprétation comme du HTML.
 
 Pour observer le désabonnement, remplacez temporairement la dernière ligne de `main.ts` par ces deux lignes. Elles gardent la fonction de démontage et rendent `demonter` et `store` accessibles depuis la console du navigateur.
 
@@ -200,7 +203,7 @@ On retrouve des cycles de vie dans les frameworks, sans que leurs mécanismes so
 
 React propose aussi les composants fonctions, avec des hooks depuis 2019. Le mot désigne ici des fonctions de son API, et non des méthodes de sous-classe. Un composant peut notamment déclarer un effet avec `useEffect`. La fonction passée à cet appel peut renvoyer un nettoyage que React exécutera lorsque l'effet doit être arrêté ou réexécuté. Comme dans le tuple renvoyé par notre `CarteAtelier`, le nettoyage est une fonction, mais c'est React qui la conserve et l'appelle.
 
-Vue, Svelte et Solid proposent également des composants écrits sous forme de fonctions ou de fichiers compilés, sans imposer l'héritage d'une classe à l'application. Le choix de la syntaxe n'enlève pas le besoin de suivre les abonnements. Au [chapitre 5](/mini-framework/05-nettoyage/), on construira le mécanisme dont notre version fonction a besoin. Le composant enregistrera son nettoyage auprès du framework au lieu de compter sur son appelant pour le conserver.
+Vue, Svelte et Solid proposent également des composants écrits sous forme de fonctions ou de fichiers compilés, sans imposer l'héritage d'une classe à l'application. Le choix de la syntaxe n'enlève pas le besoin de suivre les abonnements. Le [chapitre sur le nettoyage](/mini-framework/05-nettoyage/) construira le mécanisme dont notre version fonction a besoin. Le composant enregistrera son nettoyage auprès du framework au lieu de compter sur son appelant pour le conserver.
 
 ## Nuance, ce que coûte chaque version
 
@@ -210,4 +213,10 @@ Notre constructeur reçoit son argument parce que l'application appelle elle-mê
 
 La fonction n'a besoin ni d'hériter d'un élément HTML ni de s'enregistrer sous un nom de balise. En revanche, quelqu'un doit conserver et exécuter son nettoyage. La classe délègue ce suivi au navigateur, alors que notre fonction attend encore cette aide du framework.
 
-Les deux versions partagent une autre limite. Chaque carte possède une fonction `afficher` qui met à jour son texte et son bouton à chaque écriture dans le store. Taper une lettre recalcule donc le texte de toutes les cartes, alors que seul l'état des boutons dépend du courriel. Le [chapitre 4](/mini-framework/04-signaux/) sépare ces mises à jour et construit les abonnements à partir des données que chacune lit.
+Les deux versions partagent une autre limite. Chaque carte possède une fonction `afficher` qui met à jour son texte et son bouton à chaque écriture dans le store. Taper une lettre recalcule donc le texte de toutes les cartes, alors que seul l'état des boutons dépend du courriel. Le [chapitre sur les signaux](/mini-framework/04-signaux/) sépare ces mises à jour et construit les abonnements à partir des données que chacune lit.
+
+## À retenir
+
+1. Un composant qui crée ses éléments une seule fois, puis modifie seulement leur `textContent` ou leurs propriétés, garde le focus et les écouteurs de ses éléments et n'interprète pas le texte comme du HTML.
+2. Un élément personnalisé écrit en classe reçoit du navigateur les appels `connectedCallback` et `disconnectedCallback`, ce qui lui permet de se désabonner seul quand il quitte le document.
+3. Un composant écrit comme une fonction renvoie son nettoyage à son appelant, qui doit le conserver et l'exécuter au retrait, sinon l'abonnement oublié continue de mettre à jour des éléments retirés.
