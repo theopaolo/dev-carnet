@@ -14,7 +14,7 @@ Comparer des bases de données ne suffit pas : il faut trancher, expliquer ce ch
 
 ## Éliminer, puis comparer
 
-Une décision technique se prend en deux temps. D'abord, les **contraintes** éliminent les options qui ne conviennent pas. Ensuite, les **critères** permettent de comparer les options qui restent. Le cours d'architecture logicielle détaille cette méthode dans la section [éliminer les options incompatibles puis comparer](/architecture-logicielle/04-criteres/#eliminer-les-options-incompatibles-puis-comparer).
+Une décision technique se prend en deux temps. D'abord, les **contraintes** éliminent les options qui ne conviennent pas. Ensuite, les **critères** permettent de comparer celles qui restent.
 
 Une contrainte est une condition non négociable, comme un hébergement dans l'Union européenne, un fonctionnement hors connexion obligatoire ou un budget maximal. Dès qu'une option ne la respecte pas, on l'écarte, quelles que soient ses autres qualités. Un critère, au contraire, sert à comparer les options restantes entre elles : la simplicité d'exploitation, la maîtrise du coût ou la facilité à changer de solution.
 
@@ -24,7 +24,7 @@ Il faut fixer les contraintes, les critères et leurs poids **avant** de noter l
 
 Pour choisir une base de données, les critères suivants reviennent souvent. Retiens-en quatre à six, ceux qui comptent vraiment pour ton projet.
 
-- **Les questions principales** : la base répond-elle facilement aux questions les plus fréquentes de l'application ? Le [chapitre sur les familles de bases](/bdd/04-familles-de-bases/) donne la méthode.
+- **Les questions principales** : la base répond-elle facilement aux questions les plus fréquentes de l'application ?
 - **La cohérence** : la base garantit-elle la cohérence forte là où le besoin l'exige ?
 - **L'exploitation** : combien de temps faut-il pour l'installer, la mettre à jour, la surveiller et la sauvegarder ?
 - **Le coût** : combien coûtent l'hébergement, le stockage, les transferts et le temps humain sur un an, au volume prévu ?
@@ -32,11 +32,11 @@ Pour choisir une base de données, les critères suivants reviennent souvent. Re
 - **Les compétences** : l'équipe connaît-elle déjà la base et son langage ?
 - **L'hébergement** : où les données sont-elles stockées, sous quelle juridiction, et qui peut couper le service ?
 
-La réversibilité mérite une attention particulière, car le [chapitre sur la décision avant le code](/bdd/01-decider-avant-de-coder/) montre que changer de base principale coûte cher une fois le projet lancé. Choisir une option facile à quitter laisse le droit de se tromper.
+La réversibilité mérite une attention particulière : changer de base principale coûte cher une fois le projet lancé. Choisir une option facile à quitter te laisse le droit de te tromper.
 
 ## Une grille pour La Fabrique
 
-Reprenons La Fabrique, la plateforme où des membres créent des projets et y contribuent. Sa fiche de besoin indique environ 6 000 lectures et 400 écritures par jour, quelques mégaoctets de données, des adresses e-mail de membres, un petit budget et une équipe qui connaît SQL.
+Reprenons la fiche de besoin de La Fabrique : environ 6 000 lectures et 400 écritures par jour, quelques mégaoctets de données, des adresses e-mail de membres, un petit budget et une équipe qui connaît SQL.
 
 On pose deux contraintes : les données doivent rester hébergées dans l'Union européenne, et on doit pouvoir tout exporter facilement. Trois options passent ce filtre :
 

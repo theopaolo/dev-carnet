@@ -21,8 +21,6 @@ Un moteur de base de données (ou SGBD, pour système de gestion de base de donn
 3. **Protéger les écritures validées**, même si le courant est coupé une seconde plus tard.
 4. **Faire travailler plusieurs personnes en même temps** sans qu'elles écrasent le travail des autres.
 
-Ce chapitre reprend ces quatre tâches avec les données de **La Fabrique**, la plateforme collaborative où des membres créent des projets et y contribuent (son modèle est détaillé dans [Comprendre le modèle relationnel](/sql-orm/01-modele-relationnel/)). Le découpage vient de l'article *Architecture of a Database System* de Hellerstein, Stonebraker et Hamilton, publié en 2007, qui reste une référence pour comprendre l'intérieur d'un moteur relationnel. La [page sur l'architecture de SQLite](https://www.sqlite.org/arch.html) reprend la même organisation sur un moteur plus léger.
-
 ## Le parcours d'une requête
 
 Une requête SQL décrit le résultat voulu, sans dire comment l'obtenir. Le moteur la traite en trois étapes : d'abord, il **analyse** le texte pour vérifier la syntaxe et les noms de tables, ensuite il **planifie** la réponse en choisissant un chemin parmi plusieurs possibles, et enfin il **exécute** ce plan et renvoie les lignes correspondantes.
@@ -43,7 +41,7 @@ SELECT title FROM projects WHERE status = 'active';
 -- SCAN projects
 ```
 
-`SCAN` signifie que le moteur lit toute la table, ligne par ligne, parce qu'aucun index ne porte sur `status`. Avec cinq projets, la différence est invisible, mais avec un million de projets, elle se compte en secondes. Le cours SQL et ORM montre comment [choisir et observer un index](/sql-orm/07-performance-et-concurrence/#choisir-et-observer-un-index) sur un exemple complet.
+`SCAN` signifie que le moteur lit toute la table, ligne par ligne, parce qu'aucun index ne porte sur `status`. Avec cinq projets, la différence est invisible, mais avec un million de projets, elle se compte en secondes.
 
 ## Les données sont rangées en pages
 
@@ -75,7 +73,7 @@ Un index a cependant un prix : il ralentit les écritures. Dès qu'on ajoute, mo
 
 ## Le journal protège les écritures validées
 
-Quand une application reçoit la confirmation d'un `COMMIT`, elle compte sur une promesse : la modification survivra à une panne. C'est la **durabilité**, le D de ACID, présentée dans le cours SQL et ORM avec les [garanties ACID](/sql-orm/03-ecrire-et-proteger/#lire-les-garanties-acid).
+Quand une application reçoit la confirmation d'un `COMMIT`, elle compte sur une promesse : la modification survivra à une panne. C'est la **durabilité** (le D de ACID).
 
 Pour tenir cette promesse, un moteur ne modifie pas directement les pages de la base. Il note d'abord le changement à la fin d'un fichier à part, appelé **journal d'écriture anticipée** (*write-ahead log*, ou WAL), puis demande au système d'exploitation de l'écrire physiquement sur le disque. C'est seulement à ce moment-là qu'il confirme le `COMMIT`. Les pages principales de la base sont mises à jour plus tard, en arrière-plan.
 
@@ -97,9 +95,9 @@ sequenceDiagram
 
 Si le courant est coupé après la confirmation, le journal est déjà sur le disque. Au redémarrage, le moteur le relit et rejoue les modifications qui n'avaient pas encore été recopiées. De plus, écrire à la fin d'un fichier est bien plus rapide que de modifier des pages dispersées sur le disque.
 
-PostgreSQL utilise toujours ce mécanisme. SQLite emploie par défaut un autre procédé, le journal d'annulation, mais propose le mode WAL en option avec `PRAGMA journal_mode = WAL`, ce qui est généralement recommandé pour une application web. La [documentation de SQLite sur le mode WAL](https://www.sqlite.org/wal.html) détaille ses avantages et ses limites.
+PostgreSQL utilise toujours ce mécanisme. SQLite emploie par défaut un autre procédé (le journal d'annulation), mais propose le mode WAL en option avec `PRAGMA journal_mode = WAL`, qui est recommandé pour une application web.
 
-La durabilité dépend aussi de la configuration. Forcer l'écriture sur le disque prend du temps, si bien que certains réglages l'espacent pour aller plus vite. Quand on active son journal, Redis l'écrit sur le disque une fois par seconde par défaut : on risque donc de perdre la dernière seconde d'écritures en cas de panne. Ce compromis peut convenir à un cache, mais certainement pas à des paiements. Enfin, un journal sur disque protège contre un arrêt brutal du serveur, mais pas contre la destruction du disque lui-même : la durabilité complète repose toujours sur l'association du journal, de la réplication et des sauvegardes.
+La durabilité dépend aussi de la configuration. Forcer l'écriture sur le disque prend du temps, donc certains réglages l'espacent pour aller plus vite. Quand on active son journal, Redis l'écrit sur le disque une fois par seconde par défaut : on risque alors de perdre la dernière seconde d'écritures en cas de panne. Ce compromis convient à un cache, mais pas à des paiements. Enfin, un journal sur disque protège contre un arrêt brutal du serveur, mais pas contre la destruction du disque lui-même : la durabilité complète repose sur l'association du journal, de la réplication et des sauvegardes.
 
 ## Plusieurs personnes écrivent en même temps
 
@@ -109,7 +107,7 @@ Une base partagée reçoit des requêtes de plusieurs personnes au même moment.
 
 **PostgreSQL traite plusieurs écritures en même temps.** Deux personnes qui modifient deux lignes différentes travaillent en parallèle, tandis que deux personnes qui modifient la même ligne passent l'une après l'autre : la seconde attend que la première ait validé ou annulé sa transaction.
 
-Ces règles protègent la base, mais pas toujours la logique de l'application. Par exemple, deux personnes peuvent lire la même valeur, la modifier chacune de leur côté, puis enregistrer leur changement l'une après l'autre : la seconde écriture efface alors la première sans déclencher d'erreur. Le cours SQL et ORM explique cette [mise à jour perdue](/sql-orm/07-performance-et-concurrence/#comprendre-une-mise-a-jour-perdue) et la façon de l'éviter.
+Ces règles protègent la base, mais pas toujours la logique de l'application. Par exemple, deux personnes peuvent lire la même valeur, la modifier chacune de leur côté, puis enregistrer leur changement l'une après l'autre : la seconde écriture efface alors la première sans déclencher d'erreur (c'est une **mise à jour perdue**).
 
 ## Arbre B ou arbre LSM
 
@@ -121,7 +119,7 @@ L'**arbre LSM** (*log-structured merge tree*) fait le compromis inverse. Les éc
 
 Les écritures deviennent ainsi très rapides, puisqu'elles se contentent d'ajouter des données en fin de fichier. En contrepartie, les lectures coûtent plus cher : une même valeur peut se trouver en mémoire ou dans l'un des fichiers précédents, que le moteur doit parcourir du plus récent au plus ancien (les moteurs ajoutent souvent des filtres de Bloom pour savoir rapidement qu'une clé est absente d'un fichier). De plus, la compaction consomme du disque et du processeur à des moments qu'on ne contrôle pas toujours. À l'inverse, l'arbre B garde chaque clé à un seul endroit, ce qui facilite la pose de verrous et l'isolation forte des transactions.
 
-RocksDB, Cassandra et ScyllaDB reposent sur des arbres LSM, tandis que SQLite, PostgreSQL et MySQL utilisent des arbres B. Les livres *Designing Data-Intensive Applications* (2e édition) de Martin Kleppmann et Chris Riccomini et *Database Internals* d'Alex Petrov comparent ces deux structures en détail.
+RocksDB, Cassandra et ScyllaDB reposent sur des arbres LSM, tandis que SQLite, PostgreSQL et MySQL utilisent des arbres B.
 
 ## Garder plusieurs versions d'une ligne
 
@@ -133,7 +131,7 @@ Le principe tient en une idée : une modification ne remplace pas la ligne exist
 
 Prenons un exemple dans La Fabrique. Ada renomme le projet "Site de recettes" en "Recettes de saison", sans avoir encore validé. Pendant ce temps, Bruno affiche la liste des projets : il voit encore "Site de recettes", sans avoir à attendre et sans tomber sur un changement à moitié appliqué. Dès que la transaction d'Ada est validée, les nouvelles lectures voient "Recettes de saison". Attention toutefois : les instantanés protègent les lectures, mais n'empêchent pas toutes les anomalies entre écritures concurrentes. Deux transactions peuvent par exemple lire le même instantané, vérifier chacune qu'une règle métier est respectée, puis modifier deux lignes différentes et violer cette règle une fois réunies (un phénomène appelé biais d'écriture, ou *write skew*).
 
-Comme ces anciennes versions finissent par occuper de l'espace disque, PostgreSQL les supprime régulièrement grâce à une tâche de nettoyage automatique appelée `VACUUM`. Si une table est modifiée très souvent et que ce nettoyage prend du retard, sa taille peut alors augmenter sensiblement. La [documentation de PostgreSQL sur le MVCC](https://www.postgresql.org/docs/current/mvcc-intro.html) présente ce mécanisme et les niveaux d'isolation. Le cours SQL et ORM montre comment [adapter la transaction au moteur](/sql-orm/07-performance-et-concurrence/#adapter-la-transaction-au-moteur).
+Comme ces anciennes versions finissent par occuper de l'espace disque, PostgreSQL les supprime régulièrement grâce à une tâche de nettoyage automatique appelée `VACUUM`. Si une table est modifiée très souvent et que ce nettoyage prend du retard, sa taille peut augmenter sensiblement.
 
 ## Ce que ces mécanismes changent dans un choix
 
@@ -159,7 +157,7 @@ Pour chaque situation, indique le mécanisme en jeu et ce que tu vérifierais av
 
 Pour t'entraîner sur une vraie base, télécharge [schema.sql](/ressources/sql-orm/schema.sql) et [seed.sql](/ressources/sql-orm/seed.sql), charge-les dans SQLite, puis compare le plan de `SELECT * FROM contributions WHERE role = 'auteur'` avant et après `CREATE INDEX contributions_role_idx ON contributions(role)`.
 
-**Éléments de réponse.** Pour la première situation, 1 500 votes en 60 secondes représentent 25 écritures par seconde (1 500 / 60). Si chacune dure environ une milliseconde, elles n'occupent le moteur que 25 millisecondes par seconde : la file d'attente reste donc très courte, et mieux vaut mesurer avant d'envisager un changement de base. Pour la deuxième situation, le plan montre probablement `SCAN contributions`, si bien qu'un index sur `role` est à envisager. Pour la troisième situation, cette option sacrifie la durabilité au profit de la vitesse : en cas de panne, des écritures déjà confirmées à l'application peuvent disparaître.
+**Éléments de réponse.** Pour la première situation, 1 500 votes en 60 secondes représentent 25 écritures par seconde (1 500 / 60). Si chacune dure environ une milliseconde, elles n'occupent le moteur que 25 millisecondes par seconde : la file d'attente reste donc très courte, et mieux vaut mesurer avant d'envisager un changement de base. Pour la deuxième situation, le plan montre probablement `SCAN contributions` : un index sur `role` est donc à envisager. Pour la troisième situation, cette option sacrifie la durabilité au profit de la vitesse : en cas de panne, des écritures déjà confirmées à l'application peuvent disparaître.
 
 ## À retenir
 

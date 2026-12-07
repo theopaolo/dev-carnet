@@ -40,7 +40,7 @@ flowchart LR
 
 Chaque copie supplémentaire pose une question concrète. Que se passe-t-il si Chloé perd sa connexion avant que la base reçoive sa contribution ? Pendant combien de temps la page du projet affiche-t-elle encore l'ancienne liste de contributeurs ? Si Chloé supprime son compte, faut-il aussi l'effacer des sauvegardes ?
 
-Un petit projet n'a pas besoin de toutes ces copies. Mais dès qu'il en existe deux, il faut savoir laquelle sert de référence quand elles ne sont plus d'accord. Les chapitres sur [l'emplacement de la base](/bdd/05-ou-vit-la-base/), [les copies multiples](/bdd/06-plusieurs-copies/) et [la synchronisation](/bdd/07-local-first/) montrent comment gérer ces écarts.
+Un petit projet n'a pas besoin de toutes ces copies. Mais dès qu'il en existe deux, il faut savoir laquelle sert de référence quand elles ne sont plus d'accord.
 
 ## Données sources et données dérivées
 
@@ -58,7 +58,7 @@ Une erreur classique consiste à ranger une donnée source dans un outil prévu 
 
 ## Ce qui coûte cher à changer
 
-Certains choix se corrigent en une après-midi, d'autres demandent des semaines de travail. En architecture logicielle, on appelle cela la [réversibilité](/architecture-logicielle/04-criteres/).
+Certains choix se corrigent en une après-midi, d'autres demandent des semaines de travail. C'est ce qu'on appelle la **réversibilité**.
 
 Une fois que l'application a de vrais utilisateurs, trois changements coûtent cher :
 

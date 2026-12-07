@@ -50,7 +50,7 @@ PostgreSQL utilise le mode asynchrone par défaut. Le retard des répliques rest
 
 ## Relire ce qu'on vient d'écrire
 
-Le retard des répliques provoque vite un problème très visible pour l'utilisateur. Chloé rejoint un projet et son écriture est enregistrée sur la base principale. Aussitôt après, la page se recharge en lisant une réplique qui n'a pas encore reçu la modification, si bien que la contribution de Chloé semble avoir disparu de l'écran.
+Le retard des répliques provoque vite un problème visible pour l'utilisateur. Chloé rejoint un projet et son écriture est enregistrée sur la base principale. Aussitôt après, la page se recharge en lisant une réplique qui n'a pas encore reçu la modification : la contribution de Chloé semble avoir disparu de l'écran.
 
 ```mermaid
 sequenceDiagram
@@ -71,7 +71,7 @@ Pour éviter cette confusion, une application doit garantir que chaque utilisate
 
 - Envoyer les lectures d'un utilisateur vers la principale pendant quelques secondes après chacune de ses écritures.
 - Lire systématiquement sur la principale les données que l'utilisateur modifie lui-même, comme son profil.
-- Afficher immédiatement dans l'interface la valeur envoyée sans attendre la relecture : c'est le principe de l'interface optimiste, présenté dans le [chapitre sur le local-first et la synchronisation](/bdd/07-local-first/).
+- Afficher immédiatement dans l'interface la valeur envoyée sans attendre la relecture (le principe de l'interface optimiste).
 
 Un autre effet surprend souvent les utilisateurs quand plusieurs répliques n'ont pas le même retard : un visiteur recharge une page deux fois de suite, tombe d'abord sur une réplique à jour puis sur une réplique en retard, et voit une donnée apparaître puis disparaître comme si le temps reculait. On évite ce phénomène (en garantissant des **lectures monotones**) en dirigeant toujours un même utilisateur vers la même réplique pendant sa session.
 
@@ -94,28 +94,28 @@ Conserver des sauvegardes pose aussi une question de données personnelles : si 
 
 *Approfondissement*
 
-Le partitionnement (en anglais *sharding*) répartit les données entre plusieurs machines à partir d'une clé. On peut par exemple ranger les membres dont l'identifiant est pair sur une machine et les identifiants impairs sur une autre, si bien que chaque machine ne stocke qu'une partie de la base et n'absorbe qu'une partie des écritures.
+Le partitionnement (en anglais *sharding*) répartit les données entre plusieurs machines à partir d'une clé. On peut par exemple ranger les membres dont l'identifiant est pair sur une machine et les identifiants impairs sur une autre : chaque machine ne stocke ainsi qu'une partie de la base et n'absorbe qu'une partie des écritures.
 
-On recourt au partitionnement quand une seule machine ne suffit plus à contenir les données ou à absorber les écritures. En contrepartie, son coût en complexité est élevé : une requête qui couvre plusieurs partitions doit interroger plusieurs machines puis rassembler leurs réponses, une transaction qui touche deux partitions devient difficile à garantir, et ajouter une nouvelle machine oblige à déplacer une partie des données. Il faut aussi éviter les **points chauds** : si une clé concentre beaucoup plus d'activité que les autres, par exemple un projet très populaire, la partition qui l'héberge sature pendant que les autres restent peu sollicitées.
+On recourt au partitionnement quand une seule machine ne suffit plus à contenir les données ou à absorber les écritures. En contrepartie, son coût en complexité est élevé : une requête qui couvre plusieurs partitions doit interroger plusieurs machines puis rassembler leurs réponses, une transaction qui touche deux partitions devient difficile à garantir, et ajouter une nouvelle machine oblige à déplacer une partie des données. Il faut aussi éviter les **points chauds** : si une clé concentre beaucoup plus d'activité que les autres (par exemple un projet très populaire), la partition qui l'héberge sature pendant que les autres restent peu sollicitées.
 
-Les ordres de grandeur du [chapitre sur la description d'un besoin](/bdd/03-decrire-un-besoin/) aident à situer ce seuil. La Fabrique pèse quelques mégaoctets, et 50 capteurs produisent environ 4,7 gigaoctets par an, alors qu'un seul serveur actuel stocke sans difficulté des centaines de gigaoctets. Le partitionnement concerne donc des services à très grande échelle, et rarement un premier projet.
+Pour situer ce seuil, rappelle-toi que La Fabrique pèse quelques mégaoctets et que 50 capteurs produisent environ 4,7 gigaoctets par an, alors qu'un seul serveur actuel stocke sans difficulté des centaines de gigaoctets. Le partitionnement concerne donc des services à très grande échelle, rarement un premier projet.
 
 ## Cohérence, disponibilité et latence
 
 *Approfondissement*
 
-Les copies d'une base communiquent par le réseau, qui peut toujours se couper. Le **théorème CAP**, formulé par Eric Brewer en 2000 puis démontré par Seth Gilbert et Nancy Lynch en 2002, décrit ce qui se passe alors. Pendant une coupure entre deux copies, un système doit choisir entre deux comportements :
+Les copies d'une base communiquent par le réseau, qui peut toujours se couper. Le **théorème CAP** décrit le choix qui s'impose pendant une coupure entre deux copies :
 
 - **Rester cohérent** (en anglais *consistent*) : refuser de répondre tant que les copies ne peuvent pas se mettre d'accord. Dans CAP, cette cohérence désigne précisément la **linéarisabilité**, c'est-à-dire l'illusion d'une copie unique toujours à jour, qui n'a rien à voir avec la cohérence des garanties ACID.
 - **Rester disponible** (en anglais *available*) : répondre quand même, au risque de renvoyer une valeur ancienne.
 
-On résume souvent CAP par "choisir deux propriétés sur trois", mais cette formule est trompeuse, car on ne choisit pas d'avoir une coupure réseau. De plus, CAP a un périmètre très étroit (uniquement la linéarisabilité face aux coupures réseau) et présente aujourd'hui surtout un intérêt historique. La vraie question pratique reste plus simple : pendant une coupure, préfères-tu renvoyer une erreur ou une réponse peut-être périmée ?
+On résume souvent CAP par "choisir deux propriétés sur trois", mais cette formule est trompeuse, car on ne choisit pas d'avoir une coupure réseau. La vraie question pratique reste simple : pendant une coupure, préfères-tu renvoyer une erreur ou une réponse peut-être périmée ?
 
-Le modèle **PACELC**, proposé par Daniel Abadi en 2010, complète CAP en décrivant la situation normale. Même sans coupure, un système doit arbitrer entre une **latence** faible (le temps d'attente avant la réponse) et une cohérence forte, car attendre l'accord des copies prend du temps. Ce modèle décrit mieux les compromis quotidiens, puisque les coupures restent rares alors que le temps de réponse compte à chaque requête. Le livre *Designing Data-Intensive Applications* (2e édition) de Martin Kleppmann et Chris Riccomini détaille ces modèles de cohérence et les limites du théorème CAP.
+Le modèle **PACELC** complète CAP pour la situation normale. Même sans coupure, un système doit arbitrer entre une **latence** faible (répondre vite) et une cohérence forte, car attendre l'accord des copies prend du temps. Ce compromis compte au quotidien, puisque les coupures restent rares alors que le temps de réponse se sent à chaque requête.
 
 ## Choisir la cohérence donnée par donnée
 
-Toutes les données d'une application n'exigent pas le même niveau de cohérence. Comme le propose le [chapitre sur la description d'un besoin](/bdd/03-decrire-un-besoin/), il faut repérer les quelques informations qui demandent une cohérence stricte : un stock, un solde, une réservation ou un vote. On les lit et on les écrit sur la base principale, dans une transaction et sans cache, tandis que les autres peuvent passer par un cache ou une réplique.
+Toutes les données d'une application n'exigent pas le même niveau de cohérence. Repère les quelques informations qui demandent une cohérence stricte : un stock, un solde, une réservation ou un vote. On les lit et on les écrit sur la base principale, dans une transaction et sans cache, tandis que les autres peuvent passer par un cache ou une réplique.
 
 Pour La Fabrique, on peut résumer ces choix ainsi :
 

@@ -56,15 +56,13 @@ sequenceDiagram
     LB-->>B: Affiche le nouveau nom
 ```
 
-Dans ce modèle, l'interface ne parle plus jamais directement au serveur : elle lit et écrit uniquement dans la copie locale, si bien que chaque clic répond en quelques millisecondes quelle que soit la qualité du réseau.
+Dans ce modèle, l'interface ne parle plus directement au serveur : elle lit et écrit uniquement dans la copie locale. Chaque clic répond donc en quelques millisecondes, quelle que soit la qualité du réseau.
 
 ## Le cas de Linear
 
-Linear est un outil de gestion de tâches connu pour la rapidité de son interface. Tuomas Artman, l'un de ses fondateurs, a présenté son moteur de synchronisation dans plusieurs conférences et dans l'article *Scaling the Linear Sync Engine*. Son architecture reprend exactement ces quatre étapes : le navigateur conserve une copie locale des données de l'équipe, l'interface la lit directement, et les modifications partent vers le serveur, qui les enregistre puis les diffuse aux autres membres connectés.
+Linear est un outil de gestion de tâches connu pour la rapidité de son interface. Son architecture reprend exactement ces quatre étapes : le navigateur conserve une copie locale des données de l'équipe, l'interface la lit directement, et les modifications partent vers le serveur, qui les enregistre puis les diffuse aux autres membres connectés.
 
-Deux choix de Linear méritent d'être retenus. D'abord, l'équipe a conçu le moteur dès le premier jour au lieu de l'ajouter après coup, si bien que toute l'interface repose sur la lecture de la copie locale. Ensuite, le serveur reste l'autorité qui fixe l'ordre des modifications. Ce choix simplifie beaucoup la gestion des conflits, même s'il rend le serveur indispensable pour que les changements circulent entre les appareils.
-
-Les détails internes de ce moteur évoluent vite et ne sont pas tous publics : l'important ici est de retenir le principe plutôt que la recette exacte.
+Deux choix de Linear méritent d'être retenus. D'abord, l'équipe a conçu le moteur dès le premier jour au lieu de l'ajouter après coup : toute l'interface repose sur la lecture de la copie locale. Ensuite, le serveur reste l'autorité qui fixe l'ordre des modifications. Ce choix simplifie beaucoup la gestion des conflits, même s'il rend le serveur indispensable pour que les changements circulent entre les appareils.
 
 ## Quand deux modifications se contredisent
 
@@ -84,9 +82,9 @@ La plupart des applications combinent ces stratégies : elles laissent la derni�
 
 *Approfondissement*
 
-Un CRDT, pour *conflict-free replicated data type*, est un type de données conçu pour être modifié sur plusieurs copies en même temps puis fusionné sans conflit. Le terme vient des travaux de Marc Shapiro et de ses collègues, publiés en 2011.
+Un CRDT (*conflict-free replicated data type*) est un type de données conçu pour être modifié sur plusieurs copies en même temps puis fusionné sans conflit.
 
-Prenons un texte modifié en même temps par deux personnes : Ada ajoute un mot au début pendant que Théo corrige une faute à la fin. Un CRDT de texte ne mémorise pas "le caractère à la position 12", car cette position change dès qu'on insère un mot avant. Il attribue plutôt un identifiant unique à chaque caractère et retient après quel caractère il a été placé, si bien que les deux modifications donnent exactement le même texte quel que soit l'ordre dans lequel chaque copie les applique.
+Prenons un texte modifié en même temps par deux personnes : Ada ajoute un mot au début pendant que Théo corrige une faute à la fin. Un CRDT de texte ne mémorise pas "le caractère à la position 12", car cette position change dès qu'on insère un mot avant. Il attribue plutôt un identifiant unique à chaque caractère et retient après quel caractère il a été placé. Les deux modifications donnent ainsi exactement le même texte, quel que soit l'ordre dans lequel chaque copie les applique.
 
 Les bibliothèques Yjs et Automerge mettent en œuvre ces structures pour JavaScript. Elles servent surtout à l'édition collaborative de texte, de dessins ou de tableaux.
 
@@ -94,7 +92,7 @@ Les CRDT ont toutefois un coût. Comme ils conservent des informations sur l'his
 
 ## Les sept idéaux du local-first
 
-En 2019, Martin Kleppmann, Adam Wiggins, Peter van Hardenberg et Mark McGranaghan, du laboratoire Ink & Switch, ont publié l'article *Local-first software: you own your data, in spite of the cloud*. Ils y proposent sept idéaux pour une application :
+Le laboratoire Ink & Switch a popularisé le terme en proposant sept idéaux pour une application local-first :
 
 1. **Rapide** : l'interface ne te fait pas attendre le serveur pour lire ou écrire.
 2. **Multi-appareils** : tes données se retrouvent sur tous tes appareils.
@@ -131,7 +129,7 @@ Le local-first convient bien aux outils de travail utilisés toute la journée, 
 - **Zero**, **ElectricSQL** et **PowerSync** synchronisent une partie d'une base PostgreSQL vers une copie locale sur l'appareil.
 - **Yjs** et **Automerge** fournissent des CRDT et laissent à l'application le choix du serveur.
 
-Ce domaine évolue très vite : des outils apparaissent, changent de modèle économique ou s'arrêtent d'une année à l'autre. Avant d'en choisir un, vérifie l'état actuel du projet, sa licence, la possibilité de l'héberger toi-même et la façon de récupérer tes données s'il disparaît. Ces critères sont détaillés dans le cours [Architecture logicielle](/architecture-logicielle/04-criteres/).
+Ce domaine évolue très vite : des outils apparaissent, changent de modèle économique ou s'arrêtent d'une année à l'autre. Avant d'en choisir un, vérifie l'état actuel du projet, sa licence, la possibilité de l'héberger toi-même et la façon de récupérer tes données s'il disparaît.
 
 ## Exercice
 

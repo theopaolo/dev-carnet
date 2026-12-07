@@ -10,95 +10,93 @@ updatedAt: "2026-12-06"
 
 **Question du chapitre : quelles questions ton application posera-t-elle à ses données ?**
 
-Pour choisir une base, il faut d'abord savoir ce qu'on va lui demander. Ce chapitre propose une méthode pour poser ce besoin à plat : qui utilise les données, à quelle fréquence on lit et on écrit, quel volume on stocke, ce que signifie "à jour" et ce qui se passe sans réseau. Toutes ces réponses tiennent dans une fiche d'une page, dont le [chapitre sur les familles de bases](/bdd/04-familles-de-bases/) montre ensuite comment se servir pour comparer les options.
+Avant de choisir une base, il faut savoir ce qu'on va lui demander. Ce chapitre t'aide à résumer ton besoin en une fiche courte : qui utilise l'application, quelles questions reviennent le plus, dans quels volumes et sous quelles contraintes.
 
 ## Partir des personnes et de leurs actions
 
-Une base ne sert pas à "stocker des données" dans l'abstrait : elle répond à des personnes qui accomplissent des actions précises. Commence donc par lister qui utilise l'application et ce que chacun y fait.
+Une base ne sert pas à "stocker des données" dans l'abstrait : elle répond à des personnes qui font des actions précises. Commence par lister qui utilise l'application et ce que chacun y fait.
 
-Pour **La Fabrique**, on distingue trois profils :
+Pour **La Fabrique**, trois profils suffisent :
 
 - Un **membre** crée un projet, rejoint un projet existant et consulte ses contributions.
 - Un **visiteur** parcourt les projets publics et cherche un projet par mot-clé.
-- L'**équipe d'animation** suit combien de projets sont actifs chaque mois.
+- L'**équipe d'animation** suit le nombre de projets actifs chaque mois.
 
-Chaque action se traduit ensuite en une question précise posée aux données : "consulter ses contributions" devient "lister les projets auxquels ce membre contribue, avec son rôle", et "suivre les projets actifs" devient "compter les projets actifs par mois".
+Traduis ensuite chaque action en question posée aux données. "Consulter ses contributions" devient "lister les projets auxquels ce membre contribue, avec son rôle". "Suivre les projets actifs" devient "compter les projets actifs par mois".
 
-Si ton projet possède déjà des *user stories*, elles forment un bon point de départ (le cours [Stories et backlog](/stories-backlog/) explique comment les rédiger). Ne garde toutefois que les cinq à huit questions les plus fréquentes ou les plus importantes, car une liste de trente questions rend toute comparaison illisible.
+Les *user stories* sont un outil très pratique pour faire ce travail (un cours [Stories et backlog](/stories-backlog/) est disponible si tu veux approfondir). Limite-toi à cinq à huit questions essentielles : au-delà, la comparaison devient difficile.
 
 ## Compter les lectures et les écritures
 
-Une **lecture** consulte des données sans les modifier, tandis qu'une **écriture** en ajoute, en modifie ou en supprime. La plupart des applications lisent beaucoup plus qu'elles n'écrivent, mais ce n'est pas toujours le cas.
+Une **lecture** consulte des données sans les modifier. Une **écriture** en ajoute, en modifie ou en supprime. Selon l'application, l'équilibre entre les deux change du tout au tout.
 
-Faisons une estimation pour La Fabrique avec des hypothèses volontairement simples. Si ses 200 membres ouvrent chacun 30 pages par jour en moyenne et que chaque page déclenche une lecture, on atteint 6 000 lectures quotidiennes (200 × 30). S'ils font en parallèle 2 modifications par jour, cela représente 400 écritures quotidiennes (200 × 2), soit un rapport d'environ 15 lectures pour 1 écriture.
+Prenons **La Fabrique** avec des ordres de grandeur simples : 200 membres qui ouvrent 30 pages par jour font environ 6 000 lectures quotidiennes. S'ils font 2 modifications par jour, cela représente 400 écritures, soit environ 15 lectures pour 1 écriture.
 
-Une messagerie instantanée a un profil très différent : chaque message envoyé est une écriture, lue ensuite par quelques personnes seulement. De même, un capteur qui envoie une mesure toutes les dix secondes écrit sans arrêt, alors qu'on ne lit ses données que de temps en temps pour calculer des moyennes.
+À l'inverse, une messagerie instantanée écrit beaucoup pour peu de lecteurs par message. Un capteur qui envoie une mesure toutes les dix secondes écrit en continu, alors qu'on ne lit ses données que ponctuellement pour calculer des moyennes.
 
-Ce rapport oriente directement le choix technique. Une application qui lit beaucoup tire parti des index et des caches, alors qu'une application qui écrit beaucoup doit limiter tout ce qui ralentit les écritures, à commencer par les index.
+Ce rapport oriente directement les choix techniques : une base qui lit beaucoup profite des index et des caches, tandis qu'une base qui écrit beaucoup doit limiter tout ce qui ralentit les écritures, à commencer par les index.
 
-Les chiffres exacts importent peu, car seul compte l'**ordre de grandeur** : des centaines, des milliers ou des millions d'opérations par jour. Note toujours tes hypothèses à côté du résultat, afin qu'on puisse les ajuster facilement si elles changent.
+Inutile de viser un chiffre exact : seul l'**ordre de grandeur** compte (des centaines, des milliers ou des millions d'opérations par jour).
 
 ## Estimer le volume
 
-Le volume désigne la quantité totale de données stockées, et il reste souvent bien plus petit qu'on ne l'imagine.
+Le volume total de données est souvent bien plus petit qu'on ne l'imagine.
 
-Dans La Fabrique, une ligne de contribution ne contient que deux identifiants, un rôle et une date. Même en comptant large avec 100 octets par ligne, 10 000 contributions ne pèsent que 1 000 000 d'octets, soit 1 mégaoctet. En multipliant par trois pour tenir compte des index et de l'organisation interne de la base, on reste autour de 3 mégaoctets, soit moins qu'une photo prise avec un téléphone.
+Dans La Fabrique, une ligne de contribution contient deux identifiants, un rôle et une date. Même en comptant large avec 100 octets par ligne, 10 000 contributions pèsent 1 mégaoctet. En triplant ce chiffre pour les index et le fonctionnement interne de la base, on reste autour de 3 mégaoctets, soit moins qu'une photo de téléphone.
 
-Comparons avec 50 capteurs de température qui envoient une mesure toutes les 10 secondes. Un seul capteur produit 6 mesures par minute, donc 360 par heure (6 × 60) et 8 640 par jour (360 × 24). Multiplié par 50 capteurs, cela représente 432 000 mesures quotidiennes, soit 157 680 000 mesures sur une année (432 000 × 365). Avec 30 octets par mesure, on atteint environ 4,7 milliards d'octets, c'est-à-dire 4,7 gigaoctets par an.
+Comparons avec 50 capteurs de température qui envoient une mesure de 30 octets toutes les 10 secondes : cela fait environ 158 millions de mesures par an, soit 4,7 gigaoctets par an.
 
-Ces deux exemples tiennent encore sur un ordinateur portable. Les problèmes de données massives, qui demandent plusieurs serveurs, commencent en général bien au-delà, avec des milliers de gigaoctets. Si ton estimation reste en dessous de quelques gigaoctets, la question du volume ne devrait donc pas guider ton choix.
+Ces deux exemples tiennent encore sur un ordinateur portable. Les vrais problèmes de volume, qui demandent plusieurs serveurs, commencent plutôt à partir de plusieurs milliers de gigaoctets. Tant que tu restes sous quelques gigaoctets, le volume ne devrait pas dicter ton choix.
 
-Pense enfin aux **fichiers** : les images, les vidéos et les documents se rangent rarement dans la base elle-même. On les stocke plutôt dans un espace dédié, et la base ne conserve que leur adresse.
+Pour les **fichiers** (images, vidéos, PDF), on les stocke presque toujours hors de la base, dans un espace dédié, et la base ne garde que leur adresse.
 
 ## Savoir ce que veut dire "à jour"
 
-Quand une donnée change, combien de temps peut-on accepter d'afficher l'ancienne version ? La réponse dépend du type d'information :
+Quand une donnée change, combien de temps peut-on afficher l'ancienne version sans que ce soit gênant ?
 
-- Le **nombre de vues** d'un projet peut avoir une minute de retard sans gêner personne.
-- La **liste des projets** affichée à un visiteur peut avoir quelques secondes de retard.
-- En revanche, la **dernière place** d'un concert ne peut pas être vendue deux fois, si bien que tous les acheteurs doivent voir la même disponibilité au même instant.
+- Le **nombre de vues** d'un projet peut avoir une minute de retard sans problème.
+- La **liste des projets** peut avoir quelques secondes de retard.
+- La **dernière place** d'un concert, elle, ne peut pas être vendue deux fois : tout le monde doit voir la même disponibilité au même instant.
 
-Cette exigence s'appelle la **cohérence**. Une cohérence forte coûte cher, parce qu'elle oblige les différentes copies d'une donnée à se mettre d'accord avant de répondre. À l'inverse, accepter un léger décalage permet d'utiliser des caches et des copies qui répondent plus vite. Le [chapitre sur les copies multiples des données](/bdd/06-plusieurs-copies/) explique ce compromis en détail.
+Cette exigence s'appelle la **cohérence**. Une cohérence forte coûte cher, car toutes les copies d'une donnée doivent se synchroniser avant de répondre. Accepter un léger décalage permet au contraire d'utiliser des caches qui répondent plus vite.
 
-Pour ta fiche, repère donc les quelques données qui exigent une cohérence forte. Il y en a en général peu : un stock, un solde bancaire, une réservation ou un vote. Pour tout le reste, un léger retard reste acceptable.
+Repère simplement les quelques données qui exigent une cohérence forte : un stock, un solde bancaire, une réservation ou un vote. Pour le reste, un léger retard est généralement acceptable.
 
 ## Prévoir l'absence de réseau
 
-L'application doit-elle fonctionner sans connexion ? Pense à un carnet de notes utilisé dans le métro, à une application de chantier dans un sous-sol ou à un formulaire rempli dans une zone sans réseau.
+L'application doit-elle fonctionner sans connexion ? Pense à une appli de notes dans le métro, à un outil de chantier dans un sous-sol ou à un formulaire rempli en zone blanche.
 
-Si la réponse est oui, une partie des données doit vivre sur l'appareil de l'utilisateur, et il faudra synchroniser les modifications au retour du réseau. Ce besoin change profondément l'architecture, raison pour laquelle le [chapitre sur le local-first et la synchronisation](/bdd/07-local-first/) lui est entièrement consacré.
-
-Même si ton application n'a pas besoin de fonctionner hors connexion, te poser la question aide à prévoir ce que l'utilisateur voit pendant que le serveur répond ou si sa connexion coupe brièvement.
+Si oui, une partie des données doit vivre sur l'appareil et se synchroniser au retour du réseau, ce qui change beaucoup l'architecture (nous y reviendrons dans le chapitre sur le local-first). Sinon, la question reste utile pour prévoir ce que l'utilisateur voit pendant le chargement ou en cas de coupure brève.
 
 ## Lister les contraintes
 
-Une contrainte élimine d'emblée certaines pistes, alors qu'un critère sert à départager celles qui restent (le cours d'architecture logicielle explique cette démarche pour [éliminer les options incompatibles](/architecture-logicielle/04-criteres/#eliminer-les-options-incompatibles-puis-comparer)). Pour les données, quatre contraintes reviennent souvent :
+Une contrainte élimine des options d'entrée, alors qu'un critère sert à départager celles qui restent. Quatre contraintes reviennent souvent :
 
-- **Les données personnelles** : si tu stockes des noms, des adresses ou des données de santé, le RGPD impose des règles strictes sur l'hébergement, la durée de conservation et la suppression (voir le cours [RGPD](/rgpd/)).
-- **Le budget** : un service hébergé gratuit au démarrage peut vite devenir payant dès que le volume ou le trafic augmente.
-- **Les compétences de l'équipe** : choisir une base que personne ne connaît demande du temps d'apprentissage.
+- **Les données personnelles** : noms, e-mails ou données de santé sont encadrés par le [RGPD](/rgpd/) (hébergement, durée de conservation, suppression).
+- **Le budget** : un service gratuit au démarrage peut devenir cher dès que le trafic augmente.
+- **Les compétences de l'équipe** : choisir une base que personne ne connaît ajoute du temps d'apprentissage.
 - **L'hébergement imposé** : une école, une entreprise ou un client peut exiger un serveur précis ou un hébergement en Europe.
 
 ## Résumer le besoin dans une fiche
 
-Voici la fiche remplie pour La Fabrique. Elle tient volontairement en une page, afin de pouvoir se relire en deux minutes.
+Voici la fiche complète pour La Fabrique :
 
 | Rubrique | La Fabrique |
 | --- | --- |
-| Personnes et actions | Membres qui créent et rejoignent des projets, visiteurs qui les parcourent et font des recherches, équipe d'animation qui suit l'activité |
+| Personnes et actions | Membres qui créent et rejoignent des projets, visiteurs qui les parcourent et cherchent, équipe d'animation qui suit l'activité |
 | Questions principales | Afficher la fiche d'un projet, lister les contributions d'un membre, chercher un projet par mot-clé, compter les projets actifs par mois |
-| Lectures et écritures | Environ 6 000 lectures et 400 écritures par jour, soit 15 lectures pour 1 écriture |
-| Volume | Quelques mégaoctets sur plusieurs années, hors images des projets |
-| Données à cohérence forte | Aucune vraiment critique, si ce n'est qu'un même membre ne doit pas contribuer deux fois au même projet |
+| Lectures et écritures | Environ 6 000 lectures et 400 écritures par jour (15 pour 1) |
+| Volume | Quelques mégaoctets sur plusieurs années, hors images |
+| Cohérence forte | Un membre ne doit pas contribuer deux fois au même projet |
 | Hors connexion | Non nécessaire |
-| Contraintes | Adresses e-mail des membres (données personnelles), petit budget, équipe qui connaît déjà SQL |
+| Contraintes | Adresses e-mail (données personnelles), petit budget, équipe qui connaît SQL |
 
 ## Exercice
 
-Remplis la même fiche pour une application que tu utilises ou que tu aimerais construire. Pour chaque chiffre, note l'hypothèse qui le justifie, même si elle reste approximative : une estimation imparfaite mais expliquée se corrige facilement, alors qu'un nombre posé sans justification ne se discute même pas.
+Remplis la même fiche pour une application que tu utilises ou que tu aimerais créer. Pour tes estimations, indique rapidement ton calcul de départ (par exemple "200 utilisateurs × 10 pages par jour") : même approximatif, c'est beaucoup plus facile à ajuster ensuite qu'un chiffre posé sans contexte.
 
 ## À retenir
 
-1. On décrit un besoin en partant des personnes et de leurs actions, puis en les traduisant en questions posées aux données.
-2. Un ordre de grandeur accompagné de ses hypothèses suffit pour estimer les lectures, les écritures et le volume, qui restent souvent bien plus modestes qu'on ne l'imagine.
-3. Peu de données exigent une cohérence forte ou un fonctionnement hors connexion, mais ce sont elles qui transforment le plus l'architecture.
+1. On décrit un besoin en partant des utilisateurs et de leurs actions, puis en les traduisant en cinq à huit questions clés.
+2. Un simple ordre de grandeur suffit pour estimer les lectures, les écritures et le volume, qui restent souvent bien plus modestes qu'on ne le pense.
+3. Peu de données exigent une cohérence forte ou un mode hors connexion, mais ce sont elles qui pèsent le plus sur l'architecture.

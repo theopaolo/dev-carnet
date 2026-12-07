@@ -46,7 +46,7 @@ Trois erreurs reviennent souvent dans les projets :
 
 - **Exposer la base sur Internet.** Une base qui accepte les connexions de n'importe quelle adresse subit des tentatives d'intrusion en permanence. Seuls les serveurs de l'application doivent pouvoir s'y connecter.
 - **Écrire le mot de passe de la base dans le code.** Il finit vite dans l'historique Git, parfois sur un dépôt public. Il faut donc placer les mots de passe dans des variables d'environnement ou dans un gestionnaire de secrets.
-- **Construire des requêtes en collant du texte saisi par l'utilisateur.** Cela ouvre la porte aux injections SQL. Le cours SQL et ORM explique comment [séparer le SQL et les valeurs avec les paramètres](/sql-orm/03-ecrire-et-proteger/#separer-sql-et-valeurs-avec-les-parametres).
+- **Construire des requêtes en collant du texte saisi par l'utilisateur.** Cela ouvre la porte aux injections SQL : utilise toujours des requêtes paramétrées pour séparer le SQL des valeurs.
 
 Certaines architectures, comme Supabase ou Firestore, laissent le navigateur interroger la base presque directement. Comme le serveur ne sert plus de filtre, les droits s'écrivent directement dans la base sous forme de règles par ligne, par exemple "un membre ne peut modifier que ses propres contributions". PostgreSQL appelle ce mécanisme la **sécurité au niveau des lignes** (*row-level security* en anglais). Il demande beaucoup de rigueur, car une seule règle oubliée peut rendre toute une table lisible par n'importe qui.
 
@@ -54,11 +54,11 @@ Certaines architectures, comme Supabase ou Firestore, laissent le navigateur int
 
 *Approfondissement*
 
-Le chiffrement protège les données à deux moments. Le **chiffrement en transit** sécurise les échanges entre l'application et la base grâce au protocole TLS (le même que sur un site en HTTPS), afin d'empêcher qu'un observateur sur le réseau lise les requêtes ou les mots de passe. Le **chiffrement au repos** couvre quant à lui les fichiers de la base et les sauvegardes, pour qu'un disque ou une copie volés restent illisibles.
+Le chiffrement protège les données à deux moments. Le **chiffrement en transit** sécurise les échanges entre l'application et la base grâce au protocole TLS (le même que sur un site en HTTPS), pour empêcher qu'un observateur sur le réseau lise les requêtes ou les mots de passe. Le **chiffrement au repos** protège les fichiers de la base et les sauvegardes, pour qu'un disque ou une copie volés restent illisibles.
 
 La plupart des services de bases gérées activent ces deux chiffrements par défaut, alors qu'il faut les configurer soi-même sur son propre serveur. Attention toutefois à leurs limites : le chiffrement au repos ne protège pas contre une personne qui récupère le compte de l'application, puisque la base lui renvoie les données en clair.
 
-Les mots de passe des utilisateurs demandent un traitement à part. On ne les chiffre pas, car personne ne doit pouvoir retrouver le mot de passe d'origine : on stocke seulement leur empreinte, calculée avec un algorithme conçu pour cet usage comme Argon2id. Le cours d'architecture logicielle cite la [recommandation de l'OWASP](/architecture-logicielle/04-criteres/) à ce sujet.
+Les mots de passe des utilisateurs demandent un traitement à part. On ne les chiffre pas, car personne ne doit pouvoir retrouver le mot de passe d'origine : on stocke seulement leur empreinte, calculée avec un algorithme conçu pour cet usage comme Argon2id.
 
 ## Effacer une donnée partout
 
