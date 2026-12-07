@@ -127,6 +127,7 @@ Le local-first convient bien aux outils de travail utilisés toute la journée, 
 Écrire son propre moteur de synchronisation demande beaucoup de travail, mais plusieurs outils en fournissent déjà un, avec des approches différentes :
 
 - **Firestore**, de Google, est une base document qui peut garder une copie locale sur l'appareil et la synchroniser automatiquement.
+- **Apache CouchDB** (associé à **PouchDB** dans le navigateur) propose une approche similaire en open source, avec une synchronisation native entre documents JSON.
 - **Zero**, **ElectricSQL** et **PowerSync** synchronisent une partie d'une base PostgreSQL vers une copie locale sur l'appareil.
 - **Yjs** et **Automerge** fournissent des CRDT et laissent à l'application le choix du serveur.
 
