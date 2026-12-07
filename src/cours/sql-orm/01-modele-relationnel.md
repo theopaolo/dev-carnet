@@ -7,19 +7,19 @@ updatedAt: "2026-10-30"
 
 # Comprendre le modèle relationnel
 
-L'Atelier doit retrouver le propriétaire d'un projet, ses contributeurs et ses étiquettes. On pourrait tout placer dans un fichier JSON. Une base relationnelle organise ces informations en tables et fait respecter des règles communes aux programmes qui y accèdent.
+Dans l'Atelier, l'application doit retrouver le propriétaire d'un projet, ses contributeurs et ses étiquettes. On pourrait tout ranger dans un simple fichier JSON, mais dès que plusieurs écrans ou programmes modifient ces données, garantir leur cohérence devient vite fragile. Une base relationnelle répond à ce problème en organisant l'information en tables et en faisant respecter des règles communes à tout programme qui y accède.
 
 ## Base de données, SGBD et SQL
 
-Une **base de données** est un ensemble organisé de données persistantes. Le **SGBD**, ou système de gestion de base de données, est le logiciel qui les stocke, exécute les requêtes et applique les contraintes. SQLite et PostgreSQL sont deux SGBD relationnels.
+Une **base de données** est un ensemble organisé d'informations conservées dans la durée. Pour la manipuler, on passe par un **SGBD** (système de gestion de base de données), le logiciel qui stocke les données, exécute les requêtes et vérifie les contraintes. SQLite et PostgreSQL sont deux SGBD relationnels très répandus.
 
-**SQL**, pour *Structured Query Language*, est un langage utilisé pour définir et manipuler des données relationnelles. Dans une requête, on décrit le résultat souhaité. Le moteur choisit un plan pour le produire.
+**SQL** (*Structured Query Language*) est le langage qui sert à définir ces tables et à y lire ou modifier des données. Sa particularité est d'être déclaratif : dans une requête, tu décris le résultat que tu veux obtenir, et c'est le moteur de la base qui choisit la meilleure façon de le calculer.
 
-SQLite fonctionne comme une bibliothèque intégrée au programme et peut conserver une base dans un fichier. PostgreSQL fonctionne habituellement comme un serveur auquel les applications se connectent. SQL est commun aux deux, mais leurs types, fonctions et commandes présentent des différences. Dans ce cours, les blocs SQL visent SQLite sauf indication explicite. La [documentation du langage SQLite](https://www.sqlite.org/lang.html) précise ce dialecte.
+SQLite et PostgreSQL partagent le même langage SQL, mais ils ne s'utilisent pas de la même manière. SQLite s'intègre directement dans ton programme comme une bibliothèque et enregistre toute la base dans un simple fichier, tandis que PostgreSQL tourne habituellement comme un serveur indépendant auquel les applications se connectent. Leurs types, leurs fonctions et certaines commandes diffèrent donc légèrement. Dans ce cours, tous les exemples SQL visent SQLite, sauf mention contraire. Tu peux consulter la [documentation du langage SQLite](https://www.sqlite.org/lang.html) pour vérifier les détails de ce dialecte.
 
 ## Distinguer les familles d'instructions
 
-Les instructions SQL sont souvent regroupées selon leur rôle. Ces sigles aident à lire une documentation ou un journal de requêtes. Le classement de `SELECT` varie selon les présentations, qui le séparent parfois du langage de manipulation.
+Dans les documentations et les journaux de requêtes, les instructions SQL sont souvent classées en cinq familles selon leur rôle. Tu verras parfois `SELECT` rangé dans le DML plutôt que dans une famille à part, car les auteurs ne s'accordent pas tous sur ce découpage.
 
 | Famille | Rôle | Exemples |
 | --- | --- | --- |
@@ -29,23 +29,23 @@ Les instructions SQL sont souvent regroupées selon leur rôle. Ces sigles aiden
 | DCL, langage de contrôle des données | Attribuer ou retirer des droits SQL | `GRANT`, `REVOKE` dans PostgreSQL et MySQL |
 | TCL, langage de contrôle des transactions | Valider ou annuler un groupe d'opérations | `BEGIN`, `COMMIT`, `ROLLBACK`, `SAVEPOINT` |
 
-Une modification de structure peut aussi détruire des données. `DROP TABLE` retire une table et ses lignes, et supprimer une colonne efface les valeurs qu'elle contenait. Le [chapitre sur les migrations](/sql-orm/06-migrations-et-documentation/) explique comment préparer ces changements.
+Modifier la structure d'une table n'est pas sans risque, car cette opération peut aussi détruire des données. Par exemple, `DROP TABLE` supprime à la fois la table et toutes ses lignes, et retirer une colonne efface définitivement les valeurs qu'elle contenait. Le [chapitre sur les migrations](/sql-orm/06-migrations-et-documentation/) montre comment préparer ces changements sans rien perdre.
 
-SQLite n'a pas de comptes SQL ni d'instructions `GRANT` et `REVOKE`. L'accès au fichier dépend notamment des permissions du système et du programme qui l'ouvre. Les autorisations de l'application restent à définir, par exemple pour savoir qui peut modifier un projet. La [liste des fonctionnalités SQL absentes de SQLite](https://www.sqlite.org/omitted.html) distingue ces mécanismes de ceux d'un SGBD serveur.
+Côté droits d'accès, SQLite ne gère ni comptes SQL ni instructions `GRANT` et `REVOKE`, puisque toute la base tient dans un fichier : l'accès dépend avant tout des permissions du système d'exploitation et du programme qui ouvre ce fichier. C'est donc ton application qui décide qui a le droit de modifier un projet. La [liste des fonctionnalités SQL absentes de SQLite](https://www.sqlite.org/omitted.html) détaille ce qui distingue SQLite d'un SGBD serveur.
 
 ## Tables, lignes et colonnes
 
-Une **table** regroupe des lignes de même structure. Dans `projects`, une **ligne** décrit un projet et une **colonne** décrit une propriété, comme son titre. La valeur de `title` pour le projet 1 est `Carnet du dev`.
+Une **table** rassemble des enregistrements qui partagent tous la même structure. Dans `projects`, chaque **ligne** représente un projet et chaque **colonne** porte une de ses propriétés, comme son titre : pour le projet 1, la colonne `title` vaut `Carnet du dev`.
 
-Le **schéma** décrit cette structure, avec les noms, les types et les contraintes. Les données sont les lignes présentes à un instant donné. Changer le titre d'un projet modifie les données. Ajouter une colonne modifie le schéma.
+Il faut bien distinguer le **schéma** des **données**. Le schéma décrit le plan des tables (leurs noms, leurs colonnes, leurs types et leurs contraintes), alors que les données correspondent aux lignes stockées à un instant donné. Renommer un projet modifie donc les données, tandis qu'ajouter une colonne modifie le schéma.
 
-Une table SQL n'a pas d'ordre de lecture garanti. La colonne `id` sert à identifier une ligne. Elle ne promet pas que les résultats arriveront dans l'ordre des identifiants. Une requête qui exige un ordre le demande avec `ORDER BY`.
+Contrairement à un tableau en mémoire, une table SQL ne garantit aucun ordre de lecture. Même si une colonne `id` identifie chaque ligne par un numéro croissant, le moteur ne promet pas de renvoyer les résultats dans cet ordre : dès que l'ordre d'affichage compte, il faut l'exiger avec `ORDER BY`.
 
 ## Le modèle de l'Atelier
 
-Chaque projet a exactement un propriétaire. Un membre peut posséder plusieurs projets et contribuer à d'autres projets. Le rôle de contribution appartient au couple membre-projet. Un même membre peut être auteur sur un projet et relecteur sur un autre.
+Dans l'Atelier, chaque projet a exactement un propriétaire, mais un membre peut posséder plusieurs projets et contribuer à ceux d'autres membres. Le rôle ne dépend pas du membre seul, mais du couple membre-projet : une même personne peut ainsi être auteur sur un projet et relecteur sur un autre.
 
-Le diagramme suivant représente les **tables relationnelles**. Ce n'est pas un MCD Merise. Les symboles près d'une table indiquent combien de ses lignes peuvent correspondre à une ligne de l'autre table.
+Le diagramme suivant montre les cinq **tables relationnelles** du projet. Les symboles placés aux extrémités des traits indiquent combien de lignes d'une table peuvent correspondre à une ligne de l'autre.
 
 ```mermaid
 erDiagram
@@ -85,13 +85,13 @@ erDiagram
     }
 ```
 
-`||` signifie exactement un. `o{` signifie zéro à plusieurs. Chaque ligne de `contributions` concerne donc un membre et un projet, et chacun peut n'avoir aucune contribution. `members.invited_by`, absent des liens du dessin pour garder celui-ci lisible, référence aussi un membre.
+Sur ce schéma, `||` signifie "exactement un" et `o{` signifie "zéro à plusieurs". Chaque ligne de `contributions` relie donc exactement un membre à exactement un projet, tandis qu'un membre ou un projet peut très bien n'avoir aucune contribution. Pour ne pas surcharger le dessin, le lien de `members.invited_by` n'est pas tracé, mais cette colonne référence elle aussi un autre membre.
 
 ## Clés et intégrité référentielle
 
-Une **clé primaire** identifie chaque ligne de façon unique. `projects.id` est une clé primaire simple. Dans `contributions`, la clé est **composée** de `member_id` et `project_id`. Le même couple ne peut apparaître qu'une fois.
+Une **clé primaire** identifie chaque ligne de manière unique dans sa table. Dans `projects`, la colonne `id` forme une clé primaire simple. Dans `contributions`, la clé est **composée** de `member_id` et `project_id`, ce qui garantit qu'un même couple membre-projet ne peut apparaître qu'une seule fois.
 
-Une **clé étrangère** soumet une ou plusieurs colonnes à une référence vers une clé primaire ou une clé déclarée unique. `projects.owner_id` doit ici désigner un membre existant. Cette règle protège l'**intégrité référentielle**. Avec `NOT NULL`, le propriétaire est aussi obligatoire.
+Une **clé étrangère** relie une ou plusieurs colonnes à une clé primaire (ou à une colonne déclarée unique) d'une autre table. Ici, `projects.owner_id` doit obligatoirement pointer vers un membre qui existe dans `members` : c'est cette règle qui protège l'**intégrité référentielle** et empêche les projets orphelins. En ajoutant `NOT NULL`, on interdit aussi de créer un projet sans propriétaire.
 
 ```sql
 CREATE TABLE projects (
@@ -104,37 +104,37 @@ CREATE TABLE projects (
 );
 ```
 
-Cet extrait explique la table déjà créée par `schema.sql`. Il ne faut pas la créer une seconde fois. `ON DELETE RESTRICT` empêche de supprimer un membre tant qu'un projet le référence comme propriétaire.
+Cet extrait montre comment la table `projects` est déjà définie dans `schema.sql` (inutile de l'exécuter une seconde fois). La clause `ON DELETE RESTRICT` empêche de supprimer un membre tant qu'au moins un projet le désigne comme propriétaire.
 
-Dans `contributions`, `ON DELETE CASCADE` supprime les contributions d'un projet supprimé. Pour les invitations, `ON DELETE SET NULL` retire la référence vers l'invitant supprimé. Ces choix expriment des règles différentes. Une cascade demande de vérifier quelles lignes disparaissent avec leur parent. Les [clés étrangères de SQLite](https://www.sqlite.org/foreignkeys.html) détaillent ces actions et leur activation par connexion.
+On ne choisit pas la même réaction pour toutes les relations. Dans `contributions`, `ON DELETE CASCADE` efface automatiquement toutes les contributions d'un projet quand on supprime ce projet, ce qui oblige à bien vérifier quelles lignes disparaissent par ricochet. Pour les invitations, `ON DELETE SET NULL` se contente de vider `invited_by` si l'invitant quitte la plateforme, afin de conserver le compte du membre invité. La documentation sur les [clés étrangères de SQLite](https://www.sqlite.org/foreignkeys.html) détaille ces comportements et rappelle qu'il faut les activer sur chaque connexion.
 
 ## Traduire les associations
 
-Un lien **un-à-plusieurs** se traduit ici par une clé étrangère du côté plusieurs. Un propriétaire peut porter plusieurs projets, donc `owner_id` se trouve dans `projects`.
+Pour traduire un lien **un-à-plusieurs**, on place la clé étrangère du côté "plusieurs". Comme un membre peut posséder plusieurs projets mais qu'un projet n'a qu'un seul propriétaire, c'est la table `projects` qui porte la colonne `owner_id`.
 
-Un lien **plusieurs-à-plusieurs** utilise une **table de liaison**. `project_tags` associe un projet à une étiquette. Sa clé `(project_id, tag_id)` empêche d'appliquer deux fois la même étiquette au même projet.
+Un lien **plusieurs-à-plusieurs** passe par une **table de liaison**. Ainsi, `project_tags` relie les projets aux étiquettes, et sa clé primaire `(project_id, tag_id)` empêche de coller deux fois la même étiquette sur le même projet.
 
-`contributions` est aussi une table de liaison, mais porte des propriétés supplémentaires. `role` et `since` décrivent la contribution, pas le membre seul ni le projet seul. Un ORM doit préserver ces propriétés quand il reconstruit les relations du code.
+La table `contributions` joue aussi ce rôle de liaison, mais elle porte en plus ses propres colonnes : `role` et `since` caractérisent la participation d'un membre à un projet, et non le membre ou le projet pris séparément. Quand un ORM reconstruit ces relations dans ton code, il doit donc exposer cette table intermédiaire au lieu de la cacher.
 
-Un lien **un-à-un** demande une contrainte d'unicité sur la référence. Si une table `profiles` avait un `member_id` à la fois obligatoire et unique, chaque profil concernerait un membre et chaque membre aurait au plus un profil. Cela n'obligerait pas chaque membre à avoir un profil.
+Enfin, un lien **un-à-un** s'obtient en ajoutant une contrainte d'unicité sur la clé étrangère. Si on créait une table `profiles` avec un `member_id` obligatoire et unique, chaque profil appartiendrait à un seul membre et chaque membre aurait au plus un profil, sans pour autant obliger chaque membre à en posséder un.
 
 ## Réduire les répétitions avec la normalisation
 
-Si `projects` contenait une chaîne `"pedagogie,web"`, rechercher les projets portant l'étiquette `web` demanderait de découper du texte. Renommer une étiquette demanderait aussi de modifier de nombreuses lignes. Avec `tags` et `project_tags`, le libellé existe à un seul endroit et les associations sont explicites.
+Imagine que `projects` stocke les étiquettes dans une simple chaîne comme `"pedagogie,web"`. Pour trouver tous les projets liés à `web`, il faudrait fouiller dans du texte, et renommer une étiquette obligerait à mettre à jour toutes les lignes concernées au risque d'en oublier. En passant par `tags` et `project_tags`, chaque libellé n'est stocké qu'à un seul endroit et chaque lien est explicite.
 
-La **normalisation** organise les tables selon les dépendances entre leurs propriétés. On vise d'abord une valeur par cellule, puis des propriétés qui dépendent de toute la clé et pas d'une autre propriété non clé. Dans `contributions`, le rôle dépend du couple membre-projet. L'e-mail du membre reste dans `members`.
+C'est tout l'objectif de la **normalisation** : répartir les colonnes dans les bonnes tables selon ce dont elles dépendent vraiment. On commence par ne mettre qu'une seule valeur par cellule, puis on vérifie que chaque colonne dépend de toute la clé primaire, et non d'une autre colonne ordinaire. Dans `contributions`, le rôle dépend bien du couple membre-projet, alors que l'e-mail ne dépend que du membre et reste donc dans `members`.
 
-Ces règles correspondent aux premières formes normales dans les cas simples. Une **dénormalisation** peut stocker une donnée redondante pour une lecture particulière, par exemple un compteur de contributions. Il faut alors définir comment ce compteur reste cohérent quand une contribution change. Une optimisation mérite d'abord une observation du besoin.
+Ces principes couvrent les premières formes normales dans les cas simples. Il arrive toutefois qu'on choisisse une **dénormalisation** volontaire pour accélérer une lecture fréquente, par exemple en stockant un compteur de contributions directement sur le projet. En contrepartie, il faut maintenir ce compteur à jour à chaque ajout ou suppression de contribution : mieux vaut donc mesurer un vrai besoin avant d'introduire cette complexité.
 
 ## Types, absence de valeur et contraintes
 
-Le schéma utilise `INTEGER` pour les identifiants et `TEXT` pour les titres et dates. SQLite associe un type de stockage à chaque valeur et une affinité aux colonnes des tables ordinaires. Déclarer `INTEGER` n'offre donc pas les mêmes garanties que dans tous les autres SGBD. Les tables `STRICT` renforcent les contrôles de types à partir de SQLite 3.37. La [documentation des types SQLite](https://www.sqlite.org/datatype3.html) explique cette différence.
+Dans notre schéma, les identifiants utilisent le type `INTEGER`, tandis que les titres et les dates utilisent `TEXT`. Attention toutefois à une particularité de SQLite : dans une table ordinaire, le type d'une colonne n'est qu'une préférence (une *affinité*), car chaque valeur garde son propre type de stockage. Déclarer `INTEGER` n'offre donc pas le même verrou qu'avec PostgreSQL. Depuis SQLite 3.37, le mot-clé `STRICT` permet d'imposer un contrôle de type rigoureux, comme l'explique la [documentation des types SQLite](https://www.sqlite.org/datatype3.html).
 
-Les dates du jeu d'essai sont des textes au format `YYYY-MM-DD HH:MM:SS`, utilisés ici comme dates UTC. Une application doit préciser son format et son fuseau, puis les conserver à l'écriture. Un texte libre ne valide pas à lui seul une date.
+Les dates du jeu de données sont enregistrées sous forme de texte au format `YYYY-MM-DD HH:MM:SS`, en temps universel (UTC). Comme une colonne `TEXT` accepte n'importe quelle chaîne, c'est à ton application de fixer ce format et ce fuseau horaire, puis de les vérifier avant d'écrire en base.
 
-**NULL** indique une valeur absente ou inconnue selon le sens de la colonne. Pour `invited_by`, il signifie "aucun invitant renseigné". Il diffère de `0` et de la chaîne vide. Le [chapitre de lecture](/sql-orm/02-lire-et-joindre/) montre pourquoi `= NULL` ne convient pas pour le chercher.
+En SQL, **NULL** marque une valeur absente ou inconnue. Dans la colonne `invited_by`, il signifie simplement "aucun invitant renseigné" et ne doit pas être confondu avec `0` ni avec une chaîne vide. Le [chapitre de lecture](/sql-orm/02-lire-et-joindre/) explique pourquoi écrire `= NULL` ne fonctionne pas quand on veut filtrer ces lignes.
 
-Les contraintes du schéma ont des rôles distincts.
+Chaque contrainte du schéma joue un rôle bien précis :
 
 | Contrainte | Effet dans l'Atelier |
 | --- | --- |
@@ -145,4 +145,4 @@ Les contraintes du schéma ont des rôles distincts.
 | `CHECK` | Restreint les statuts à `draft`, `active`, `archived` |
 | `DEFAULT` | Fournit `draft` si l'insertion omet le statut |
 
-`DEFAULT` n'est pas une validation. Une contrainte d'unicité sur l'e-mail ne vérifie pas son format et ne définit pas à elle seule une comparaison sans distinction de casse. La validation de la saisie et les contraintes de la base se complètent.
+Garde en tête que `DEFAULT` fournit une valeur par défaut, mais ne valide rien. De même, une contrainte `UNIQUE` sur `email` ne vérifie pas que l'adresse est bien formée et ne règle pas seule la question des majuscules et minuscules. Les contrôles dans ton code et les contraintes de la base ne se remplacent pas : ils se complètent.

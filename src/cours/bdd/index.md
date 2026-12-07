@@ -3,25 +3,64 @@ title: "Bases de données"
 order: 0
 status: draft
 publishedAt: "2026-12-01"
-updatedAt: "2026-12-06"
+updatedAt: "2026-12-07"
 ---
 
 # Bases de données
 
-Une application peut garder ses données dans une seule base relationnelle, dans plusieurs bases spécialisées, dans le navigateur de chaque personne ou dans une copie synchronisée avec un serveur. Ces choix décident de ce qui sera rapide, de ce qui sera pénible et de ce qui pourra être perdu. Ce cours aide à décrire le besoin d'un projet, à comparer les familles de bases et les façons de les déployer, puis à justifier un choix.
+Une application peut stocker ses données dans une seule base relationnelle, les répartir entre plusieurs bases spécialisées, les laisser dans le navigateur de chaque utilisateur ou encore maintenir une copie locale synchronisée avec un serveur. Ce choix pèse vite sur la suite du projet, car il détermine ce qui restera rapide à lire, ce qui deviendra coûteux à faire évoluer et ce qui risque d'être perdu en cas de panne. Ce cours te montre comment décrire les besoins d'un projet, comparer les familles de bases et leurs modes de déploiement, puis justifier ta décision.
 
-Le cours ne réapprend pas le SQL. Les requêtes, les jointures et les transactions vues depuis l'application sont dans le cours [SQL et ORM](/sql-orm/). La conception d'un modèle avec Merise est dans le chapitre [Données et Merise](/documentation/06-donnees-et-merise/). Ici, on regarde ce qui se passe autour de la base et à l'intérieur, juste assez pour comprendre les compromis.
+Ce cours ne revient pas sur la syntaxe SQL. Si tu veux travailler les requêtes, les jointures ou les transactions depuis ton code, commence plutôt par [SQL et ORM](/sql-orm/). Pour la modélisation avec Merise, tu trouveras les bases dans le chapitre [Données et Merise](/documentation/06-donnees-et-merise/). Ici, on regarde surtout ce qui se passe à l'intérieur du moteur et autour de la base, juste assez pour comprendre les compromis derrière chaque option.
 
-## Comment lire un chapitre
+## Projet exemple : La Fabrique
 
-Chaque chapitre s'ouvre sur une question à laquelle il répond. Il se termine par trois phrases à retenir. Si tu relis le cours plusieurs jours après une séance, commence par ces deux éléments : ils te diront si tu dois relire le reste.
+Pour rendre les comparaisons concrètes, la plupart des chapitres s'appuient sur un même exemple : **La Fabrique**, une plateforme collaborative fictive d'environ 200 membres. Chacun peut y créer un projet (comme "Appli de covoiturage" ou "Site de recettes"), rejoindre les projets des autres avec un rôle précis (auteur, designer, relecteur) et les classer avec des étiquettes.
 
-Chaque chapitre se lit seul. Quand un chapitre renvoie à un autre, le renvoi ouvre une piste pour aller plus loin, et la lecture reste complète sans le suivre. Les sections intitulées **Exercice** proposent d'appliquer la méthode à une application de ton choix. Elles ne demandent aucun travail préparé à l'avance.
+```mermaid
+erDiagram
+    accTitle: Modèle de données de La Fabrique
+    accDescr: Un membre possède zéro à plusieurs projets. Les contributions relient les membres aux projets avec un rôle. Les projets et les étiquettes sont reliés par project_tags.
+    members ||--o{ projects : "possède"
+    members ||--o{ contributions : "contribue"
+    projects ||--o{ contributions : "reçoit"
+    projects ||--o{ project_tags : "est étiqueté"
+    tags ||--o{ project_tags : "classe"
+    members {
+        INTEGER id PK
+        TEXT handle UK
+        TEXT email UK
+        INTEGER invited_by FK "facultatif"
+        TEXT created_at
+    }
+    projects {
+        INTEGER id PK
+        INTEGER owner_id FK
+        TEXT title
+        TEXT status
+        TEXT created_at
+    }
+    contributions {
+        INTEGER member_id PK,FK
+        INTEGER project_id PK,FK
+        TEXT role
+        TEXT since
+    }
+    tags {
+        INTEGER id PK
+        TEXT label UK
+    }
+    project_tags {
+        INTEGER project_id PK,FK
+        INTEGER tag_id PK,FK
+    }
+```
 
-Les sections portent un niveau. Les sections **fondamentales** suffisent pour faire un choix argumenté sur un petit projet. Les sections d'**approfondissement** ajoutent des familles ou des mécanismes moins courants. Les sections **avancées** visent un public qui conçoit ou audite des systèmes plus importants. Une section sans mention est fondamentale.
+Ce schéma reprend le modèle présenté dans [Comprendre le modèle relationnel](/sql-orm/01-modele-relationnel/) (où l'application s'appelle l'Atelier), avec les mêmes données d'essai dans [seed.sql](/ressources/sql-orm/seed.sql). Tu n'as rien à coder ni besoin d'avoir suivi le cours SQL et ORM pour lire la suite, car chaque exemple rappelle le contexte utile. Enfin, quand La Fabrique ne se prête pas à une notion particulière, par exemple pour des mesures de capteurs ou une recherche par ressemblance, le chapitre prend un exemple dédié.
 
-## Le fil rouge
+## Pour aller plus loin
 
-Les exemples reprennent **l'Atelier** du cours [SQL et ORM](/sql-orm/). Des membres portent des projets, y contribuent avec un rôle et leur associent des étiquettes. Les données de référence sont dans [seed.sql](/ressources/sql-orm/seed.sql). Chaque exemple rappelle ce dont il a besoin, donc il n'est pas nécessaire d'avoir suivi le cours SQL et ORM pour le comprendre.
+Une fois les bases du cours assimilées, trois lectures permettent d'approfondir le fonctionnement interne des moteurs, les systèmes distribués et la synchronisation :
 
-Quand l'Atelier ne convient pas, par exemple pour des mesures de capteurs ou une recherche par ressemblance, le chapitre prend un petit exemple propre et le signale.
+- ***Designing Data-Intensive Applications* (2e édition, 2026)**, de Martin Kleppmann et Chris Riccomini (O'Reilly). C'est l'ouvrage de référence sur l'architecture des systèmes de données : modèles de données, moteurs de stockage (arbres B, arbres LSM, stockage en colonnes, index vectoriels), réplication, partitionnement, transactions, cohérence et systèmes *local-first*. La deuxième édition actualise l'ensemble avec les architectures *cloud native* (séparation du calcul et du stockage sur du stockage objet), les moteurs de synchronisation et les besoins liés à l'intelligence artificielle. Toutes les références citées dans le livre sont maintenues sur [ddia2-references](https://github.com/ept/ddia2-references).
+- ***Database Internals* (2019)**, d'Alex Petrov (O'Reilly), pour plonger encore plus bas dans l'implémentation des moteurs de stockage sur disque et des algorithmes distribués.
+- ***Local-first software: you own your data, in spite of the cloud* (2019)**, l'[article d'Ink & Switch](https://www.inkandswitch.com/local-first/) coécrit par Martin Kleppmann, Adam Wiggins, Peter van Hardenberg et Mark McGranaghan, qui fonde l'approche *local-first* et ses sept idéaux.

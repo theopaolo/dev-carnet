@@ -7,7 +7,7 @@ updatedAt: "2026-10-30"
 
 # Aide-mémoire SQL et ORM
 
-Cette page rassemble les formes de requêtes et les points de contrôle du cours. Les exemples utilisent les tables de l'Atelier. Le [lexique](/sql-orm/09-lexique/) précise les termes.
+Cette page rassemble les formes de requêtes et les points de contrôle vus dans le cours, illustrés sur les tables de l'Atelier. Si un terme te manque, le [lexique](/sql-orm/09-lexique/) en donne la définition.
 
 ## Lire, relier et compter
 
@@ -27,7 +27,7 @@ HAVING COUNT(p.id) = 0
 ORDER BY m.id;
 ```
 
-La première lecture renvoie les projets actifs avec leur propriétaire. La seconde renvoie ines, qui ne possède aucun projet.
+La première requête renvoie les projets actifs avec leur propriétaire, tandis que la seconde renvoie `ines`, qui ne possède aucun projet.
 
 | Besoin | Forme SQL |
 | --- | --- |
@@ -61,11 +61,11 @@ ROLLBACK;
 | Ajouter une contrainte au schéma | Migration adaptée au moteur |
 | Observer une lecture SQLite | `EXPLAIN QUERY PLAN SELECT ...` |
 
-Les `?` représentent des valeurs transmises séparément avec le pilote. Ils ne remplacent pas les noms de tables, les colonnes ou le sens du tri. Le [chapitre sur les écritures](/sql-orm/03-ecrire-et-proteger/) présente la validation et la gestion des erreurs.
+Les `?` représentent des valeurs transmises séparément par le pilote, mais ils ne peuvent jamais remplacer un nom de table, une colonne ou un sens de tri. Le [chapitre sur les écritures](/sql-orm/03-ecrire-et-proteger/) détaille comment valider ces valeurs et traiter les erreurs.
 
 ## Adapter une requête à son moteur
 
-Un **dialecte** est la variante de SQL comprise par un moteur. Ce tableau récapitule les syntaxes rencontrées dans le cours. Les paramètres dépendent aussi du pilote, et la configuration peut modifier les comparaisons de texte ou l'interprétation des dates.
+Un **dialecte** désigne la variante de SQL comprise par un moteur donné. Le tableau suivant récapitule les syntaxes vues dans le cours, en gardant à l'esprit que la forme des paramètres dépend aussi du pilote et que la configuration du serveur peut modifier la comparaison des textes ou l'interprétation des dates.
 
 | Besoin | SQLite | PostgreSQL | MySQL |
 | --- | --- | --- | --- |
@@ -90,24 +90,24 @@ Un **dialecte** est la variante de SQL comprise par un moteur. Ce tableau récap
 | Vue matérialisée native | Non | Oui | Non |
 | Observer le plan sans exécuter | `EXPLAIN QUERY PLAN` | `EXPLAIN` | `EXPLAIN` |
 
-Les [fonctions de date PostgreSQL](https://www.postgresql.org/docs/current/functions-datetime.html) précisent notamment le rôle du fuseau de session. Les références MySQL des [jointures](https://dev.mysql.com/doc/refman/8.0/en/join.html) et des [opérations ensemblistes](https://dev.mysql.com/doc/refman/8.0/en/set-operations.html) donnent les variantes disponibles dans cette série de versions.
+Pour aller plus loin, la documentation des [fonctions de date PostgreSQL](https://www.postgresql.org/docs/current/functions-datetime.html) précise le rôle du fuseau horaire de session, tandis que les pages MySQL sur les [jointures](https://dev.mysql.com/doc/refman/8.0/en/join.html) et les [opérations ensemblistes](https://dev.mysql.com/doc/refman/8.0/en/set-operations.html) indiquent les variantes disponibles selon la version.
 
-`EXPLAIN ANALYZE`, dans PostgreSQL et MySQL, exécute la requête pour ajouter des observations réelles au plan. Il faut donc examiner l'instruction avant de l'utiliser sur une écriture. Le typage et les conversions sont repris dans [Types et validation](/sql-orm/03-types-et-validation/), puis le [SQL typé sans ORM](/sql-orm/05-typer-sans-orm/) distingue ce que le compilateur peut vérifier.
+Dans PostgreSQL et MySQL, `EXPLAIN ANALYZE` exécute réellement la requête pour enrichir le plan avec les temps observés : vérifie donc toujours l'instruction avant de l'utiliser sur une écriture. Pour le typage et les conversions, reporte-toi à [Types et validation](/sql-orm/03-types-et-validation/) et à [SQL typé sans ORM](/sql-orm/05-typer-sans-orm/), qui précise ce que le compilateur peut contrôler.
 
 ## Repérer les erreurs fréquentes
 
-- `= NULL` ne teste pas une absence. `IS NULL` effectue ce test.
+- `= NULL` ne teste pas une absence : utilise `IS NULL`.
 - `COUNT(*)` compte aussi la ligne sans correspondance conservée par un `LEFT JOIN`.
 - Un filtre sur la table de droite placé dans `WHERE` peut retirer les lignes sans correspondance.
-- Une jointure peut multiplier les lignes. `DISTINCT` ne corrige pas une condition de jointure manquante.
+- Une jointure peut multiplier les lignes, et ajouter `DISTINCT` ne corrige pas une condition de jointure manquante.
 - Une sous-requête contenant `NULL` peut fausser un test `NOT IN`.
 - Sans tri complet, une pagination n'a pas d'ordre garanti.
-- Un index accélère certaines lectures et ajoute du travail aux écritures.
+- Un index accélère certaines lectures, mais ajoute du travail aux écritures.
 - Un ORM peut produire plusieurs requêtes pour une seule expression dans le code.
 - Une migration inverse ne récupère pas les données déjà supprimées.
 
 ## Contrôler une couche d'accès aux données
 
-Pour une lecture, le contrôle porte sur le résultat, le SQL envoyé, les paramètres et le nombre de requêtes. Pour une écriture, il porte aussi sur les contraintes, la transaction, les droits et le résultat en cas d'échec.
+Pour une lecture, vérifie le résultat obtenu, le SQL réellement envoyé, les paramètres transmis et le nombre total de requêtes. Pour une écriture, contrôle en plus les contraintes en base, la transaction, les droits d'accès et le comportement en cas d'échec.
 
-Le choix entre SQL, query builder et ORM dépend du projet, des requêtes et de l'équipe. Le [chapitre sur les outils](/sql-orm/05-sql-query-builder-orm/) compare les responsabilités. L'[atelier](/sql-orm/08-atelier/) propose de vérifier ce choix dans un projet réel.
+Le choix entre SQL brut, query builder et ORM dépend du projet, de la complexité des requêtes et de l'équipe. Le [chapitre sur les outils](/sql-orm/05-sql-query-builder-orm/) compare leurs responsabilités respectives, et l'[atelier](/sql-orm/08-atelier/) te guide pour vérifier ce choix sur un projet réel.

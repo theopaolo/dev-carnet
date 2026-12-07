@@ -10,47 +10,47 @@ updatedAt: "2026-12-07"
 
 **Question du chapitre : que lis-tu juste après avoir écrit, quand les données existent en plusieurs exemplaires ?**
 
-Une application sérieuse garde rarement ses données en un seul exemplaire. Elle ajoute un cache pour aller plus vite, une réplique pour résister à une panne, une sauvegarde pour réparer une erreur. Chaque copie apporte un avantage et pose la même question : quand une donnée change, combien de temps les copies racontent-elles des choses différentes ? Ce chapitre présente les principales sortes de copies et les compromis qu'elles imposent.
+Dès qu'une application tourne en production, elle garde rarement ses données en un seul exemplaire : elle ajoute un cache pour aller plus vite, une réplique pour résister à une panne et une sauvegarde pour réparer une erreur. Chaque copie apporte un avantage, mais pose la même question : quand une donnée change, pendant combien de temps les copies se contredisent-elles ? Ce chapitre présente les principaux types de copies et les compromis qu'ils imposent.
 
 ## Les raisons de copier des données
 
-Les copies de données répondent à cinq besoins différents. Il vaut mieux savoir lequel on cherche avant d'en ajouter une.
+On copie des données pour cinq besoins précis, et il vaut mieux savoir lequel on vise avant d'ajouter une nouvelle copie :
 
-1. **Lire plus vite.** Un cache garde une réponse déjà calculée.
-2. **Résister à une panne.** Une réplique prend le relais si la base principale s'arrête.
-3. **Répartir les lectures.** Plusieurs répliques se partagent les lectures quand une seule machine ne suffit plus.
-4. **Se rapprocher des utilisateurs.** Une copie placée dans un autre pays raccourcit les allers-retours.
-5. **Réparer une erreur.** Une sauvegarde permet de revenir à l'état d'hier.
+1. **Lire plus vite** : un cache garde une réponse déjà calculée pour éviter de refaire le travail à chaque visite.
+2. **Résister à une panne** : une réplique prend le relais si la base principale s'arrête.
+3. **Répartir les lectures** : plusieurs répliques se partagent les requêtes de lecture quand une seule machine ne suffit plus.
+4. **Se rapprocher des utilisateurs** : une copie placée sur un autre continent raccourcit les allers-retours sur le réseau.
+5. **Réparer une erreur** : une sauvegarde permet de revenir à l'état d'hier après une fausse manipulation.
 
-Toutes ces copies sont des données dérivées : elles viennent d'une donnée source, la version qui fait foi. Quand deux copies se contredisent, c'est la donnée source qui a raison.
+Toutes ces copies sont des données dérivées, issues de la donnée source qui sert de référence. Dès que deux copies se contredisent, c'est toujours la donnée source qui a raison.
 
 ## Le cache garde une réponse toute prête
 
-Un cache garde le résultat d'un calcul ou d'une requête pour le resservir sans refaire le travail. Il peut se trouver dans la mémoire du serveur, dans un service comme Redis, dans le navigateur ou chez un réseau de diffusion de contenu, en anglais *content delivery network* ou CDN.
+Un cache garde le résultat d'un calcul ou d'une requête pour le renvoyer ensuite sans refaire le travail. Il peut vivre dans la mémoire du serveur, dans un service dédié comme Redis, dans le navigateur ou sur un réseau de diffusion de contenu (en anglais *content delivery network* ou CDN).
 
-Prenons la page d'un projet de l'Atelier, gardée en cache pendant 60 secondes. Chloé rejoint le projet "Typographie variable". Pendant au plus 60 secondes, les visiteurs voient encore l'ancienne liste de contributeurs. Pour la page publique d'un projet, ce retard est acceptable. Pour la page où Chloé vient de cliquer sur "Rejoindre", il ne l'est pas : elle croirait que son action a échoué.
+Prenons la page d'un projet dans La Fabrique, mise en cache pendant 60 secondes. Quand Chloé rejoint le projet "Appli de covoiturage", les autres visiteurs voient encore l'ancienne liste de contributeurs pendant au plus une minute. Pour une page publique, ce décalage reste acceptable. En revanche, sur la page où Chloé vient de cliquer sur "Rejoindre", il ne l'est pas, car elle croirait que son action a échoué.
 
 Il existe deux grandes façons de garder un cache à jour :
 
-- **L'expiration.** Chaque réponse a une durée de vie. Simple à mettre en place, elle accepte un retard égal à cette durée.
-- **L'invalidation.** L'application efface la réponse du cache dès qu'une écriture la concerne. Le retard disparaît, mais il faut connaître toutes les réponses touchées par chaque écriture. Un oubli produit une page fausse qui ne se corrige jamais seule.
+- **L'expiration** : on fixe une durée de vie à chaque réponse mise en cache. C'est simple à mettre en place, mais on accepte un décalage qui peut aller jusqu'à cette durée.
+- **L'invalidation** : l'application efface la réponse du cache dès qu'une écriture modifie les données correspondantes. Le décalage disparaît, mais il faut recenser toutes les pages touchées par chaque écriture, car le moindre oubli laisse une information fausse qui ne se corrige jamais toute seule.
 
-Un cache n'est utile que si la même réponse est demandée plusieurs fois. Si chaque page est différente pour chaque personne, le cache occupe de la mémoire sans faire gagner de temps.
+Un cache n'est utile que si la même réponse est demandée plusieurs fois. Si chaque utilisateur reçoit une page différente, le cache consomme de la mémoire sans faire gagner de temps.
 
 ## La réplication copie la base sur d'autres machines
 
-La réplication tient une ou plusieurs copies complètes de la base sur d'autres machines. Dans l'organisation la plus courante, une machine **principale** reçoit toutes les écritures. Elle envoie ensuite chaque modification aux **répliques**, qui servent aux lectures et peuvent remplacer la principale en cas de panne. PostgreSQL et MySQL fonctionnent ainsi.
+La réplication maintient une ou plusieurs copies complètes de la base sur d'autres machines. Dans le montage le plus courant, une machine **principale** reçoit toutes les écritures, puis envoie chaque modification aux **répliques**, qui assurent les lectures et peuvent prendre le relais en cas de panne. C'est ainsi que fonctionnent PostgreSQL et MySQL.
 
-L'envoi des modifications aux répliques se fait de deux façons :
+La base principale transmet ses modifications aux répliques selon deux modes :
 
-- **En mode synchrone**, la principale attend qu'une réplique ait reçu la modification avant de confirmer l'écriture. Aucune écriture confirmée n'est perdue si la principale tombe en panne. En échange, chaque écriture attend un aller-retour de plus, et une réplique en panne peut bloquer les écritures.
-- **En mode asynchrone**, la principale confirme tout de suite et envoie la modification ensuite. Les écritures sont rapides. En échange, les répliques ont un peu de retard, et une panne de la principale peut faire perdre les dernières écritures confirmées.
+- **En mode synchrone**, la principale attend qu'au moins une réplique ait reçu la modification avant de confirmer l'écriture. Aucune écriture confirmée n'est perdue si la principale tombe en panne. En contrepartie, chaque écriture subit un aller-retour réseau supplémentaire. Si toutes les répliques étaient synchrones, la panne d'une seule d'entre elles bloquerait toutes les écritures : en pratique, on utilise souvent un mode semi-synchrone, où une seule réplique est synchrone et les autres restent asynchrones.
+- **En mode asynchrone**, la principale confirme l'écriture tout de suite et envoie la modification ensuite. Les écritures restent rapides, mais les répliques accusent un léger retard, et une panne brutale de la principale peut faire perdre les toutes dernières écritures confirmées.
 
-Le mode asynchrone est le réglage par défaut de PostgreSQL. Le retard des répliques est en général inférieur à une seconde, mais il peut grandir quand la charge augmente.
+PostgreSQL utilise le mode asynchrone par défaut. Le retard des répliques reste en général inférieur à une seconde, mais il s'allonge dès que le trafic augmente.
 
 ## Relire ce qu'on vient d'écrire
 
-Le retard des répliques crée un problème très visible pour l'utilisateur. Chloé rejoint un projet. L'écriture part vers la principale. La page se recharge, et la lecture part vers une réplique qui n'a pas encore reçu la modification. La contribution de Chloé a disparu de l'écran.
+Le retard des répliques provoque vite un problème très visible pour l'utilisateur. Chloé rejoint un projet et son écriture est enregistrée sur la base principale. Aussitôt après, la page se recharge en lisant une réplique qui n'a pas encore reçu la modification, si bien que la contribution de Chloé semble avoir disparu de l'écran.
 
 ```mermaid
 sequenceDiagram
@@ -67,55 +67,57 @@ sequenceDiagram
     P->>R: Envoie la modification
 ```
 
-Une application doit garantir qu'une personne **relit ses propres écritures**. Les solutions les plus courantes sont les suivantes :
+Pour éviter cette confusion, une application doit garantir que chaque utilisateur **relit ses propres écritures**. On règle généralement ce problème de trois façons :
 
-- Lire sur la principale pendant quelques secondes après une écriture de cette personne.
-- Toujours lire sur la principale les données que la personne peut modifier elle-même, comme son profil.
-- Afficher dans l'interface la valeur envoyée, sans attendre de la relire. C'est le principe de l'interface optimiste, présenté dans le [chapitre sur le local-first et la synchronisation](/bdd/07-local-first/).
+- Envoyer les lectures d'un utilisateur vers la principale pendant quelques secondes après chacune de ses écritures.
+- Lire systématiquement sur la principale les données que l'utilisateur modifie lui-même, comme son profil.
+- Afficher immédiatement dans l'interface la valeur envoyée sans attendre la relecture : c'est le principe de l'interface optimiste, présenté dans le [chapitre sur le local-first et la synchronisation](/bdd/07-local-first/).
 
-Pour un petit projet sans réplique, le problème n'existe pas. C'est un argument de plus pour n'ajouter une réplique de lecture que lorsque la principale ne suffit vraiment plus.
+Un autre effet surprend souvent les utilisateurs quand plusieurs répliques n'ont pas le même retard : un visiteur recharge une page deux fois de suite, tombe d'abord sur une réplique à jour puis sur une réplique en retard, et voit une donnée apparaître puis disparaître comme si le temps reculait. On évite ce phénomène (en garantissant des **lectures monotones**) en dirigeant toujours un même utilisateur vers la même réplique pendant sa session.
+
+Pour un petit projet sans réplique, ces problèmes n'existent pas. C'est une raison de plus pour n'ajouter une réplique de lecture que lorsque la principale ne suffit vraiment plus.
 
 ## Une réplique ne remplace pas une sauvegarde
 
-Une réplique copie fidèlement chaque modification, y compris les erreurs. Si un programme exécute par erreur `DELETE FROM contributions;` sur la principale, la suppression arrive sur toutes les répliques en moins d'une seconde. Les répliques protègent contre la panne d'une machine. Elles ne protègent pas contre une erreur humaine, un bogue ou une attaque.
+Une réplique copie fidèlement chaque modification, y compris les erreurs. Si un programme exécute par mégarde `DELETE FROM contributions;` sur la principale, la suppression se propage à toutes les répliques en moins d'une seconde. Les répliques protègent donc contre la panne d'une machine, mais pas contre une erreur humaine, une erreur de code ou une attaque.
 
-Une **sauvegarde** est une copie figée à un instant donné, gardée à part. Elle permet de revenir à l'état d'avant l'erreur. Une bonne politique de sauvegarde répond à quatre questions :
+Une **sauvegarde** est une copie figée à un instant donné et rangée à part, qui permet de revenir à l'état d'avant l'erreur. Une bonne politique de sauvegarde répond à quatre questions :
 
-1. À quelle fréquence la sauvegarde est-elle faite ? La fréquence fixe la quantité maximale de données perdues.
-2. Où est-elle gardée ? Une sauvegarde sur la même machine que la base disparaît avec elle.
-3. Combien de temps est-elle conservée ? Une erreur découverte au bout de trois semaines demande une sauvegarde plus ancienne que trois semaines.
-4. A-t-on déjà essayé de la restaurer ? Tant qu'une sauvegarde n'a jamais été restaurée, on ignore si elle fonctionne.
+1. **À quelle fréquence la faire ?** Cette fréquence fixe la quantité maximale de données que tu acceptes de perdre.
+2. **Où la ranger ?** Une sauvegarde stockée sur la même machine que la base disparaît en même temps qu'elle.
+3. **Combien de temps la conserver ?** Si tu découvres une erreur au bout de trois semaines, il te faut une sauvegarde plus ancienne que trois semaines.
+4. **As-tu déjà testé la restauration ?** Tant qu'une sauvegarde n'a jamais été restaurée, on ne sait pas si elle fonctionne vraiment.
 
-La conservation des sauvegardes a aussi des conséquences pour les données personnelles. Une personne qui demande l'effacement de son compte reste présente dans les sauvegardes jusqu'à leur expiration. Le cours [RGPD](/rgpd/) explique comment traiter ce cas.
+Conserver des sauvegardes pose aussi une question de données personnelles : si un utilisateur demande la suppression de son compte, ses données restent présentes dans les sauvegardes jusqu'à leur expiration. Le cours [RGPD](/rgpd/) explique comment traiter ce cas.
 
 ## Le partitionnement découpe les données
 
 *Approfondissement*
 
-Le partitionnement, en anglais *sharding*, répartit les données entre plusieurs machines selon une clé. Par exemple, les membres dont l'identifiant est pair vont sur une machine, ceux dont l'identifiant est impair sur une autre. Chaque machine ne garde qu'une partie des données et ne reçoit qu'une partie des écritures.
+Le partitionnement (en anglais *sharding*) répartit les données entre plusieurs machines à partir d'une clé. On peut par exemple ranger les membres dont l'identifiant est pair sur une machine et les identifiants impairs sur une autre, si bien que chaque machine ne stocke qu'une partie de la base et n'absorbe qu'une partie des écritures.
 
-Le partitionnement répond à un problème précis : une seule machine ne peut plus contenir les données ou absorber les écritures. Il a un coût élevé. Une requête qui concerne plusieurs partitions doit interroger plusieurs machines et rassembler leurs réponses. Une transaction qui touche deux partitions devient difficile à garantir. Ajouter une machine oblige à déplacer une partie des données.
+On recourt au partitionnement quand une seule machine ne suffit plus à contenir les données ou à absorber les écritures. En contrepartie, son coût en complexité est élevé : une requête qui couvre plusieurs partitions doit interroger plusieurs machines puis rassembler leurs réponses, une transaction qui touche deux partitions devient difficile à garantir, et ajouter une nouvelle machine oblige à déplacer une partie des données. Il faut aussi éviter les **points chauds** : si une clé concentre beaucoup plus d'activité que les autres, par exemple un projet très populaire, la partition qui l'héberge sature pendant que les autres restent peu sollicitées.
 
-Les ordres de grandeur du [chapitre sur la description d'un besoin](/bdd/03-decrire-un-besoin/) aident à situer ce seuil. L'Atelier occupe quelques mégaoctets, et 50 capteurs produisent environ 4,7 gigaoctets par an. Un seul serveur actuel garde sans difficulté des centaines de gigaoctets. Le partitionnement concerne des services à très grande échelle, et rarement un premier projet.
+Les ordres de grandeur du [chapitre sur la description d'un besoin](/bdd/03-decrire-un-besoin/) aident à situer ce seuil. La Fabrique pèse quelques mégaoctets, et 50 capteurs produisent environ 4,7 gigaoctets par an, alors qu'un seul serveur actuel stocke sans difficulté des centaines de gigaoctets. Le partitionnement concerne donc des services à très grande échelle, et rarement un premier projet.
 
 ## Cohérence, disponibilité et latence
 
 *Approfondissement*
 
-Les copies d'une base communiquent par le réseau, et le réseau peut se couper. Le **théorème CAP**, formulé par Eric Brewer en 2000 puis démontré par Seth Gilbert et Nancy Lynch en 2002, décrit ce qui se passe alors. Pendant une coupure entre deux copies, un système doit choisir entre deux comportements :
+Les copies d'une base communiquent par le réseau, qui peut toujours se couper. Le **théorème CAP**, formulé par Eric Brewer en 2000 puis démontré par Seth Gilbert et Nancy Lynch en 2002, décrit ce qui se passe alors. Pendant une coupure entre deux copies, un système doit choisir entre deux comportements :
 
-- **Rester cohérent**, en anglais *consistent* : refuser de répondre tant que les copies ne peuvent pas se mettre d'accord.
-- **Rester disponible**, en anglais *available* : répondre quand même, avec une valeur qui peut être ancienne.
+- **Rester cohérent** (en anglais *consistent*) : refuser de répondre tant que les copies ne peuvent pas se mettre d'accord. Dans CAP, cette cohérence désigne précisément la **linéarisabilité**, c'est-à-dire l'illusion d'une copie unique toujours à jour, qui n'a rien à voir avec la cohérence des garanties ACID.
+- **Rester disponible** (en anglais *available*) : répondre quand même, au risque de renvoyer une valeur ancienne.
 
-On résume souvent CAP par "choisir deux propriétés sur trois". Cette formule est trompeuse : le choix ne se pose que pendant une coupure, et une coupure n'est pas un choix. La vraie question est donc la suivante : pendant une coupure, préfère-t-on une erreur ou une réponse peut-être ancienne ?
+On résume souvent CAP par "choisir deux propriétés sur trois", mais cette formule est trompeuse, car on ne choisit pas d'avoir une coupure réseau. De plus, CAP a un périmètre très étroit (uniquement la linéarisabilité face aux coupures réseau) et présente aujourd'hui surtout un intérêt historique. La vraie question pratique reste plus simple : pendant une coupure, préfères-tu renvoyer une erreur ou une réponse peut-être périmée ?
 
-Le modèle **PACELC**, proposé par Daniel Abadi en 2010, complète CAP par la situation normale. Sans coupure, un système choisit encore entre une **latence** faible et une cohérence forte. Attendre l'accord des copies avant de répondre prend du temps, même quand tout fonctionne. Ce modèle décrit mieux les choix quotidiens, puisque les coupures sont rares et l'attente permanente.
+Le modèle **PACELC**, proposé par Daniel Abadi en 2010, complète CAP en décrivant la situation normale. Même sans coupure, un système doit arbitrer entre une **latence** faible (le temps d'attente avant la réponse) et une cohérence forte, car attendre l'accord des copies prend du temps. Ce modèle décrit mieux les compromis quotidiens, puisque les coupures restent rares alors que le temps de réponse compte à chaque requête. Le livre *Designing Data-Intensive Applications* (2e édition) de Martin Kleppmann et Chris Riccomini détaille ces modèles de cohérence et les limites du théorème CAP.
 
 ## Choisir la cohérence donnée par donnée
 
-Une application n'a pas besoin du même niveau de cohérence pour toutes ses données. Le [chapitre sur la description d'un besoin](/bdd/03-decrire-un-besoin/) propose de repérer les quelques données qui demandent une cohérence forte : un stock, un solde, une réservation, un vote. Ces données vont sur la base principale, dans une transaction, sans cache. Les autres peuvent passer par des caches et des répliques.
+Toutes les données d'une application n'exigent pas le même niveau de cohérence. Comme le propose le [chapitre sur la description d'un besoin](/bdd/03-decrire-un-besoin/), il faut repérer les quelques informations qui demandent une cohérence stricte : un stock, un solde, une réservation ou un vote. On les lit et on les écrit sur la base principale, dans une transaction et sans cache, tandis que les autres peuvent passer par un cache ou une réplique.
 
-Pour l'Atelier, la règle pourrait être la suivante :
+Pour La Fabrique, on peut résumer ces choix ainsi :
 
 | Donnée | Retard acceptable | Où la lire |
 | --- | --- | --- |
@@ -124,18 +126,18 @@ Pour l'Atelier, la règle pourrait être la suivante :
 | Contributions d'un membre, vues par ce membre | aucun après sa propre écriture | principale |
 | Règle "un membre ne contribue qu'une fois par projet" | aucun | contrainte sur la principale |
 
-Ce tableau se décide avant d'ajouter la moindre copie. Il évite d'appliquer partout la cohérence la plus forte, qui coûte cher, ou partout la plus faible, qui produit des erreurs visibles.
+Il vaut mieux trancher ce tableau avant d'ajouter la moindre copie. Tu évites ainsi d'imposer partout la cohérence la plus stricte, qui coûte cher, ou au contraire de tout relâcher et de montrer des erreurs visibles aux utilisateurs.
 
 ## Exercice
 
-Choisis une application que tu utilises ou que tu aimerais construire.
+Choisis une application que tu utilises ou que tu aimerais créer, puis réponds à ces trois consignes :
 
 1. Liste trois de ses données. Pour chacune, indique le retard acceptable et l'endroit où tu la lirais : cache, réplique ou base principale.
-2. Décris une situation où une personne pourrait ne pas voir sa propre modification, et la solution que tu choisirais.
+2. Décris une situation où un utilisateur pourrait ne pas voir sa propre modification, puis indique la solution que tu choisirais.
 3. Écris sa politique de sauvegarde en répondant aux quatre questions : fréquence, emplacement, durée de conservation et test de restauration.
 
 ## À retenir
 
-1. Un cache, une réplique et une sauvegarde sont des copies qui répondent à des besoins différents, et chacune peut raconter brièvement une autre histoire que la donnée source.
-2. Une personne doit toujours relire ses propres écritures, ce qui demande une attention particulière dès qu'on lit sur une réplique ou un cache.
-3. Une réplique copie aussi les erreurs, donc seule une sauvegarde gardée à part et déjà restaurée une fois protège contre une suppression accidentelle.
+1. Un cache, une réplique et une sauvegarde répondent à des besoins différents, et chacun peut brièvement contredire la donnée source.
+2. Un utilisateur doit toujours relire ses propres écritures, ce qui demande une règle claire dès qu'on lit sur un cache ou une réplique.
+3. Une réplique copie aussi les erreurs : seule une sauvegarde rangée à part et déjà restaurée une fois protège contre une suppression accidentelle.

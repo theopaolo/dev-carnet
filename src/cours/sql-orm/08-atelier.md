@@ -7,27 +7,27 @@ updatedAt: "2026-10-30"
 
 # Pratiquer sur l'Atelier et sur son projet
 
-On construit un tableau des projets de l'Atelier, puis on examine la couche d'accès aux données d'une application. Les corrections permettent de comparer les résultats sans remplacer la recherche. Chaque exercice part du jeu initial, sauf indication contraire.
+Dans cet atelier, tu vas d'abord construire un tableau des projets de l'Atelier en SQL, puis examiner la couche d'accès aux données de ton propre projet. Les corrections servent à comparer tes résultats, pas à remplacer la recherche. Sauf indication contraire, chaque exercice repart du jeu de données initial.
 
 ## Préparer la base
 
-Crée un dossier de travail neuf et télécharge [schema.sql](/ressources/sql-orm/schema.sql), [seed.sql](/ressources/sql-orm/seed.sql) et [verifier.ts](/ressources/sql-orm/verifier.ts) dedans. Les données sont fictives. Aucun serveur de base de données ni paquet npm n'est nécessaire pour ce contrôle.
+Crée un dossier de travail vide et télécharges-y [schema.sql](/ressources/sql-orm/schema.sql), [seed.sql](/ressources/sql-orm/seed.sql) et [verifier.ts](/ressources/sql-orm/verifier.ts). Les données sont fictives, et tu n'as besoin ni d'un serveur de base de données ni d'un paquet npm pour lancer ce contrôle.
 
-Avec Node.js 26, lance le contrôle TypeScript autonome depuis ce dossier.
+Avec Node.js 26, lance le script de contrôle TypeScript depuis ce dossier :
 
 ```sh
 node verifier.ts
 ```
 
-Le programme crée une base en mémoire, exécute ses assertions puis la ferme. Il affiche `Atelier vérifié` suivi de la liste des contrôles. Il vérifie les données, plusieurs lectures, les contraintes, les paramètres nommés, les listes normales et vides, les types de stockage, une annulation de transaction, une migration et l'égalité entre deux chargements des projets. Il n'exécute pas un ORM.
+Le programme crée une base en mémoire, exécute une série d'assertions puis la ferme, en affichant `Atelier vérifié` suivi de la liste des points contrôlés. Il teste les données initiales, plusieurs lectures, les contraintes, les paramètres nommés, les listes normales et vides, les types de stockage, une annulation de transaction, une migration et l'équivalence entre deux façons de charger les projets, le tout sans ORM.
 
-Pour écrire les requêtes à la main, utilise le programme `sqlite3`, version 3.44 ou plus récente. Vérifie sa présence avec `sqlite3 --version`. S'il manque, la [page de téléchargement SQLite](https://www.sqlite.org/download.html) fournit les outils de ligne de commande. Ouvre ensuite une base en mémoire depuis le dossier des fichiers.
+Pour écrire tes requêtes à la main, utilise l'outil `sqlite3` en version 3.44 ou plus récente. Vérifie d'abord sa présence avec `sqlite3 --version`, et installe les outils en ligne de commande depuis la [page de téléchargement SQLite](https://www.sqlite.org/download.html) s'il manque. Ouvre ensuite une base en mémoire depuis ton dossier de travail :
 
 ```sh
 sqlite3 :memory:
 ```
 
-Dans l'invite SQLite, exécute les commandes suivantes. Les commandes qui commencent par un point appartiennent à l'outil `sqlite3`. Les autres sont du SQL.
+Dans l'invite SQLite, exécute les commandes suivantes : celles qui commencent par un point pilotent l'outil `sqlite3`, tandis que les autres sont du SQL.
 
 ```text
 .bail on
@@ -39,11 +39,11 @@ PRAGMA foreign_keys;
 SELECT COUNT(*) AS membres FROM members;
 ```
 
-Les deux dernières instructions renvoient `1` et `5`. Pour repartir du début, quitte avec `.quit`, ouvre une nouvelle base `:memory:` et recharge les deux fichiers. Ils servent à initialiser une base vide, et leur seconde exécution dans une base déjà chargée échoue. Aucune suppression de fichier existant n'est nécessaire. Le [manuel de sqlite3](https://www.sqlite.org/cli.html) décrit ces commandes.
+Les deux dernières instructions doivent renvoyer `1` et `5`. Pour repartir de zéro, quitte avec `.quit`, ouvre une nouvelle base `:memory:` et recharge les deux fichiers, sans avoir aucun fichier à supprimer. Ces scripts servent uniquement à initialiser une base vide, si bien qu'une seconde exécution sur une base déjà chargée échoue. Tu trouveras le détail de ces commandes dans le [manuel de sqlite3](https://www.sqlite.org/cli.html).
 
 ## Lire des relations sans perdre les absences
 
-Écris une requête qui donne le pseudonyme et le nombre de projets possédés par chaque membre. Trie par identifiant de membre et conserve ceux qui n'ont aucun projet. Le résultat doit contenir cinq lignes avec les comptes `2, 1, 1, 1, 0`.
+Écris une requête qui affiche le pseudonyme et le nombre de projets possédés par chaque membre, triés par identifiant de membre, en conservant ceux qui n'ont aucun projet. Le résultat attendu contient cinq lignes avec les totaux `2, 1, 1, 1, 0`.
 
 <details class="course-details">
 <summary>Comparer avec une correction expliquée</summary>
@@ -56,7 +56,7 @@ GROUP BY m.id, m.handle
 ORDER BY m.id;
 ```
 
-Le `LEFT JOIN` conserve Ines. `COUNT(p.id)` ignore son identifiant de projet absent et renvoie zéro. `COUNT(*)` compterait la ligne conservée et donnerait un résultat incorrect pour ce besoin.
+Le `LEFT JOIN` conserve Ines même si elle n'a pas de projet. Comme `COUNT(p.id)` ignore les valeurs `NULL`, il renvoie bien zéro pour elle, alors que `COUNT(*)` compterait la ligne conservée et fausserait le total.
 
 </details>
 
@@ -81,13 +81,13 @@ WHERE NOT EXISTS (
 ORDER BY t.label;
 ```
 
-Les tables interrogées diffèrent selon la question. Une personne sans projet possédé pourrait quand même contribuer au projet d'une autre personne. Les données actuelles donnent Ines dans les deux cas, mais cela ne rend pas les deux relations équivalentes.
+Chaque question interroge une table différente, car une personne qui ne possède aucun projet peut tout de même contribuer à celui d'une autre. Même si le jeu de données actuel renvoie Ines dans les deux cas, ces deux relations ne sont pas équivalentes.
 
 </details>
 
 ## Construire le tableau des projets
 
-Affiche chaque projet avec son titre, le pseudonyme du propriétaire, le nombre de contributions et le nombre d'étiquettes. Le projet 2 doit afficher trois contributions et deux étiquettes. Évite de compter les combinaisons des deux collections.
+Affiche chaque projet avec son titre, le pseudonyme de son propriétaire, son nombre de contributions et son nombre d'étiquettes. Vérifie notamment que le projet 2 affiche trois contributions et deux étiquettes, sans compter les combinaisons croisées des deux collections.
 
 <details class="course-details">
 <summary>Comparer avec des agrégations séparées</summary>
@@ -108,13 +108,13 @@ LEFT JOIN comptes_tags AS t ON t.project_id = p.id
 ORDER BY p.id;
 ```
 
-Les couples de comptes sont `(2, 2)`, `(3, 2)`, `(1, 2)`, `(2, 1)` et `(2, 2)`. Chaque CTE produit au plus une ligne par projet. Les jointures finales ne multiplient donc plus les contributions par les étiquettes.
+Tu dois obtenir les paires de totaux `(2, 2)`, `(3, 2)`, `(1, 2)`, `(2, 1)` et `(2, 2)`. Comme chaque CTE ne renvoie au plus qu'une ligne par projet, les jointures finales ne multiplient plus les contributions par les étiquettes.
 
 </details>
 
 ## Tester une écriture refusée
 
-Dans une nouvelle session de travail, active les clés étrangères. Essaie ensuite d'ajouter une contribution pour le membre 999. Observe l'erreur, puis vérifie que le nombre de contributions reste dix. La commande suivante est **volontairement invalide**. Avec `.bail on`, elle interrompt un script lu avec `.read`, ce qui permet de voir l'échec.
+Dans une nouvelle session de travail, active les clés étrangères, puis essaie d'ajouter une contribution pour le membre 999. Observe l'erreur renvoyée et vérifie que la table compte toujours dix contributions. La commande ci-dessous est **volontairement invalide** : avec `.bail on`, elle interrompt un script exécuté par `.read`, ce qui rend l'échec immédiatement visible.
 
 ```sql
 INSERT INTO contributions (member_id, project_id, role, since)
@@ -124,15 +124,15 @@ VALUES (999, 1, 'relecture', '2026-07-01');
 <details class="course-details">
 <summary>Expliquer le refus</summary>
 
-La clé étrangère `member_id` référence `members.id`, et aucun membre 999 n'existe. Le moteur refuse l'instruction. Avec les clés étrangères désactivées, elle pourrait créer une référence invalide. Le contrôle téléchargeable vérifie ce refus et l'absence de violation dans le jeu initial.
+Le moteur refuse l'insertion parce que la clé étrangère `member_id` pointe vers `members.id` et qu'aucun membre 999 n'existe. Si les clés étrangères étaient désactivées, cette même instruction créerait une référence orpheline. Le script `verifier.ts` vérifie à la fois ce refus et l'absence d'incohérence dans le jeu initial.
 
-Une seconde contribution `(1, 1)` serait refusée pour une autre raison, la clé primaire composée existe déjà. Le programme doit distinguer ces erreurs pour répondre correctement à la personne.
+Une seconde contribution `(1, 1)` serait quant à elle refusée pour une autre raison, puisque cette clé primaire composée existe déjà. Ton code doit distinguer ces deux erreurs afin de renvoyer un message utile à l'utilisateur.
 
 </details>
 
 ## Faire l'aller-retour entre une ligne et un objet
 
-Dans le programme du [chapitre sur les écritures](/sql-orm/03-ecrire-et-proteger/#separer-sql-et-valeurs-avec-les-parametres), lis le membre 2. Transforme sa date texte en `Date` JavaScript, puis reconstruis le texte d'origine. Le schéma du cours utilise des dates UTC. Vérifie que le résultat ne dépend pas du fuseau de la machine.
+Dans le programme du [chapitre sur les écritures](/sql-orm/03-ecrire-et-proteger/#separer-sql-et-valeurs-avec-les-parametres), lis le membre 2, convertis sa date texte en objet `Date` JavaScript, puis reconstruis la chaîne d'origine. Comme le schéma du cours stocke des dates en UTC, vérifie que le résultat ne dépend pas du fuseau horaire de ta machine.
 
 <details class="course-details">
 <summary>Comparer avec un mapping explicite</summary>
@@ -152,38 +152,38 @@ const dateSql = membreHydrate.createdAt.toISOString().slice(0, 19).replace("T", 
 assert.equal(dateSql, ligne.created_at);
 ```
 
-Le suffixe `Z` indique UTC. Sans indication de fuseau, une conversion pourrait interpréter le texte comme une heure locale. Ce mapping suppose le format défini pour le jeu d'essai. Pour une donnée externe, valide le format et la date avant de les utiliser.
+Le suffixe `Z` précise que la date est en UTC, car sans indication de fuseau, JavaScript pourrait interpréter le texte comme une heure locale. Ce mapping s'appuie sur le format connu du jeu d'essai : face à une donnée externe, valide toujours le format et la date avant de les utiliser.
 
 </details>
 
 ## Vérifier une migration et une optimisation
 
-Sur une base d'essai, ajoute une colonne facultative `description` à `projects`. Renseigne une description, retire la colonne, puis ajoute-la à nouveau. Vérifie le nombre de projets et le contenu de la description. Le [chapitre sur les migrations](/sql-orm/06-migrations-et-documentation/) fournit les étapes.
+Sur une base d'essai, ajoute une colonne facultative `description` à `projects`, renseigne une valeur, retire la colonne, puis ajoute-la de nouveau en suivant les étapes du [chapitre sur les migrations](/sql-orm/06-migrations-et-documentation/). Vérifie ensuite le nombre de projets et le contenu de la colonne `description`.
 
-Le schéma retrouve sa forme après `up`, `down`, `up`, mais la description effacée ne revient pas. Le script `verifier.ts` démontre ce cas sur les cinq projets. Explique pourquoi une migration inverse ne remplace pas une sauvegarde.
+Après l'enchaînement `up`, `down`, `up`, le schéma retrouve bien sa forme, mais la description effacée ne revient pas, comme le montre `verifier.ts` sur les cinq projets. Prends une minute pour formuler pourquoi une migration inverse ne remplace jamais une sauvegarde.
 
-Reproduis ensuite le [chargement N+1](/sql-orm/07-performance-et-concurrence/#reperer-les-requetes-n1) et son préchargement. Compare les objets, le membre sans projet et le nombre d'appels. Un changement qui économise des requêtes mais perd Ines ne remplit pas le même besoin.
+Reproduis ensuite le [chargement N+1](/sql-orm/07-performance-et-concurrence/#reperer-les-requetes-n1) puis sa version avec préchargement, en comparant les objets renvoyés, le cas du membre sans projet et le nombre total d'appels. Une optimisation qui économise des requêtes mais fait disparaître Ines ne répond plus au même besoin.
 
 ## Vérifier les nouveaux contrôles de saisie
 
-Reprends la table d'essai du chapitre [Types et validation](/sql-orm/03-types-et-validation/). Essaie un budget texte, une fraction de centime, une date impossible, un booléen égal à 2 et du JSON invalide. Vérifie le refus de chaque valeur et le message qui l'explique. Retire ensuite cette table d'essai pour conserver les cinq tables de référence.
+Reprends la table d'essai du chapitre [Types et validation](/sql-orm/03-types-et-validation/), puis teste cinq valeurs invalides : un budget en texte, une fraction de centime, une date impossible, un booléen égal à 2 et du JSON mal formé. Vérifie que chacune est refusée avec un message clair, puis supprime cette table d'essai pour ne garder que les cinq tables de référence.
 
-Avec le fragment Zod, compare `"1500"`, `15.5`, une chaîne vide et `true` pour le budget. Explique la différence entre conversion et validation. Le programme `node exemple.ts` exécute les assertions, tandis que `tsc --noEmit` vérifie les types sans exécuter les requêtes.
+Avec le fragment Zod, compare ce qui se passe pour le budget avec `"1500"`, `15.5`, une chaîne vide et `true`, puis explique la différence entre convertir une valeur et la valider. Rappelle-toi que `node exemple.ts` exécute réellement les assertions, alors que `tsc --noEmit` contrôle uniquement les types sans lancer aucune requête.
 
-Pour une liste de projets, teste enfin les identifiants `[1, 2, 5]` puis `[]`. Les deux écritures du [chapitre sur les paramètres](/sql-orm/03-ecrire-et-proteger/#passer-une-liste-a-in) doivent produire les mêmes lignes. Une valeur oubliée dans un objet de paramètres nommés doit être détectée par la validation de ton application.
+Enfin, teste une recherche par liste d'identifiants avec `[1, 2, 5]` puis avec un tableau vide `[]`. Les deux approches du [chapitre sur les paramètres](/sql-orm/03-ecrire-et-proteger/#passer-une-liste-a-in) doivent renvoyer exactement les mêmes lignes, et la validation de ton application doit signaler toute valeur oubliée dans un objet de paramètres nommés.
 
 ## Enquêter sur son application
 
-Choisis une page de ton projet qui affiche des données liées, par exemple des articles et leurs auteurs. Produis une note courte accompagnée des extraits nécessaires. Utilise des données d'essai et masque les valeurs personnelles dans les journaux.
+Choisis une page de ton projet qui affiche des données liées, par exemple des articles et leurs auteurs, puis rédige une courte note d'enquête appuyée sur des extraits concrets. Travaille uniquement sur des données d'essai et masque toute donnée personnelle dans tes journaux :
 
-1. Identifie le SGBD, le pilote et l'éventuel query builder ou ORM. Relève leurs versions dans les dépendances verrouillées du projet.
-2. Retrouve le schéma, ses contraintes et l'historique des migrations. Compare la structure attendue à la base de développement réellement utilisée.
-3. Capture le code de lecture, le SQL produit et ses paramètres séparés. Repère l'appel qui construit la requête et celui qui l'exécute. Précise si le filtrage intervient dans le SGBD ou après le chargement dans l'application. Compte les requêtes pour une page connue, puis pour une page avec davantage d'éléments.
-4. Écris le SQL équivalent. Compare les résultats sur un cas normal et un cas sans relation. Vérifie les doublons, l'ordre et les colonnes sélectionnées.
-5. Suis une valeur provenant d'un formulaire jusqu'au pilote. Montre sa validation, son passage comme paramètre et le traitement d'un refus de contrainte.
-6. Justifie l'outil choisi pour cette lecture. Si tu proposes un changement, donne le résultat attendu et une mesure reproductible adaptée au problème observé.
+1. Identifie le SGBD, le pilote et l'éventuel query builder ou ORM, puis relève leurs versions exactes dans le fichier de verrouillage des dépendances.
+2. Retrouve le schéma, ses contraintes et l'historique des migrations, et compare la structure attendue à la base de développement réellement utilisée.
+3. Capture le code de lecture, le SQL généré et ses paramètres séparés. Repère l'appel qui construit la requête et celui qui l'exécute, précise si le filtrage a lieu dans le SGBD ou en mémoire dans l'application, puis compte les requêtes pour une page normale et pour une page plus fournie.
+4. Écris le SQL équivalent à la main et compare les résultats sur un cas normal et sur un cas sans relation, en vérifiant les doublons, l'ordre et les colonnes sélectionnées.
+5. Suis une valeur issue d'un formulaire jusqu'au pilote en montrant comment elle est validée, transmise comme paramètre, et comment l'application réagit si une contrainte la refuse.
+6. Justifie le choix de l'outil retenu pour cette lecture. Si tu proposes une amélioration, indique le résultat attendu et une mesure reproductible adaptée au problème observé.
 
-La note doit permettre à une autre personne de refaire la vérification. Un nom de bibliothèque et une capture d'écran de table ne montrent pas à eux seuls ce que l'application exécute.
+Ta note doit permettre à quelqu'un d'autre de reproduire la vérification de bout en bout, car un nom de bibliothèque et une capture d'écran de table ne disent rien de ce que l'application exécute réellement.
 
 ## Réviser les distinctions
 
@@ -192,10 +192,10 @@ Réponds avant d'ouvrir la correction. Pourquoi une requête paramétrée n'emp�
 <details class="course-details">
 <summary>Vérifier ses réponses</summary>
 
-Les paramètres séparent les valeurs du SQL. L'unicité vient d'une contrainte de base, avec le traitement de son refus dans l'application.
+Les paramètres séparent les valeurs du SQL, ce qui empêche l'injection, mais pas les doublons. L'unicité repose sur une contrainte posée en base, complétée par la gestion de son refus dans l'application.
 
-Un ORM peut décrire un schéma souhaité et générer des requêtes. Les migrations décrivent et appliquent les changements de la base dans le temps. Il faut encore les relire et les tester sur les données existantes.
+Un ORM peut décrire le schéma souhaité et générer des requêtes, mais les migrations restent indispensables pour faire évoluer la base dans le temps sans casser l'existant. Il faut donc toujours les relire et les tester sur des données réelles ou proches de la production.
 
-Une transaction garantit notamment l'atomicité. La protection contre une mise à jour perdue dépend aussi des lectures, de l'isolation et de la stratégie d'écriture. La comparaison d'une version peut signaler un conflit au lieu de remplacer silencieusement une modification.
+Une transaction garantit notamment l'atomicité, mais ne suffit pas à elle seule contre une mise à jour perdue. La protection dépend aussi du moment des lectures, du niveau d'isolation et de la stratégie d'écriture, par exemple en comparant un numéro de version pour signaler un conflit au lieu d'écraser une modification en silence.
 
 </details>

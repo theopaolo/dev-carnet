@@ -7,13 +7,13 @@ updatedAt: "2026-10-30"
 
 # Observer les performances et la concurrence
 
-Une requête peut renvoyer le bon résultat tout en lisant beaucoup de données. Deux écritures correctes prises séparément peuvent aussi se remplacer. Pour comprendre ces situations, on observe le SQL exécuté, son plan, le nombre d'appels et les règles de concurrence du moteur.
+Une requête peut renvoyer le bon résultat tout en lisant beaucoup trop de données. De la même façon, deux écritures parfaitement valides prises séparément peuvent s'écraser l'une l'autre si elles arrivent en même temps. Pour comprendre et corriger ces situations, on observe le SQL réellement exécuté, son plan d'exécution, le nombre d'appels à la base et les règles de concurrence du moteur.
 
 ## Repérer les requêtes N+1
 
-Le problème **N+1** apparaît quand une lecture récupère N objets, puis déclenche une requête par objet pour charger une relation. Avec les cinq membres de l'Atelier, lire les membres puis leurs projets un par un produit six requêtes.
+Le problème **N+1** apparaît quand une première lecture récupère N objets, puis déclenche une requête supplémentaire par objet pour charger une relation. Avec les cinq membres de l'Atelier, lire d'abord les membres puis chercher les projets de chacun un par un produit donc six requêtes.
 
-Ce fragment TypeScript utilise la connexion `db` du [programme de lecture](/sql-orm/03-ecrire-et-proteger/#separer-sql-et-valeurs-avec-les-parametres). Les assertions vérifient les valeurs renvoyées avant de les utiliser comme identifiants. Le compteur décrit seulement les appels de lecture visibles dans cet extrait.
+Ce fragment TypeScript réutilise la connexion `db` du [programme de lecture](/sql-orm/03-ecrire-et-proteger/#separer-sql-et-valeurs-avec-les-parametres). Les assertions vérifient le type des valeurs renvoyées avant de les utiliser comme identifiants, tandis que le compteur ne suit que les appels de lecture visibles dans cet extrait.
 
 ```ts
 let requetes = 1;
@@ -33,7 +33,7 @@ const avecNPlusUn = membres.map((membre) => {
 assert.equal(requetes, 6);
 ```
 
-Une solution charge tous les projets nécessaires en une requête supplémentaire. C'est un **préchargement**. L'application regroupe ensuite les résultats par propriétaire.
+Pour éviter cette boucle d'appels, on peut charger tous les projets nécessaires en une seule requête supplémentaire, puis laisser l'application les regrouper par propriétaire. C'est ce qu'on appelle un **préchargement**.
 
 ```ts
 const projets = db.prepare("SELECT id, owner_id FROM projects ORDER BY id").all();
@@ -52,15 +52,15 @@ assert.deepEqual(avecPrechargement, avecNPlusUn);
 assert.deepEqual(avecPrechargement[4], { handle: "ines", projets: [] });
 ```
 
-En repartant du jeu initial, la lecture des membres puis celle des projets demande deux requêtes au total. Une jointure peut produire le même besoin en une requête, avec un résultat en lignes qu'il faudra regrouper. Le nombre d'appels ne mesure pas à lui seul le temps total. On compare aussi les lignes transférées et le travail de reconstruction.
+En repartant du jeu initial, lire les membres puis les projets ne demande plus que deux requêtes au total. Une jointure peut aussi répondre au même besoin en une seule requête, mais elle renvoie des lignes répétées qu'il faudra ensuite regrouper dans le code. Le nombre d'appels ne suffit d'ailleurs pas à mesurer le temps total, car il faut aussi comparer le volume de lignes transférées et le coût de reconstruction des objets.
 
-Dans une vraie application, limiter le préchargement aux membres de la page évite de charger tous les projets. Un ORM peut proposer un chargement anticipé, ou *eager loading*, et un chargement à la demande, ou *lazy loading*. Le chargement à la demande n'est pas présent dans tous les ORM. Le nombre réel de requêtes se vérifie dans les journaux du pilote ou de l'outil.
+Dans une vraie application, on limite ce préchargement aux seuls membres affichés sur la page afin d'éviter de charger toute la table `projects`. Certains ORM proposent pour cela un chargement anticipé (*eager loading*) en plus du chargement à la demande (*lazy loading*), même si ce dernier n'existe pas dans tous les outils. Dans tous les cas, on vérifie le nombre réel de requêtes dans les journaux du pilote ou de l'ORM.
 
-Le coût dépend aussi de l'endroit où tourne la base. SQLite s'exécute dans le même processus et évite l'aller-retour réseau d'un serveur PostgreSQL ou MySQL. Plusieurs petites requêtes peuvent donc y être raisonnables. La page [Many Small Queries Are Efficient In SQLite](https://www.sqlite.org/np1queryprob.html) explique cette différence. Une lecture qui fonctionne bien en SQLite doit être réévaluée si son moteur change.
+Le coût réel dépend aussi de l'endroit où tourne la base. Comme SQLite s'exécute dans le même processus que l'application, il évite l'aller-retour réseau imposé par un serveur PostgreSQL ou MySQL, si bien que plusieurs petites requêtes peuvent y rester rapides. La page [Many Small Queries Are Efficient In SQLite](https://www.sqlite.org/np1queryprob.html) détaille cette différence. Une lecture fluide sous SQLite doit donc être réévaluée si tu changes de moteur.
 
 ## Regrouper les écritures d'un import
 
-Le coût d'une requête comprend la préparation, les lectures du moteur, le volume renvoyé et, pour une écriture, la validation de la transaction. Un moteur distant ajoute le trajet entre l'application et le serveur. Répéter une validation par ligne peut coûter davantage que l'insertion elle-même.
+Le coût d'une requête cumule la préparation de l'instruction, les lectures effectuées par le moteur, le volume de données renvoyé et, pour une écriture, la validation de la transaction. Avec un serveur distant, chaque appel ajoute en plus un aller-retour réseau entre l'application et la base. Si on valide une transaction distincte pour chaque ligne insérée, ce surcoût finit vite par dépasser le temps de l'insertion elle-même.
 
 ```sql
 BEGIN;
@@ -71,13 +71,13 @@ SELECT COUNT(*) AS etiquettes FROM tags;
 ROLLBACK;
 ```
 
-La lecture compte neuf étiquettes pendant l'import. Les trois écritures partagent une seule transaction. Dans le code, on prépare aussi l'`INSERT` une fois avant la boucle. Une instruction `INSERT ... VALUES (...), (...), (...)` permet également d'insérer plusieurs lignes ensemble. La démonstration annule le travail, et un import réel utiliserait `COMMIT` après ses contrôles.
+Pendant l'import, la lecture compte bien neuf étiquettes, car les trois écritures partagent une seule transaction. Dans du code applicatif, on prépare aussi l'instruction `INSERT` une seule fois avant la boucle, ou on insère plusieurs lignes d'un coup avec `INSERT ... VALUES (...), (...), (...)`. Ici la démonstration annule tout avec `ROLLBACK`, mais un vrai import terminerait par `COMMIT` après ses contrôles.
 
-Pour un import volumineux, des lots limitent la durée des verrous et la mémoire nécessaire. La taille d'un lot se choisit selon le moteur et les mesures du projet. Les temps d'un petit exemple en mémoire ne prouvent pas un gain sur une base persistante.
+Sur un import volumineux, découper les écritures en lots limite la durée des verrous et la mémoire consommée. On choisit la taille de chaque lot d'après le moteur utilisé et des mesures réelles sur le projet, car les temps observés sur un petit exemple en mémoire ne prouvent rien pour une base stockée sur disque.
 
 ## Éviter de multiplier deux collections
 
-Le projet 2 a trois contributions et deux étiquettes. Joindre les deux collections produit six combinaisons avant le comptage.
+Le projet 2 possède trois contributions et deux étiquettes. Si on joint ces deux collections dans la même requête, le moteur génère les six combinaisons possibles avant même de compter.
 
 ```sql
 SELECT p.id, COUNT(*) AS combinaisons
@@ -88,28 +88,28 @@ WHERE p.id = 2
 GROUP BY p.id;
 ```
 
-Le résultat `6` ne compte ni les contributeurs ni les étiquettes. Pour compter les contributeurs et charger les étiquettes, on peut agréger les contributions avant la seconde jointure, ou charger les deux collections séparément. `COUNT(DISTINCT c.member_id)` corrige ce compte précis, mais ne réduit pas les lignes intermédiaires. Ajouter `DISTINCT` partout peut masquer une jointure mal comprise.
+Le résultat `6` ne correspond donc ni au nombre de contributeurs ni au nombre d'étiquettes. Pour éviter cette multiplication, on agrège les contributions avant la seconde jointure, ou on charge simplement les deux collections dans deux requêtes séparées. Écrire `COUNT(DISTINCT c.member_id)` corrige ce compte précis, mais ne supprime pas les lignes intermédiaires générées par la jointure. D'ailleurs, ajouter `DISTINCT` par réflexe masque souvent une jointure mal comprise.
 
 ## Choisir et observer un index
 
-Un **index** est une structure supplémentaire qui aide le moteur à retrouver certaines lignes. Le schéma de l'Atelier possède déjà `projects_owner_id_idx` sur `projects(owner_id)`. Il sert notamment aux lectures des projets d'un propriétaire.
+Un **index** est une structure supplémentaire que le moteur entretient pour retrouver certaines lignes plus vite, sans parcourir toute la table. Le schéma de l'Atelier définit déjà `projects_owner_id_idx` sur `projects(owner_id)`, ce qui sert justement lorsqu'on lit les projets d'un propriétaire.
 
 ```sql
 EXPLAIN QUERY PLAN
 SELECT id, title FROM projects WHERE owner_id = 1;
 ```
 
-Le **plan d'exécution** décrit la stratégie choisie. Dans SQLite, `SEARCH` indique une recherche sur une partie des entrées et `SCAN` un parcours. Un parcours peut concerner un index plutôt que la table. Avec seulement cinq projets, un parcours complet peut être raisonnable. Le moteur décide selon les structures et les statistiques disponibles.
+Le **plan d'exécution** montre la stratégie choisie par le moteur. Dans SQLite, `SEARCH` indique une recherche ciblée sur une partie des entrées, tandis que `SCAN` signale un parcours complet, qui peut porter sur un index aussi bien que sur la table. Avec seulement cinq projets, parcourir toute la table reste parfois le choix le plus rapide, car le moteur arbitre d'après les index disponibles et les statistiques de la base.
 
-Le détail textuel des plans peut changer entre versions. On l'utilise pour enquêter, sans en faire un format stable pour une application. La [documentation EXPLAIN QUERY PLAN](https://www.sqlite.org/eqp.html) explique les parcours de tables et d'index.
+La formulation exacte des plans peut varier d'une version à l'autre. On s'en sert pour diagnostiquer une requête, jamais comme d'un format fiable à analyser dans du code applicatif. La [documentation EXPLAIN QUERY PLAN](https://www.sqlite.org/eqp.html) détaille les différents parcours de tables et d'index.
 
-Un index composé `(owner_id, status)` peut servir à une lecture qui filtre sur les deux colonnes et souvent sur `owner_id` seul. Son ordre dépend des requêtes attendues. On ne peut pas conclure qu'il sera utile pour `status` seul sans observer le moteur et son plan.
+Un index composé `(owner_id, status)` peut accélérer une requête qui filtre sur les deux colonnes, et souvent aussi une requête qui filtre uniquement sur `owner_id`. L'ordre des colonnes dépend donc des requêtes les plus fréquentes, et on ne peut pas supposer que cet index aidera un filtre sur `status` seul sans vérifier le plan produit par le moteur.
 
-Chaque index occupe de l'espace et ajoute du travail aux écritures. Une clé primaire ou une contrainte `UNIQUE` peut déjà fournir une structure utile. Dans SQLite, déclarer une clé étrangère ne crée pas automatiquement l'index des colonnes qui la portent. Dans une table de liaison, la clé composée couvre déjà certains accès, ce qui explique les index complémentaires du [schéma téléchargeable](/ressources/sql-orm/schema.sql).
+Chaque index occupe de l'espace disque et ralentit légèrement les écritures, puisque le moteur doit le tenir à jour. Avant d'en ajouter un, vérifie si une clé primaire ou une contrainte `UNIQUE` ne fournit pas déjà une structure exploitable. En revanche, déclarer une clé étrangère dans SQLite ne crée pas automatiquement d'index sur les colonnes concernées. Dans une table de liaison, la clé primaire composée couvre déjà un sens de lecture, ce qui explique les index complémentaires présents dans le [schéma téléchargeable](/ressources/sql-orm/schema.sql).
 
 ### Indexer une expression et lire le plan
 
-Une recherche sur `lower(email)` n'utilise pas nécessairement l'index ordinaire d'`email`. Un **index sur expression** correspond à ce calcul. Dans une transaction d'essai, on compare le plan avant et après sa création.
+Une recherche qui filtre sur `lower(email)` n'utilise pas forcément l'index ordinaire posé sur `email`. Pour couvrir ce calcul, on crée un **index sur expression**, puis on compare le plan avant et après dans une transaction d'essai.
 
 ```sql
 BEGIN;
@@ -119,17 +119,17 @@ EXPLAIN QUERY PLAN SELECT id FROM members WHERE lower(email) = 'ada@atelier.test
 ROLLBACK;
 ```
 
-Le second plan peut chercher dans `members_email_lower_idx`. Sur une grande base, les statistiques et la sélectivité influencent encore le choix. La [documentation des index sur expression](https://www.sqlite.org/expridx.html) explique notamment pourquoi l'expression recherchée doit correspondre à celle de l'index.
+Une fois l'index créé, le second plan peut s'appuyer sur `members_email_lower_idx`. Sur une grande base, les statistiques et la sélectivité des valeurs continuent toutefois d'influencer la décision du moteur. La [documentation des index sur expression](https://www.sqlite.org/expridx.html) explique notamment pourquoi l'expression de la requête doit correspondre exactement à celle de l'index.
 
-Un **index couvrant** contient toutes les valeurs nécessaires à une lecture. Le plan SQLite affiche alors `USING COVERING INDEX`, et le moteur peut éviter de relire les lignes de la table. Ajouter des colonnes à un index augmente toutefois sa taille et son coût d'entretien.
+Un **index couvrant** contient toutes les colonnes dont une lecture a besoin. Le plan SQLite affiche alors `USING COVERING INDEX`, car le moteur répond directement depuis l'index sans relire les lignes de la table. En contrepartie, ajouter des colonnes à un index augmente sa taille et son coût de mise à jour.
 
-Dans `sqlite3`, `.eqp on` affiche le plan avant chaque requête et `.timer on` affiche sa durée. PostgreSQL distingue `EXPLAIN`, qui présente des estimations, et `EXPLAIN ANALYZE`, qui exécute la requête et ajoute les observations. Les coûts estimés ne sont pas des millisecondes. Sur une écriture, `EXPLAIN ANALYZE` peut réellement modifier les données. La [documentation PostgreSQL de EXPLAIN](https://www.postgresql.org/docs/current/sql-explain.html) précise ces effets.
+Dans `sqlite3`, `.eqp on` affiche le plan avant chaque requête et `.timer on` mesure sa durée. PostgreSQL distingue de son côté `EXPLAIN`, qui renvoie uniquement des estimations, et `EXPLAIN ANALYZE`, qui exécute réellement la requête pour ajouter les temps et volumes observés. Garde deux points en tête : les coûts estimés ne sont pas des millisecondes, et `EXPLAIN ANALYZE` appliqué à une écriture modifie vraiment les données. La [documentation PostgreSQL de EXPLAIN](https://www.postgresql.org/docs/current/sql-explain.html) précise ces effets.
 
 ## Paginer avec un ordre stable
 
-Une pagination par `LIMIT` et `OFFSET` saute un nombre de lignes. L'ordre doit être déterministe, par exemple `ORDER BY created_at, id`. Si plusieurs projets ont la même date, `id` les départage. Une insertion entre deux pages peut toutefois décaler les résultats.
+Paginer avec `LIMIT` et `OFFSET` consiste à sauter un nombre fixe de lignes. Pour éviter des résultats imprévisibles, le tri doit être déterministe, par exemple `ORDER BY created_at, id`, où `id` départage les projets créés à la même date. Même avec un tri stable, une insertion survenue entre deux pages peut encore décaler les résultats et faire apparaître un élément deux fois.
 
-La **pagination par curseur** reprend après une valeur observée plutôt qu'après un nombre de lignes. Après les deux premiers projets, le curseur du jeu d'essai est la paire `2026-02-05 16:00:00`, `2`.
+La **pagination par curseur** évite ce décalage en reprenant après une valeur déjà vue plutôt qu'après un nombre de lignes. Après les deux premiers projets du jeu d'essai, le curseur vaut ainsi la paire `2026-02-05 16:00:00` et `2`.
 
 ```sql
 SELECT id, title, created_at
@@ -140,15 +140,15 @@ ORDER BY created_at, id
 LIMIT 2;
 ```
 
-Cette page contient les projets 3 et 4. Dans le code de l'application, les deux valeurs du curseur passent par des paramètres. Un index sur `(created_at, id)` peut aider cet accès sur une grande table. Le curseur doit correspondre aux filtres et à l'ordre choisis. Il ne permet pas directement de demander "page 400" et ne fige pas les données entre les requêtes.
+Cette requête renvoie les projets 3 et 4. Dans le code applicatif, on transmet les deux valeurs du curseur comme paramètres, et un index sur `(created_at, id)` aide le moteur à accéder directement au bon endroit sur une grande table. Le curseur doit toujours correspondre aux filtres et au tri actifs. En contrepartie, cette approche ne permet pas de sauter directement à la "page 400" et ne fige pas les données entre deux appels.
 
 ## Comprendre une mise à jour perdue
 
-Deux personnes ouvrent le même projet. Elles lisent le titre initial, puis chacune enregistre un nouveau titre. Si la seconde écriture ne vérifie rien, elle remplace la première sans signaler le conflit. C'est une **mise à jour perdue**.
+Imagine deux personnes qui ouvrent le même projet au même moment. Chacune lit le titre initial, puis enregistre sa propre modification. Si la seconde écriture ne vérifie rien, elle écrase la première sans prévenir personne : c'est une **mise à jour perdue**.
 
-Pour une augmentation de compteur, une écriture atomique comme `SET compteur = compteur + 1` évite le calcul sur une ancienne valeur dans l'application. Pour modifier un texte, on peut utiliser le **verrouillage optimiste**, avec une version que chaque écriture compare et incrémente.
+Pour incrémenter un compteur, une écriture atomique comme `SET compteur = compteur + 1` règle le problème, car l'application ne recalcule pas la nouvelle valeur à partir d'une lecture périmée. Quand on modifie un texte, on recourt plutôt au **verrouillage optimiste** : la ligne porte un numéro de version que chaque écriture vérifie puis incrémente.
 
-Cet exemple est autonome sur le schéma initial. Il simule deux lectures de la version 0 et annule la modification du schéma à la fin.
+L'exemple suivant s'exécute directement sur le schéma initial : il simule deux lectures de la version 0, puis annule la modification du schéma à la fin.
 
 ```sql
 BEGIN;
@@ -164,12 +164,12 @@ SELECT changes() AS seconde_ecriture;
 ROLLBACK;
 ```
 
-La première écriture modifie une ligne. La seconde en modifie zéro, car la version vaut déjà 1. L'application doit reconnaître ce résultat comme un conflit, proposer de relire le projet et éviter d'écraser automatiquement la modification. Une ligne absente peut aussi produire zéro modification. Le traitement doit distinguer les situations selon le besoin.
+La première écriture modifie une ligne, mais la seconde n'en modifie aucune puisque la version vaut déjà 1. L'application détecte alors le conflit, évite d'écraser la première modification et propose de relire le projet à jour. Comme une ligne supprimée renvoie elle aussi zéro modification, le code doit distinguer un conflit de version d'une absence de ligne selon le besoin.
 
 ## Adapter la transaction au moteur
 
-Dans SQLite, `BEGIN IMMEDIATE` tente de prendre le droit d'écrire dès le début de la transaction. Si un autre écrivain le détient, la connexion attend selon sa configuration ou reçoit une erreur de verrouillage. Toutes les lectures dont dépend l'écriture doivent se trouver dans la transaction appropriée. En cas de reprise, on recommence l'ensemble avec des données à jour.
+Dans SQLite, `BEGIN IMMEDIATE` demande le droit d'écrire dès l'ouverture de la transaction. Si une autre écriture le détient déjà, la connexion attend selon sa configuration ou reçoit une erreur de verrouillage. Toutes les lectures dont dépend la décision d'écriture doivent se dérouler dans cette même transaction, et en cas de reprise, il faut relancer toute la séquence avec des données fraîches.
 
-PostgreSQL propose notamment des niveaux d'isolation et des verrous de lignes. Une instruction `SELECT ... FOR UPDATE` existe dans ce moteur, mais ne se copie pas telle quelle dans SQLite. Une transaction assure l'atomicité sans rendre automatiquement correcte toute séquence de lectures et d'écritures.
+PostgreSQL fonctionne différemment et propose des niveaux d'isolation ainsi que des verrous par ligne. On y trouve par exemple `SELECT ... FOR UPDATE`, qui ne se transpose pas tel quel dans SQLite. Retiens qu'une transaction garantit l'atomicité, mais ne rend pas automatiquement sûre n'importe quelle suite de lectures et d'écritures.
 
-Une règle comme "ne pas dépasser le nombre de places" dépend de plusieurs lignes. Elle demande une stratégie adaptée au moteur, avec contrôle atomique ou verrouillage et traitement du conflit. Un simple test dans un formulaire ne couvre pas deux demandes simultanées. Les [garanties d'isolation de SQLite](https://www.sqlite.org/isolation.html) et le [contrôle de concurrence de PostgreSQL](https://www.postgresql.org/docs/current/mvcc.html) permettent de vérifier cette stratégie.
+Une règle comme "ne pas dépasser le nombre de places disponibles" dépend de plusieurs lignes à la fois. Un simple contrôle dans le formulaire ne suffit pas face à deux demandes simultanées : il faut une stratégie adaptée au moteur, combinant contrôle atomique ou verrouillage et gestion explicite du conflit. Pour vérifier tes choix, tu peux consulter les [garanties d'isolation de SQLite](https://www.sqlite.org/isolation.html) et le [contrôle de concurrence de PostgreSQL](https://www.postgresql.org/docs/current/mvcc.html).

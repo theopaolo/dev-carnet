@@ -7,13 +7,13 @@ updatedAt: "2026-10-30"
 
 # SQL et ORM
 
-Une application conserve des données, les relie et les modifie sans perdre leurs règles. Ce cours part des tables et des requêtes SQL pour comprendre ce qu'un ORM prend en charge, puis comment vérifier ses requêtes, ses migrations et ses limites.
+Une application enregistre des données, les relie entre elles et les fait évoluer sans jamais casser leurs règles. Ce cours part donc des tables et du SQL brut pour comprendre ce qu'un ORM automatise vraiment, puis pour apprendre à vérifier ses requêtes, gérer ses migrations et repérer ses limites.
 
-Le fil rouge est **l'Atelier**. Des membres portent des projets, y contribuent avec un rôle et leur associent des étiquettes. Les mêmes tables servent aux exemples SQL, à la comparaison des outils et aux exercices.
+Tout au long du parcours, on s'appuie sur un même projet fil rouge : **l'Atelier**. Des membres y créent des projets, contribuent à ceux des autres avec un rôle précis et les classent à l'aide d'étiquettes. Ces cinq tables servent autant aux exemples SQL qu'à la comparaison des outils et aux exercices.
 
 ## Parcourir le cours
 
-Les premiers chapitres construisent les bases SQL, avec les paramètres, les types et la validation. Les suivants expliquent les outils d'accès aux données et leur utilisation dans un projet. Les approfondissements sur les fenêtres et la récursivité peuvent attendre une seconde lecture.
+Les premiers chapitres posent les bases de SQL, en incluant les requêtes paramétrées, les types et la validation des données. Les chapitres suivants présentent les outils qui relient le code à la base et montrent comment les intégrer dans un projet réel. Si tu découvres SQL, tu peux garder les fonctions de fenêtre et les requêtes récursives pour une seconde lecture.
 
 1. [Comprendre le modèle relationnel](/sql-orm/01-modele-relationnel/)
 2. [Lire et relier les données](/sql-orm/02-lire-et-joindre/)
@@ -30,25 +30,25 @@ Les premiers chapitres construisent les bases SQL, avec les paramètres, les typ
 
 ## Préparer les exemples
 
-Pour suivre le SQL, il suffit de savoir ouvrir un terminal et de disposer de SQLite 3.44 ou plus récent, comme dans la fiche SQL de référence. Cette version apporte notamment `concat_ws`, `string_agg` et le tri des arguments d'un agrégat. L'[atelier](/sql-orm/08-atelier/#preparer-la-base) explique comment charger les fichiers dans SQLite.
+Pour tester les requêtes SQL, il suffit d'un terminal et de SQLite 3.44 (ou une version plus récente), car cette version introduit `concat_ws`, `string_agg` ainsi que le tri des arguments dans un agrégat. L'[atelier](/sql-orm/08-atelier/#preparer-la-base) t'explique pas à pas comment charger les fichiers du cours dans SQLite.
 
-Les exemples exécutables sont en TypeScript et utilisent Node.js 26 avec son module `node:sqlite`. Node.js les exécute directement avec `node exemple.ts`, sans compilateur à installer pour cette exécution. Il retire les types sans les vérifier. Les exemples utilisant Zod, Kysely ou Drizzle précisent leurs dépendances et leur configuration séparément.
+De leur côté, les exemples en TypeScript s'appuient sur Node.js 26 et son module intégré `node:sqlite`. Tu peux les lancer directement avec `node exemple.ts`, sans installer de compilateur : Node.js retire simplement les annotations de type à la volée, sans les vérifier. Quand un exemple fait appel à Zod, Kysely ou Drizzle, ses dépendances et sa configuration sont précisées à part.
 
 ## Ressources
 
-Télécharge ces trois fichiers dans un même dossier de travail neuf.
+Télécharge ces trois fichiers dans un nouveau dossier de travail :
 
-- [schema.sql](/ressources/sql-orm/schema.sql) crée les cinq tables, leurs contraintes et leurs index.
-- [seed.sql](/ressources/sql-orm/seed.sql) ajoute les données fictives de référence.
-- [verifier.ts](/ressources/sql-orm/verifier.ts) vérifie les résultats, les contraintes, les paramètres, les listes, les types, une transaction et une migration dans une base en mémoire. Il fonctionne sans dépendance supplémentaire.
+- [schema.sql](/ressources/sql-orm/schema.sql) crée les cinq tables de l'Atelier, avec leurs contraintes et leurs index.
+- [seed.sql](/ressources/sql-orm/seed.sql) remplit ces tables avec les données fictives de référence.
+- [verifier.ts](/ressources/sql-orm/verifier.ts) contrôle les résultats, les contraintes, les paramètres, les listes, les types, une transaction et une migration dans une base en mémoire, sans aucune dépendance externe.
 
-Le jeu de référence contient 5 membres, 5 projets, 10 contributions, 6 étiquettes et 9 liens entre projets et étiquettes. Ines n'a aucun projet ni contribution. L'étiquette `sqlite` n'est utilisée par aucun projet. Ces absences font partie des exercices.
+Ce jeu de référence rassemble 5 membres, 5 projets, 10 contributions, 6 étiquettes et 9 associations entre projets et étiquettes. Deux cas vides y ont été glissés exprès pour les exercices : Ines ne possède aucun projet et ne participe à aucune contribution, tandis que l'étiquette `sqlite` n'est rattachée à aucun projet.
 
-Chaque exemple de lecture part de ce jeu initial. Les exemples d'écriture sont isolés dans une transaction annulée ou dans une base en mémoire. Une modification faite dans une application réelle reste indépendante de ces exercices.
+Tous les exemples de lecture partent de cet état initial. Quant aux exemples d'écriture, ils s'exécutent dans une transaction annulée ou dans une base en mémoire, afin de ne jamais altérer tes données de référence. Si tu testes des modifications dans un vrai projet à côté, elles restent donc indépendantes de ces exercices.
 
 ## Outils
 
-Ces outils aident à explorer un schéma, à vérifier le SQL ou à valider les données du programme. Ils interviennent à des étapes différentes et peuvent se compléter.
+Ces outils t'aident à explorer un schéma, à contrôler tes requêtes SQL ou à valider les données dans ton code. Comme ils interviennent à des étapes différentes, tu peux les combiner selon tes besoins.
 
 | Outil | Usage dans le cours |
 | --- | --- |
@@ -59,10 +59,10 @@ Ces outils aident à explorer un schéma, à vérifier le SQL ou à valider les 
 | [PgTyped](https://pgtyped.dev/) | Écrire le SQL PostgreSQL puis générer les types TypeScript de ses paramètres et de ses résultats. |
 | [Pydantic](https://pydantic.dev/) | Valider et convertir des données en Python à partir de modèles typés, comme Zod le fait dans les exemples TypeScript. |
 
-Le chapitre [Migrations et documentation](/sql-orm/06-migrations-et-documentation/) explique ce qu'un diagramme doit montrer. [Typer ses requêtes sans ORM](/sql-orm/05-typer-sans-orm/) compare les outils de contrôle du SQL. La [documentation de Pydantic Validation](https://docs.pydantic.dev/latest/) présente la validation en Python.
+Le chapitre [Migrations et documentation](/sql-orm/06-migrations-et-documentation/) précise ce qu'un bon diagramme doit montrer, tandis que [Typer ses requêtes sans ORM](/sql-orm/05-typer-sans-orm/) compare les outils qui vérifient le SQL. Si tu travailles en Python, la [documentation de Pydantic Validation](https://docs.pydantic.dev/latest/) couvre la même démarche de validation que Zod.
 
 ## Relier les notions au reste du carnet
 
-Le chapitre [Données et Merise](/documentation/06-donnees-et-merise/) explique comment documenter les règles et leurs modèles. Le pattern [Repository](/poo-patterns-frameworks/07-repository/) définit un contrat de persistance. Ici, on examine les tables, le SQL et les outils qui réalisent cette persistance.
+Dans le reste du carnet, le chapitre [Données et Merise](/documentation/06-donnees-et-merise/) montre comment documenter les règles métier et leurs modèles, et le pattern [Repository](/poo-patterns-frameworks/07-repository/) décrit comment isoler l'accès aux données derrière une interface. Ici, on descend d'un cran pour voir comment fonctionnent les tables, le SQL et les outils qui enregistrent concrètement ces données.
 
-Les noms des tables et colonnes restent en anglais pour correspondre au code. Le [lexique](/sql-orm/09-lexique/) donne les équivalents français et les définitions utilisées dans tout le cours.
+Les noms des tables et des colonnes restent en anglais afin de correspondre exactement au code des exemples. Si un terme t'échappe, le [lexique](/sql-orm/09-lexique/) rassemble leurs équivalents français et toutes les définitions du cours.

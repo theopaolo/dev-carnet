@@ -7,13 +7,13 @@ updatedAt: "2026-10-30"
 
 # Structurer les requêtes SQL
 
-Une page de synthèse de l'Atelier compte les contributions, repère les membres sans projet et compare les arrivées dans le temps. SQL permet de produire ces résultats dans la base, sans charger toutes les lignes pour les parcourir dans le code.
+Pour afficher une page de synthèse dans l'Atelier, il faut compter les contributions, repérer les membres qui n'ont encore rejoint aucun projet et suivre l'évolution des inscriptions dans le temps. SQL sait calculer tout cela directement dans la base, ce qui t'évite de charger toutes les lignes en mémoire pour les parcourir en JavaScript.
 
-Les premiers exemples prolongent les [lectures et jointures](/sql-orm/02-lire-et-joindre/). Les fenêtres et la récursivité constituent un approfondissement. Chaque exemple repart du jeu de données initial.
+Les premières sections prolongent le chapitre sur les [lectures et jointures](/sql-orm/02-lire-et-joindre/), tandis que les fonctions de fenêtre et les requêtes récursives vont un cran plus loin. Tous les exemples repartent du jeu de données initial.
 
 ## Résumer des lignes avec les agrégats
 
-Un **agrégat** calcule une valeur à partir de plusieurs lignes. `COUNT(*)` compte les lignes, `COUNT(colonne)` compte les valeurs présentes et `COUNT(DISTINCT colonne)` compte les valeurs distinctes présentes.
+Une fonction d'**agrégat** résume plusieurs lignes en une seule valeur : `COUNT(*)` compte toutes les lignes, `COUNT(colonne)` ne compte que les valeurs non nulles et `COUNT(DISTINCT colonne)` élimine les doublons.
 
 ```sql
 SELECT COUNT(*) AS projects,
@@ -23,11 +23,11 @@ SELECT COUNT(*) AS projects,
 FROM projects;
 ```
 
-On obtient cinq projets et quatre propriétaires. Les fonctions `SUM` et `AVG` calculent une somme et une moyenne. Comme `MIN` et `MAX`, elles ignorent les valeurs `NULL`. Sur un ensemble vide, `COUNT` renvoie 0, tandis que `SUM` et `AVG` renvoient `NULL`. La [référence des agrégats SQLite](https://www.sqlite.org/lang_aggfunc.html) précise ces résultats.
+Cette requête renvoie cinq projets et quatre propriétaires. De la même façon, `SUM` calcule une somme et `AVG` une moyenne, en ignorant les valeurs `NULL` tout comme `MIN` et `MAX`. En revanche, sur un ensemble vide, `COUNT` renvoie `0`, alors que `SUM` et `AVG` renvoient `NULL` (voir la [référence des agrégats SQLite](https://www.sqlite.org/lang_aggfunc.html)).
 
 ### Former puis filtrer les groupes
 
-`GROUP BY` forme un groupe par combinaison de valeurs. `HAVING` filtre ces groupes après le calcul des agrégats, tandis que `WHERE` filtre les lignes avant le regroupement.
+`GROUP BY` rassemble les lignes qui partagent les mêmes valeurs. Pour filtrer, `WHERE` s'applique avant le regroupement sur les lignes d'origine, tandis que `HAVING` filtre les groupes une fois les agrégats calculés.
 
 ```sql
 SELECT p.title, COUNT(c.member_id) AS contributors
@@ -39,13 +39,13 @@ HAVING COUNT(c.member_id) >= 2
 ORDER BY contributors DESC, p.id;
 ```
 
-`Typographie variable` compte trois contributeurs. `Carnet du dev` et `Éthique des données` en comptent deux chacun. Toutes les colonnes sélectionnées hors agrégat figurent ici dans `GROUP BY`, ce qui évite de demander un titre arbitraire pour un groupe.
+On obtient trois contributeurs pour `Typographie variable`, puis deux chacun pour `Carnet du dev` et `Éthique des données`. Remarque que toutes les colonnes affichées hors agrégat apparaissent dans `GROUP BY`, ce qui évite au moteur de choisir un titre arbitraire pour représenter le groupe.
 
-Pour compter les statuts dans une seule lecture, `SUM(CASE WHEN status = 'active' THEN 1 ELSE 0 END)` compte les projets actifs. SQLite et PostgreSQL acceptent aussi `COUNT(*) FILTER (WHERE status = 'active')`.
+Si tu veux compter plusieurs statuts en une seule requête, tu peux écrire `SUM(CASE WHEN status = 'active' THEN 1 ELSE 0 END)`, ou utiliser la syntaxe plus concise `COUNT(*) FILTER (WHERE status = 'active')`, acceptée par SQLite comme par PostgreSQL.
 
 ## Demander si une ligne existe
 
-Une **sous-requête** est une requête utilisée dans une autre requête. `EXISTS` vérifie si elle produit au moins une ligne. Avec `NOT EXISTS`, on cherche les membres sans contribution.
+Une **sous-requête** est une requête imbriquée dans une autre. L'opérateur `EXISTS` vérifie simplement si elle renvoie au moins une ligne, ce qui permet avec `NOT EXISTS` de trouver les membres qui n'ont aucune contribution.
 
 ```sql
 SELECT m.handle
@@ -56,11 +56,11 @@ WHERE NOT EXISTS (
 ORDER BY m.id;
 ```
 
-Le résultat contient ines. La sous-requête est corrélée, car sa condition utilise `m.id`, une colonne de la requête extérieure. Le moteur choisit son plan d'exécution. Cette écriture ne signifie pas qu'une nouvelle requête réseau part pour chaque membre.
+Ici, seule `ines` ressort. On dit que la sous-requête est _corrélée_ parce que sa condition s'appuie sur `m.id`, qui vient de la requête extérieure. Ne crains pas pour autant une avalanche d'appels réseau : c'est le moteur qui choisit le plan d'exécution le plus adapté en interne.
 
 ### Éviter le piège de `NOT IN` avec `NULL`
 
-Les deux lectures suivantes cherchent les membres qui n'ont invité personne.
+Les deux requêtes suivantes cherchent toutes les deux les membres qui n'ont invité personne, mais une seule donne la bonne réponse.
 
 ```sql
 SELECT handle FROM members
@@ -73,11 +73,11 @@ WHERE NOT EXISTS (
 ORDER BY m.id;
 ```
 
-La première ne renvoie rien, car la sous-requête contient `NULL`. Pour un identifiant absent de la liste, le test reste inconnu. La seconde renvoie bruno, chloe et ines. `NOT IN` convient quand l'absence de `NULL` est garantie. `NOT EXISTS` exprime directement l'absence de correspondance. La [référence des expressions SQLite](https://www.sqlite.org/lang_expr.html) détaille cette logique.
+La première ne renvoie aucune ligne, parce que la colonne `invited_by` contient des `NULL` : en SQL, comparer un identifiant à une liste qui contient `NULL` donne un résultat inconnu, jamais vrai. La seconde renvoie bien `bruno`, `chloe` et `ines`. Réserve donc `NOT IN` aux cas où l'absence de `NULL` est certaine, et préfère `NOT EXISTS` dès que tu veux tester l'absence de correspondance (voir la [référence des expressions SQLite](https://www.sqlite.org/lang_expr.html)).
 
 ## Nommer une étape avec `WITH`
 
-Une **CTE** donne un nom à un résultat intermédiaire pendant une instruction. Ici, `counts` compte les contributions par membre, y compris zéro. La requête suivante compare chaque nombre à la moyenne de tous les membres.
+Une **CTE** (pour _Common Table Expression_) nomme un résultat intermédiaire le temps d'une seule requête. Dans l'exemple suivant, `counts` calcule le nombre de contributions de chaque membre, y compris ceux qui sont à zéro, puis la requête principale ne garde que ceux qui dépassent la moyenne.
 
 ```sql
 WITH counts AS (
@@ -92,11 +92,11 @@ WHERE total > (SELECT AVG(total) FROM counts)
 ORDER BY total DESC, id;
 ```
 
-On obtient theo avec quatre contributions. La moyenne est de deux, soit dix contributions pour cinq membres. Une CTE améliore ici la lecture. Sa présence ne garantit ni un stockage temporaire ni un gain de performance.
+Seul `theo` ressort avec quatre contributions, puisque la moyenne est de deux (dix contributions réparties sur cinq membres). Une CTE rend surtout la requête plus lisible : elle ne force ni un stockage temporaire en mémoire ni un gain de vitesse automatique.
 
 ## Calculer une valeur d'affichage
 
-`CASE` choisit une valeur selon une condition. `COALESCE` renvoie le premier argument différent de `NULL`, ce qui permet d'afficher un texte quand aucun invitant n'est enregistré.
+`CASE` choisit une valeur selon une condition, tandis que `COALESCE` renvoie le premier argument non nul de sa liste. C'est pratique pour remplacer une valeur absente par un libellé lisible à l'affichage.
 
 ```sql
 SELECT m.handle,
@@ -108,11 +108,11 @@ LEFT JOIN members AS inviter ON inviter.id = m.invited_by
 ORDER BY m.id;
 ```
 
-Pour theo et ines, `origin` vaut `sans invitant` et `inviter` vaut `aucun`. La base conserve `NULL`, car ce texte n'existe que dans le résultat. `NULLIF(a, b)` renvoie `NULL` quand les deux valeurs sont égales, sinon `a`. Un dénominateur écrit `NULLIF(total, 0)` permet de produire `NULL` au lieu d'une division par zéro.
+Pour `theo` et `ines`, `origin` vaut `sans invitant` et `inviter` affiche `aucun`, sans que la base cesse pour autant de stocker `NULL`. Dans le sens inverse, `NULLIF(a, b)` renvoie `NULL` si les deux valeurs sont égales et `a` sinon : écrire `NULLIF(total, 0)` au dénominateur évite ainsi une division par zéro en produisant `NULL`.
 
-SQLite propose aussi `iif(condition, valeur_si_vrai, valeur_si_faux)`. L'expression `iif(invited_by IS NULL, 'sans invitant', 'invité')` exprime le même choix que le `CASE` ci-dessus. `CASE` reste l'écriture commune aux moteurs du cours.
+SQLite propose aussi le raccourci `iif(condition, valeur_si_vrai, valeur_si_faux)`, si bien que `iif(invited_by IS NULL, 'sans invitant', 'invité')` équivaut au `CASE` ci-dessus. Garde néanmoins `CASE` en priorité, car il fonctionne sur tous les moteurs du cours.
 
-Un calcul de proportion demande aussi de contrôler ses types. Dans SQLite et PostgreSQL, `1 / 2` vaut zéro, car les deux opérandes sont entières. `100.0 * 1 / 2` vaut 50. Le nombre à virgule impose ici une division non entière.
+Quand tu calcules une proportion, surveille aussi le type des nombres : dans SQLite comme dans PostgreSQL, `1 / 2` vaut `0` parce que les deux opérandes sont des entiers. En écrivant `100.0 * 1 / 2`, le nombre à virgule force une division décimale et renvoie bien `50`.
 
 ### Manipuler du texte et des dates
 
@@ -124,13 +124,13 @@ FROM members
 ORDER BY id;
 ```
 
-`||` concatène les textes et `substr` en extrait une partie. `trim` retire les espaces aux extrémités, tandis que `lower` et `upper` changent la casse selon les capacités du moteur.
+L'opérateur `||` assemble des chaînes de caractères et `substr` en extrait un morceau. Tu peux aussi compter sur `trim` pour retirer les espaces aux extrémités, ainsi que sur `lower` et `upper` pour changer la casse dans les limites du moteur.
 
-Comme SQLite ne possède pas de type date dédié, le cours stocke des textes au même format pour que les dates soient comparables. `date(created_at)` extrait le jour et `julianday(fin) - julianday(debut)` calcule un écart en jours. Les [fonctions de date SQLite](https://www.sqlite.org/lang_datefunc.html) précisent les formats acceptés. On évite de mélanger texte local, UTC et horodatage Unix sans conversion explicite.
+Comme SQLite n'a pas de type date dédié, le cours enregistre toutes les dates en texte au même format afin qu'elles restent directement comparables. Ensuite, `date(created_at)` extrait le jour et `julianday(fin) - julianday(debut)` donne l'écart en jours (voir les [fonctions de date SQLite](https://www.sqlite.org/lang_datefunc.html)). Veille surtout à ne jamais mélanger heure locale, UTC et horodatage Unix sans conversion explicite.
 
 ### Concaténer même quand une valeur manque
 
-Avec `||`, un opérande `NULL` rend toute la concaténation `NULL`. Les fonctions `concat` et `concat_ws` ignorent les valeurs absentes. La seconde ajoute un séparateur entre les valeurs présentes.
+Avec l'opérateur `||`, il suffit qu'un seul élément soit `NULL` pour que toute la chaîne devienne `NULL`. Les fonctions `concat` et `concat_ws` ignorent au contraire les valeurs absentes, et `concat_ws` insère automatiquement un séparateur uniquement entre les valeurs présentes.
 
 ```sql
 SELECT m.handle || ' / ' || inviter.handle AS avec_operateur,
@@ -142,11 +142,11 @@ WHERE m.id IN (1, 2)
 ORDER BY m.id;
 ```
 
-Pour theo, la première colonne vaut `NULL`, la deuxième `theo` et la troisième `theo / `. Dans cette dernière, le séparateur est un argument présent, donc `concat` le conserve. Pour ada, les trois colonnes valent `ada / theo`.
+Pour `theo`, qui n'a pas d'invitant, la première colonne renvoie `NULL`, la deuxième `theo` et la troisième `theo / ` (car le séparateur est un argument non nul que `concat` conserve). Pour `ada`, les trois expressions renvoient `ada / theo`.
 
 ### Trier le texte réuni par un agrégat
 
-`string_agg` rassemble les valeurs d'un groupe dans un texte. Le `ORDER BY` à l'intérieur de la fonction détermine leur ordre, indépendamment de l'ordre des lignes finales.
+La fonction `string_agg` assemble les valeurs d'un groupe en une seule chaîne. Placer un `ORDER BY` à l'intérieur de l'appel fixe l'ordre des éléments dans cette chaîne, indépendamment du tri final des lignes.
 
 ```sql
 SELECT p.id, p.title,
@@ -158,24 +158,24 @@ GROUP BY p.id, p.title
 ORDER BY p.id;
 ```
 
-Pour le projet 2, la liste vaut `ada, chloe, theo`. Un projet sans contributeur conserverait sa ligne avec une liste `NULL`. `concat`, `concat_ws`, `string_agg` et le tri interne d'un agrégat sont disponibles depuis [SQLite 3.44](https://www.sqlite.org/releaselog/3_44_0.html). Dans une version plus ancienne, `group_concat` réunit les valeurs sans garantir leur ordre avec cette syntaxe.
+Pour le projet 2, on obtient ainsi `ada, chloe, theo`, tandis qu'un projet sans contributeur apparaîtrait tout de même grâce au `LEFT JOIN`, avec `NULL` dans la colonne `contributeurs`. Note que `concat`, `concat_ws`, `string_agg` et le tri interne aux agrégats sont arrivés avec [SQLite 3.44](https://www.sqlite.org/releaselog/3_44_0.html) : sur une version plus ancienne, `group_concat` assemble bien les textes mais ne garantit pas leur ordre avec cette syntaxe.
 
 ### Préciser les règles de recherche du texte
 
-La **collation** définit comment comparer et trier du texte. Dans la configuration ordinaire de SQLite, `LIKE` ignore la casse des lettres ASCII, mais `'é' LIKE 'É'` reste faux. `lower` et `upper` intégrés ne fournissent pas non plus une conversion complète de toutes les écritures Unicode.
+La **collation** définit les règles qui servent à comparer et trier du texte. Par défaut dans SQLite, `LIKE` ignore la casse des lettres ASCII, mais pas celle des accents, si bien que `'é' LIKE 'É'` vaut faux. De même, les fonctions `lower` et `upper` intégrées ne gèrent pas complètement toutes les écritures Unicode.
 
-`GLOB` distingue la casse. Ses motifs utilisent `*` pour une suite de caractères et `?` pour un seul caractère.
+Si tu veux distinguer majuscules et minuscules, utilise `GLOB`, dont les motifs emploient `*` pour une suite de caractères et `?` pour un caractère unique.
 
 ```sql
 SELECT title FROM projects WHERE title GLOB 'A*' ORDER BY id;
 SELECT title FROM projects WHERE title GLOB 'a*' ORDER BY id;
 ```
 
-La première lecture trouve `Atlas sonore`, la seconde ne trouve rien. `REGEXP` désigne un autre mécanisme, celui des expressions régulières. SQLite reconnaît cet opérateur, mais son exécution exige qu'une fonction `regexp` ait été ajoutée à la connexion. Un outil `sqlite3` peut la fournir alors que `node:sqlite` ne la fournit pas par défaut. Le motif et la bibliothèque doivent donc être vérifiés avant de déplacer une requête entre les deux. La [référence des expressions SQLite](https://www.sqlite.org/lang_expr.html) décrit ces différences.
+La première requête renvoie `Atlas sonore`, alors que la seconde ne trouve rien. SQLite reconnaît aussi l'opérateur `REGEXP` pour les expressions régulières, mais il exige qu'une fonction `regexp` soit enregistrée sur la connexion : un client `sqlite3` peut l'inclure alors que `node:sqlite` ne la fournit pas par défaut. Vérifie donc toujours le motif et l'environnement avant de porter une requête d'un outil à l'autre (voir la [référence des expressions SQLite](https://www.sqlite.org/lang_expr.html)).
 
 ### Définir les bornes d'une période
 
-Les modificateurs des fonctions de date s'appliquent dans l'ordre indiqué. On peut ajouter une durée ou revenir au début d'un mois.
+Les modificateurs des fonctions de date s'enchaînent dans l'ordre où tu les écris, ce qui permet par exemple de revenir au début d'un mois puis d'ajouter une durée.
 
 ```sql
 SELECT date('2026-02-05 16:00:00', '+7 days') AS une_semaine_apres,
@@ -190,13 +190,13 @@ WHERE created_at >= '2026-04-01 00:00:00'
 ORDER BY created_at, id;
 ```
 
-La première instruction donne `2026-02-12`, `2026-02-01`, `2026-02-28` et 7. La seconde trouve les projets 4 et 5. La borne de fin exclusive inclut toutes les heures d'avril, sans inventer une dernière fraction de seconde à 23 h 59.
+La première requête renvoie `2026-02-12`, `2026-02-01`, `2026-02-28` et `7`, tandis que la seconde retrouve les projets 4 et 5. Remarque la borne de fin exclusive (`< '2026-05-01 00:00:00'`) : elle couvre tout le mois d'avril jusqu'au dernier instant, sans avoir à bricoler une fin de journée à 23 h 59.
 
-Le jeu d'essai conserve les dates en UTC. `datetime('now')` produit aussi une heure UTC, tandis que le modificateur `localtime` utilise le fuseau de la machine. On réserve cette conversion à un besoin d'affichage défini. Une requête exécutée sur deux machines ne doit pas changer de période parce que leurs fuseaux diffèrent.
+Dans le jeu d'essai, toutes les dates sont enregistrées en UTC. `datetime('now')` renvoie lui aussi une heure UTC, alors que le modificateur `localtime` dépend du fuseau de la machine. Réserve cette conversion à l'affichage, car une requête exécutée sur deux serveurs ne doit pas changer de résultat selon leur fuseau horaire.
 
 ## Combiner plusieurs résultats
 
-Les opérateurs d'ensemble combinent des lignes. Les deux côtés doivent renvoyer le même nombre de colonnes, avec des valeurs comparables. Une jointure, elle, rapproche les colonnes de plusieurs tables.
+Alors qu'une jointure accole les colonnes de plusieurs tables, les opérateurs d'ensemble combinent les lignes de plusieurs requêtes. Pour cela, chaque requête doit renvoyer le même nombre de colonnes avec des valeurs comparables.
 
 ```sql
 SELECT member_id FROM contributions WHERE project_id = 1
@@ -205,11 +205,11 @@ SELECT member_id FROM contributions WHERE project_id = 2
 ORDER BY member_id;
 ```
 
-Les membres 1 et 2 contribuent aux deux projets. En remplaçant `INTERSECT` par `UNION`, on obtient les membres 1, 2 et 4, sans doublon. `UNION ALL` conserve les cinq lignes des deux lectures, doublons compris. `EXCEPT` garde les valeurs du premier résultat absentes du second. Ici, le projet 1 n'a aucun contributeur absent du projet 2, donc le résultat est vide.
+Ici, `INTERSECT` renvoie les membres 1 et 2, qui contribuent aux deux projets. Si tu le remplaces par `UNION`, tu obtiens les membres 1, 2 et 4 sans doublon, tandis que `UNION ALL` garde les cinq lignes brutes, doublons compris. Enfin, `EXCEPT` conserve les lignes du premier résultat absentes du second : comme tous les contributeurs du projet 1 travaillent aussi sur le projet 2, il renvoie un résultat vide.
 
 ## Approfondir avec les fenêtres
 
-Une **fonction de fenêtre** ajoute un calcul à chaque ligne sans réduire le résultat à une ligne par groupe. La clause `OVER` décrit les lignes concernées.
+Contrairement à `GROUP BY` qui fusionne les lignes d'un groupe en une seule, une **fonction de fenêtre** ajoute un calcul à chaque ligne tout en conservant le détail. La clause `OVER` précise quelles lignes entrent dans ce calcul.
 
 ```sql
 SELECT handle, created_at,
@@ -223,7 +223,7 @@ FROM members
 ORDER BY created_at, id;
 ```
 
-Le cumul passe de 1 à 5. `LAG` lit la ligne précédente, donc sa première valeur est `NULL`. `LEAD` lit la suivante, donc sa dernière valeur est `NULL`. Le cadre `ROWS` exprime un calcul ligne par ligne, et `id` départage les dates égales. `ROWS BETWEEN 2 PRECEDING AND CURRENT ROW` couvrirait trois lignes au plus, pas nécessairement trois mois.
+Le cumul progresse de 1 à 5 au fil des inscriptions. `LAG` lit la ligne précédente (donc la première valeur vaut `NULL`), tandis que `LEAD` lit la suivante (donc la dernière vaut `NULL`). Le cadre `ROWS` compte ligne par ligne, avec `id` pour départager les dates égales : attention, `ROWS BETWEEN 2 PRECEDING AND CURRENT ROW` porte sur trois lignes au maximum, et pas forcément sur trois mois calendaires.
 
 ### Numéroter à l'intérieur d'un groupe
 
@@ -239,11 +239,11 @@ SELECT project_id, member_id, since
 FROM ranked WHERE position = 1 ORDER BY project_id;
 ```
 
-On obtient le premier contributeur de chaque projet, soit les membres `1, 2, 1, 4, 3`. `PARTITION BY` recommence le numérotage pour chaque projet. `ROW_NUMBER` attribue un numéro distinct, tandis que `RANK` donne le même rang aux ex æquo puis saute des positions. `DENSE_RANK` conserve les ex æquo sans laisser de trous. La [documentation des fenêtres SQLite](https://www.sqlite.org/windowfunctions.html) détaille leurs cadres.
+Cette requête trouve le premier contributeur de chaque projet, soit les membres `1, 2, 1, 4, 3`. Ici, `PARTITION BY` remet le compteur à un pour chaque projet. Pour classer les lignes, `ROW_NUMBER` attribue toujours un numéro distinct, `RANK` donne le même rang aux ex æquo puis saute les positions suivantes, et `DENSE_RANK` garde les ex æquo sans laisser de trous (voir la [documentation des fenêtres SQLite](https://www.sqlite.org/windowfunctions.html)).
 
 ### Classer des résultats avec des ex æquo
 
-Pour voir la différence entre les rangs, on classe les projets selon leur nombre de contributions. Trois projets ont chacun deux contributeurs.
+Pour observer la différence entre ces trois classements, trions les projets selon leur nombre de contributions, sachant que trois projets comptent exactement deux contributeurs.
 
 ```sql
 WITH counts AS (
@@ -268,11 +268,11 @@ ORDER BY total DESC, id;
 | 5 | 2 | 4 | 2 | 2 |
 | 3 | 1 | 5 | 5 | 3 |
 
-Le tri des deux fonctions de rang porte seulement sur `total`, afin de conserver les égalités. Pour `ROW_NUMBER`, `id` départage les projets. L'ordre extérieur rend aussi l'affichage déterministe.
+Les fonctions `RANK` et `DENSE_RANK` trient uniquement sur `total` pour préserver les égalités, alors que `ROW_NUMBER` ajoute `id` pour départager les projets. Le `ORDER BY` final garantit quant à lui un affichage toujours identique.
 
 ### Calculer une moyenne mobile
 
-Une fenêtre peut porter sur un agrégat déjà calculé. Ici, on compte les contributions par mois avant de calculer leur moyenne sur la ligne courante et les deux précédentes.
+Une fonction de fenêtre peut aussi s'appliquer sur un agrégat déjà calculé. On compte ici les contributions par mois, puis on calcule leur moyenne sur la ligne courante et les deux précédentes.
 
 ```sql
 WITH monthly AS (
@@ -288,11 +288,11 @@ FROM monthly
 ORDER BY mois;
 ```
 
-Les comptes mensuels valent `1, 3, 1, 4, 1`, et les moyennes successives sont `1`, `2`, `1,67`, `2,67` et `2`. Les premières fenêtres contiennent seulement une ou deux lignes. Si un mois n'avait aucune contribution, il serait absent de la CTE. Une moyenne sur trois mois calendaires demanderait alors de construire aussi ces mois manquants avec un compte à zéro.
+Les totaux mensuels valent `1, 3, 1, 4, 1`, ce qui donne les moyennes successives `1`, `2`, `1,67`, `2,67` et `2` (les deux premières fenêtres ne comptant qu'une puis deux lignes). Note qu'un mois sans aucune contribution n'apparaîtrait pas dans la CTE : pour obtenir une vraie moyenne sur trois mois calendaires, il faudrait d'abord générer ces mois vides avec un total à zéro.
 
 ## Approfondir avec une CTE récursive
 
-Une CTE récursive part d'un résultat initial, puis cherche les lignes suivantes à partir de celles déjà trouvées. Pour les invitations, on part de theo et on suit `invited_by`.
+Une CTE récursive part d'un point de départ, puis découvre étape par étape les lignes liées à celles qu'elle a déjà trouvées. Pour remonter la chaîne d'invitations, on part de `theo` et on suit la colonne `invited_by`.
 
 ```sql
 WITH RECURSIVE invitations AS (
@@ -308,11 +308,11 @@ WITH RECURSIVE invitations AS (
 SELECT handle, depth FROM invitations ORDER BY depth, id;
 ```
 
-Le résultat contient theo au niveau 0, ada et bruno au niveau 1, puis chloe au niveau 2. Le chemin empêche de revisiter un membre. La limite de dix liens borne le parcours et tronquerait une chaîne plus profonde. La clé étrangère vérifie l'existence d'un invitant, mais elle n'interdit pas les cycles. La [référence SQLite de `WITH`](https://www.sqlite.org/lang_with.html) présente d'autres parcours récursifs.
+On obtient `theo` au niveau 0, `ada` et `bruno` au niveau 1, puis `chloe` au niveau 2. La colonne `path` empêche de repasser par un membre déjà visité, ce qui protège contre une boucle infinie puisque la clé étrangère vérifie bien que l'invitant existe, mais n'interdit pas les cycles. De son côté, la limite `depth < 10` borne le parcours (au risque de tronquer une chaîne plus profonde). La [référence SQLite de `WITH`](https://www.sqlite.org/lang_with.html) présente d'autres exemples de parcours récursifs.
 
 ## Donner un nom durable à une lecture
 
-Une **vue** conserve la définition d'une requête dans le schéma. Elle se relit comme une table, mais une vue ordinaire ne stocke pas le résultat de cette lecture.
+Une **vue** enregistre la définition d'une requête dans le schéma afin de pouvoir l'interroger comme une table. En revanche, une vue ordinaire ne stocke aucune donnée : le moteur réexécute sa requête à chaque lecture.
 
 ```sql
 CREATE VIEW active_projects AS
@@ -323,8 +323,8 @@ SELECT title FROM active_projects ORDER BY id;
 DROP VIEW active_projects;
 ```
 
-La lecture renvoie les projets 1, 2 et 5, puis la dernière instruction retire seulement la vue. Une vue matérialisée conserve, elle, un résultat qu'il faut actualiser. SQLite ne fournit pas d'instruction native `CREATE MATERIALIZED VIEW`. Sa [référence de `CREATE VIEW`](https://www.sqlite.org/lang_createview.html) décrit les vues ordinaires.
+La requête renvoie les projets 1, 2 et 5, puis `DROP VIEW` supprime uniquement la vue sans toucher aux projets. À l'inverse, une _vue matérialisée_ stocke le résultat sur disque et demande d'être actualisée, mais SQLite ne propose pas de `CREATE MATERIALIZED VIEW` natif (voir la [référence de `CREATE VIEW`](https://www.sqlite.org/lang_createview.html) pour les vues ordinaires).
 
-Une vue ordinaire ne met pas les résultats en cache, donc son nom ne garantit aucun gain de vitesse. Dans SQLite, elle est aussi en lecture seule. Pour traduire une écriture sur une vue en écritures sur ses tables, il faut définir un **trigger**, ou déclencheur, `INSTEAD OF`. PostgreSQL accepte au contraire certaines écritures sur des vues simples, selon leur définition.
+Comme une vue ordinaire ne met rien en cache, elle n'accélère pas les lectures par elle-même. Dans SQLite, elle est aussi en lecture seule : pour autoriser des écritures sur une vue et les reporter sur ses tables sous-jacentes, il faut créer un **trigger** (déclencheur) `INSTEAD OF`, alors que PostgreSQL accepte directement certaines écritures sur des vues simples.
 
-SQLite ne propose pas `CREATE OR REPLACE VIEW`. Une modification de définition passe par `DROP VIEW`, puis par une nouvelle création, en tenant compte des objets et requêtes qui utilisent la vue.
+Enfin, SQLite ne connaît pas `CREATE OR REPLACE VIEW`. Pour modifier une vue, il faut donc la supprimer avec `DROP VIEW` puis la recréer, en vérifiant qu'aucun autre objet ou requête ne dépend de son ancienne définition.
