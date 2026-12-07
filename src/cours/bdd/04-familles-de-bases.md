@@ -31,7 +31,7 @@ Les données sont rangées en **tables** reliées par des **clés**, si bien que
 
 **Question facile.** Afficher la fiche d'un projet et lister les contributions d'un membre sont deux questions simples. Une jointure peut partir du projet comme du membre et donner le même résultat dans les deux sens. Le relationnel ne favorise aucun point de départ, et c'est sa grande force quand on ne connaît pas encore toutes les questions futures.
 
-**Question complexe.** Trouver les membres qui ont travaillé avec quelqu'un qui a travaillé avec moi demande une requête récursive, qui suit les liens d'étape en étape et reste plus difficile à écrire et à lire. Le relationnel peine aussi quand chaque ligne a une forme différente, par exemple des fiches produit dont les caractéristiques changent d'une catégorie à l'autre.
+**Question complexe.** Trouver les membres qui ont travaillé avec quelqu'un qui a lui même travaillé avec moi demande une requête récursive, qui suit les liens d'étape en étape et reste plus difficile à écrire et à lire. Le relationnel rencontre des difficultés quand chaque ligne a une forme différente, par exemple des fiches produit dont les caractéristiques changent d'une catégorie à l'autre.
 
 **Moteurs.** Les plus répandus sont SQLite, PostgreSQL, MySQL et MariaDB.
 
