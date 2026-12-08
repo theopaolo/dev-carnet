@@ -6,38 +6,32 @@ publishedAt: "2026-12-03"
 updatedAt: "2026-12-08"
 ---
 
-# Les différentes familles de bdd
+# Les familles de bases de données
 
-**Question du chapitre : quelle famille de bdd est la plus adaptée aux besoins de ton projet ?**
+**Question du chapitre : comment choisir le modèle de données adapté aux questions de ton application ?**
 
-On entend souvent dire qu'une base est "rapide", "moderne" ou "faite pour le *big data*". Ces étiquettes ne permettent pas de décider. Ce qui distingue réellement les familles de bases de données, c'est leur **modèle de données** : la manière dont elles représentent et rangent les informations. Ce modèle a des conséquences profondes, car il rend certaines questions naturelles et d'autres nettement plus coûteuses à écrire, à maintenir ou à exécuter.
+Dans les présentations commerciales, chaque base de données promet d'être "rapide", "moderne" ou "scalable". Ces slogans n'aident pas à décider. Ce qui distingue profondément les familles de bases de données, c'est leur **modèle de données** : la façon dont elles représentent les informations et les relations entre elles. Ce choix compte énormément, car il façonne la manière dont tu penses ton application : certaines opérations deviennent naturelles en une ligne, tandis que d'autres exigent du code fragile, des copies multiples ou des calculs lourds.
 
-## Partir des questions posées aux données
-
-Avant de comparer des produits, il faut partir des questions que l'application posera le plus souvent à ses données. Pour **La Fabrique**, prenons quatre questions aux profils très différents :
+Pour comparer les grandes familles concrètement, appuyons-nous sur quatre questions que pose **La Fabrique** :
 
 1. Afficher la fiche complète d'un projet, avec ses contributeurs et ses étiquettes.
-2. Lister les projets auxquels un membre contribue, avec son rôle dans chacun.
-3. Retrouver la session d'une personne connectée à partir d'un jeton.
+2. Lister tous les projets auxquels un membre contribue, avec son rôle dans chacun.
+3. Retrouver la session d'un utilisateur connecté à partir d'un jeton.
 4. Trouver les membres qui ont travaillé avec quelqu'un avec qui j'ai déjà travaillé.
 
-Aucune famille ne répond à ces quatre questions avec la même aisance. Une question "complexe" n'est presque jamais impossible à traiter, mais elle oblige à écrire plus de code, à dupliquer des données ou à faire beaucoup plus de calcul. C'est ce coût réel qui fonde un choix d'architecture.
+Aucune famille ne traite ces quatre questions avec la même aisance. Une opération difficile n'est presque jamais impossible, mais elle se paie en complexité, en données dupliquées ou en temps de calcul.
 
-## Relationnel
+## Le modèle relationnel
 
-Dans le modèle relationnel, les données sont organisées en **tables** composées de lignes et de colonnes, reliées entre elles par des **clés**. Chaque entité vit dans sa propre table afin de ne stocker chaque information qu'à un seul endroit : dans La Fabrique, le projet "Appli de covoiturage" désigne son propriétaire via `owner_id`, et la table `contributions` relie les membres aux projets. Le cours [SQL et ORM](/sql-orm/01-modele-relationnel/) détaille ce modèle.
+Inventé dans les années 1970 et toujours dominant aujourd'hui, le modèle relationnel organise les données en **tables** reliées entre elles par des **clés**. Chaque entité vit dans sa propre table afin que chaque fait ne soit enregistré qu'à un seul endroit : dans La Fabrique, le projet "Appli de covoiturage" référence son propriétaire par `owner_id`, et la table de liaison `contributions` associe les membres aux projets (voir [Comprendre le modèle relationnel](/sql-orm/01-modele-relationnel/)).
 
-**Question facile.** Afficher la fiche d'un projet et lister les contributions d'un membre sont tout aussi directs. Une jointure peut partir du projet ou du membre et produire exactement le résultat voulu. Le modèle relationnel ne privilégie aucun point d'entrée fixe, ce qui reste un atout majeur lorsque de nouveaux usages apparaissent en cours de vie du projet.
+La grande force de ce modèle est sa **symétrie**. Afficher la fiche d'un projet ou lister les contributions d'un membre sont deux opérations tout aussi directes : une jointure part indifféremment du projet ou du membre. Parce que le relationnel n'impose aucun point d'entrée figé, il encaisse très bien les évolutions d'un produit dont on ne connaît pas encore toutes les futures fonctionnalités.
 
-**Question complexe.** Suivre des liens sur un nombre variable de niveaux (comme les collègues de ses collègues) demande une requête récursive, plus délicate à écrire et à relire. Le modèle relationnel montre aussi ses limites lorsque chaque enregistrement possède des attributs différents, par exemple un catalogue de produits très hétérogènes dont les caractéristiques changent d'une catégorie à l'autre.
+Ses limites apparaissent surtout dans deux cas. Parcourir un graphe de relations sur un nombre variable de niveaux (les collègues de ses collègues) demande une requête récursive plus difficile à écrire et à optimiser. Par ailleurs, un schéma rigide en colonnes devient pesant quand chaque enregistrement a une structure différente, comme un catalogue de produits techniques aux attributs très hétérogènes. Malgré cela, avec des moteurs éprouvés comme **SQLite**, **PostgreSQL**, **MySQL** et **MariaDB**, le relationnel reste le choix par défaut le plus solide pour la grande majorité des applications.
 
-**Moteurs.** SQLite, PostgreSQL, MySQL et MariaDB couvrent la grande majorité des usages.
+## Le modèle document
 
-**Quand la choisir.** Le relationnel reste le choix par défaut le plus sûr pour la plupart des applications web et métier. Mieux vaut avoir une raison précise et mesurable avant de s'en écarter.
-
-## Document
-
-Les bases orientées document rangent les données sous forme de **documents** autonomes, généralement en JSON ou en BSON. L'idée est née d'une friction bien connue des développeurs, l'**inadéquation objet-relationnel** (*impedance mismatch*) : dans le code d'une application, un projet avec ses contributeurs et ses étiquettes ressemble à un seul objet imbriqué, alors qu'en relationnel il faut le découper en quatre tables puis le recoller par des jointures. Un document regroupe directement tout ce qu'on lit ensemble :
+Dans le code d'une application, on manipule rarement des tables séparées : un projet avec ses contributeurs et ses étiquettes ressemble plutôt à un seul objet imbriqué. L'écart entre cette représentation en mémoire et les tables SQL porte un nom célèbre : l'**inadéquation objet-relationnel** (*impedance mismatch*). Les bases orientées document réduisent cet écart en stockant directement des **documents** autonomes, le plus souvent au format JSON :
 
 ```json
 {
@@ -54,26 +48,24 @@ Les bases orientées document rangent les données sous forme de **documents** a
 }
 ```
 
-**Question facile.** Afficher la fiche complète d'un projet ne demande qu'une seule lecture, sans jointure : le document sur le disque a déjà la forme exacte de l'objet attendu par la page. On profite en plus d'une forte **localité de stockage** : toutes les données de la fiche se trouvent au même endroit.
+Afficher la fiche complète d'un projet devient alors trivial : une seule lecture suffit, sans aucune jointure. Tout ce que la page doit afficher est rangé au même endroit sur le disque, ce qui offre une excellente **localité de stockage** et s'adapte facilement aux objets dont les champs varient d'un document à l'autre.
 
-**Question complexe.** Dès qu'on a besoin de partir d'un autre point d'entrée, comme lister les contributions d'un membre, les limites apparaissent. Un index sur `contributors.handle` permet certes de garder la recherche rapide, mais le vrai coût surgit à l'écriture : comme le pseudo `theo` est recopié dans chaque projet auquel il contribue, s'il change de pseudo, l'application doit retrouver et mettre à jour tous ces documents. Le moindre oubli laisse des données contradictoires dans la base.
+Le revers de la médaille surgit dès qu'on interroge les données sous un autre angle, ou qu'on les modifie. Lister les projets de Théo reste possible en ajoutant un index sur `contributors.handle`, mais le vrai problème apparaît à l'écriture : comme le pseudo `theo` a été recopié dans chaque document projet auquel il participe, un changement de pseudo oblige l'application à retrouver et modifier tous ces documents. Si le serveur s'arrête au milieu ou si un endroit est oublié, la base contient désormais des versions contradictoires du même utilisateur.
 
-**Moteurs.** Les plus répandus sont MongoDB, Firestore (service géré de Google) et **Apache CouchDB**, une alternative open source pensée dès l'origine pour la réplication et la synchronisation. PostgreSQL gère également des documents dans des colonnes `jsonb` indexables.
-
-**Quand la choisir.** Cette famille convient particulièrement aux données arborescentes (relations un-à-plusieurs lues d'un bloc, comme un CV ou un contenu éditorial), aux structures très variables d'un objet à l'autre, ou lorsqu'un moteur comme CouchDB (avec PouchDB dans le navigateur) ou Firestore fournit la synchronisation avec les clients (voir [Local-first et synchronisation](/bdd/07-local-first/)).
+Les moteurs les plus connus sont **MongoDB**, **Firestore** (service géré de Google) et **Apache CouchDB**, une alternative open source conçue dès le départ pour la réplication et la synchronisation avec des clients (comme PouchDB dans le navigateur, voir [Local-first et synchronisation](/bdd/07-local-first/)). PostgreSQL offre lui aussi un terrain hybride en stockant du JSON indexable dans des colonnes `jsonb`.
 
 ## Normalisation et dénormalisation
 
-La différence entre le relationnel et le document révèle un arbitrage fondamental qui traverse toute l'architecture des données : faut-il **normaliser** ou **dénormaliser** ?
+Opposer relationnel et document met en lumière un arbitrage qui traverse toute l'architecture des données : faut-il **normaliser** ou **dénormaliser** ?
 
-- **Normaliser** consiste à stocker chaque fait à un seul endroit et à y faire référence par un identifiant. Dans La Fabrique, le pseudo `theo` n'existe que dans la table `members`. S'il change, une seule ligne est modifiée et aucune incohérence n'est possible. En contrepartie, reconstruire une vue complète exige des jointures à la lecture.
-- **Dénormaliser** consiste à dupliquer volontairement une information à plusieurs endroits (par exemple recopier le pseudo dans chaque document projet) pour éliminer les jointures et accélérer la lecture. En contrepartie, toute modification doit se propager à toutes les copies, ce qui alourdit et fragilise les écritures.
+- **Normaliser** consiste à stocker chaque information une seule fois et à y faire référence par un identifiant. C'est la discipline du relationnel : modifier un pseudo touche une unique ligne dans `members`, sans risque d'incohérence, mais recomposer une fiche complète coûte des jointures à la lecture.
+- **Dénormaliser** consiste à dupliquer volontairement une donnée à plusieurs endroits (comme le pseudo dans chaque document projet) pour lire un bloc complet en un seul accès. On gagne en simplicité et en vitesse à la lecture, au prix d'écritures plus complexes et plus risquées.
 
-Ce choix dépend directement de la nature des relations. Si les données forment un arbre isolé qu'on lit presque toujours entier (un article et ses blocs de mise en page), dénormaliser simplifie la vie. Dès que les relations deviennent **plusieurs-à-plusieurs** (des membres qui contribuent à plusieurs projets, des projets qui partagent plusieurs étiquettes), les copies se multiplient et le modèle normalisé reprend l'avantage.
+La nature des relations tranche souvent la question. Lorsque tes données forment un arbre autonome qu'on lit presque toujours entier (un CV, une page éditoriale et ses blocs), le document dénormalisé est très confortable. Dès que les relations deviennent **plusieurs-à-plusieurs** (des membres liés à plusieurs projets, des projets qui partagent plusieurs étiquettes), les duplications se multiplient et le modèle relationnel normalisé reprend vite l'avantage.
 
-## Clé-valeur
+## Les bases clé-valeur
 
-Une base clé-valeur fonctionne comme un immense dictionnaire : chaque **clé** donne accès à une **valeur** opaque, sans que la base cherche à inspecter ce qu'elle contient. Voici trois commandes Redis :
+Une base clé-valeur adopte le modèle le plus minimaliste qui soit : un immense dictionnaire où chaque **clé** pointe directement vers une **valeur** opaque. La base ne cherche pas à comprendre ce qu'elle stocke, ce qui lui permet de répondre en une fraction de milliseconde, souvent directement depuis la mémoire vive. Voici trois commandes Redis :
 
 ```text
 SET session:8f3a2c "{\"member_id\": 2}" EX 3600
@@ -81,46 +73,34 @@ GET session:8f3a2c
 INCR views:project:2
 ```
 
-La première commande stocke une session qui expire automatiquement au bout de 3 600 secondes (une heure), la deuxième la relit, et la troisième incrémente de 1 le compteur de vues du projet 2.
+La première commande enregistre une session qui expire automatiquement au bout d'une heure, la deuxième la relit instantanément à partir du jeton, et la troisième incrémente un compteur de vues. En contrepartie, dès qu'il faut chercher par le contenu de la valeur (par exemple retrouver toutes les sessions ouvertes par Ada), le modèle ne fournit aucune aide : il faudrait parcourir toutes les clés ou maintenir soi-même un index parallèle.
 
-**Question facile.** Retrouver la session d'un utilisateur à partir de son jeton est immédiat : on connaît la clé exacte et la lecture en mémoire vive se mesure en fractions de milliseconde.
+**Redis** et **Valkey** dominent cet espace. L'histoire récente de Redis rappelle d'ailleurs que la licence fait partie d'un choix d'architecture : après l'abandon de sa licence open source en 2024, la Linux Foundation a lancé le fork Valkey à partir de la dernière version libre, avant que Redis 8 ne réintroduise une licence libre (l'AGPL) en 2025. En pratique, comme ces moteurs vivent en mémoire vive et peuvent perdre les dernières écritures lors d'un arrêt brutal selon leur réglage de persistance, on les emploie presque toujours **en complément** d'une base principale (cache, sessions, compteurs, limitation de débit ou file de tâches).
 
-**Question complexe.** Chercher "quelles sessions appartiennent à Ada ?" oblige à parcourir toutes les clés ou à maintenir manuellement une seconde clé servant d'index inversé. Dès qu'il faut interroger le contenu de la valeur, le modèle clé-valeur n'aide plus.
-
-**Moteurs.** Redis et Valkey dominent cette famille. En 2024, Redis a abandonné sa licence libre, poussant la Linux Foundation à créer le fork Valkey à partir de la dernière version libre. En 2025, Redis 8 a réintroduit une licence libre (l'AGPL). La gouvernance et la licence d'un projet font pleinement partie des critères techniques.
-
-**Quand la choisir.** On l'utilise presque toujours en complément d'une base principale, pour un cache, des sessions, des compteurs, un limiteur de débit (*rate limiting*) ou une file de tâches simple. Comme Redis conserve ses données en mémoire vive et peut perdre les dernières écritures au redémarrage selon sa configuration, il joue rarement le rôle de donnée source principale.
-
-## Graphe
+## Les bases en graphe
 
 *Approfondissement*
 
-Lorsque les relations plusieurs-à-plusieurs deviennent si denses que tout est connecté à tout, le modèle relationnel oblige à enchaîner de nombreuses tables de liaison et de lourdes jointures. Une base en graphe représente directement les données sous forme de **nœuds** (entités) reliés par des **arêtes** (relations nommées et typées).
+Lorsque les relations plusieurs-à-plusieurs deviennent si nombreuses que tout finit par être connecté à tout (réseaux sociaux, détection de fraude, recommandations, cartographie de dépendances logicielles), les jointures en cascade deviennent vite illisibles. Une base en graphe fait des relations des citoyennes de première classe en stockant des **nœuds** (entités) reliés par des **arêtes** nommées et orientées.
 
-Dans La Fabrique, les membres et les projets sont des nœuds, et `CONTRIBUE_A` est une relation. En langage Cypher, demander "qui a contribué aux mêmes projets qu'Ada ?" s'écrit presque comme un dessin :
+Dans La Fabrique, les membres et les projets sont des nœuds, et `CONTRIBUE_A` est une relation. En langage Cypher, demander "qui a contribué aux mêmes projets qu'Ada ?" se lit presque comme un schéma :
 
 ```text
 MATCH (ada:Membre {handle: "ada"})-[:CONTRIBUE_A]->(:Projet)<-[:CONTRIBUE_A]-(autre:Membre)
 RETURN DISTINCT autre.handle
 ```
 
-**Question facile.** Suivre des liens sur plusieurs niveaux de profondeur devient naturel. Il suffit d'écrire `-[:CONTRIBUE_A*1..6]-` pour explorer jusqu'à six degrés de séparation, sans alourdir la syntaxe.
+L'intérêt éclate dès que la profondeur varie : écrire `-[:CONTRIBUE_A*1..6]-` explore jusqu'à six degrés de séparation sans compliquer la requête. À l'inverse, une base en graphe n'apporte aucun avantage pour des statistiques globales sur toute la base, où le relationnel ou l'analytique restent bien plus efficaces. Les moteurs phares sont **Neo4j** et **Memgraph**, mais avant d'introduire un second serveur à administrer, vérifie toujours si une [requête récursive SQL](/sql-orm/04-sql-avance/#approfondir-avec-une-cte-recursive) ne suffit pas déjà sur deux ou trois niveaux de liens.
 
-**Question complexe.** Les agrégats globaux sur l'ensemble de la base, comme le nombre moyen de contributeurs par projet et par mois, ne tirent aucun parti du parcours de graphe. Une base relationnelle ou analytique les traite plus simplement.
-
-**Moteurs.** Neo4j et Memgraph sont les moteurs les plus connus. Avant d'ajouter une base en graphe, rappelle-toi qu'une base relationnelle sait aussi parcourir des liens avec une [requête récursive](/sql-orm/04-sql-avance/#approfondir-avec-une-cte-recursive), ce qui suffit souvent sur deux ou trois niveaux de profondeur.
-
-**Quand la choisir.** Cette famille se justifie quand la traversée de relations complexes forme le cœur du produit : réseau social, détection de fraude bancaire, moteur de recommandations ou cartographie de dépendances.
-
-## Analytique en colonnes
+## Les bases analytiques en colonnes
 
 *Approfondissement*
 
-Comme nous l'avons vu en décrivant les besoins, une organisation gère deux charges très différentes : l'**OLTP** (lire et modifier quelques lignes précises en quelques millisecondes pour les utilisateurs) et l'**OLAP** (parcourir des millions de lignes pour calculer des statistiques et des tendances).
+Comme nous l'avons vu en décrivant les besoins, une organisation exécute deux types de requêtes aux exigences opposées : l'**OLTP** (lire et modifier quelques lignes précises en quelques millisecondes pour les utilisateurs) et l'**OLAP** (parcourir des millions de lignes pour produire des sommes, des moyennes et des tendances).
 
-Une base relationnelle classique range ses données **ligne par ligne** sur le disque : toutes les colonnes d'une même ligne sont collées ensemble. C'est idéal pour lire ou modifier une fiche complète en un seul accès, mais très inefficace pour calculer la moyenne d'une seule colonne parmi cinquante, car le moteur doit quand même charger les quarante-neuf autres colonnes.
+Une base relationnelle classique range ses données **ligne par ligne** sur le disque : toutes les colonnes d'un enregistrement sont stockées côte à côte. Ce rangement est parfait pour ouvrir ou modifier une fiche complète en un seul accès, mais très coûteux quand une requête analytique veut calculer la moyenne d'une seule colonne parmi cinquante, car le moteur doit quand même charger les quarante-neuf autres colonnes.
 
-Une base analytique range au contraire les données **colonne par colonne** : toutes les valeurs de la colonne `montant` sont stockées à la suite, séparées de `date` ou `client_id`.
+Une base analytique inverse l'organisation en stockant les données **colonne par colonne** : toutes les valeurs de `montant` se suivent sur le disque, séparées de `date` ou `ville`.
 
 ```mermaid
 flowchart TB
@@ -137,83 +117,40 @@ flowchart TB
     end
 ```
 
-Ce rangement apporte deux gains massifs pour l'analyse : le moteur ne lit sur le disque que les colonnes citées dans la requête, et comme les valeurs d'une même colonne partagent le même type et se répètent souvent (par exemple une liste de pays ou de statuts), elles se compressent extrêmement bien.
+Le gain est double : le moteur ne lit sur le disque que les colonnes mentionnées dans la requête, et comme les valeurs d'une même colonne partagent le même type et se répètent fréquemment, elles se compressent drastiquement. En échange, modifier une seule ligne isolée coûte cher, car une ligne se retrouve dispersée dans autant de blocs que de colonnes. Ces moteurs, comme **DuckDB** (embarqué dans le programme, à la manière de SQLite) ou **ClickHouse** (serveur dédié), s'alimentent donc par lots depuis la base principale et interrogent souvent directement des fichiers en colonnes au format **Parquet**.
 
-**Question facile.** Calculer des sommes, moyennes ou groupements par période sur des centaines de millions de lignes s'exécute en une fraction de seconde.
+Attention à une confusion de vocabulaire tenace : **Apache Cassandra** et ScyllaDB sont souvent qualifiées de bases "orientées colonnes" (*wide-column* ou familles de colonnes), alors qu'elles ne sont pas conçues pour l'analytique OLAP. Bâties sur des [arbres LSM](/bdd/02-ce-que-fait-un-moteur/#arbre-b-ou-arbre-lsm), elles regroupent des lignes par clé de partition pour encaisser d'immenses volumes d'écritures répartis sur de nombreux serveurs.
 
-**Question complexe.** Modifier une ligne isolée ou relire un enregistrement complet coûte cher, car une ligne se trouve éclatée dans autant de fichiers que de colonnes. Ces bases sont conçues pour ingérer des données par lots et les analyser en masse.
-
-**Moteurs.** DuckDB tourne directement dans le programme (comme SQLite, mais pour l'analytique), alors que ClickHouse fonctionne comme un serveur dédié. Les deux parlent SQL. De nombreuses architectures d'entrepôts ou de lacs de données stockent aussi leurs tables au format de fichiers en colonnes **Parquet** sur du stockage objet, puis les interrogent à la demande avec ce type de moteur.
-
-**Quand la choisir.** Pour des tableaux de bord lourds, des statistiques historiques ou des journaux d'évènements, presque toujours alimentés en copie depuis la base OLTP principale.
-
-Attention à un piège de vocabulaire courant : **Apache Cassandra** et ScyllaDB sont souvent rangées dans les bases "orientées colonnes" (*wide-column* ou familles de colonnes), mais elles ne servent pas à l'analytique OLAP. Basées sur des [arbres LSM](/bdd/02-ce-que-fait-un-moteur/#arbre-b-ou-arbre-lsm), elles regroupent des lignes par clé de partition pour encaisser de gigantesques volumes d'écritures répartis sur des dizaines de serveurs.
-
-## Séries temporelles
+## Séries temporelles, recherche plein texte et bases vectorielles
 
 *Approfondissement*
 
-Prenons un cas concret hors de La Fabrique : des capteurs de niveau d'eau le long d'une rivière qui envoient une mesure toutes les trente secondes. Chaque enregistrement associe une date, une station et une valeur numérique. Les données arrivent dans l'ordre chronologique et ne sont presque jamais modifiées après coup.
+Trois familles spécialisées complètent le paysage lorsque l'application repose sur le temps, la recherche textuelle ou la proximité de sens.
 
-**Question facile.** Calculer le débit moyen par heure sur la dernière semaine ou comparer deux crues à trois ans d'intervalle est immédiat. Ces moteurs intègrent aussi des politiques de rétention automatiques pour effacer les mesures brutes trop anciennes ou les condenser en moyennes horaires.
+Les bases de **séries temporelles** répondent aux flux chronologiques continus qu'on ne modifie presque jamais après insertion : capteurs de niveau d'eau d'une rivière, métriques de serveurs ou cours boursiers. Chaque entrée lie un horodatage, une source et une mesure. Ces moteurs calculent très vite des moyennes par fenêtre temporelle et gèrent automatiquement la rétention (effacer les points bruts au bout d'un an tout en conservant les moyennes horaires). En revanche, ils restent mal adaptés aux données relationnelles classiques. **TimescaleDB** offre un compromis pratique en s'installant comme une extension de PostgreSQL, face à des moteurs indépendants comme **InfluxDB**.
 
-**Question complexe.** Gérer tout ce qui n'est pas organisé autour du temps (les fiches des techniciens, les droits d'accès ou les relations complexes entre équipements) reste mal adapté.
+Les moteurs de **recherche plein texte** résolvent une limite bien connue de SQL : une clause `WHERE title LIKE '%covoit%'` ne peut pas exploiter un arbre B classique et force la lecture de toute la table. À la place, un moteur de recherche construit un **index inversé** qui associe chaque mot (débarrassé de ses accents et ramené à sa racine) à la liste des documents qui le contiennent. Taper `covoiturag` remonte aussitôt "Appli de covoiturage", classé par pertinence. Des serveurs dédiés comme **Meilisearch** ou **OpenSearch** excellent quand la recherche est au cœur du produit, mais imposent de synchroniser une seconde base (avec un léger délai après chaque modification). Sur un projet de taille modeste, l'extension **FTS5** de SQLite ou la recherche intégrée de PostgreSQL suffisent souvent largement.
 
-**Moteurs.** TimescaleDB s'ajoute comme une extension à PostgreSQL (ce qui permet de garder ses tables relationnelles classiques dans la même base), tandis qu'InfluxDB est un moteur indépendant.
+Enfin, les bases **vectorielles** (*Avancé*) répondent à la recherche par proximité de sens. Un modèle d'intelligence artificielle transforme un texte ou une image en une liste de nombres appelée **vecteur** (*embedding*), de sorte que deux contenus proches par le sens produisent des vecteurs géométriquement voisins, même sans aucun mot commun. Pour rester rapides sur des millions de vecteurs, ces moteurs utilisent des index approchés (comme HNSW) : ils renvoient d'excellents voisins sans garantir mathématiquement le résultat exact à 100 %, et tout changement de modèle d'IA oblige à recalculer les vecteurs. Là encore, les extensions **pgvector** (PostgreSQL) et **sqlite-vec** (SQLite) évitent souvent de déployer un serveur dédié comme **Qdrant** tant que le volume reste raisonnable.
 
-**Quand la choisir.** Pour des capteurs industriels, la surveillance de serveurs (*monitoring*) ou des données financières, dès que le volume rend une table relationnelle ordinaire trop lourde à indexer et purger.
+## Les frontières se brouillent : sobriété et scalabilité
 
-## Recherche plein texte
+Le mot "NoSQL", apparu autour de 2010 pour désigner tout ce qui s'écartait du relationnel, n'aide plus guère à choisir aujourd'hui. Les bases document prennent désormais en charge des transactions sur plusieurs documents, et les bases relationnelles couvrent grâce à leurs extensions le JSON indexé, la recherche plein texte, les séries temporelles et la recherche vectorielle. PostgreSQL réunit à lui seul plusieurs familles dans un unique serveur, et SQLite en fait autant directement dans le processus de l'application.
 
-*Approfondissement*
+Cette convergence compte pour une raison très concrète : **chaque base supplémentaire est un système entier à exploiter**, sauvegarder, sécuriser, surveiller et maintenir cohérent avec les autres. Avant de rajouter une base spécialisée ou de passer à une **scalabilité horizontale** (répartir les données sur plusieurs serveurs), vérifie toujours si une base principale bien indexée sur une machine un peu plus musclée (**scalabilité verticale**) ne règle pas déjà le problème.
 
-En SQL classique, une requête `WHERE title LIKE '%covoit%'` ne peut pas utiliser un arbre B classique et force le moteur à lire chaque titre en entier. Un moteur de recherche construit à la place un **index inversé**, qui associe chaque mot (ramené à sa racine linguistique) à la liste des documents où il apparaît. Il classe les résultats par pertinence, tolère les fautes de frappe et ignore les accents.
-
-**Question facile.** Un visiteur tape `covoiturag` dans la barre de recherche et tombe immédiatement sur "Appli de covoiturage".
-
-**Question complexe.** Maintenir cet index à jour complique l'architecture. Comme le moteur de recherche est souvent une deuxième base alimentée de façon asynchrone depuis la base principale, un léger décalage existe entre une modification et sa visibilité dans les résultats, et il faut gérer les suppressions avec soin.
-
-**Moteurs.** Meilisearch et OpenSearch tournent comme des serveurs séparés. Avant d'ajouter une seconde brique, pense aux solutions intégrées : SQLite propose l'extension FTS5 et PostgreSQL intègre un moteur de recherche plein texte complet.
-
-**Quand la choisir.** Un moteur dédié se justifie quand la recherche est au cœur du produit (catalogue e-commerce, moteur documentaire). Sur un site de taille modeste, la recherche intégrée à la base principale suffit largement.
-
-## Vectoriel
-
-*Avancé*
-
-Un modèle d'intelligence artificielle peut convertir un texte, une image ou un extrait audio en une liste de nombres appelée **vecteur** (ou *embedding*). Deux contenus proches par le sens produisent des vecteurs géométriquement voisins dans cet espace, même s'ils ne partagent aucun mot commun. Une base vectorielle est optimisée pour retrouver les vecteurs les plus proches d'un vecteur requête.
-
-**Question facile.** Retrouver tous les projets qui traitent de mobilité partagée même si le titre ne contient pas le mot "voiture" devient direct. C'est le socle des systèmes de recherche sémantique et des assistants qui consultent une base documentaire avant de répondre (voir [Agentic coding](/agentic-coding/)).
-
-**Question complexe.** Garantir la réponse mathématiquement exacte à 100 % sur des millions de vecteurs coûterait trop cher. Ces moteurs s'appuient donc sur des index approchés (comme HNSW) : ils trouvent de très bons voisins très vite, sans certitude absolue qu'il n'en existe pas un légèrement plus proche. De plus, les vecteurs dépendent étroitement du modèle qui les a générés : changer de modèle oblige à tout recalculer.
-
-**Moteurs.** PostgreSQL dispose de l'extension `pgvector` et SQLite de `sqlite-vec`. Des moteurs dédiés existent aussi pour les très gros volumes, comme Qdrant.
-
-**Quand la choisir.** Quand la recherche par proximité de sens apporte une vraie valeur au produit. Dans la majorité des applications, une extension de la base relationnelle évite d'administrer un système supplémentaire.
-
-## Les frontières se brouillent et l'échelle compte
-
-Le terme "NoSQL", né autour de 2010 pour désigner tout ce qui n'était pas relationnel, n'éclaire plus grand-chose aujourd'hui. Les bases document prennent désormais en charge des transactions sur plusieurs documents, tandis que les bases relationnelles modernes intègrent du JSON indexé, de la recherche plein texte, des séries temporelles et des vecteurs grâce à leurs extensions. PostgreSQL couvre ainsi à lui seul quatre ou cinq familles, et SQLite en couvre plusieurs directement dans le programme.
-
-Cette convergence compte pour une raison pragmatique : **chaque base supplémentaire est un système de plus** à installer, sauvegarder, sécuriser, surveiller et synchroniser. Avant d'ajouter une base spécialisée ou de répartir les données sur plusieurs serveurs (**scalabilité horizontale**), demande-toi si une base principale bien indexée sur une machine un peu plus puissante (**scalabilité verticale**) ne suffit pas. Dans l'immense majorité des projets, la simplicité gagne : on n'introduit une seconde base que pour répondre à une question précise qui met réellement la première en difficulté.
-
-Quatre erreurs reviennent souvent quand on oublie ce principe :
-
-- Choisir une base NoSQL ou distribuée par effet de mode avant d'avoir calculé les ordres de grandeur réels.
-- Dénormaliser une table relationnelle en stockant une liste séparée par des virgules (`"web,mobilité"`) au lieu d'une table de liaison, ce qui rend le filtrage et le contrôle d'intégrité très fragiles.
-- Ajouter un moteur de recherche ou une base en graphe pour quelques milliers d'enregistrements qu'un index intégré ou une requête récursive traite en quelques millisecondes.
-- Oublier de consigner les raisons d'un choix d'architecture dans un document court comme un [ADR](/architecture-logicielle/06-adr/).
+Dans la pratique, quelques erreurs classiques reviennent sans cesse : choisir une base NoSQL par effet de mode avant d'avoir estimé le volume réel, stocker une liste séparée par des virgules dans une colonne SQL (`"web,mobilité"`) au lieu d'une table de liaison, ou déployer un moteur de recherche séparé pour deux mille fiches. Chaque ajout d'outil devrait répondre à une question précise que la base principale traite mal, et mérite d'être consigné dans un [ADR](/architecture-logicielle/06-adr/).
 
 ## Exercice
 
-Choisis une application que tu utilises ou que tu aimerais créer, puis écris trois questions qu'elle posera souvent à ses données. Pour chacune, indique la famille qui y répond facilement et celle où la réponse devient complexe, en expliquant pourquoi en une phrase.
+Choisis une application que tu utilises ou que tu aimerais créer, puis écris trois questions qu'elle posera souvent à ses données. Pour chacune, indique la famille qui y répond naturellement et celle où la réponse devient complexe, en expliquant pourquoi en une phrase.
 
 Termine par la phrase : "Ma base principale est … parce que …". Si tu ajoutes une deuxième base, précise la question qui la justifie.
 
-Voici un exemple avec La Fabrique. Afficher la fiche d'un projet est simple en document comme en relationnel, mais lister les contributions d'un membre reste simple en relationnel et devient complexe en document, à cause des pseudos copiés dans chaque projet. On peut donc conclure : "Ma base principale est relationnelle, parce que La Fabrique lit les contributions aussi bien depuis les projets que depuis les membres." À cette taille, une base clé-valeur pour les sessions est inutile : une table dans la base relationnelle suffit.
+Par exemple, sur La Fabrique, afficher la fiche d'un projet est simple en document comme en relationnel, mais lister les contributions d'un membre reste naturel en relationnel et devient fragile en document à cause des pseudos recopiés dans chaque projet. On conclut donc : "Ma base principale est relationnelle, parce que La Fabrique interroge les contributions aussi bien depuis les projets que depuis les membres." À cette échelle, une base clé-valeur dédiée aux sessions est superflue : une simple table relationnelle suffit.
 
 ## À retenir
 
-1. On choisit une famille de bases à partir du modèle de données et des questions principales de l'application, en comparant ce qui devient naturel et ce qui devient complexe.
-2. Normaliser évite les incohérences à l'écriture au prix de jointures à la lecture, tandis que dénormaliser simplifie la lecture au prix d'écritures plus délicates.
-3. La base relationnelle reste le choix par défaut le plus solide, et chaque base supplémentaire doit être justifiée par un besoin précis que la base principale traite mal.
+1. On choisit une famille de bases à partir de son modèle de données et des questions principales de l'application, pas d'après des étiquettes marketing.
+2. Normaliser protège la cohérence à l'écriture au prix de jointures à la lecture, tandis que dénormaliser simplifie la lecture au prix d'écritures plus délicates.
+3. La base relationnelle reste le choix par défaut le plus polyvalent, et chaque base supplémentaire doit répondre à un besoin précis que la base principale ne couvre pas proprement.

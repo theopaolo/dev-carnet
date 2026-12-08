@@ -44,10 +44,10 @@ Ce lexique regroupe les notions clés du cours. Sur les autres pages, survoler o
 | --- | --- | --- |
 | Normaliser, normalisation | Ranger chaque fait à un seul endroit et le relier par identifiant, pour garantir la cohérence à l'écriture au prix de jointures à la lecture. | [Les familles de bases](/bdd/04-familles-de-bases/#normalisation-et-denormalisation) |
 | Dénormaliser, dénormalisation | Dupliquer volontairement des données pour lire un bloc complet sans jointure, au prix de mises à jour plus délicates. | [Les familles de bases](/bdd/04-familles-de-bases/#normalisation-et-denormalisation) |
-| Index inversé | Structure qui associe chaque mot normalisé à la liste des documents où il figure, pour la recherche plein texte rapide. | [Les familles de bases](/bdd/04-familles-de-bases/#recherche-plein-texte) |
-| Vecteur, embedding | Liste de nombres produite par un modèle d'IA pour représenter le sens d'un texte ou d'une image et comparer des contenus proches. | [Les familles de bases](/bdd/04-familles-de-bases/#vectoriel) |
-| Scalabilité verticale | Augmenter la puissance d'une seule machine (processeur, mémoire vive, disque) pour absorber plus de charge sans changer l'architecture. | [Les familles de bases](/bdd/04-familles-de-bases/#les-frontieres-se-brouillent-et-lechelle-compte) |
-| Scalabilité horizontale | Répartir la charge sur plusieurs machines (répliques de lecture ou partitionnement) quand un seul serveur ne suffit plus. | [Les familles de bases](/bdd/04-familles-de-bases/#les-frontieres-se-brouillent-et-lechelle-compte) |
+| Index inversé | Structure qui associe chaque mot normalisé à la liste des documents où il figure, pour la recherche plein texte rapide. | [Les familles de bases](/bdd/04-familles-de-bases/#series-temporelles-recherche-plein-texte-et-bases-vectorielles) |
+| Vecteur, embedding | Liste de nombres produite par un modèle d'IA pour représenter le sens d'un texte ou d'une image et comparer des contenus proches. | [Les familles de bases](/bdd/04-familles-de-bases/#series-temporelles-recherche-plein-texte-et-bases-vectorielles) |
+| Scalabilité verticale | Augmenter la puissance d'une seule machine (processeur, mémoire vive, disque) pour absorber plus de charge sans changer l'architecture. | [Les familles de bases](/bdd/04-familles-de-bases/#les-frontieres-se-brouillent-sobriete-et-scalabilite) |
+| Scalabilité horizontale | Répartir la charge sur plusieurs machines (répliques de lecture ou partitionnement) quand un seul serveur ne suffit plus. | [Les familles de bases](/bdd/04-familles-de-bases/#les-frontieres-se-brouillent-sobriete-et-scalabilite) |
 
 ## Réplication, synchronisation et responsabilités
 
