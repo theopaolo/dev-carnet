@@ -90,6 +90,57 @@ Une **sauvegarde** est une copie figée à un instant donné et rangée à part,
 
 Conserver des sauvegardes pose aussi une question de données personnelles : si un utilisateur demande la suppression de son compte, ses données restent présentes dans les sauvegardes jusqu'à leur expiration. Le cours [RGPD](/rgpd/) explique comment traiter ce cas.
 
+## La réplication multi-leader
+
+*Approfondissement*
+
+La réplication à **leader unique** (*single-leader*) présentée plus haut a une limite majeure : toutes les écritures doivent atteindre cette unique machine principale. Si la connexion réseau vers ce leader coupe, plus personne ne peut écrire.
+
+La réplication **multi-leader** (aussi appelée *active/active*) autorise plusieurs nœuds à accepter des écritures. Chaque leader joue simultanément le rôle de réplique vis-à-vis des autres et leur transmet ses modifications de façon asynchrone. On retrouve ce modèle dans deux contextes très concrets :
+
+- **Plusieurs régions géographiques** : une entreprise place un leader en Europe et un autre en Amérique du Nord. Chaque utilisateur écrit dans sa région (latence faible) et chaque région continue de fonctionner même si le lien transatlantique coupe.
+- **Applications hors connexion et collaboratives** : chaque appareil ou onglet de navigateur agit comme un petit leader local qui accepte les modifications sans attendre le serveur, puis les synchronise ensuite (c'est le cœur du chapitre [Local-first et synchronisation](/bdd/07-local-first/)).
+
+En contrepartie, la réplication multi-leader affaiblit fortement la cohérence : deux leaders indépendants peuvent valider en même temps deux opérations valides isolément mais incompatibles ensemble (créer deux fois le même identifiant, ou faire passer un solde bancaire en négatif). Les clés auto-incrémentées, les contraintes d'unicité et les déclencheurs deviennent délicats à gérer.
+
+Lorsque plus de deux leaders coexistent, la **topologie de réplication** définit comment les écritures circulent :
+
+```mermaid
+flowchart LR
+    accTitle: Topologies de réplication multi-leader
+    accDescr: Comparaison entre une topologie en anneau, une topologie en étoile autour d'un nœud central et une topologie tout-vers-tout où chaque leader parle directement aux autres.
+    subgraph ring["Anneau"]
+        a1["L1"] --> a2["L2"] --> a3["L3"] --> a1
+    end
+    subgraph star["Étoile"]
+        s1["L1 central"] <--> s2["L2"]
+        s1 <--> s3["L3"]
+    end
+    subgraph all["Tout-vers-tout"]
+        m1["L1"] <--> m2["L2"]
+        m2 <--> m3["L3"]
+        m1 <--> m3
+    end
+```
+
+En anneau ou en étoile, la panne d'un seul nœud coupe la circulation des messages entre les autres (et chaque écriture doit être marquée des nœuds déjà traversés pour éviter les boucles infinies). La topologie **tout-vers-tout** évite ce point de panne unique, mais expose à un piège d'ordre causal : un lien réseau plus rapide qu'un autre peut faire arriver une modification avant la création de la ligne qu'elle modifie.
+
+```mermaid
+sequenceDiagram
+    accTitle: Un UPDATE double un INSERT en topologie tout-vers-tout
+    accDescr: Le client A insère une ligne sur le leader 1, qui la réplique vite au leader 3. Le client B la modifie sur le leader 3, qui envoie l'UPDATE au leader 2 avant que l'INSERT venu du leader 1 n'arrive.
+    participant L1 as Leader 1
+    participant L2 as Leader 2
+    participant L3 as Leader 3
+    L1->>L3: INSERT ligne 42 (lien rapide)
+    L1->>L2: INSERT ligne 42 (lien lent)
+    Note over L3: Client B modifie la ligne 42
+    L3->>L2: UPDATE ligne 42 (arrive en premier)
+    Note over L2: Erreur : la ligne 42 n'existe pas encore
+```
+
+Un simple horodatage ne suffit pas à remettre ces évènements dans l'ordre, car les horloges de deux machines ne sont jamais parfaitement synchronisées : il faut recourir à des horloges logiques ou à des vecteurs de versions (*version vectors*). C'est pourquoi, hors besoin clair de multi-région ou de mode hors connexion, une architecture à leader unique reste nettement plus sûre.
+
 ## Le partitionnement découpe les données
 
 *Approfondissement*

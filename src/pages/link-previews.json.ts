@@ -3,9 +3,10 @@ import { pageUrl } from "../lib/urls";
 import external from "../data/link-previews.json";
 
 export async function GET() {
-  const { listed } = await getCourses();
+  const { all, listed } = await getCourses();
+  const pages = import.meta.env.DEV ? all : listed;
   const entries = Object.fromEntries(
-    listed.map((page) => [
+    pages.map((page) => [
       pageUrl(page.id),
       { title: page.data.title, description: intro(page.body).slice(0, 320) },
     ]),

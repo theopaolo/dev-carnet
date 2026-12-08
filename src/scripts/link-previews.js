@@ -15,10 +15,13 @@ let index;
 let pinned = false;
 
 const definitions = new Map();
+const allDefinitions = new Map();
 const termKey = (text) => text.trim().toLocaleLowerCase("fr").replaceAll("’", "'");
 for (const definition of document.querySelectorAll("[data-glossary-terms]")) {
   for (const term of JSON.parse(definition.dataset.glossaryTerms)) {
-    definitions.set(termKey(term), definition);
+    const key = termKey(term);
+    definitions.set(key, definition);
+    allDefinitions.set(key, definition);
   }
 }
 for (const term of document.querySelectorAll(".content strong, .content code")) {
@@ -74,6 +77,19 @@ async function show(link, url) {
     address.textContent = "Définition du lexique";
     link.setAttribute("aria-expanded", "true");
     preview.hidden = false;
+    position();
+    return;
+  }
+  const glossaryDef = url.origin === location.origin ? allDefinitions.get(termKey(link.textContent)) : null;
+  if (glossaryDef) {
+    title.textContent = link.textContent.trim();
+    description.textContent = glossaryDef.textContent.trim();
+    address.textContent = "Définition du lexique · cliquer pour approfondir";
+    preview.hidden = false;
+    link.setAttribute(
+      "aria-describedby",
+      [link.getAttribute("aria-describedby"), preview.id].filter(Boolean).join(" "),
+    );
     position();
     return;
   }

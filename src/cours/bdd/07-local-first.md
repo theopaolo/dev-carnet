@@ -66,33 +66,63 @@ Deux choix de Linear méritent d'être retenus. D'abord, l'équipe a conçu le m
 
 ## Quand deux modifications se contredisent
 
-Un conflit apparaît quand deux personnes modifient la même donnée sans avoir vu la modification de l'autre. C'est fréquent avec un moteur de synchronisation, et encore plus hors connexion. Dans La Fabrique, imagine qu'Ada renomme "Site de recettes" en "Recettes de saison" dans le train, sans réseau, pendant que Théo le renomme "Site de recettes v2" au bureau. Quel nom faut-il garder ?
+D'un point de vue architectural, un moteur de synchronisation est une forme extrême de [réplication multi-leader](/bdd/06-plusieurs-copies/#la-replication-multi-leader) : chaque appareil ou onglet agit comme un leader local, et le mode hors connexion n'est rien d'autre qu'un retard de réplication de plusieurs heures.
+
+Un conflit apparaît dès que deux écritures sont **concurrentes**, c'est-à-dire qu'aucune des deux n'avait connaissance de l'autre au moment où elle a été effectuée (même si elles ont eu lieu à plusieurs heures d'intervalle hors connexion). Dans La Fabrique, imagine qu'Ada renomme "Site de recettes" en "Recettes de saison" dans le train, sans réseau, pendant que Théo le renomme "Site de recettes v2" au bureau. Quel nom faut-il garder ?
 
 Il existe cinq grandes stratégies, de la plus simple à la plus riche :
 
-- **La dernière écriture l'emporte** (en anglais *last write wins*) : on garde la modification qui porte l'horodatage le plus récent, ou celle qui arrive en dernier sur le serveur. C'est simple, mais l'une des deux modifications disparaît sans que personne ne s'en aperçoive. De plus, quand l'horodatage vient des appareils eux-mêmes, leurs horloges ne sont jamais parfaitement synchronisées : une écriture plus ancienne peut alors écraser une écriture plus récente.
+- **La dernière écriture l'emporte** (en anglais *last write wins*, ou LWW) : on garde la modification portant l'horodatage le plus élevé. L'expression est trompeuse : pour deux écritures concurrentes, savoir laquelle est "la dernière" n'a pas de sens physique, et les horloges des appareils dérivent. En réalité, LWW choisit une version de façon arbitraire et **efface silencieusement** l'autre, pourtant confirmée localement.
 - **La fusion champ par champ** : si Ada change le nom pendant que Théo change le statut, le serveur garde les deux modifications. Il n'y a conflit que si tous les deux touchent au même champ.
 - **La règle métier côté serveur** : le serveur refuse toute modification qui contredit une règle, par exemple deux contributions du même membre au même projet. Le moteur annule alors la modification locale et prévient l'utilisateur.
-- **La fusion automatique par CRDT** : une structure de données dédiée garantit que toutes les copies arrivent au même résultat, quel que soit l'ordre d'arrivée des modifications. C'est l'approche des éditeurs de texte collaboratifs.
-- **Le choix humain** : l'application montre les deux versions et demande à l'utilisateur laquelle garder, comme lors d'un conflit Git.
+- **La fusion automatique par CRDT ou OT** : un algorithme dédié garantit que toutes les copies qui reçoivent le même ensemble d'opérations convergent vers exactement le même état, quel que soit leur ordre d'arrivée (on parle de **cohérence à terme forte**).
+- **Conserver les versions concurrentes (*siblings*) et laisser trancher** : comme CouchDB ou Git, le système garde les deux versions concurrentes et demande au code ou à l'utilisateur de les fusionner. Attention aux fusions naïves : sur un panier d'achat où deux appareils retirent chacun un article différent hors connexion, fusionner les paniers par simple union d'ensembles fait mystérieusement réapparaître les articles supprimés. Pour éviter cette anomalie célèbre du panier Amazon, il faut mémoriser explicitement les suppressions (des *tombstones*).
 
-La plupart des applications combinent ces stratégies : elles laissent la dernière écriture l'emporter pour un champ simple comme un nom, appliquent une règle métier pour les données qui ne tolèrent aucune erreur, et recourent à une fusion automatique pour le texte long.
+La plupart des applications combinent ces stratégies : elles laissent la dernière écriture l'emporter pour un champ secondaire, appliquent une règle métier côté serveur pour les invariants critiques (réservation, stock), et recourent à une fusion automatique pour le texte collaboratif.
 
 ## Les CRDT
 
 *Approfondissement*
 
-Un CRDT (*conflict-free replicated data type*) est un type de données conçu pour être modifié sur plusieurs copies en même temps puis fusionné sans conflit.
+Deux grandes familles d'algorithmes permettent de fusionner automatiquement des modifications concurrentes sur du texte, des listes ou des compteurs : la **transformation opérationnelle** (**OT**, pour *operational transformation*, utilisée par exemple par Google Docs) et les **CRDT** (*conflict-free replicated data types*, utilisés par Yjs, Automerge ou certaines bases distribuées).
 
-Prenons un texte modifié en même temps par deux personnes : Ada ajoute un mot au début pendant que Théo corrige une faute à la fin. Un CRDT de texte ne mémorise pas "le caractère à la position 12", car cette position change dès qu'on insère un mot avant. Il attribue plutôt un identifiant unique à chaque caractère et retient après quel caractère il a été placé. Les deux modifications donnent ainsi exactement le même texte, quel que soit l'ordre dans lequel chaque copie les applique.
+Prenons un exemple classique : deux appareils partent du mot `ice`. En parallèle, le premier insère `n` au début pour obtenir `nice`, et le second ajoute `!` à la fin pour obtenir `ice!`. Les deux doivent converger vers `nice!`, mais ils s'y prennent très différemment :
 
-Les bibliothèques Yjs et Automerge mettent en œuvre ces structures pour JavaScript. Elles servent surtout à l'édition collaborative de texte, de dessins ou de tableaux.
+```mermaid
+flowchart TB
+    accTitle: Fusion concurrente de nice et ice! par OT puis par CRDT
+    accDescr: En OT, l'index d'insertion du point d'exclamation est transformé de 3 vers 4 après l'insertion de n à l'index 0. En CRDT, chaque caractère a un identifiant immuable et l'insertion référence le caractère précédent sans aucune transformation.
+    subgraph ot["Approche OT (index transformés)"]
+        o0["Départ : i(0) c(1) e(2)"]
+        o1["Appareil 1 : insère 'n' à l'index 0 → nice"]
+        o2["Appareil 2 : insère '!' à l'index 3 → ice!"]
+        o3["Fusion : l'index 3 est décalé en 4 → nice!"]
+        o0 --> o1 --> o3
+        o0 --> o2 --> o3
+    end
+    subgraph crdt["Approche CRDT (identifiants immuables)"]
+        c0["Départ : i(1A) c(2A) e(3A)"]
+        c1["Appareil 1 : insère 'n'(4A) après début → nice"]
+        c2["Appareil 2 : insère '!'(4B) après 3A → ice!"]
+        c3["Fusion directe dans n'importe quel ordre → nice!"]
+        c0 --> c1 --> c3
+        c0 --> c2 --> c3
+    end
+```
 
-Les CRDT ont toutefois un coût. Comme ils conservent des informations sur l'historique des modifications, les données prennent plus de place. Surtout, ils garantissent que toutes les copies arrivent au même résultat, pas que ce résultat respecte les règles de l'application : si deux personnes réservent la même salle hors connexion, le CRDT fusionnera sans erreur deux réservations incompatibles. Pour empêcher ce cas, il faut une autorité, en général un serveur.
+- **Avec OT**, chaque opération enregistre une position numérique (`insérer '!' à l'index 3`). Si on appliquait brutalement cette opération sur `nice`, on obtiendrait `nic!e`. Il faut donc **transformer** les index en tenant compte des opérations concurrentes déjà appliquées (l'index 3 devient 4). En pratique, cela repose presque toujours sur un serveur central pour arbitrer l'ordre des transformations.
+- **Avec un CRDT**, on abandonne les positions numériques : chaque caractère reçoit un **identifiant unique et immuable** (`1A`, `2A`, `3A`) et chaque insertion précise après quel identifiant elle se place (`'!'` après `3A`). Si deux utilisateurs insèrent exactement au même endroit, un ordre déterministe sur les identifiants départage les caractères. Toutes les copies convergent ainsi sans serveur central et quel que soit l'ordre de réception des messages.
 
-## Les sept idéaux du local-first
+Les bibliothèques **Yjs** et **Automerge** mettent en œuvre des CRDT pour JavaScript (texte, listes, objets JSON). Les CRDT ont toutefois deux limites importantes. D'abord, mémoriser les identifiants et les suppressions consomme davantage de mémoire et d'espace disque. Surtout, un CRDT garantit uniquement la **convergence** des copies, jamais le respect d'une règle métier globale : si deux personnes réservent la même salle hors connexion, un CRDT fusionnera proprement deux réservations incompatibles. Pour faire respecter une contrainte d'unicité ou un stock limité, une autorité centrale reste indispensable.
 
-Le laboratoire Ink & Switch a popularisé le terme en proposant sept idéaux pour une application local-first :
+## Offline-first, local-first et les sept idéaux
+
+On confond souvent deux expressions proches :
+
+- Une application **offline-first** permet de lire et d'écrire sans connexion grâce à une copie locale et un moteur de synchronisation, même si ses données dépendent entièrement des serveurs d'un éditeur précis (comme un client mobile synchronisé avec un service propriétaire).
+- Un logiciel **local-first** va plus loin : non seulement il fonctionne hors connexion et répond instantanément, mais il reste utilisable même si l'entreprise qui l'a créé ferme ses serveurs, par exemple grâce à des fichiers locaux ou à un protocole de synchronisation ouvert que plusieurs hébergeurs peuvent prendre en charge. Git en est un exemple célèbre (même s'il n'est pas temps réel) : tu peux synchroniser ton dépôt avec GitHub, GitLab ou ton propre serveur.
+
+Le laboratoire Ink & Switch a formalisé cette vision autour de sept idéaux :
 
 1. **Rapide** : l'interface ne te fait pas attendre le serveur pour lire ou écrire.
 2. **Multi-appareils** : tes données se retrouvent sur tous tes appareils.
