@@ -34,9 +34,9 @@ Ce lexique regroupe les notions clés du cours. Sur les autres pages, survoler o
 | WAL, journal d'écriture anticipée | Fichier séquentiel où le moteur écrit chaque modification sur disque avant de confirmer un COMMIT, pour survivre aux pannes. | [Ce que fait un moteur](/bdd/02-ce-que-fait-un-moteur/#le-journal-protege-les-ecritures-validees) |
 | Arbre LSM, log-structured merge tree | Structure de stockage optimisée pour des écritures massives séquentielles, fusionnées en arrière-plan par compaction. | [Ce que fait un moteur](/bdd/02-ce-que-fait-un-moteur/#arbre-b-ou-arbre-lsm) |
 | Compaction | Opération en arrière-plan qui fusionne les fichiers immuables d'un arbre LSM et supprime les anciennes versions des données. | [Ce que fait un moteur](/bdd/02-ce-que-fait-un-moteur/#arbre-b-ou-arbre-lsm) |
-| MVCC | Contrôle de concurrence multiversion : conserve plusieurs versions d'une ligne pour que les lectures ne bloquent jamais les écritures. | [Ce que fait un moteur](/bdd/02-ce-que-fait-un-moteur/#garder-plusieurs-versions-dune-ligne-le-mvcc) |
+| MVCC | Contrôle de concurrence multiversion : conserve plusieurs versions d'une ligne pour que les lectures ne bloquent jamais les écritures. | [Ce que fait un moteur](/bdd/02-ce-que-fait-un-moteur/#garder-plusieurs-versions-dune-ligne--le-mvcc) |
 | Mise à jour perdue | Anomalie où deux utilisateurs lisent puis réécrivent une même donnée en parallèle, la seconde écriture écrasant silencieusement la première. | [Ce que fait un moteur](/bdd/02-ce-que-fait-un-moteur/#plusieurs-personnes-ecrivent-en-meme-temps) |
-| Biais d'écriture, write skew | Anomalie où deux transactions lisent le même instantané puis modifient deux lignes différentes, violant ensemble une règle métier. | [Ce que fait un moteur](/bdd/02-ce-que-fait-un-moteur/#garder-plusieurs-versions-dune-ligne-le-mvcc) |
+| Biais d'écriture, write skew | Anomalie où deux transactions lisent le même instantané puis modifient deux lignes différentes, violant ensemble une règle métier. | [Ce que fait un moteur](/bdd/02-ce-que-fait-un-moteur/#garder-plusieurs-versions-dune-ligne--le-mvcc) |
 
 ## Familles de bases et modélisation
 
@@ -44,10 +44,18 @@ Ce lexique regroupe les notions clés du cours. Sur les autres pages, survoler o
 | --- | --- | --- |
 | Normaliser, normalisation | Ranger chaque fait à un seul endroit et le relier par identifiant, pour garantir la cohérence à l'écriture au prix de jointures à la lecture. | [Les familles de bases](/bdd/04-familles-de-bases/#normalisation-et-denormalisation) |
 | Dénormaliser, dénormalisation | Dupliquer volontairement des données pour lire un bloc complet sans jointure, au prix de mises à jour plus délicates. | [Les familles de bases](/bdd/04-familles-de-bases/#normalisation-et-denormalisation) |
-| Index inversé | Structure qui associe chaque mot normalisé à la liste des documents où il figure, pour la recherche plein texte rapide. | [Les familles de bases](/bdd/04-familles-de-bases/#series-temporelles-recherche-plein-texte-et-bases-vectorielles) |
-| Vecteur, embedding | Liste de nombres produite par un modèle d'IA pour représenter le sens d'un texte ou d'une image et comparer des contenus proches. | [Les familles de bases](/bdd/04-familles-de-bases/#series-temporelles-recherche-plein-texte-et-bases-vectorielles) |
-| Scalabilité verticale | Augmenter la puissance d'une seule machine (processeur, mémoire vive, disque) pour absorber plus de charge sans changer l'architecture. | [Les familles de bases](/bdd/04-familles-de-bases/#les-frontieres-se-brouillent-sobriete-et-scalabilite) |
-| Scalabilité horizontale | Répartir la charge sur plusieurs machines (répliques de lecture ou partitionnement) quand un seul serveur ne suffit plus. | [Les familles de bases](/bdd/04-familles-de-bases/#les-frontieres-se-brouillent-sobriete-et-scalabilite) |
+| TTL | Durée de vie (*time to live*) fixée sur une clé de cache ou de session, au bout de laquelle le moteur la supprime automatiquement. | [Les familles de bases](/bdd/04-familles-de-bases/#les-bases-cle-valeur) |
+| Cache-aside | Patron où l'application lit d'abord le cache, puis interroge la base principale en cas d'absence avant d'y ranger le résultat avec un TTL. | [Les familles de bases](/bdd/04-familles-de-bases/#les-bases-cle-valeur) |
+| Série temporelle, séries temporelles | Flux continu de mesures datées (capteurs, métriques, cours) rangé en tranches chronologiques compressées et purgé automatiquement. | [Les familles de bases](/bdd/04-familles-de-bases/#les-series-temporelles) |
+| Agrégation continue | Calcul automatique en arrière-plan de résumés par fenêtre de temps (moyenne, min, max) pour garder un historique léger sur plusieurs années. | [Les familles de bases](/bdd/04-familles-de-bases/#les-series-temporelles) |
+| Index inversé | Structure qui associe chaque mot normalisé à la liste des documents où il figure, pour la recherche plein texte rapide. | [Les familles de bases](/bdd/04-familles-de-bases/#la-recherche-plein-texte) |
+| BM25 | Algorithme de classement plein texte qui note chaque document selon la rareté des mots cherchés, leur fréquence et la longueur du texte. | [Les familles de bases](/bdd/04-familles-de-bases/#la-recherche-plein-texte) |
+| Vecteur, embedding | Liste de nombres produite par un modèle d'IA pour représenter le sens d'un texte ou d'une image et comparer des contenus proches. | [Les familles de bases](/bdd/04-familles-de-bases/#les-bases-vectorielles) |
+| HNSW | Index vectoriel approché organisé en graphe de raccourcis multi-étages pour trouver les voisins proches en quelques millisecondes. | [Les familles de bases](/bdd/04-familles-de-bases/#les-bases-vectorielles) |
+| Recherche hybride | Combinaison d'une recherche plein texte (mots exacts) et d'une recherche vectorielle (proximité de sens) dont on fusionne les classements. | [Les familles de bases](/bdd/04-familles-de-bases/#les-bases-vectorielles) |
+| RAG | Génération augmentée par récupération : architecture qui retrouve les bons passages dans une base avant de les transmettre à un modèle d'IA. | [Les familles de bases](/bdd/04-familles-de-bases/#les-bases-vectorielles) |
+| Scalabilité verticale | Augmenter la puissance d'une seule machine (processeur, mémoire vive, disque) pour absorber plus de charge sans changer l'architecture. | [Les familles de bases](/bdd/04-familles-de-bases/#les-frontieres-se-brouillent--sobriete-et-scalabilite) |
+| Scalabilité horizontale | Répartir la charge sur plusieurs machines (répliques de lecture ou partitionnement) quand un seul serveur ne suffit plus. | [Les familles de bases](/bdd/04-familles-de-bases/#les-frontieres-se-brouillent--sobriete-et-scalabilite) |
 
 ## Réplication, synchronisation et responsabilités
 
