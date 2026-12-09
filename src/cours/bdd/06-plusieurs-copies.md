@@ -94,7 +94,7 @@ Conserver des sauvegardes pose aussi une question de données personnelles : si 
 
 *Approfondissement*
 
-La réplication à **leader unique** (*single-leader*) présentée plus haut a une limite majeure : toutes les écritures doivent atteindre cette unique machine principale. Si la connexion réseau vers ce leader coupe, plus personne ne peut écrire.
+La réplication à **leader unique** (*single-leader*), où une seule machine principale reçoit toutes les écritures avant de les transmettre aux répliques, a une limite majeure : si la connexion réseau vers ce leader coupe, plus personne ne peut écrire.
 
 La réplication **multi-leader** (aussi appelée *active/active*) autorise plusieurs nœuds à accepter des écritures. Chaque leader joue simultanément le rôle de réplique vis-à-vis des autres et leur transmet ses modifications de façon asynchrone. On retrouve ce modèle dans deux contextes très concrets :
 

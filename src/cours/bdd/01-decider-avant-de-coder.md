@@ -26,6 +26,7 @@ On parle souvent de "la base" au singulier, mais une même information existe vi
 
 ```mermaid
 flowchart LR
+    accTitle: Les différents endroits où vit une même donnée
     accDescr: La contribution de Chloé part du navigateur, est enregistrée dans la base principale, puis copiée dans un cache, dans un index de recherche et dans une sauvegarde quotidienne.
     navigateur["Navigateur de Chloé<br/>affiche la contribution tout de suite"]
     base[("Base principale<br/>version de référence")]

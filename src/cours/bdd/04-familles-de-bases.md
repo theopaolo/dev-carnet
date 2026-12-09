@@ -370,7 +370,7 @@ Dans la pratique, quelques erreurs classiques reviennent sans cesse : choisir un
 
 ## Exercice
 
-Choisis une application que tu utilises ou que tu aimerais créer (ou reprends le cas que tu étudies cette semaine), puis écris trois questions qu'elle posera souvent à ses données. Pour chacune, indique la famille qui y répond naturellement et celle où la réponse devient complexe, en expliquant le mécanisme en jeu en une ou deux phrases.
+Choisis une application que tu utilises ou que tu aimerais créer, puis écris trois questions qu'elle posera souvent à ses données. Pour chacune, indique la famille qui y répond naturellement et celle où la réponse devient complexe, en expliquant le mécanisme en jeu en une ou deux phrases.
 
 Termine par la phrase : "Ma base principale est … parce que …". Si tu ajoutes une deuxième base ou une extension spécialisée (cache Redis, `pgvector`, TimescaleDB, Meilisearch), précise exactement la question qui la justifie et ce que tu acceptes de payer en échange (synchronisation, mémoire vive ou cohérence faible).
 
