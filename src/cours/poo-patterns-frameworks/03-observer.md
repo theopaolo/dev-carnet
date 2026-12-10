@@ -168,4 +168,66 @@ Les stores de Svelte, la méthode `subscribe` de Redux et le store de [Mini-fram
 
 ## Pour réviser
 
-La [fiche Observer](/ressources/poo-patterns-frameworks/fiches/observer.html) résume le pattern sur un schéma, et la [fiche de Refactoring.Guru](https://refactoring.guru/fr/design-patterns/observer) le présente avec d'autres exemples. Le chapitre [Mini-framework 5](/mini-framework/05-nettoyage/) rattache la durée d'un abonnement à celle de la vue qui l'a créé.
+Le schéma suivant vient de la [fiche Observer](/ressources/poo-patterns-frameworks/fiches/observer.html). Il applique le pattern au panier d'une boutique, au lieu des réservations des ateliers.
+
+<figure class="croquis">
+<svg viewBox="0 0 360 494" role="img" aria-labelledby="observer-sk-titre observer-sk-desc">
+<title id="observer-sk-titre">Observer appliqué au panier d'une boutique</title>
+<desc id="observer-sk-desc">Panier garde une liste d'observateurs et envoie à chacun un EtatPanier après chaque changement. Badge, Recap et Sauvegarde implémentent l'interface ObservateurPanier. Un nouvel abonné, Fidelite, s'ajouterait par un appel à abonner sans modifier Panier.</desc>
+<defs>
+<filter id="observer-crayon" filterUnits="userSpaceOnUse" x="0" y="0" width="360" height="494">
+<feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="7"/>
+<feDisplacementMap in="SourceGraphic" scale="2"/>
+</filter>
+<marker id="observer-fleche-stylo" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto-start-reverse">
+<path class="tete-stylo" d="M1.5 1.5 L8 5 L1.5 8.5"/>
+</marker>
+<marker id="observer-fleche-trait" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse">
+<path class="tete-trait" d="M1 1 L8 5 L1 9"/>
+</marker>
+</defs>
+<g filter="url(#observer-crayon)">
+<rect class="sk-box" x="16" y="22" width="170" height="112"/>
+<path class="sk-line" d="M16 54 L186 54 M16 80 L186 80"/>
+<path class="sk-line" d="M101 134 L101 175" marker-end="url(#observer-fleche-trait)"/>
+<rect class="sk-box" x="16" y="178" width="230" height="66"/>
+<path class="sk-line" d="M16 222 L246 222"/>
+<path class="sk-line sk-dash" d="M131 258 L131 276 M64 276 L296 276 M64 276 L64 296 M180 276 L180 296 M296 276 L296 296"/>
+<polygon class="sk-tri" points="131,244 123,258 139,258"/>
+<rect class="sk-box" x="12" y="296" width="104" height="58"/>
+<rect class="sk-box" x="128" y="296" width="104" height="58"/>
+<rect class="sk-box" x="244" y="296" width="104" height="58"/>
+<path class="sk-line" d="M12 326 L116 326 M128 326 L232 326 M244 326 L348 326"/>
+<rect class="sk-ghost" x="244" y="392" width="104" height="50"/>
+<path class="sk-pen" d="M214 104 C204 110 196 104 192 96" marker-end="url(#observer-fleche-stylo)"/>
+<path class="sk-pen" d="M300 246 C288 254 260 250 251 234" marker-end="url(#observer-fleche-stylo)"/>
+<path class="sk-pen" d="M150 380 Q146 366 112 358" marker-end="url(#observer-fleche-stylo)"/>
+<path class="sk-pen" d="M322 456 Q326 450 318 446" marker-end="url(#observer-fleche-stylo)"/>
+</g>
+<text class="t-name" x="101" y="44" text-anchor="middle">Panier</text>
+<text class="t-code-muted" x="28" y="71">#observateurs: […]</text>
+<text class="t-code" x="28" y="97">abonner(o)</text>
+<text class="t-code" x="28" y="111">desabonner(o)</text>
+<text class="t-code" x="28" y="125">#notifier()</text>
+<text class="t-code-muted" x="110" y="171">*</text>
+<text class="t-stereo" x="131" y="197" text-anchor="middle">«interface»</text>
+<text class="t-name" x="131" y="214" text-anchor="middle">ObservateurPanier</text>
+<text class="t-code" x="28" y="238">panierModifie(etat: EtatPanier)</text>
+<text class="t-name" x="64" y="318" text-anchor="middle">Badge</text>
+<text class="t-code-muted" x="64" y="344" text-anchor="middle">nombreArticles</text>
+<text class="t-name" x="180" y="318" text-anchor="middle">Recap</text>
+<text class="t-code-muted" x="180" y="344" text-anchor="middle">totalCentimes</text>
+<text class="t-name" x="296" y="318" text-anchor="middle">Sauvegarde</text>
+<text class="t-code-muted" x="296" y="344" text-anchor="middle">lignes</text>
+<text class="t-ghost" x="296" y="414" text-anchor="middle">Fidelite</text>
+<text class="t-hand" x="296" y="433" text-anchor="middle">demain&nbsp;?</text>
+<text class="t-hand"><tspan class="b" x="198" y="36">Le sujet.</tspan><tspan x="198" y="54">Il garde la liste</tspan><tspan x="198" y="72">de ses abonnés</tspan><tspan x="198" y="90">et les prévient tous.</tspan></text>
+<text class="t-hand" x="120" y="160">prévient</text>
+<text class="t-hand"><tspan class="b" x="258" y="194">Le contrat.</tspan><tspan x="258" y="212">Une méthode</tspan><tspan x="258" y="230">pour tous.</tspan></text>
+<text class="t-hand" x="190" y="270">implémentent</text>
+<text class="t-hand"><tspan class="b" x="18" y="386">Les observateurs.</tspan><tspan x="18" y="404">Chacun lit dans etat</tspan><tspan x="18" y="422">ce qui l'intéresse.</tspan></text>
+<text class="t-hand" text-anchor="end"><tspan x="346" y="470">Un abonné de plus&nbsp;? Un appel à abonner().</tspan><tspan x="346" y="488">Panier ne change pas.</tspan></text>
+</svg>
+</figure>
+
+La fiche ajoute les rôles, les cas où l'on reconnaît le pattern et une question. La [fiche de Refactoring.Guru](https://refactoring.guru/fr/design-patterns/observer) le présente avec d'autres exemples. Le chapitre [Mini-framework 5](/mini-framework/05-nettoyage/) rattache la durée d'un abonnement à celle de la vue qui l'a créé.

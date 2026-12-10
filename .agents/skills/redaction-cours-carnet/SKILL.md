@@ -39,6 +39,7 @@ Un chapitre doit se lire d'une traite à la surface tout en offrant une vraie pr
 
 - **Aucun patron répété d'une section à l'autre.** Ne reproduis jamais des blocs identiques de type `**Question facile.** / **Question complexe.** / **Moteurs.** / **Quand la choisir.**` ou `**Ce qu'elle apporte.** / **Ce qu'elle limite.** / **Quand la choisir.**`. Laisse la logique propre à chaque notion dicter son déroulement en prose.
 - **Tableau après l'explication, jamais à la place.** Développe d'abord chaque option en paragraphes, puis place un tableau récapitulatif en fin de parcours (*"Comparer … d'un coup d'œil"*).
+- **Phrases aérées et unités concrètes.** Évite d'empiler deux longues propositions autour d'un deux-points quand deux phrases distinctes se lisent mieux, et traduis les unités abstraites en ordres de grandeur parlants (ex. `512 tokens (environ 380 mots)`).
 - **Liens sobres et bibliographie regroupée.** Ne surcharge pas la prose de liens internes ou de références de livres au milieu d'une explication. Regroupe les ouvrages de référence dans la section *Pour aller plus loin* de `index.md`, et limite les liens inline aux ouvertures vraiment utiles en fin de phrase.
 
 ### Ponctuation et expressions corrigées par l'auteur
@@ -57,7 +58,7 @@ En prose (hors blocs de code et URL) :
 | `peine à` | `rencontre des difficultés à`, `devient lent quand` |
 | `écrivain unique` | `une seule écriture à la fois` |
 | `dernier écrivain gagne` | `la dernière écriture l'emporte` |
-| `adresser`, `impacter`, `supporter`, `faire du sens` | `traiter`, `affecter` / `peser sur`, `prendre en charge`, `être pertinent` |
+| `adresser`, `impacter`, `supporter`, `faire du sens` | `traiter`, `influencer` / `orienter` / `affecter`, `prendre en charge`, `être pertinent` |
 | `crucial`, `essentiel`, `vital`, `incontournable` | supprimer ou nommer la conséquence concrète |
 
 ## 4. Règles des cours modulaires (`REDACTION.md`)

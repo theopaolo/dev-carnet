@@ -3,7 +3,7 @@ title: "Les familles de bases"
 order: 4
 niveau: fondamental
 publishedAt: "2026-12-03"
-updatedAt: "2026-12-08"
+updatedAt: "2026-12-09"
 ---
 
 # Les familles de bases de données
@@ -332,7 +332,7 @@ Ce pouvoir s'accompagne de trois contraintes d'ingénierie importantes :
 
 C'est pourquoi les applications réelles, notamment les architectures **RAG** (*Retrieval-Augmented Generation*, qui vont chercher les bons passages dans une base documentaire avant de les transmettre à un grand modèle de langage), combinent presque toujours les deux mondes dans une **recherche hybride** : recherche plein texte (BM25) pour la précision lexicale, recherche vectorielle pour le sens, puis fusion des deux classements.
 
-Côté déploiement, le même principe de sobriété s'applique : les extensions **pgvector** (pour PostgreSQL) et **sqlite-vec** (pour SQLite) suffisent très largement jusqu'à quelques millions de vecteurs, avec l'avantage décisif de pouvoir filtrer en même temps sur tes colonnes SQL (`WHERE organisation_id = 12 AND visible = true`) dans la même base. Les moteurs spécialisés comme **Qdrant**, **Milvus** ou **Weaviate** prennent le relais lorsque l'indexation vectorielle devient massive et doit évoluer indépendamment du reste de l'application.
+Côté déploiement, le même principe de sobriété s'applique : les extensions **pgvector** (pour PostgreSQL) et **sqlite-vec** (pour SQLite) suffisent très largement jusqu'à quelques millions de vecteurs, avec l'avantage décisif de pouvoir filtrer en même temps sur tes colonnes SQL (`WHERE organisation_id = 12 AND visible = true`) dans la même base. Les moteurs spécialisés comme **Qdrant**, **Milvus** ou **Weaviate** prennent le relais lorsque l'indexation vectorielle devient massive et doit évoluer indépendamment du reste de l'application. Pour reprendre pas à pas ce qu'est un vecteur, les mesures de distance, les index HNSW et IVF, la quantification, la recherche hybride et la place réelle du RAG, consulte la page dédiée [Les bases vectorielles en profondeur](/bdd/04-bases-vectorielles/).
 
 <details class="course-details">
 <summary>Aller plus loin : distance cosinus, filtrage et recherche hybride</summary>
@@ -342,6 +342,53 @@ Pour mesurer si deux vecteurs sont proches, on utilise très souvent la **simila
 Un piège classique des bases vectorielles concerne le **filtrage combiné** (*pre-filtering* vs *post-filtering*). Imagine que tu cherches les 5 fiches les plus proches d'une question, mais uniquement parmi celles appartenant au client `42` (qui représente 1 % de la base). Si le moteur cherche d'abord les 10 meilleurs voisins dans toute la base puis filtre sur `client_id = 42`, il risque de ne renvoyer aucun résultat. Les moteurs modernes (comme Qdrant ou les versions récentes de `pgvector` avec index itératif) intègrent le filtre directement pendant le parcours du graphe HNSW.
 
 Enfin, dans une **recherche hybride**, comment fusionner un score BM25 (qui varie de 0 à 40) et une similarité cosinus (qui varie de 0 à 1) ? La méthode la plus courante et la plus stable s'appelle le **RRF** (*Reciprocal Rank Fusion*) : au lieu de mélanger des scores incompatibles, on ne garde que le rang de chaque document dans les deux listes, et les documents bien classés à la fois par mots-clés et par sens remontent en tête.
+
+</details>
+
+## Les bases en fichiers plats
+
+Avant d'installer un serveur de base de données, une question pratique surgit souvent dans les projets éditoriaux ou les outils de documentation : un simple dossier de fichiers Markdown (`.md`) ou texte (`.txt`) peut-il servir de base de données ? La réponse tient dans la différence entre une **base de données** et un **SGBD**.
+
+Au sens large, une base de données est un ensemble organisé de données persistantes qu'un programme peut lire, filtrer et faire évoluer. Un dossier régi par des conventions claires remplit bien ce rôle : on parle de **base en fichiers plats** (*flat-file database*). Le chemin du fichier joue le rôle d'identifiant unique (`projets/covoiturage.md`), son en-tête YAML (*frontmatter*) rassemble des champs structurés à la façon d'un document, et les liens Markdown entre fichiers forment un graphe léger sans serveur dédié.
+
+En revanche, un dossier sur disque n'est pas un moteur de base de données, car il n'offre aucun des quatre garde-fous d'un SGBD ([Ce que fait un moteur](/bdd/02-ce-que-fait-un-moteur/#les-quatre-responsabilites-dun-moteur)). Sans index natif, filtrer les fiches par statut ou par étiquette oblige le programme à ouvrir et analyser tous les fichiers un par un (`SCAN`). Sans transaction couvrant plusieurs fichiers, une panne pendant la mise à jour de trois fiches liées laisse le dossier dans un état à moitié cohérent. Enfin, sans verrouillage ni MVCC, deux écritures simultanées sur le même fichier exposent à une mise à jour perdue où la dernière écriture l'emporte silencieusement.
+
+```mermaid
+flowchart LR
+    accTitle: Organisation d'une base en fichiers plats avec index dérivé
+    accDescr: Un dossier de fichiers Markdown versionné dans Git sert de source de vérité. Un processus de build ou un cache maintient un index dérivé en mémoire ou dans SQLite pour accélérer les lectures et les recherches.
+    git["Dépôt Git (source de vérité)<br/>dossier de fichiers .md et .txt"]
+    parse["Analyseur<br/>en-tête YAML, texte et liens"]
+    idx[("Index dérivé jetable<br/>cache, HTML statique ou SQLite")]
+    app["Site web, CMS<br/>ou agent IA"]
+    git --> parse --> idx --> app
+    git -.->|"Lecture directe ou diff"| app
+```
+
+Les CMS sans base de données comme **Statamic** ou **Kirby**, tout comme les générateurs de sites statiques tels qu'**Astro** (qui propulse d'ailleurs ce Carnet), tirent parti de la séparation entre données sources et données dérivées. Les fichiers texte forment la source de vérité : ils restent lisibles par un humain, versionnables ligne par ligne dans Git, faciles à copier hors connexion et dotés d'une réversibilité maximale. Pour éviter de relire tout le dossier à chaque requête, l'outil construit à côté un index dérivé jetable (comme le cache *Stache* de Statamic ou les pages compilées au *build*), qu'on peut supprimer et recalculer à tout moment.
+
+Un usage plus récent applique la même idée à la mémoire documentaire des assistants d'intelligence artificielle. Le patron **LLM-Wiki** et sa spécification ouverte **OKF** (*Open Knowledge Format*) organisent des connaissances dans un dossier de fiches Markdown interliées, munies d'un en-tête YAML homogène et de fichiers d'entrée comme `index.md` et `log.md`. Les humains et les agents consultent et corrigent alors les mêmes fichiers en texte brut, sans infrastructure vectorielle lourde ni risque de dérive entre une base opaque et des textes sources.
+
+Ce modèle fonctionne très bien tant que les lectures dominent largement les écritures, que le corpus reste de l'ordre de quelques dizaines à quelques milliers de fichiers et que les modifications arrivent à un rythme modéré (via Git ou une interface d'administration à faible concurrence). Dès qu'une application encaisse des écritures concurrentes en temps réel, des transactions strictes entre plusieurs entités (un stock, une commande et un paiement) ou des agrégations sur des centaines de milliers d'enregistrements, un véritable moteur relationnel comme SQLite ou PostgreSQL reprend nettement l'avantage. Statamic illustre cette limite concrètement en permettant de basculer certaines collections vers SQL lorsque le volume ou la concurrence augmentent.
+
+<details class="course-details">
+<summary>Aller plus loin : anatomie d'une fiche en fichiers plats</summary>
+
+Si l'on stockait une fiche projet de La Fabrique dans un dossier Markdown plutôt que dans une table SQL, le fichier `content/projets/covoiturage.md` réunirait l'identifiant (son chemin), les métadonnées structurées (son en-tête YAML) et les relations sortantes (les liens Markdown) :
+
+```markdown
+---
+title: "Appli de covoiturage"
+status: active
+owner: ada
+tags: [mobilité, web]
+---
+
+Plateforme de trajets partagés construite avec [Ada](../membres/ada.md)
+et [Chloé](../membres/chloe.md).
+```
+
+Lire cette fiche entière demande une seule ouverture de fichier, et suivre le lien vers `ada.md` se fait sans requête SQL. En revanche, renommer le fichier `ada.md` ou lister tous les projets où Ada est designer oblige à parcourir toutes les fiches ou à maintenir un index dérivé à jour.
 
 </details>
 
@@ -359,6 +406,7 @@ Maintenant que le fonctionnement de chaque famille est posé, voici un tableau r
 | Séries temporelles | Tranches chronologiques compressées | Flux continus de mesures, fenêtres de temps, rétention auto | Relations complexes entre entités métier classiques | TimescaleDB (PostgreSQL), InfluxDB, Prometheus |
 | Plein texte | Index inversé + analyse linguistique | Recherche par mots, pertinence BM25, tolérance aux fautes | Transactions relationnelles, synchronisation d'un second serveur | Meilisearch, OpenSearch (FTS5 SQLite, `tsvector` PostgreSQL) |
 | Vectorielle | Vecteurs haute dimension + index HNSW | Recherche par proximité de sens, images, RAG | Correspondances exactes, recalcul si le modèle change, RAM | Qdrant, Milvus (`pgvector` PostgreSQL, `sqlite-vec`) |
+| Fichiers plats | Dossier de fichiers texte ou Markdown (en-tête YAML + liens) | Lisibilité humaine, versionnage Git, réversibilité maximale, zéro serveur | Écritures concurrentes, transactions multi-fichiers, gros volumes sans cache | Statamic, Kirby, Astro, LLM-Wiki / OKF |
 
 ## Les frontières se brouillent : sobriété et scalabilité
 

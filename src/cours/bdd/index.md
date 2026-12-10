@@ -1,9 +1,8 @@
 ---
 title: "Bases de données"
-order: 0
-status: draft
+order: 6
 publishedAt: "2026-12-01"
-updatedAt: "2026-12-07"
+updatedAt: "2026-12-09"
 ---
 
 # Bases de données
@@ -59,8 +58,26 @@ Ce schéma reprend le modèle présenté dans [Comprendre le modèle relationnel
 
 ## Pour aller plus loin
 
-Une fois les bases du cours assimilées, trois lectures permettent d'approfondir le fonctionnement interne des moteurs, les systèmes distribués et la synchronisation :
+Une fois les bases du cours assimilées, les ouvrages, articles, vidéos et documentations ci-dessous permettent d'approfondir les moteurs internes, les bases vectorielles et la synchronisation.
+
+### Ouvrages de référence
 
 - ***Designing Data-Intensive Applications* (2e édition, 2026)**, de Martin Kleppmann et Chris Riccomini (O'Reilly). C'est l'ouvrage de référence sur l'architecture des systèmes de données : modèles de données, moteurs de stockage (arbres B, arbres LSM, stockage en colonnes, index vectoriels), réplication, partitionnement, transactions, cohérence et systèmes *local-first*. La deuxième édition actualise l'ensemble avec les architectures *cloud native* (séparation du calcul et du stockage sur du stockage objet), les moteurs de synchronisation et les besoins liés à l'intelligence artificielle. Toutes les références citées dans le livre sont maintenues sur [ddia2-references](https://github.com/ept/ddia2-references).
 - ***Database Internals* (2019)**, d'Alex Petrov (O'Reilly), pour plonger encore plus bas dans l'implémentation des moteurs de stockage sur disque et des algorithmes distribués.
+
+### Moteurs de stockage, WAL, MVCC et plein texte
+
+- **Documentation PostgreSQL** : les chapitres officiels sur le [Write-Ahead Logging (WAL)](https://www.postgresql.org/docs/current/wal-intro.html) et le [contrôle de concurrence multiversion (MVCC)](https://www.postgresql.org/docs/current/mvcc.html) détaillent les fichiers de journaux, les instantanés et `VACUUM`.
+- **Documentation SQLite** : les pages dédiées au [mode WAL de SQLite](https://www.sqlite.org/wal.html) et à l'extension plein texte [FTS5](https://www.sqlite.org/fts5.html) montrent comment un moteur embarqué gère la durabilité et l'index inversé dans un seul fichier.
+
+### Bases vectorielles et recherche sémantique
+
+- **Définition mathématique** : la page Wikipédia [Espace vectoriel](https://fr.wikipedia.org/wiki/Espace_vectoriel) pose la notion de vecteur avant sa transposition en tableaux de nombres dans les bases de données.
+- **Guides et articles illustrés** : le [Microsoft Data Engineering Playbook sur les bases vectorielles](https://learn.microsoft.com/en-us/data-engineering/playbook/solutions/vector-database/), l'introduction [An introduction to vector databases for beginners (Xomnia)](https://xomnia.com/post/an-introduction-to-vector-databases-for-beginners/) et le dossier illustré [A Beginner-Friendly and Comprehensive Deep Dive on Vector Databases (Daily Dose of Data Science)](https://www.dailydoseofds.com/a-beginner-friendly-and-comprehensive-deep-dive-on-vector-databases/) couvrent les embeddings, les mesures de similarité, HNSW, IVF et la quantification.
+- **Vidéo critique sur le choix d'architecture** : [Are Vector Databases Still Needed ? (IBM Technology)](https://www.youtube.com/watch?v=rXFV1ivDe6c) compare contexte long (*context rot*), recherche par mots-clés ou agentique (*écart sémantique*), index intégrés et bases vectorielles dédiées.
+- **Moteurs et extensions** : les dépôts officiels de [Qdrant](https://github.com/qdrant/qdrant), [pgvector](https://github.com/pgvector/pgvector) et [sqlite-vec](https://github.com/asg017/sqlite-vec).
+
+### Synchronisation et local-first
+
 - ***Local-first software: you own your data, in spite of the cloud* (2019)**, l'[article d'Ink & Switch](https://www.inkandswitch.com/local-first/) coécrit par Martin Kleppmann, Adam Wiggins, Peter van Hardenberg et Mark McGranaghan, qui fonde l'approche *local-first* et ses sept idéaux.
+- **[CRDT.tech](https://crdt.tech/)**, portail de référence qui recense les articles fondateurs, les explications accessibles et les bibliothèques autour des types de données répliqués sans conflit.

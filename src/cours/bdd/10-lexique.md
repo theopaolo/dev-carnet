@@ -3,7 +3,7 @@ title: "Lexique des bases de données"
 order: 10
 niveau: fondamental
 publishedAt: "2026-12-08"
-updatedAt: "2026-12-08"
+updatedAt: "2026-12-09"
 ---
 
 # Lexique des bases de données
@@ -39,7 +39,11 @@ Ce lexique regroupe les notions clés du cours. Sur les autres pages, survoler o
 | Copy-on-Write, shadow paging | Stratégie où chaque modification écrit une nouvelle copie de la page ailleurs sur le disque avant de basculer atomiquement un pointeur racine. | [Le journal WAL en profondeur](/bdd/02-journal-wal/#les-alternatives-au-journal-wal) |
 | Arbre LSM, log-structured merge tree | Structure de stockage optimisée pour des écritures massives séquentielles, fusionnées en arrière-plan par compaction. | [Ce que fait un moteur](/bdd/02-ce-que-fait-un-moteur/#arbre-b-ou-arbre-lsm) |
 | Compaction | Opération en arrière-plan qui fusionne les fichiers immuables d'un arbre LSM et supprime les anciennes versions des données. | [Ce que fait un moteur](/bdd/02-ce-que-fait-un-moteur/#arbre-b-ou-arbre-lsm) |
-| MVCC | Contrôle de concurrence multiversion : conserve plusieurs versions d'une ligne pour que les lectures ne bloquent jamais les écritures. | [Ce que fait un moteur](/bdd/02-ce-que-fait-un-moteur/#garder-plusieurs-versions-dune-ligne--le-mvcc) |
+| MVCC | Contrôle de concurrence multiversion : conserve plusieurs versions d'une ligne pour que les lectures ne bloquent jamais les écritures. | [Le MVCC dans PostgreSQL](/bdd/02-mvcc-postgresql/) |
+| Tuple mort, tuples morts | Ancienne version d'une ligne laissée dans une table PostgreSQL après un UPDATE ou un DELETE, en attente de nettoyage par VACUUM. | [Le MVCC dans PostgreSQL](/bdd/02-mvcc-postgresql/#le-cout-cache--tuples-morts-gonflement-et-vacuum) |
+| VACUUM, autovacuum | Processus de maintenance de PostgreSQL qui retire les tuples morts devenus invisibles, rend leur espace réutilisable et gèle les anciennes transactions. | [Le MVCC dans PostgreSQL](/bdd/02-mvcc-postgresql/#le-cout-cache--tuples-morts-gonflement-et-vacuum) |
+| HOT, Heap-Only Tuples | Optimisation de PostgreSQL qui place la nouvelle version d'une ligne dans la même page lorsqu'aucune colonne indexée ne change, évitant de réécrire les index. | [Le MVCC dans PostgreSQL](/bdd/02-mvcc-postgresql/#mises-a-jour-hot-et-amplification-decriture-sur-les-index) |
+| XID wraparound | Risque de débordement du compteur circulaire sur 32 bits des identifiants de transaction dans PostgreSQL, prévenu par le gel périodique des tuples (`VACUUM FREEZE`). | [Le MVCC dans PostgreSQL](/bdd/02-mvcc-postgresql/#mises-a-jour-hot-et-amplification-decriture-sur-les-index) |
 | Mise à jour perdue | Anomalie où deux utilisateurs lisent puis réécrivent une même donnée en parallèle, la seconde écriture écrasant silencieusement la première. | [Ce que fait un moteur](/bdd/02-ce-que-fait-un-moteur/#plusieurs-personnes-ecrivent-en-meme-temps) |
 | Biais d'écriture, write skew | Anomalie où deux transactions lisent le même instantané puis modifient deux lignes différentes, violant ensemble une règle métier. | [Ce que fait un moteur](/bdd/02-ce-que-fait-un-moteur/#garder-plusieurs-versions-dune-ligne--le-mvcc) |
 
@@ -55,12 +59,23 @@ Ce lexique regroupe les notions clés du cours. Sur les autres pages, survoler o
 | Agrégation continue | Calcul automatique en arrière-plan de résumés par fenêtre de temps (moyenne, min, max) pour garder un historique léger sur plusieurs années. | [Les familles de bases](/bdd/04-familles-de-bases/#les-series-temporelles) |
 | Index inversé | Structure qui associe chaque mot normalisé à la liste des documents où il figure, pour la recherche plein texte rapide. | [Les familles de bases](/bdd/04-familles-de-bases/#la-recherche-plein-texte) |
 | BM25 | Algorithme de classement plein texte qui note chaque document selon la rareté des mots cherchés, leur fréquence et la longueur du texte. | [Les familles de bases](/bdd/04-familles-de-bases/#la-recherche-plein-texte) |
-| Vecteur, embedding | Liste de nombres produite par un modèle d'IA pour représenter le sens d'un texte ou d'une image et comparer des contenus proches. | [Les familles de bases](/bdd/04-familles-de-bases/#les-bases-vectorielles) |
-| HNSW | Index vectoriel approché organisé en graphe de raccourcis multi-étages pour trouver les voisins proches en quelques millisecondes. | [Les familles de bases](/bdd/04-familles-de-bases/#les-bases-vectorielles) |
-| Recherche hybride | Combinaison d'une recherche plein texte (mots exacts) et d'une recherche vectorielle (proximité de sens) dont on fusionne les classements. | [Les familles de bases](/bdd/04-familles-de-bases/#les-bases-vectorielles) |
-| RAG | Génération augmentée par récupération : architecture qui retrouve les bons passages dans une base avant de les transmettre à un modèle d'IA. | [Les familles de bases](/bdd/04-familles-de-bases/#les-bases-vectorielles) |
+| Vecteur, embedding | Tableau fixe de nombres produit par un modèle d'IA pour représenter des données non structurées (texte, image, audio) et mesurer leur proximité. | [Les bases vectorielles](/bdd/04-bases-vectorielles/#un-vecteur-est-un-tableau-de-nombres) |
+| Similarité cosinus | Mesure de l'angle entre deux vecteurs (proche de 1 pour des contenus similaires, 0 pour deux sujets sans lien), peu sensible à la longueur du contenu. | [Les bases vectorielles](/bdd/04-bases-vectorielles/#mesurer-la-proximite-entre-deux-vecteurs) |
+| Chunk, chunking | Découpage d'un document long en passages cohérents (avec léger chevauchement et métadonnées) avant de calculer leurs vecteurs. | [Les bases vectorielles](/bdd/04-bases-vectorielles/#preparer-stocker-et-interroger-des-vecteurs) |
+| ANN | Recherche approchée des plus proches voisins (*Approximate Nearest Neighbor*) : compromis qui retrouve presque tous les meilleurs vecteurs en quelques millisecondes. | [Les bases vectorielles](/bdd/04-bases-vectorielles/#indexer-a-grande-echelle--hnsw-ivf-et-quantification) |
+| HNSW | Index vectoriel approché organisé en graphe de raccourcis multi-étages pour trouver les voisins proches en quelques millisecondes. | [Les bases vectorielles](/bdd/04-bases-vectorielles/#indexer-a-grande-echelle--hnsw-ivf-et-quantification) |
+| IVF, Inverted File | Index vectoriel qui partitionne l'espace en cellules autour de centroïdes (*k-means*) afin de ne parcourir que quelques cellules par requête. | [Les bases vectorielles](/bdd/04-bases-vectorielles/#indexer-a-grande-echelle--hnsw-ivf-et-quantification) |
+| Quantification | Compression des coordonnées d'un vecteur (scalaire `int8`, produit ou binaire 1 bit) pour diviser son empreinte en mémoire vive. | [Les bases vectorielles](/bdd/04-bases-vectorielles/#indexer-a-grande-echelle--hnsw-ivf-et-quantification) |
+| Recherche hybride | Combinaison d'une recherche plein texte (mots exacts) et d'une recherche vectorielle (proximité de sens) dont on fusionne les classements. | [Les bases vectorielles](/bdd/04-bases-vectorielles/#recherche-hybride-fusion-rrf-et-reranking) |
+| RRF, Reciprocal Rank Fusion | Méthode de fusion qui combine plusieurs classements (plein texte et vectoriel) à partir du seul rang des documents, sans dépendre de l'échelle des scores. | [Les bases vectorielles](/bdd/04-bases-vectorielles/#recherche-hybride-fusion-rrf-et-reranking) |
+| Reranker, cross-encoder | Modèle de seconde passe qui lit ensemble la question et chaque passage candidat pour trier finement le top des résultats. | [Les bases vectorielles](/bdd/04-bases-vectorielles/#recherche-hybride-fusion-rrf-et-reranking) |
+| RAG | Génération augmentée par récupération : architecture qui retrouve des passages pertinents (en plein texte, SQL, vectoriel ou hybride) avant de les transmettre à un LLM. | [Les bases vectorielles](/bdd/04-bases-vectorielles/#un-usage-majeur-parmi-dautres--larchitecture-rag) |
+| Hallucination | Réponse plausible en apparence mais inventée par un modèle de langage lorsqu'il ne dispose pas de l'information fiable dans son contexte. | [Les bases vectorielles](/bdd/04-bases-vectorielles/#un-usage-majeur-parmi-dautres--larchitecture-rag) |
+| Dégradation du contexte, context rot | Baisse de précision d'un modèle de langage lorsque sa fenêtre de contexte est remplie d'un trop grand volume de texte ou d'informations parasites. | [Les bases vectorielles](/bdd/04-bases-vectorielles/#quand-eviter-une-base-vectorielle--lescalier-de-decision) |
+| Écart sémantique | Situation où une requête et le document pertinent expriment la même idée sans partager de mots-clés exacts, ce qui met en échec `grep` et la recherche purement lexicale. | [Les bases vectorielles](/bdd/04-bases-vectorielles/#quand-eviter-une-base-vectorielle--lescalier-de-decision) |
 | Scalabilité verticale | Augmenter la puissance d'une seule machine (processeur, mémoire vive, disque) pour absorber plus de charge sans changer l'architecture. | [Les familles de bases](/bdd/04-familles-de-bases/#les-frontieres-se-brouillent--sobriete-et-scalabilite) |
 | Scalabilité horizontale | Répartir la charge sur plusieurs machines (répliques de lecture ou partitionnement) quand un seul serveur ne suffit plus. | [Les familles de bases](/bdd/04-familles-de-bases/#les-frontieres-se-brouillent--sobriete-et-scalabilite) |
+| Base en fichiers plats, flat-file | Base de données stockée directement dans un dossier de fichiers texte ou Markdown (avec en-têtes structurés et liens), sans serveur SGBD dédié. | [Les familles de bases](/bdd/04-familles-de-bases/#les-bases-en-fichiers-plats) |
 
 ## Réplication, synchronisation et responsabilités
 

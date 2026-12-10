@@ -147,3 +147,18 @@
     --annot: #5a4380;
   }
 }
+
+/* Écriture manuscrite des croquis de patterns (.croquis dans diagrams.css) */
+@font-face {
+  font-family: "Kalam";
+  src: url("../assets/fonts/Kalam-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Kalam";
+  src: url("../assets/fonts/Kalam-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}

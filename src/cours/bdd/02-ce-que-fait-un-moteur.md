@@ -3,7 +3,7 @@ title: "Ce que fait un moteur"
 order: 2
 niveau: fondamental
 publishedAt: "2026-12-06"
-updatedAt: "2026-12-08"
+updatedAt: "2026-12-09"
 ---
 
 # Ce que fait un moteur
@@ -37,6 +37,13 @@ flowchart LR
     exec --> store
     exec --> wal
 ```
+
+<details class="course-details">
+<summary>Aller plus loin : un dossier de fichiers texte ou Markdown est-il une base de données ?</summary>
+
+Un dossier structuré de fichiers `.md` ou `.txt` (comme dans les CMS sans base de données Statamic et Kirby, un générateur de site statique ou un wiki Markdown) constitue bien une **base de données** au sens large, car il conserve des données sources organisées et réutilisables. En revanche, il ne joue pas le rôle de **SGBD** : sans moteur dédié, ton application doit composer avec l'absence d'index natif (il faut parcourir les fichiers ou maintenir un cache dérivé), l'absence de transaction atomique sur plusieurs fichiers en cas de panne et le risque d'écrasement lors d'écritures simultanées. Ce compromis reste très pertinent pour du contenu éditorial ou une base de connaissances peu concurrente (voir [Les bases en fichiers plats](/bdd/04-familles-de-bases/#les-bases-en-fichiers-plats)).
+
+</details>
 
 ## Le parcours d'une requête
 
@@ -191,7 +198,7 @@ L'idée centrale est simple : une mise à jour ne remplace pas la ligne existant
 
 Dans La Fabrique, si Ada renomme "Site de recettes" en "Recettes de saison" sans avoir encore exécuté `COMMIT`, Bruno qui affiche la liste des projets continue de lire l'ancienne version ("Site de recettes") sans attendre. Dès qu'Ada valide sa transaction, les nouvelles lectures voient immédiatement "Recettes de saison". Comme ces anciennes versions finissent par encombrer le disque, PostgreSQL les nettoie périodiquement en arrière-plan grâce au processus `VACUUM`.
 
-L'isolation par instantané protège remarquablement bien les lectures, mais elle laisse passer une anomalie subtile entre deux écritures concurrentes : le **biais d'écriture** (*write skew*). Imagine deux médecins d'astreinte dans un hôpital où la règle impose qu'au moins un médecin reste de garde. Tous deux ouvrent l'application au même instant pour demander leur soirée : chacun lit le même instantané qui indique "2 médecins de garde", constate qu'il reste un collègue pour assurer la garde, puis met à jour **sa propre ligne** pour passer hors astreinte. Comme ils modifient deux lignes différentes, aucun verrou ne les arrête, les deux transactions réussissent, et l'hôpital se retrouve avec zéro médecin de garde. Empêcher ce scénario exige soit un verrouillage explicite (`SELECT ... FOR UPDATE`), soit le niveau d'isolation le plus strict (`SERIALIZABLE`).
+L'isolation par instantané protège remarquablement bien les lectures, mais elle laisse passer une anomalie subtile entre deux écritures concurrentes : le **biais d'écriture** (*write skew*). Imagine deux médecins d'astreinte dans un hôpital où la règle impose qu'au moins un médecin reste de garde. Tous deux ouvrent l'application au même instant pour demander leur soirée : chacun lit le même instantané qui indique "2 médecins de garde", constate qu'il reste un collègue pour assurer la garde, puis met à jour **sa propre ligne** pour passer hors astreinte. Comme ils modifient deux lignes différentes, aucun verrou ne les arrête, les deux transactions réussissent, et l'hôpital se retrouve avec zéro médecin de garde. Empêcher ce scénario exige soit un verrouillage explicite (`SELECT ... FOR UPDATE`), soit le niveau d'isolation le plus strict (`SERIALIZABLE`). Pour explorer comment PostgreSQL implémente concrètement ce modèle sur disque (colonnes `xmin` et `xmax`, instantanés, `VACUUM`, mises à jour HOT et comparaison avec MySQL InnoDB), consulte [Le MVCC dans PostgreSQL](/bdd/02-mvcc-postgresql/).
 
 ## Relier ces mécanismes à un choix de base
 
