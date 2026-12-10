@@ -75,7 +75,7 @@
 }
 
 /* Bouton enfoncé : mêmes couleurs que l'acteur actif des diagrammes animés */
-.tools [aria-pressed="true"] {
+.tools :is([aria-pressed="true"], [aria-expanded="true"]) {
   color: var(--accent-text);
   background: var(--accent-fill);
   border-color: var(--accent-stroke);

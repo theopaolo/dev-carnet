@@ -1,0 +1,554 @@
+{
+  "bdd/01-decider-avant-de-coder": {
+    "hash": "22ff8bbd284c4480d2040be96838c2345bdf09b52d36261b23c8fb5bcb3aac22",
+    "essential": "Ce chapitre explique pourquoi il faut choisir l'architecture des données (où et comment stocker les informations) avant d'écrire le code, car les données durent plus longtemps que le code et sont coûteuses à déplacer. L'idée centrale est de distinguer les données sources (à protéger) des données dérivées (recalculables) et d'identifier les choix irréversibles à décider tôt.",
+    "points": [
+      {
+        "text": "Les données persistent bien plus longtemps que le code : une interface ou un langage peuvent changer, mais les informations des utilisateurs doivent être conservées et migrées sans perte.",
+        "sectionTitle": "Les données durent plus longtemps que le code",
+        "sectionSlug": "les-donnees-durent-plus-longtemps-que-le-code",
+        "quote": "Deux ans plus tard, l'interface a été refaite deux fois et le serveur a changé de langage, mais les comptes clients et l'historique des commandes sont toujours là",
+        "prefix": "e version est codée en un mois. ",
+        "suffix": " : les acheteurs veulent retrouv"
+      },
+      {
+        "text": "Une même information peut exister en plusieurs exemplaires (base, cache, navigateur, sauvegardes), ce qui pose des questions de cohérence et de référence en cas de désaccord.",
+        "sectionTitle": "Une même donnée vit à plusieurs endroits",
+        "sectionSlug": "une-meme-donnee-vit-a-plusieurs-endroits",
+        "quote": "On parle souvent de \"la base\" au singulier, mais une même information existe vite en plusieurs exemplaires.",
+        "prefix": "onnée vit à plusieurs endroits ",
+        "suffix": " Prenons un exemple dans La Fabr"
+      },
+      {
+        "text": "Il faut distinguer les données sources, version de référence à sauvegarder impérativement, des données dérivées, recalculables à partir des sources et pouvant être stockées dans des systèmes plus rapides.",
+        "sectionTitle": "Données sources et données dérivées",
+        "sectionSlug": "donnees-sources-et-donnees-derivees",
+        "quote": "Une donnée source est la version de référence : si on la perd, l'information disparaît pour de bon.",
+        "prefix": "es sources et données dérivées ",
+        "suffix": " Dans La Fabrique, la table des "
+      },
+      {
+        "text": "Certains choix sont très coûteux à modifier une fois l'application en production (changer de famille de base, déplacer les données sources, quitter un fournisseur), tandis que d'autres restent simples (ajouter un cache, passer de SQLite à PostgreSQL, ajouter des colonnes).",
+        "sectionTitle": "Ce qui coûte cher à changer",
+        "sectionSlug": "ce-qui-coute-cher-a-changer",
+        "quote": "Une fois que l'application a de vrais utilisateurs, trois changements coûtent cher :",
+        "prefix": "u'on appelle la réversibilité. ",
+        "suffix": " Changer de famille de base, pa"
+      },
+      {
+        "text": "En pratique, il faut réfléchir tôt aux décisions difficiles à inverser et remettre les autres à plus tard, en évitant de complexifier le projet pour une charge hypothétique.",
+        "sectionTitle": "Ce qui coûte cher à changer",
+        "sectionSlug": "ce-qui-coute-cher-a-changer",
+        "quote": "En pratique : réfléchis tôt aux choix difficiles à défaire, et remets les autres au moment où le besoin existe vraiment.",
+        "prefix": "ins, à l'aide d'une migration. ",
+        "suffix": " Une librairie de 800 clients n'"
+      }
+    ]
+  },
+  "bdd/02-ce-que-fait-un-moteur": {
+    "hash": "a659bb6e908a294a4929f2553d160701f248737b4219aba18e017060932b304a",
+    "essential": "Le chapitre explique ce qui se passe entre l'envoi d'une requête SQL et l'enregistrement effectif des données : le moteur interprète la requête, organise les données en pages, garantit la durabilité via un journal et gère la concurrence. L'idée centrale est que ces mécanismes internes expliquent les performances et les compromis des bases de données.",
+    "points": [
+      {
+        "text": "Un moteur de base de données assume quatre responsabilités : interpréter la requête et choisir un plan d'exécution, organiser les données sur le disque, garantir la durabilité des écritures confirmées, et orchestrer la concurrence entre utilisateurs.",
+        "sectionTitle": "Les quatre responsabilités d'un moteur",
+        "sectionSlug": "les-quatre-responsabilites-dun-moteur",
+        "quote": "Un moteur de base de données (ou SGBD, pour système de gestion de base de données) prend en charge quatre responsabilités que ton code applicatif n'auras plus à faire : Interpréter la requête et choisir un plan d'exécution efficace. Organiser les données sur le disque afin de les relire avec le moins d'accès possible. Garantir la durabilité, pour qu'une écriture confirmée survive à un crash ou à une coupure électrique. Orchestrer la concurrence, afin que plusieurs utilisateurs puissent lire et écrire en même temps sans corrompre les données.",
+        "prefix": "re responsabilités d'un moteur ",
+        "suffix": " Aller plus loin : un dossier d"
+      },
+      {
+        "text": "Les données sont stockées en pages de taille fixe (4 Ko par défaut dans SQLite, 8 Ko dans PostgreSQL). On ne lit jamais moins qu'une page entière, et une table presque vide occupe au moins une page.",
+        "sectionTitle": "Les données sont rangées en pages",
+        "sectionSlug": "les-donnees-sont-rangees-en-pages",
+        "quote": "Un disque dur ou un SSD ne lit pas les données octet par octet : le matériel comme le système d'exploitation transfèrent toujours des blocs de taille fixe (en général 4 kilooctets). Un moteur de base de données s'aligne sur ce fonctionnement et découpe ses fichiers en cases de taille identique appelées pages : 4 096 octets (4 Ko) par défaut dans SQLite, 8 192 octets (8 Ko) dans PostgreSQL.",
+        "prefix": " données sont rangées en pages ",
+        "suffix": " Imagine une page comme un tiro"
+      },
+      {
+        "text": "Un index est un arbre B (B-tree) très plat : avec seulement 3 ou 4 niveaux, il peut localiser une ligne parmi des millions en 3 ou 4 lectures de pages, au lieu de parcourir toute la table.",
+        "sectionTitle": "Un index est un arbre trié",
+        "sectionSlug": "un-index-est-un-arbre-trie",
+        "quote": "C'est ce qu'on veut dire quand on dit qu'un arbre B est très plat : même avec quinze millions de lignes, le bâtiment n'a que 3 étages. Pour retrouver une ligne précise, le moteur ne lit donc que 3 ou 4 pages sur le disque (racine → page interne → feuille → ligne), au lieu d'en parcourir des centaines de milliers.",
+        "prefix": "",
+        "suffix": " Deux subtilités comptent beauc"
+      },
+      {
+        "text": "Le journal d'écriture anticipée (WAL) assure la durabilité : une écriture confirmée survit à un crash ou une coupure de courant, mais le forçage sur disque (fsync) a un coût et certains moteurs permettent de l'espacer, avec un risque de perte de données récentes.",
+        "sectionTitle": "Le journal protège les écritures validées",
+        "sectionSlug": "le-journal-protege-les-ecritures-validees",
+        "quote": "La durabilité dépend toutefois des réglages choisis. Forcer une écriture physique sur le disque (fsync) a un coût, et certains moteurs permettent de l'espacer pour gagner en débit. Quand on active la persistance sur disque de Redis, son journal n'est synchronisé par défaut qu'une fois par seconde : en cas de panne électrique, la dernière seconde d'écritures confirmées peut être perdue.",
+        "prefix": "",
+        "suffix": " Un tel compromis est acceptable"
+      },
+      {
+        "text": "Le MVCC (multiversion concurrency control) permet aux lectures de ne jamais bloquer les écritures et inversement, en conservant plusieurs versions d'une ligne. Chaque transaction lit un instantané cohérent, et les anciennes versions sont nettoyées par VACUUM dans PostgreSQL.",
+        "sectionTitle": "Garder plusieurs versions d'une ligne : le MVCC",
+        "sectionSlug": "garder-plusieurs-versions-dune-ligne--le-mvcc",
+        "quote": "L'idée centrale est simple : une mise à jour ne remplace pas la ligne existante, elle écrit une nouvelle version de la ligne en conservant temporairement l'ancienne, chacune étiquetée par les numéros des transactions qui l'ont créée ou remplacée. Chaque transaction lit ainsi un instantané cohérent de la base : elle ne voit que les versions déjà validées au moment de son instantané, et ignore les écritures en cours ou plus récentes. Les lectures ne bloquent jamais les écritures, et les écritures ne bloquent jamais les lectures.",
+        "prefix": "iversion concurrency control). ",
+        "suffix": " Dans La Fabrique, si Ada renom"
+      }
+    ]
+  },
+  "bdd/02-journal-wal": {
+    "hash": "4782856b57a64b911aacaf7757c539c6adedd4b88ee1cfbdf1dd8453454528a2",
+    "essential": "Le journal WAL garantit à la fois des écritures rapides et une reprise fiable après panne en enregistrant séquentiellement chaque modification avant de toucher aux pages principales. La règle d'or, les LSN et les checkpoints permettent le rejeu idempotent (Redo) et l'annulation (Undo) des transactions.",
+    "points": [
+      {
+        "text": "La règle d'or du WAL impose qu'aucune page modifiée ni aucun COMMIT ne soit validé avant que la description de la modification ne soit écrite physiquement dans le journal.",
+        "sectionTitle": "La règle d'or et le cycle d'une écriture",
+        "sectionSlug": "la-regle-dor-et-le-cycle-dune-ecriture",
+        "quote": "aucune page de données modifiée ne peut être écrite durablement dans les fichiers principaux, et aucune transaction ne peut être confirmée au client, avant que la description de sa modification ne soit écrite physiquement dans le journal",
+        "prefix": "ue, stricte et non négociable : ",
+        "suffix": ". Cette règle transforme une sé"
+      },
+      {
+        "text": "Chaque enregistrement WAL contient un LSN unique, un identifiant de transaction et un pointeur PrevLSN, et chaque page de données stocke un pageLSN pour savoir ce qui a déjà été appliqué.",
+        "sectionTitle": "Anatomie d'un enregistrement WAL et chaîne de LSN",
+        "sectionSlug": "anatomie-dun-enregistrement-wal-et-chaine-de-lsn",
+        "quote": "Chaque enregistrement porte un LSN unique qui fixe la chronologie globale de la base, un identifiant de transaction (TxID) et un pointeur PrevLSN vers l'enregistrement précédent de la même transaction",
+        "prefix": "ransaction interrompue (Undo). ",
+        "suffix": ". Prenons une transaction Tx-42 "
+      },
+      {
+        "text": "La journalisation physiologique, compromis adopté par la majorité des moteurs relationnels, cible physiquement une page précise mais décrit logiquement l'opération à l'intérieur de cette page.",
+        "sectionTitle": "Anatomie d'un enregistrement WAL et chaîne de LSN",
+        "sectionSlug": "anatomie-dun-enregistrement-wal-et-chaine-de-lsn",
+        "quote": "C'est le compromis adopté par la majorité des moteurs relationnels modernes : l'enregistrement cible physiquement un numéro de page précis (Page 145), mais décrit logiquement l'opération à l'intérieur de cette page",
+        "prefix": ". Journalisation physiologique. ",
+        "suffix": " (\"insérer tel tuple dans la pag"
+      },
+      {
+        "text": "Les checkpoints bornent la taille du journal et le temps de reprise en s'assurant que les pages modifiées jusqu'à un certain LSN sont écrites dans les fichiers principaux, permettant ensuite de recycler les anciens segments WAL.",
+        "sectionTitle": "Points de contrôle et nettoyage du journal",
+        "sectionSlug": "points-de-controle-et-nettoyage-du-journal",
+        "quote": "Lors d'un checkpoint, le moteur s'assure que toutes les pages modifiées jusqu'à un certain LSN ont bien été écrites dans les fichiers de données principaux, puis inscrit un marqueur de checkpoint dans le journal",
+        "prefix": "oint de contrôle (checkpoint). ",
+        "suffix": ". Tout ce qui précède ce marqueu"
+      },
+      {
+        "text": "Après une panne, la reprise combine une phase Redo qui réapplique les transactions validées et une phase Undo qui annule les transactions incomplètes, le tout de façon idempotente grâce à la comparaison des LSN et pageLSN.",
+        "sectionTitle": "Reprise après panne : Redo, Undo et idempotence",
+        "sectionSlug": "reprise-apres-panne--redo-undo-et-idempotence",
+        "quote": "Si le serveur plante une deuxième fois en plein milieu de sa propre reprise, le redémarrage suivant relira exactement les mêmes enregistrements WAL. Parce que le moteur compare systématiquement le LSN de chaque enregistrement avec le pageLSN gravé dans la page cible, un changement déjà appliqué est simplement ignoré",
+        "prefix": "buste : l'idempotence du rejeu. ",
+        "suffix": ", sans jamais créer de doublon n"
+      }
+    ]
+  },
+  "bdd/02-mvcc-postgresql": {
+    "hash": "800087a86d7e657385e7c346fd72dd3fe58fdd9e7bc171a3013015d78291e05c",
+    "essential": "Le chapitre explique comment PostgreSQL gère les lectures et écritures concurrentes sans verrous de lecture grâce au MVCC, en stockant plusieurs versions de chaque ligne dans la table, et détaille les coûts et mécanismes associés (VACUUM, gonflement, mises à jour HOT, XID wraparound).",
+    "points": [
+      {
+        "text": "PostgreSQL stocke les versions de lignes (tuples) directement dans les pages de la table, avec des colonnes système xmin, xmax et ctid qui indiquent la transaction créatrice, la transaction de suppression et l'adresse physique.",
+        "sectionTitle": "Des versions de lignes dans la table : xmin, xmax et ctid",
+        "sectionSlug": "des-versions-de-lignes-dans-la-table--xmin-xmax-et-ctid",
+        "quote": "xmin : le numéro de transaction (xid, pour transaction ID) qui a créé cette version de la ligne.",
+        "prefix": "ns l'en-tête de chaque tuple : ",
+        "suffix": " xmax : le numéro de transaction"
+      },
+      {
+        "text": "Un UPDATE dans PostgreSQL est physiquement équivalent à un DELETE suivi d'un INSERT : l'ancien tuple reçoit un xmax et un nouveau tuple est créé avec un nouveau xmin.",
+        "sectionTitle": "Des versions de lignes dans la table : xmin, xmax et ctid",
+        "sectionSlug": "des-versions-de-lignes-dans-la-table--xmin-xmax-et-ctid",
+        "quote": "Dans PostgreSQL, un UPDATE est donc physiquement équivalent à un DELETE suivi d'un INSERT.",
+        "prefix": "l'ancien tuple vers le nouveau. ",
+        "suffix": " Un DELETE par la transaction 10"
+      },
+      {
+        "text": "Chaque requête utilise un instantané (snapshot) pour déterminer quelles versions de lignes sont visibles, en comparant les xmin et xmax des tuples avec les bornes de l'instantané.",
+        "sectionTitle": "Instantanés et règles de visibilité",
+        "sectionSlug": "instantanes-et-regles-de-visibilite",
+        "quote": "Un tuple est visible si deux conditions sont réunies : sa transaction créatrice (xmin) était déjà validée avant l'instantané (ou correspond à la transaction courante), et sa transaction de suppression ou remplacement (xmax) est soit vide (0), soit annulée, soit encore en cours ou plus récente que l'instantané.",
+        "prefix": " chaque tuple à son instantané. ",
+        "suffix": " Dans La Fabrique, supposons qu"
+      },
+      {
+        "text": "Les UPDATE et DELETE laissent des tuples morts qui occupent de l'espace ; autovacuum les nettoie, mais VACUUM standard ne réduit pas la taille du fichier et VACUUM FULL bloque la table.",
+        "sectionTitle": "Le coût caché : tuples morts, gonflement et VACUUM",
+        "sectionSlug": "le-cout-cache--tuples-morts-gonflement-et-vacuum",
+        "quote": "VACUUM standard ne réduit presque jamais la taille du fichier sur le disque. Il retire les tuples morts, nettoie les pointeurs d'index associés et inscrit les emplacements libérés dans la Free Space Map (FSM) pour que les prochains INSERT et UPDATE réutilisent cette place sans agrandir le fichier.",
+        "prefix": "",
+        "suffix": " Surtout, il travaille sans bloq"
+      },
+      {
+        "text": "Les mises à jour HOT évitent de réécrire les index lorsque aucune colonne indexée n'est modifiée et qu'il reste de la place dans la même page ; abaisser le fillfactor favorise ces mises à jour.",
+        "sectionTitle": "Mises à jour HOT et amplification d'écriture sur les index",
+        "sectionSlug": "mises-a-jour-hot-et-amplification-decriture-sur-les-index",
+        "quote": "Lorsque deux conditions sont réunies, le moteur évite totalement de toucher aux index : Aucune colonne indexée n'est modifiée par l'UPDATE. Il reste assez de place libre dans la même page de 8 Ko pour y loger la nouvelle version du tuple.",
+        "prefix": " à jour HOT (Heap-Only Tuples). ",
+        "suffix": " Quand ces deux conditions sont"
+      }
+    ]
+  },
+  "bdd/03-decrire-un-besoin": {
+    "hash": "1741438e73b46b1dbc9537fbee4e47c77a5638cf8e8ade903c00a46a9894c3fe",
+    "essential": "Avant de choisir une base de données, il faut clarifier le besoin en partant des utilisateurs, de leurs actions et des contraintes de volume, de cohérence et de fonctionnement hors connexion. L'idée centrale est de décrire les usages et les ordres de grandeur plutôt que de comparer des noms de produits.",
+    "points": [
+      {
+        "text": "La première étape consiste à recenser les utilisateurs, leurs actions concrètes, puis à les traduire en requêtes clés (5 à 8 suffisent).",
+        "sectionTitle": "Partir des utilisateurs et de leurs actions",
+        "sectionSlug": "partir-des-utilisateurs-et-de-leurs-actions",
+        "quote": "La première étape consiste donc à recenser les utilisateurs, leurs actions concrètes, puis à traduire ces actions en questions précises posées aux données.",
+        "prefix": "et ce que chacun vient y faire. ",
+        "suffix": " Si le projet dispose déjà de us"
+      },
+      {
+        "text": "Il faut distinguer le profil de charge : OLTP pour les opérations courantes fréquentes et ciblées, OLAP pour les analyses massives.",
+        "sectionTitle": "Distinguer lectures, écritures, OLTP et OLAP",
+        "sectionSlug": "distinguer-lectures-ecritures-oltp-et-olap",
+        "quote": "Le traitement transactionnel, ou OLTP (Online Transaction Processing), correspond au travail quotidien d'une application face à ses utilisateurs.",
+        "prefix": "égories de charge de travail : ",
+        "suffix": " Les requêtes sont très fréquent"
+      },
+      {
+        "text": "On surestime presque toujours le volume : quelques gigaoctets tiennent sur une seule machine, les entrepôts et lacs de données répondent à des volumes bien plus grands.",
+        "sectionTitle": "Estimer le volume réel, jusqu'aux entrepôts et lacs de données",
+        "sectionSlug": "estimer-le-volume-reel-jusquaux-entrepots-et-lacs-de-donnees",
+        "quote": "On surestime presque toujours la taille d'une base de données.",
+        "prefix": "x entrepôts et lacs de données ",
+        "suffix": " Dans La Fabrique, 10 000 lignes"
+      },
+      {
+        "text": "La cohérence forte est indispensable pour les données critiques (stock, paiement, réservation), tandis qu'une cohérence faible suffit pour les données moins sensibles.",
+        "sectionTitle": "Cohérence forte ou cohérence faible",
+        "sectionSlug": "coherence-forte-ou-coherence-faible",
+        "quote": "Pour un stock, un solde bancaire, une réservation ou un paiement, la cohérence forte est indispensable, même si elle oblige les copies à se coordonner et coûte plus cher en temps de réponse.",
+        "prefix": "e même créneau chez un médecin. ",
+        "suffix": ""
+      },
+      {
+        "text": "Le fonctionnement hors connexion impose une architecture local-first avec synchronisation et gestion des conflits (CRDT ou règles métier).",
+        "sectionTitle": "Prévoir le fonctionnement hors connexion",
+        "sectionSlug": "prevoir-le-fonctionnement-hors-connexion",
+        "quote": "Si le fonctionnement hors connexion est requis, les données ne peuvent plus vivre uniquement sur un serveur distant. Une copie utilisable doit exister directement sur l'appareil de chaque utilisateur, puis se synchroniser avec un serveur dès que le réseau revient.",
+        "prefix": "errain sans couverture mobile. ",
+        "suffix": " Cette approche porte le nom de "
+      }
+    ]
+  },
+  "bdd/04-bases-vectorielles": {
+    "hash": "7b07df4e0bcb1d61839e283f50b60668244eae64f80b81e6d43a2bff2e255829",
+    "essential": "Ce chapitre explique comment les bases vectorielles représentent des données non structurées sous forme de vecteurs pour retrouver des contenus similaires par le sens ou l'apparence, et quand les utiliser dans une architecture. L'idée centrale est que la proximité vectorielle permet des recherches sémantiques là où une correspondance exacte échoue, mais qu'elle doit être choisie avec discernement selon le volume et les besoins.",
+    "points": [
+      {
+        "text": "Un vecteur est un tableau de nombres produit par un modèle d'embedding pour représenter des données non structurées et permettre de comparer leur similarité.",
+        "sectionTitle": "Un vecteur est un tableau de nombres",
+        "sectionSlug": "un-vecteur-est-un-tableau-de-nombres",
+        "quote": "Un vecteur = une liste de nombres. En pratique, 384 à 1 536 valeurs par contenu au lieu de 3 ici.",
+        "prefix": "0 0.06 0.91 0.86 0.11 0.85 0.14 ",
+        "suffix": " Carte des vecteurs (2 axes) nat"
+      },
+      {
+        "text": "La similarité entre vecteurs se mesure par cosinus (angle), distance euclidienne (L2) ou produit scalaire, selon le modèle d'embedding utilisé.",
+        "sectionTitle": "Mesurer la proximité entre deux vecteurs",
+        "sectionSlug": "mesurer-la-proximite-entre-deux-vecteurs",
+        "quote": "La similarité cosinus mesure l'angle entre deux vecteurs partant de l'origine, sans tenir compte de leur longueur.",
+        "prefix": "le modèle d'embedding employé. ",
+        "suffix": " Un score proche de 1 indique de"
+      },
+      {
+        "text": "Les bases vectorielles servent à la recherche visuelle, la recommandation, la déduplication et le RAG, pas seulement aux chatbots documentaires.",
+        "sectionTitle": "Les usages concrets d'une base vectorielle",
+        "sectionSlug": "les-usages-concrets-dune-base-vectorielle",
+        "quote": "Dès qu'une application manipule des contenus riches dont la ressemblance ne se résume pas à une colonne categorie ou à un mot exact, l'indexation vectorielle devient un moteur de recherche ou de recommandation à part entière",
+        "prefix": "e partie de leurs usages réels. ",
+        "suffix": ", souvent sans aucun modèle géné"
+      },
+      {
+        "text": "Pour les textes longs, on découpe en chunks avec chevauchement et on ajoute des métadonnées pour filtrer et retrouver les passages pertinents.",
+        "sectionTitle": "Préparer, stocker et interroger des vecteurs",
+        "sectionSlug": "preparer-stocker-et-interroger-des-vecteurs",
+        "quote": "Pour les textes longs, on découpe donc chaque document en passages cohérents appelés chunks, souvent de 300 à 800 caractères ou calés sur une section logique.",
+        "prefix": "épasse sa fenêtre de contexte. ",
+        "suffix": " Plutôt que de trancher mécaniqu"
+      },
+      {
+        "text": "À grande échelle, des index approximés comme HNSW ou IVF et des techniques comme la quantification et la recherche hybride (BM25 + vectoriel avec RRF) sont nécessaires.",
+        "sectionTitle": "À retenir",
+        "sectionSlug": "a-retenir",
+        "quote": "À grande échelle, les moteurs vectoriels remplacent le scan exact par des index approchés comme HNSW (graphe multi-étages rapide mais gourmand en RAM) ou IVF (cellules autour de centroïdes), souvent combinés à la quantification mémoire, au filtrage intégré et à la recherche hybride (BM25 + vectoriel fusionnés par RRF).",
+        "prefix": "érivée liée à un modèle précis. ",
+        "suffix": " Une base vectorielle sert autan"
+      }
+    ]
+  },
+  "bdd/04-familles-de-bases": {
+    "hash": "4e62abe4e41fd0b0837350b533b5998f04ae3725e45843aaf5af4a733352dde8",
+    "essential": "Ce chapitre explique comment choisir le bon modèle de données pour une application en comparant les principales familles de bases de données (relationnelle, document, clé-valeur, graphe, colonnes, séries temporelles, plein texte, vectorielle, fichiers plats). L'idée centrale est que chaque famille a ses forces et faiblesses selon les questions posées, et qu'il faut d'abord évaluer si la base principale et ses extensions ne suffisent pas avant d'ajouter un outil spécialisé.",
+    "points": [
+      {
+        "text": "Le choix d'une famille de bases doit se faire selon son modèle de données et sa structure interne, pas selon des arguments marketing.",
+        "sectionTitle": "À retenir",
+        "sectionSlug": "a-retenir",
+        "quote": "On choisit une famille de bases à partir de son modèle de données et de sa structure interne (tables, documents, mémoire clé-valeur, graphe, colonnes, tranches temporelles, index inversé ou graphe HNSW), jamais d'après des étiquettes marketing.",
+        "prefix": "À retenir ",
+        "suffix": " Normaliser protège la cohérence"
+      },
+      {
+        "text": "Les bases orientées document stockent des documents JSON autonomes, ce qui simplifie la lecture d'objets imbriqués mais complique les mises à jour lorsque des données sont dupliquées.",
+        "sectionTitle": "Le modèle document",
+        "sectionSlug": "le-modele-document",
+        "quote": "Les bases orientées document réduisent cet écart en stockant directement des documents autonomes, le plus souvent au format JSON",
+        "prefix": "lationnel (impedance mismatch). ",
+        "suffix": " : { \"_id\": 2, \"title\": \"Ap"
+      },
+      {
+        "text": "Les bases clé-valeur sont extrêmement rapides pour des accès par clé et sont souvent utilisées en complément d'une base relationnelle pour le cache et les états éphémères.",
+        "sectionTitle": "Les bases clé-valeur",
+        "sectionSlug": "les-bases-cle-valeur",
+        "quote": "On l'associe plutôt à une base relationnelle comme PostgreSQL, dans un duo très courant en production : PostgreSQL conserve les données sources fiables sur disque, tandis que Redis ou Valkey accélère les accès brûlants et porte les états éphémères",
+        "prefix": "é-valeur comme base principale. ",
+        "suffix": " (sessions avec expiration, limi"
+      },
+      {
+        "text": "Les bases en graphe sont adaptées aux relations plusieurs-à-plusieurs denses, en stockant les relations comme des éléments de premier plan avec des pointeurs directs entre nœuds.",
+        "sectionTitle": "Les bases en graphe",
+        "sectionSlug": "les-bases-en-graphe",
+        "quote": "Une base en graphe fait des relations des éléments de premier plan en stockant des nœuds (les entités) reliés directement par des arêtes nommées et orientées.",
+        "prefix": "lourdes à écrire et à exécuter. ",
+        "suffix": " Dans La Fabrique, les membres "
+      },
+      {
+        "text": "Les familles spécialisées (séries temporelles, plein texte, vectorielles, analytiques) répondent à des besoins précis mais ajoutent un coût d'exploitation et de synchronisation, d'où l'intérêt de d'abord vérifier les capacités de la base principale.",
+        "sectionTitle": "À retenir",
+        "sectionSlug": "a-retenir",
+        "quote": "Les familles spécialisées (séries temporelles, plein texte, vectoriel, analytique, cache clé-valeur) répondent à des limites précises d'un moteur relationnel classique, mais chaque outil ajouté impose un coût d'exploitation et souvent une synchronisation en cohérence faible : commence toujours par vérifier si ta base principale et ses extensions ne couvrent pas déjà le besoin.",
+        "prefix": "rix d'écritures plus délicates. ",
+        "suffix": ""
+      }
+    ]
+  },
+  "bdd/05-ou-vit-la-base": {
+    "hash": "3dfd9cfdcb04b134bf31fd1bfb3f83e3103339ec3dd189148740db21d1f50d95",
+    "essential": "Ce chapitre explique que l'emplacement d'une base de données (embarquée, serveur dédié, gérée, navigateur, périphérie) influence fortement les performances, l'administration et le coût, même si la syntaxe des requêtes reste identique. L'idée centrale est de choisir l'emplacement en fonction des compromis latence/administration/partage, en gardant l'application au plus près de sa base.",
+    "points": [
+      {
+        "text": "La distance géographique entre l'application et la base impose un temps d'aller-retour réseau incompressible qui s'additionne sur les requêtes successives.",
+        "sectionTitle": "La distance coûte du temps",
+        "sectionSlug": "la-distance-coute-du-temps",
+        "quote": "Chaque requête réseau effectue un aller-retour physique entre ton programme et la base de données. Même à la vitesse de la lumière dans une fibre optique, la distance géographique impose un plancher incompressible",
+        "prefix": "La distance coûte du temps ",
+        "suffix": " : Emplacement de la base | Dur"
+      },
+      {
+        "text": "Une base embarquée (comme SQLite) est une bibliothèque dans le programme, très rapide et simple à déployer, mais limitée à une seule machine et une écriture à la fois.",
+        "sectionTitle": "La base embarquée dans le programme",
+        "sectionSlug": "la-base-embarquee-dans-le-programme",
+        "quote": "Une base embarquée n'est pas un serveur séparé : c'est une bibliothèque logicielle chargée directement dans ton programme, qui lit et écrit un simple fichier sur le disque local.",
+        "prefix": "se embarquée dans le programme ",
+        "suffix": " SQLite pour les applications tr"
+      },
+      {
+        "text": "Une base sur serveur dédié (PostgreSQL, MySQL) permet le partage entre plusieurs machines et les écritures concurrentes, mais nécessite d'administrer les mises à jour, sauvegardes et le pool de connexions.",
+        "sectionTitle": "La base sur un serveur dédié",
+        "sectionSlug": "la-base-sur-un-serveur-dedie",
+        "quote": "Séparer la base du code débloque aussitôt le travail à plusieurs machines : plusieurs serveurs web, des tâches en arrière-plan et des outils d'administration peuvent interroger la même base simultanément.",
+        "prefix": " PostgreSQL, MySQL et MariaDB. ",
+        "suffix": " Le serveur de base gère aussi d"
+      },
+      {
+        "text": "Une base gérée par un fournisseur délègue l'exploitation (mises à jour, sauvegardes) mais implique des contreparties : coût à l'échelle, localisation RGPD et dépendance au fournisseur.",
+        "sectionTitle": "La base gérée par un fournisseur",
+        "sectionSlug": "la-base-geree-par-un-fournisseur",
+        "quote": "Une base gérée (souvent appelée managée) reste une base sur serveur, mais confiée à un prestataire qui se charge de l'installation, des mises à jour, de la surveillance et des sauvegardes automatiques.",
+        "prefix": " base gérée par un fournisseur ",
+        "suffix": " Ton équipe reçoit une adresse d"
+      },
+      {
+        "text": "Une base dans le navigateur (localStorage, IndexedDB) offre des lectures instantanées et le hors connexion, mais ne doit jamais être l'unique copie de données importantes à cause des purges automatiques et de l'absence de partage entre appareils.",
+        "sectionTitle": "La base dans le navigateur",
+        "sectionSlug": "la-base-dans-le-navigateur",
+        "quote": "Pourtant, une base dans le navigateur ne doit jamais être l'unique copie de données importantes. Deux contraintes pratiques l'interdisent :",
+        "prefix": "r la machine de l'utilisateur. ",
+        "suffix": " Le navigateur peut effacer les"
+      }
+    ]
+  },
+  "bdd/06-plusieurs-copies": {
+    "hash": "6f8ccb520b5087dbf1cd58c55a33bf6cbdece4d65f310eb6e7046db28cb00456",
+    "essential": "Ce chapitre explique comment gérer plusieurs copies des mêmes données (cache, réplique, sauvegarde) en identifiant les besoins qu'elles couvrent et les compromis de cohérence qu'elles imposent, notamment le délai de propagation des écritures et la nécessité de relire ses propres écritures.",
+    "points": [
+      {
+        "text": "On copie des données pour cinq besoins : lire plus vite, résister à une panne, répartir les lectures, se rapprocher des utilisateurs et réparer une erreur ; toutes ces copies sont dérivées d'une donnée source qui fait référence.",
+        "sectionTitle": "Les raisons de copier des données",
+        "sectionSlug": "les-raisons-de-copier-des-donnees",
+        "quote": "On copie des données pour cinq besoins précis, et il vaut mieux savoir lequel on vise avant d'ajouter une nouvelle copie",
+        "prefix": " raisons de copier des données ",
+        "suffix": " : Lire plus vite : un cache ga"
+      },
+      {
+        "text": "Un cache garde une réponse toute prête et se met à jour soit par expiration (durée de vie fixe), soit par invalidation (effacement dès qu'une écriture modifie les données) ; il n'est utile que si la même réponse est demandée plusieurs fois.",
+        "sectionTitle": "Le cache garde une réponse toute prête",
+        "sectionSlug": "le-cache-garde-une-reponse-toute-prete",
+        "quote": "L'expiration : on fixe une durée de vie à chaque réponse mise en cache. C'est simple à mettre en place, mais on accepte un décalage qui peut aller jusqu'à cette durée.",
+        "prefix": "ns de garder un cache à jour : ",
+        "suffix": " L'invalidation : l'application "
+      },
+      {
+        "text": "La réplication copie la base sur d'autres machines : en mode synchrone, la principale attend qu'une réplique ait reçu la modification avant de confirmer (aucune perte mais latence), en mode asynchrone elle confirme tout de suite (écritures rapides mais risque de perte des dernières écritures).",
+        "sectionTitle": "La réplication copie la base sur d'autres machines",
+        "sectionSlug": "la-replication-copie-la-base-sur-dautres-machines",
+        "quote": "En mode synchrone, la principale attend qu'au moins une réplique ait reçu la modification avant de confirmer l'écriture. Aucune écriture confirmée n'est perdue si la principale tombe en panne.",
+        "prefix": "x répliques selon deux modes : ",
+        "suffix": " En contrepartie, chaque écritur"
+      },
+      {
+        "text": "Pour éviter qu'un utilisateur ne voie pas sa propre écriture à cause du retard des répliques, on peut diriger ses lectures vers la principale après une écriture, lire sur la principale les données qu'il modifie, ou afficher immédiatement la valeur envoyée (interface optimiste).",
+        "sectionTitle": "Relire ce qu'on vient d'écrire",
+        "sectionSlug": "relire-ce-quon-vient-decrire",
+        "quote": "Envoyer les lectures d'un utilisateur vers la principale pendant quelques secondes après chacune de ses écritures.",
+        "prefix": " ce problème de trois façons : ",
+        "suffix": " Lire systématiquement sur la pr"
+      },
+      {
+        "text": "Une réplique ne remplace pas une sauvegarde : elle copie aussi les erreurs (comme un DELETE accidentel), alors qu'une sauvegarde figée à un instant donné et rangée à part permet de revenir à l'état d'avant l'erreur.",
+        "sectionTitle": "Une réplique ne remplace pas une sauvegarde",
+        "sectionSlug": "une-replique-ne-remplace-pas-une-sauvegarde",
+        "quote": "Une réplique copie fidèlement chaque modification, y compris les erreurs. Si un programme exécute par mégarde DELETE FROM contributions; sur la principale, la suppression se propage à toutes les répliques en moins d'une seconde.",
+        "prefix": "ne remplace pas une sauvegarde ",
+        "suffix": " Les répliques protègent donc co"
+      }
+    ]
+  },
+  "bdd/07-local-first": {
+    "hash": "1faefb500bb184aa3c71264a14af62b20e6a7aed872b44f12386bcf31e4a7116",
+    "essential": "Le chapitre explique comment les applications local-first gardent une copie locale des données pour une interface instantanée et synchronisent en arrière-plan, en détaillant les mécanismes de synchronisation, la gestion des conflits et les compromis à accepter.",
+    "points": [
+      {
+        "text": "Dans une application web classique, la lenteur vient de l'aller-retour réseau entre l'utilisateur et le serveur, pas de la base de données elle-même.",
+        "sectionTitle": "L'attente dans une application classique",
+        "sectionSlug": "lattente-dans-une-application-classique",
+        "quote": "Le problème ne vient donc pas de la base de données, qui répond en quelques millisecondes, mais de la distance entre l'utilisateur et ses données.",
+        "prefix": "seau, plus rien ne fonctionne. ",
+        "suffix": ""
+      },
+      {
+        "text": "L'interface optimiste affiche immédiatement le résultat et annule en cas d'échec, mais elle ne résout pas les lectures qui attendent le serveur ni le mode hors ligne.",
+        "sectionTitle": "L'interface optimiste",
+        "sectionSlug": "linterface-optimiste",
+        "quote": "Cette technique suffit pour beaucoup d'applications, mais elle a deux limites : les lectures continuent d'attendre le serveur (ouvrir un autre projet affiche encore un indicateur de chargement) et, sans réseau, les demandes échouent.",
+        "prefix": "t affiche un message d'erreur. ",
+        "suffix": ""
+      },
+      {
+        "text": "Un moteur de synchronisation est une forme de réplication multi-leader où chaque appareil est un leader local, et les conflits surviennent lorsque deux écritures concurrentes ne se connaissent pas.",
+        "sectionTitle": "Quand deux modifications se contredisent",
+        "sectionSlug": "quand-deux-modifications-se-contredisent",
+        "quote": "Un conflit apparaît dès que deux écritures sont concurrentes, c'est-à-dire qu'aucune des deux n'avait connaissance de l'autre au moment où elle a été effectuée (même si elles ont eu lieu à plusieurs heures d'intervalle hors connexion).",
+        "prefix": "plication de plusieurs heures. ",
+        "suffix": " Dans La Fabrique, imagine qu'Ad"
+      },
+      {
+        "text": "Les CRDT garantissent la convergence des copies sans serveur central, mais ils ne peuvent pas faire respecter une règle métier globale comme l'unicité ou un stock limité.",
+        "sectionTitle": "Les CRDT",
+        "sectionSlug": "les-crdt",
+        "quote": "Surtout, un CRDT garantit uniquement la convergence des copies, jamais le respect d'une règle métier globale : si deux personnes réservent la même salle hors connexion, un CRDT fusionnera proprement deux réservations incompatibles.",
+        "prefix": " de mémoire et d'espace disque. ",
+        "suffix": " Pour faire respecter une contra"
+      },
+      {
+        "text": "Le local-first a un coût : premier chargement, gestion des droits d'accès, vérification des règles métier, évolution du schéma et sécurité des appareils.",
+        "sectionTitle": "Le prix du local-first",
+        "sectionSlug": "le-prix-du-local-first",
+        "quote": "Une architecture local-first offre une interface instantanée, mais elle ajoute du travail sur cinq points :",
+        "prefix": "Le prix du local-first ",
+        "suffix": " Le premier chargement : l'appl"
+      }
+    ]
+  },
+  "bdd/08-responsabilites": {
+    "hash": "728df7c46fc0c92570f459e70b390a134269f6fa7a1f1c82e16e03f70b3a939b",
+    "essential": "Ce chapitre explique que choisir une base de données implique des responsabilités durables : sauvegarder, contrôler les accès, chiffrer, effacer les données personnelles et estimer les coûts. L'idée centrale est d'anticiper ces tâches dès le départ pour garantir la pérennité et la sécurité des données.",
+    "points": [
+      {
+        "text": "Une base de données nécessite un suivi régulier et une personne responsable tout au long de son cycle de vie, y compris pour sa fermeture.",
+        "sectionTitle": "Une base est un engagement dans le temps",
+        "sectionSlug": "une-base-est-un-engagement-dans-le-temps",
+        "quote": "Une base de données n'est jamais vraiment terminée, contrairement à une simple page web. Tant qu'elle contient des données, elle demande un suivi régulier",
+        "prefix": "st un engagement dans le temps ",
+        "suffix": " : appliquer les mises à jour de"
+      },
+      {
+        "text": "La politique de sauvegarde se définit à partir de la perte maximale acceptable (RPO) et de la durée d'interruption acceptable (RTO), et doit être testée par une restauration.",
+        "sectionTitle": "Sauvegarder selon la perte acceptable",
+        "sectionSlug": "sauvegarder-selon-la-perte-acceptable",
+        "quote": "Une politique de sauvegarde se décide à partir de deux durées. La perte maximale acceptable (souvent appelée RPO, pour recovery point objective) indique combien de temps de travail on accepte de perdre en cas de panne.",
+        "prefix": "rder selon la perte acceptable ",
+        "suffix": " Par exemple, si la base est sau"
+      },
+      {
+        "text": "Le contrôle des accès repose sur le principe du moindre privilège : chaque compte ne reçoit que les droits nécessaires à son rôle.",
+        "sectionTitle": "Contrôler qui accède aux données",
+        "sectionSlug": "controler-qui-accede-aux-donnees",
+        "quote": "La règle de base s'appelle le principe du moindre privilège : chaque personne et chaque programme ne reçoit que les droits strictement nécessaires à son rôle.",
+        "prefix": "oi, et qui peut modifier quoi ? ",
+        "suffix": " Pour une base sur un serveur, "
+      },
+      {
+        "text": "Le chiffrement protège les données en transit (TLS) et au repos, mais les mots de passe utilisateurs doivent être stockés sous forme d'empreinte avec un algorithme comme Argon2id.",
+        "sectionTitle": "Chiffrer les données",
+        "sectionSlug": "chiffrer-les-donnees",
+        "quote": "On ne les chiffre pas, car personne ne doit pouvoir retrouver le mot de passe d'origine : on stocke seulement leur empreinte, calculée avec un algorithme conçu pour cet usage comme Argon2id.",
+        "prefix": "demandent un traitement à part. ",
+        "suffix": ""
+      },
+      {
+        "text": "L'effacement d'une donnée personnelle doit atteindre toutes ses copies (répliques, caches, index, journaux, sauvegardes), et le coût total inclut l'hébergement, le stockage, les transferts et le temps humain.",
+        "sectionTitle": "Effacer une donnée partout",
+        "sectionSlug": "effacer-une-donnee-partout",
+        "quote": "Effacer une ligne dans la base principale ne suffit pas, car la donnée peut aussi se trouver dans un cache, dans les répliques, dans l'index de recherche, dans les journaux de l'application, dans les copies locales des navigateurs et dans les sauvegardes.",
+        "prefix": "lté technique vient des copies. ",
+        "suffix": " Pour chaque copie, il faut savo"
+      }
+    ]
+  },
+  "bdd/09-choisir-et-justifier": {
+    "hash": "85927614a5843ab6056f2d9ad63371ce099647b36f0e8c4207638db89e1435df",
+    "essential": "Ce chapitre explique comment transformer une comparaison de bases de données en une décision écrite et justifiée, en éliminant d'abord les options non viables via des contraintes, puis en comparant les options restantes avec des critères pondérés, et enfin en formalisant le choix dans un ADR.",
+    "points": [
+      {
+        "text": "Une décision technique se prend en deux étapes : d'abord éliminer les options qui ne respectent pas les contraintes non négociables, ensuite comparer les options restantes avec des critères pondérés.",
+        "sectionTitle": "Éliminer, puis comparer",
+        "sectionSlug": "eliminer-puis-comparer",
+        "quote": "Une décision technique se prend en deux temps. D'abord, les contraintes éliminent les options qui ne conviennent pas. Ensuite, les critères permettent de comparer celles qui restent.",
+        "prefix": "Éliminer, puis comparer ",
+        "suffix": " Une contrainte est une conditi"
+      },
+      {
+        "text": "Pour choisir une base de données, il faut retenir quatre à six critères pertinents parmi : questions principales, cohérence, exploitation, coût, réversibilité, compétences et hébergement.",
+        "sectionTitle": "Les critères propres aux données",
+        "sectionSlug": "les-criteres-propres-aux-donnees",
+        "quote": "Pour choisir une base de données, les critères suivants reviennent souvent. Retiens-en quatre à six, ceux qui comptent vraiment pour ton projet.",
+        "prefix": "s critères propres aux données ",
+        "suffix": " Les questions principales : la"
+      },
+      {
+        "text": "Une grille de décision pondérée permet de calculer un score pour chaque option, mais il faut vérifier que le résultat n'est pas fragile en modifiant un poids à la fois.",
+        "sectionTitle": "Vérifier que le résultat tient",
+        "sectionSlug": "verifier-que-le-resultat-tient",
+        "quote": "Une grille donne un résultat fragile si un seul jugement suffit à le faire basculer. Pour le vérifier, modifie un poids à la fois et refais le calcul.",
+        "prefix": "Vérifier que le résultat tient ",
+        "suffix": " Donnons à l'exploitation un po"
+      },
+      {
+        "text": "Un ADR (architecture decision record) garde la trace d'une décision et de ses raisons, en incluant le contexte, les alternatives considérées, les conséquences négatives et les conditions de réexamen mesurables.",
+        "sectionTitle": "Écrire l'ADR",
+        "sectionSlug": "ecrire-ladr",
+        "quote": "Un ADR, pour architecture decision record, garde la trace d'une décision et de ses raisons.",
+        "prefix": "Écrire l'ADR ",
+        "suffix": " Le cours d'architecture logicie"
+      },
+      {
+        "text": "Pour défendre une décision à l'oral, il faut structurer son exposé en présentant le besoin, les options, la comparaison, la décision et les conditions de réexamen, et répondre aux questions avec des arguments factuels.",
+        "sectionTitle": "Défendre une décision à l'oral",
+        "sectionSlug": "defendre-une-decision-a-loral",
+        "quote": "Présenter une décision technique à l'oral suit la même logique que l'ADR. En cinq minutes, tu peux dérouler ton exposé dans cet ordre : Le besoin : qui utilise l'application, ses questions principales, ses volumes et ses contraintes.",
+        "prefix": "Défendre une décision à l'oral ",
+        "suffix": " Les options : deux ou trois opt"
+      }
+    ]
+  }
+}

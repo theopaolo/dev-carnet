@@ -27,6 +27,9 @@ const { course, showChapters = false, navLabel, printUrl } = Astro.props;
     <button type="button" class="button search-open" aria-keyshortcuts="Control+K Meta+K /">
       Rechercher <kbd>/</kbd>
     </button>
+    <button type="button" class="button ask-open" title="Poser une question sur le cours">
+      Question
+    </button>
     {showChapters && (
       <a class="button chapters-link" href="#chapitres">
         {navLabel}

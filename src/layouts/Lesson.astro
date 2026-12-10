@@ -6,6 +6,7 @@ import { readGlossary } from "../lib/glossary.mjs";
 import PageHead from "../components/PageHead.astro";
 import SiteHeader from "../components/SiteHeader.astro";
 import SearchDialog from "../components/SearchDialog.astro";
+import AskPanel from "../components/AskPanel.astro";
 import CourseNavigation from "../components/CourseNavigation.astro";
 import TableOfContents from "../components/TableOfContents.astro";
 import "../styles/theme.css";
@@ -47,7 +48,11 @@ const summary = text.length > 200 ? text.slice(0, cutoff > 0 ? cutoff : 199) + "
       navLabel={navLabel}
       printUrl={group && pageUrl(`${group.course.id}/imprimer`)}
     />
-    <SearchDialog courseUrl={course && pageUrl(course.id)} />
+    <SearchDialog
+      courseUrl={course && pageUrl(course.id)}
+      courseId={course?.id}
+      pageId={id || undefined}
+    />
     <div class:list={["shell", !id && "shell-home"]}>
       {id && <CourseNavigation id={id} group={group} sheets={sheets} navLabel={navLabel} />}
       <div class="page">
@@ -69,6 +74,7 @@ const summary = text.length > 200 ? text.slice(0, cutoff > 0 ? cutoff : 199) + "
         {toc.length > 0 && <TableOfContents headings={toc} />}
       </div>
     </div>
+    <AskPanel courseId={course?.id} pageId={id || undefined} />
     <div hidden>
       {definitions.map((entry, i) => (
         <span id={`definition-${i}`} data-glossary-terms={JSON.stringify(entry.terms)}>

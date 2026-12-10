@@ -80,7 +80,8 @@ async function show(link, url) {
     position();
     return;
   }
-  const glossaryDef = url.origin === location.origin ? allDefinitions.get(termKey(link.textContent)) : null;
+  const glossaryDef =
+    url.origin === location.origin ? allDefinitions.get(termKey(link.textContent)) : null;
   if (glossaryDef) {
     title.textContent = link.textContent.trim();
     description.textContent = glossaryDef.textContent.trim();

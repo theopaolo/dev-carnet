@@ -61,10 +61,11 @@ async function fetchPreview(url) {
 
 if (import.meta.main) {
   // npm run build, puis npm run previews : aucune requête externe pendant la lecture.
+  const distDir = "dist/client";
   const urls = new Set();
-  for (const file of await readdir("dist", { recursive: true })) {
+  for (const file of await readdir(distDir, { recursive: true })) {
     if (!file.endsWith(".html")) continue;
-    for (const href of readPage(await readFile(`dist/${file}`, "utf8")).links) {
+    for (const href of readPage(await readFile(`${distDir}/${file}`, "utf8")).links) {
       if (!/^https?:\/\//i.test(href)) continue;
       const url = new URL(href);
       if (

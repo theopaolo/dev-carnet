@@ -3,6 +3,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import { privateCourses } from "../src/lib/private-courses.mjs";
 
 const root = new URL("../", import.meta.url);
+const dist = new URL("dist/client/", root);
 const format = new Intl.DateTimeFormat("fr-FR", { dateStyle: "long", timeZone: "UTC" });
 let count = 0;
 for (const path of readdirSync(new URL("src/cours/", root), { recursive: true })) {
@@ -19,7 +20,7 @@ for (const path of readdirSync(new URL("src/cours/", root), { recursive: true })
   });
   assert(dates[1] >= dates[0], `${path} : mise à jour avant publication`);
   const id = path.replace(/\.md$/, "").replace(/\/index$/, "");
-  const html = readFileSync(new URL(`dist/${id}/index.html`, root), "utf8");
+  const html = readFileSync(new URL(`${id}/index.html`, dist), "utf8");
   const metadata = html.match(
     /<p\b[^>]*class="[^"]*\blesson-dates\b[^"]*"[^>]*>([\s\S]*?)<\/p>/,
   )?.[1];

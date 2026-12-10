@@ -4,7 +4,7 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { checkPage, internalLinks, modularCourses } from "../src/lib/writing-rules.mjs";
 
 const cours = new URL("../src/cours/", import.meta.url);
-const dist = new URL("../dist/", import.meta.url);
+const dist = new URL("../dist/client/", import.meta.url);
 const errors = [];
 let pages = 0;
 

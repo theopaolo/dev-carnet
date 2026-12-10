@@ -1,0 +1,70 @@
+---
+import { base } from "../lib/urls";
+interface Props {
+  courseId?: string;
+  pageId?: string;
+}
+const { courseId, pageId } = Astro.props;
+const isChapter = Boolean(pageId && courseId && pageId !== courseId);
+---
+
+<aside
+  class="ask-panel"
+  id="ask-panel"
+  aria-label="Question au cours"
+  hidden
+  data-ask-api={`${base}/api/ask`}
+  data-course-id={courseId}
+  data-page-id={pageId}
+>
+  <header class="ask-head">
+    <h2>Question au cours</h2>
+    <button type="button" class="button" data-ask-reset hidden>
+      Nouvelle question
+    </button>
+    <button type="button" class="button" data-ask-close aria-label="Fermer le panneau">
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        aria-hidden="true"
+      >
+        <path d="M6 6l12 12M18 6 6 18" />
+      </svg>
+    </button>
+  </header>
+  <div class="ask-body">
+    <p class="ask-empty">
+      Posez votre question avec vos mots. Chaque phrase de la réponse renvoie au passage du cours
+      qui la justifie.
+    </p>
+    <div class="ask-thread"></div>
+  </div>
+  <form class="ask-form" novalidate>
+    <textarea rows="2" placeholder="Votre question" aria-label="Votre question"></textarea>
+    <div class="ask-form-row">
+      {courseId ? (
+        <label class="ask-scope">
+          Dans
+          <select>
+            {isChapter && <option value="chapter">ce chapitre</option>}
+            <option value="course" selected>
+              ce cours
+            </option>
+            <option value="all">tous les cours</option>
+          </select>
+        </label>
+      ) : (
+        <span class="ask-scope">Dans tous les cours</span>
+      )}
+      <button type="submit" class="ask-send" disabled>
+        Demander
+      </button>
+    </div>
+  </form>
+</aside>
+<script>
+  import "../scripts/ask.js";
+</script>

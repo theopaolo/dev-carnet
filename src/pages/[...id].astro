@@ -3,9 +3,18 @@ import { pageUrl } from "../lib/urls";
 import { render } from "astro:content";
 import { getCourses } from "../lib/courses";
 import Lesson from "../layouts/Lesson.astro";
+import ChapterSummary, { type ChapterSummaryData } from "../components/ChapterSummary.astro";
+import summariesRaw from "../data/chapter-summaries.json";
+import { loadCoursePages } from "../lib/rag/corpus-files.mjs";
+import { empreinteCorps } from "../lib/rag/markdown.mjs";
 
 export async function getStaticPaths() {
   const { all } = await getCourses();
+  // Un résumé généré avant la dernière modification du chapitre n'est plus affiché.
+  const summaries = summariesRaw as Record<string, ChapterSummaryData>;
+  const hashes = new Map(loadCoursePages().map((p) => [p.id, empreinteCorps(p.md)]));
+  const summaryOf = (id: string) =>
+    summaries[id]?.hash === hashes.get(id) ? summaries[id] : undefined;
   return all.map((c) => {
     // Chapitre précédent / suivant dans le même cours (l'index compte comme premier)
     const course = c.id.split("/")[0];
@@ -18,12 +27,19 @@ export async function getStaticPaths() {
     // Position : l'index du cours est la présentation, les chapitres comptent à partir de 1
     return {
       params: { id: c.id },
-      props: { c, prev: siblings[i - 1], next: siblings[i + 1], n: i, total: siblings.length - 1 },
+      props: {
+        c,
+        prev: siblings[i - 1],
+        next: siblings[i + 1],
+        n: i,
+        total: siblings.length - 1,
+        chapterSummary: summaryOf(c.id),
+      },
     };
   });
 }
 
-const { c, prev, next, n, total } = Astro.props;
+const { c, prev, next, n, total, chapterSummary } = Astro.props;
 const { Content, headings } = await render(c);
 const dateFormat = new Intl.DateTimeFormat("fr-FR", { dateStyle: "long", timeZone: "UTC" });
 ---
@@ -39,6 +55,7 @@ const dateFormat = new Intl.DateTimeFormat("fr-FR", { dateStyle: "long", timeZon
       <time datetime={c.data.updatedAt}>{dateFormat.format(new Date(c.data.updatedAt))}</time>
     </span>
   </p>
+  {chapterSummary && <ChapterSummary pageId={c.id} summary={chapterSummary} />}
   <Content />
   {(prev || next) && (
     <nav class="pager" aria-label="Chapitres">

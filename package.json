@@ -3,21 +3,26 @@
   "type": "module",
   "private": true,
   "scripts": {
-    "dev": "astro dev",
-    "build": "astro build",
-    "preview": "astro preview",
+    "dev": "node scripts/build-corpus.mjs && astro dev",
+    "build": "astro build && node scripts/build-corpus.mjs",
+    "preview": "node --env-file-if-exists=.env ./dist/server/entry.mjs",
     "previews": "node scripts/update-link-previews.mjs",
-    "test": "node --test src/lib/*.test.mjs",
+    "summaries": "node --env-file-if-exists=.env scripts/update-summaries.mjs",
+    "embeddings": "node --env-file-if-exists=.env scripts/update-embeddings.mjs",
+    "corpus": "node scripts/build-corpus.mjs",
+    "test": "node --test 'src/lib/**/*.test.mjs'",
     "check": "npm run format:check && npm test && npm run build && node scripts/check-layout.mjs && node scripts/check-publication-dates.mjs && node scripts/check-private-courses.mjs && node scripts/check-threejs.mjs && node scripts/check-sql-orm.mjs && node scripts/check-writing.mjs",
     "format": "prettier --write \"src/{components,layouts,pages,scripts,styles,lib}/**/*.{astro,js,mjs,ts,css}\"",
     "format:check": "prettier --check \"src/{components,layouts,pages,scripts,styles,lib}/**/*.{astro,js,mjs,ts,css}\""
   },
   "dependencies": {
     "@astrojs/markdown-remark": "^7.3.1",
+    "@astrojs/node": "^11.1.15",
     "astro": "^7.3.3",
     "github-slugger": "^2.0.0",
     "pele": "^1.6.0",
-    "piloti": "2.0.0"
+    "piloti": "2.0.0",
+    "snowball-stemmers": "^0.6.0"
   },
   "devDependencies": {
     "parse5": "7.3.0",

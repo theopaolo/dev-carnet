@@ -29,4 +29,10 @@
     document.documentElement.dataset.shared = "";
     document.documentElement.dataset.notesHidden = "";
   }
+  // Panneau « Question au cours » resté ouvert (src/scripts/ask.js) : la place est réservée
+  // avant le premier rendu
+  try {
+    if (!shared && JSON.parse(sessionStorage.getItem("carnet:ask"))?.open)
+      document.documentElement.dataset.ask = "";
+  } catch {}
 })();

@@ -1,0 +1,55 @@
+---
+import { pageUrl } from "../lib/urls";
+
+export interface SummaryPoint {
+  text: string;
+  sectionTitle?: string;
+  sectionSlug?: string;
+  quote: string;
+  prefix?: string;
+  suffix?: string;
+}
+
+export interface ChapterSummaryData {
+  hash: string;
+  essential: string;
+  points: SummaryPoint[];
+}
+
+interface Props {
+  pageId: string;
+  summary: ChapterSummaryData;
+}
+
+const { pageId, summary } = Astro.props;
+---
+
+<details class="chapter-summary">
+  <summary class="chapter-summary-toggle">
+    <span class="chapter-summary-kicker">En bref</span>
+    <span class="chapter-summary-title">Résumé du chapitre</span>
+  </summary>
+  <div class="chapter-summary-body">
+    <p class="chapter-summary-essential">{summary.essential}</p>
+    {summary.points.length > 0 && (
+      <ul class="chapter-summary-points">
+        {summary.points.map((point) => (
+          <li>
+            <span>{point.text}</span>{" "}
+            <a
+              class="chapter-summary-ref"
+              href={pageUrl(pageId, point.sectionSlug || "")}
+              data-cite-quote={point.quote}
+              data-cite-prefix={point.prefix || ""}
+              data-cite-suffix={point.suffix || ""}
+              data-cite-slug={point.sectionSlug || ""}
+              title={`Voir le passage dans « ${point.sectionTitle || "ce chapitre"} »`}
+            >
+              {point.sectionTitle || "Voir le passage"} →
+            </a>
+          </li>
+        ))}
+      </ul>
+    )}
+  </div>
+</details>
