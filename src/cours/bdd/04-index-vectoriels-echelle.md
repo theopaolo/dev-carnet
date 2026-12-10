@@ -198,15 +198,9 @@ USING hnsw (embedding vector_cosine_ops)
 WITH (m = 16, ef_construction = 64);
 ```
 
-Les index HNSW et IVF exposent des réglages concrets qui arbitrent entre mémoire, temps de construction, latence et rappel :
+Les index HNSW et IVF exposent chacun des réglages qui arbitrent entre mémoire, temps de construction, latence et rappel. Sur HNSW, `M` fixe le nombre maximal de connexions par nœud (un `M` élevé améliore le rappel mais consomme plus de RAM), `efConstruction` règle l'effort de recherche lors de l'insertion, et `efSearch` ajuste la largeur explorée au moment de la requête sans reconstruire l'index. Sur IVF, `nlist` fixe le nombre de cellules (trop bas, les cellules sont trop vastes et lentes à parcourir, tandis que trop haut, l'entraînement s'allonge et des voisins sont séparés par des frontières), et `nprobe` règle combien de cellules sont visitées à chaque requête.
 
-- **Sur HNSW** : `M` fixe le nombre maximal de connexions par nœud (plus `M` est grand, meilleur est le rappel mais plus le graphe consomme de RAM), `efConstruction` règle l'effort de recherche lors de l'insertion, et `efSearch` ajuste la largeur explorée au moment de la requête sans avoir à reconstruire l'index.
-- **Sur IVF** : `nlist` fixe le nombre de cellules (trop bas, les cellules sont trop vastes et lentes à parcourir, tandis que trop haut, l'entraînement s'allonge et des voisins sont séparés par des frontières), et `nprobe` règle combien de cellules sont visitées à chaque requête.
-
-Un second piège classique concerne le **filtrage par métadonnées**, par exemple `WHERE organisation_id = 42 AND statut = 'publie'` :
-
-- **En post-filtrage**, le moteur cherche d'abord les 10 meilleurs voisins dans toute la base, puis retire ceux qui n'appartiennent pas à l'organisation `42`. Si cette organisation ne représente que 1 % des données, la réponse finale risque d'être vide.
-- **En pré-filtrage**, on écarte d'abord les lignes non autorisées avant la recherche vectorielle. Si la sélection reste large, un scan brut devient lent et court-circuite l'index global.
+Le **filtrage par métadonnées** (par exemple `WHERE organisation_id = 42 AND statut = 'publie'`) cache aussi un piège classique. En post-filtrage, le moteur cherche d'abord les 10 meilleurs voisins dans toute la base, puis retire ceux qui n'appartiennent pas à l'organisation `42` : si cette organisation ne représente que 1 % des données, la réponse finale risque d'être vide. En pré-filtrage, on écarte d'abord les lignes non autorisées avant la recherche vectorielle, mais si la sélection reste large, un scan brut devient lent et court-circuite l'index global.
 
 Les moteurs modernes (comme Qdrant avec ses index de payload ou les versions récentes de `pgvector` avec parcours itératif) pratiquent un **filtrage intégré** : ils vérifient les métadonnées pendant la traversée même du graphe HNSW et poursuivent l'exploration jusqu'à réunir le nombre demandé de résultats valides.
 
@@ -234,7 +228,7 @@ La recherche vectorielle reconnaît le sens, les reformulations et les synonymes
 
 La **recherche hybride** lance les deux recherches en parallèle puis fusionne leurs résultats. Comme un score BM25 (par exemple de `0` à `40`) et une similarité cosinus (comprise entre `0` et `1`) n'ont pas la même échelle, on combine généralement les deux listes par **RRF** (*Reciprocal Rank Fusion*). RRF ignore les scores bruts et n'utilise que le **rang** de chaque document dans chaque classement. Un passage bien placé à la fois par mots-clés et par proximité de sens remonte en tête sans réglage fragile entre deux échelles.
 
-Lorsque la précision des tout premiers résultats compte particulièrement, une seconde passe appelée **reranking** trie finement les 15 à 30 meilleurs candidats. Un modèle d'embedding classique est un **bi-encoder** : il encode le document d'un côté et la requête de l'autre sans jamais les lire ensemble, ce qui permet une recherche rapide sur des millions d'entrées mais laisse passer des faux positifs. Un **reranker** repose sur un **cross-encoder** : il lit conjointement chaque paire `(requête, candidat)` pour attribuer un score précis. Trop lent pour balayer toute la base, il ne prend que quelques dizaines de millisecondes sur vingt candidats et nettoie le haut du classement.
+Lorsque la précision des tout premiers résultats compte, une seconde passe appelée **reranking** trie finement les 15 à 30 meilleurs candidats. Un modèle d'embedding classique est un **bi-encoder** : il encode le document d'un côté et la requête de l'autre sans jamais les lire ensemble, ce qui permet une recherche rapide sur des millions d'entrées mais laisse passer des faux positifs. Un **reranker** repose sur un **cross-encoder** : il lit conjointement chaque paire `(requête, candidat)` pour attribuer un score précis. Trop lent pour balayer toute la base, il ne prend que quelques dizaines de millisecondes sur vingt candidats et nettoie le haut du classement.
 
 ```mermaid
 flowchart LR
@@ -279,7 +273,7 @@ Prenons la requête `"erreur HTTP 429 rate limit sur /v2/embeddings"` dans une d
 | Doc D | Limiter la cadence d'appels vers l'endpoint d'embeddings | Hors top 4 | 2 | `1/62 = 0,0161` |
 | Doc F | Journal des erreurs HTTP 429 dans la console | 4 | Hors top 4 | `1/64 = 0,0156` |
 
-Les deux documents reconnus à la fois par les mots-clés et par le sens (`Doc A` et `Doc E`) passent nettement en tête, devant les documents trouvés par une seule branche (`Doc B`, `Doc C`, `Doc D`, `Doc F`), sans calibrer de facteur entre BM25 et cosinus.
+Les deux documents reconnus à la fois par les mots-clés et par le sens (`Doc A` et `Doc E`) passent en tête, devant les documents trouvés par une seule branche (`Doc B`, `Doc C`, `Doc D`, `Doc F`), sans calibrer de facteur entre BM25 et cosinus.
 
 </details>
 
@@ -296,9 +290,9 @@ Choisis une application que tu utilises ou que tu aimerais créer qui atteint au
 
 Sur une plateforme de support technique de 5 millions de tickets :
 
-1. **Mémoire brute** : `5 000 000 × 1 536 × 4 octets ≈ 30,7 Go` rien que pour les vecteurs (et autour de 40 à 45 Go avec les arêtes d'un graphe HNSW). En **quantification scalaire (`int8`)**, chaque coordonnée passe à 1 octet, ce qui ramène les vecteurs à environ `7,7 Go` en mémoire, complétés par un rescoring sur les vecteurs complets stockés sur disque pour le top 100.
-2. **Index et filtrage** : HNSW avec quantification `int8` convient bien pour garder une latence basse en lecture temps réel. Un filtre `WHERE client_id = 812` qui ne représente que 0,2 % des tickets renverrait souvent zéro résultat en post-filtrage : le filtrage intégré vérifie `client_id = 812` pendant la traversée du graphe jusqu'à rassembler les 10 résultats demandés.
-3. **Hybride et reranker** : sur `"Code ERR-504 quand j'exporte une facture en PDF"`, BM25 trouve exactement `ERR-504` et le vectoriel capte le contexte d'export PDF, puis la fusion RRF place en tête la fiche qui réunit les deux. Un reranker cross-encoder sur le top 20 se justifie si ces passages alimentent ensuite un assistant RAG ou un premier écran de support où la précision du top 3 est prioritaire.
+1. En `float32`, les vecteurs seuls occupent `5 000 000 × 1 536 × 4 octets ≈ 30,7 Go` en mémoire vive (autour de 40 à 45 Go avec les arêtes d'un graphe HNSW). Avec une quantification scalaire (`int8`), chaque coordonnée passe à 1 octet, ce qui ramène les vecteurs à environ `7,7 Go` en mémoire, complétés par un rescoring sur les vecteurs complets stockés sur disque pour le top 100.
+2. Un index HNSW quantifié en `int8` garde une latence basse en lecture temps réel. Un filtre `WHERE client_id = 812` qui ne représente que 0,2 % des tickets renverrait souvent zéro résultat en post-filtrage, alors que le filtrage intégré vérifie `client_id = 812` pendant la traversée du graphe jusqu'à rassembler les 10 résultats demandés.
+3. Sur `"Code ERR-504 quand j'exporte une facture en PDF"`, BM25 trouve exactement `ERR-504` et le vectoriel capte le contexte d'export PDF, puis la fusion RRF place en tête la fiche qui réunit les deux. Un reranker cross-encoder sur le top 20 se justifie si ces passages alimentent ensuite un assistant RAG ou un premier écran de support où la précision du top 3 est prioritaire.
 
 </details>
 
@@ -306,4 +300,4 @@ Sur une plateforme de support technique de 5 millions de tickets :
 
 1. Lorsque le volume dépasse quelques dizaines de milliers de vecteurs, un scan exact (*k-NN*) devient trop lent et cède la place aux index approchés (**ANN**), comme **HNSW** (rapide mais gourmand en RAM) ou **IVF** (cellules de Voronoï construites par *k-means*).
 2. La **quantification** (scalaire `int8`, produit ou binaire 1 bit) divise la facture mémoire par 4 à 64, à condition de compenser l'approximation par un sur-échantillonnage suivi d'un recalcul exact (*oversampling + rescoring*) sur les vecteurs complets.
-3. Sur des corpus textuels qui mêlent codes exacts et langage naturel, la **recherche hybride** (BM25 + dense fusionnés par **RRF**), affinée au besoin par un **reranker cross-encoder** sur le top 20, offre une précision nettement supérieure à chaque branche prise seule.
+3. Sur des corpus textuels qui mêlent codes exacts et langage naturel, la **recherche hybride** (BM25 + dense fusionnés par **RRF**), affinée au besoin par un **reranker cross-encoder** sur le top 20, offre une meilleure précision que chaque branche prise seule.
