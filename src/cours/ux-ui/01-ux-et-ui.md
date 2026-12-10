@@ -2,7 +2,7 @@
 title: "L'UX et l'UI"
 order: 1
 publishedAt: "2026-09-27"
-updatedAt: "2026-11-30"
+updatedAt: "2026-12-10"
 ---
 
 # L'UX et l'UI
@@ -51,11 +51,11 @@ Jesse James Garrett décrit cinq plans de conception, de la stratégie à l'appa
 | 4. Squelette (_skeleton_) | Où placer chaque élément sur l'écran ? | Zoning et wireframes |
 | 5. Surface | À quoi ressemble l'écran : couleurs, polices, images ? | Style guide et maquette |
 
-L'UX travaille surtout les trois premiers plans. L'UI travaille surtout les deux derniers.
+L'UX porte surtout sur les trois premiers plans, alors que l'UI intervient surtout sur les deux derniers.
 
 ## Utile et utilisable
 
-Un site utile répond à un besoin. Un site utilisable permet d'accomplir une tâche sans difficulté. Il peut être utile tout en restant pénible à utiliser.
+Un site utile répond à un besoin, tandis qu'un site utilisable permet d'accomplir une tâche sans obstacle. Il peut donc être utile tout en restant complexe ou lent à utiliser.
 
 La norme ISO 9241-11 mesure l'utilisabilité avec trois questions, pour des utilisateurs et une tâche précis :
 
@@ -67,7 +67,7 @@ Une **affordance** est une possibilité d'action offerte par un objet à une per
 
 ## Le design thinking
 
-Le design thinking part des besoins des personnes pour concevoir, prototyper et tester une solution. On le découpe souvent en cinq étapes. Un test peut conduire à revenir sur une décision précédente.
+Le design thinking part des besoins des personnes pour concevoir, prototyper et tester une solution. On le découpe souvent en cinq étapes, mais un test peut conduire à revenir sur une décision précédente.
 
 ```mermaid
 flowchart TD

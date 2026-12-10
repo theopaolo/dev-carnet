@@ -2,7 +2,7 @@
 title: "Migrations et documentation des données"
 order: 6
 publishedAt: "2026-10-30"
-updatedAt: "2026-10-30"
+updatedAt: "2026-12-10"
 ---
 
 # Migrations et documentation des données
@@ -24,7 +24,7 @@ Dans l'Atelier, on distingue quatre types d'opérations autour du schéma et des
 | Seed | Créer les membres et projets fictifs d'une base d'exercice |
 | Fixture | Préparer les lignes nécessaires à un test donné |
 
-Le [seed du cours](/ressources/sql-orm/seed.sql) sert uniquement à peupler une base d'apprentissage, pas une base de production. En revanche, les données de référence indispensables au fonctionnement de l'application (comme une liste de codes de statut) doivent passer par un déploiement suivi, au même titre que les migrations.
+Le [seed du cours](/ressources/sql-orm/seed.sql) sert uniquement à peupler une base d'apprentissage, pas une base de production. En revanche, les données de référence nécessaires au fonctionnement de l'application (comme une liste de codes de statut) doivent passer par un déploiement suivi, au même titre que les migrations.
 
 ## Une première migration sur les projets
 
@@ -70,7 +70,7 @@ Avec Drizzle Kit, la [documentation des migrations](https://orm.drizzle.team/doc
 
 Dans les deux cas, relis toujours le SQL avant de l'exécuter. Un générateur ne peut pas deviner si un changement de nom correspond à un simple renommage ou à une suppression suivie d'une création, alors que cette nuance décide si tes données existantes survivent ou disparaissent.
 
-Certains outils proposent aussi une synchronisation directe (souvent nommée `push` ou `sync`) qui aligne la base sur le schéma courant. Comme leurs garde-fous varient d'un outil à l'autre, on préfère pour un vrai déploiement un script versionné, relu et testé sur des données existantes.
+Certains outils proposent aussi une synchronisation directe (souvent nommée `push` ou `sync`) qui aligne la base sur le schéma courant. Comme leurs protections varient d'un outil à l'autre, on préfère pour un vrai déploiement un script versionné, relu et testé sur des données existantes.
 
 ## L'historique appartient à chaque base
 
@@ -84,7 +84,7 @@ Modifier une base à la main en dehors des migrations crée une **dérive** (ou 
 
 La partie `up` d'une migration applique un changement, et certains outils proposent une partie `down` chargée de l'annuler. Tous n'offrent cependant pas la même mécanique de retour arrière.
 
-Pour retirer la colonne ajoutée plus haut, tu peux exécuter le script suivant (à condition d'utiliser SQLite 3.35 ou plus récent et de respecter les limites de `DROP COLUMN`) :
+Pour retirer la colonne `description` de `projects`, tu peux exécuter le script suivant (à condition d'utiliser SQLite 3.35 ou plus récent et de respecter les limites de `DROP COLUMN`) :
 
 ```sql
 BEGIN;
@@ -118,14 +118,14 @@ Si la table est volumineuse, procède par lots en suivant ta progression et sans
 
 Tester sur une base neuve et tester sur une base existante ne repèrent pas les mêmes bugs : la première vérifie que toute la chaîne de migrations construit un schéma complet, tandis que la seconde prouve que les données en place survivent à la transformation.
 
-Avant de livrer une migration, déroule toujours ces six étapes :
+Avant de livrer une migration, déroule ces six étapes :
 
-1. Crée une base vide et applique l'historique complet des migrations depuis le début.
+1. Crée d'abord une base vide et applique l'historique complet des migrations depuis le début.
 2. Prépare une seconde base à la version précédente, remplie avec des données réalistes.
-3. Applique la nouvelle migration sur cette seconde base.
+3. Applique ensuite la nouvelle migration sur cette seconde base.
 4. Contrôle les lignes conservées, les valeurs transformées et les contraintes attendues.
 5. Lance les lectures et les écritures du code qui s'appuie sur le nouveau schéma.
-6. Teste la procédure prévue en cas d'échec, en vérifiant quelles données seraient éventuellement perdues.
+6. Teste enfin la procédure prévue en cas d'échec, en vérifiant quelles données seraient éventuellement perdues.
 
 En production, le déploiement doit cibler une base clairement identifiée et exécuter les migrations dans une étape dédiée. Évite de laisser plusieurs instances de ton application lancer la même migration en parallèle sans le verrouillage prévu par l'outil.
 
@@ -141,7 +141,7 @@ Le **MPD** (modèle physique de données) descend au niveau du moteur choisi en 
 
 À côté de Merise, tu croiseras aussi d'autres représentations. Un **ERD** (diagramme entité-relation) peut montrer aussi bien un modèle conceptuel qu'un schéma relationnel selon sa notation : celui du [premier chapitre](/sql-orm/01-modele-relationnel/) représente nos tables et leurs clés. Un diagramme de classes **UML** décrit quant à lui des classes, leurs attributs, leurs méthodes et leurs associations (une collection `Project.tags` peut y masquer la table `project_tags`), avec des multiplicités qui ne se lisent pas dans le même sens que les cardinalités Merise.
 
-Enfin, un schéma ORM décrit encore autre chose, à savoir la correspondance entre le code et la base. Un diagramme de classes, un MCD et un schéma ORM ne sont donc jamais trois copies interchangeables du même dessin.
+Enfin, un schéma ORM décrit encore autre chose, à savoir la correspondance entre le code et la base. Un diagramme de classes, un MCD et un schéma ORM ne sont donc pas trois copies interchangeables du même dessin.
 
 ## Documenter le sens et la protection des données
 
@@ -166,6 +166,6 @@ Plutôt que de recopier le schéma à la main dans un wiki qui va vite se périm
 
 Pour garder la trace d'un choix structurant (par exemple pourquoi `contributions` est une table explicite où le couple membre-projet est unique et porte `role`), rédige une courte [ADR](/architecture-logicielle/06-adr/) qui explique la décision et ses conséquences.
 
-Ajoute enfin deux petits repères pratiques pour l'équipe : une page sur la couche d'accès (où ouvrir une transaction, comment inspecter les requêtes, comment charger les relations) et une procédure d'exploitation expliquant comment jouer les migrations et comment réagir si l'une d'elles échoue.
+Ajoute enfin deux repères pratiques pour l'équipe : une page sur la couche d'accès (où ouvrir une transaction, comment inspecter les requêtes, comment charger les relations) et une procédure d'exploitation expliquant comment jouer les migrations et comment réagir si l'une d'elles échoue.
 
 Chaque fois qu'une colonne ou une règle évolue, vérifie l'ensemble dans la même revue : la migration, le mapping, les requêtes qui lisent la donnée et la documentation qui en explique le sens. L'[atelier](/sql-orm/08-atelier/) te propose justement de mener cette enquête sur un projet existant.

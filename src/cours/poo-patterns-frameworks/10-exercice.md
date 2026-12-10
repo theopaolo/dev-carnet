@@ -2,7 +2,7 @@
 title: "Démarrer, lire une application qui fonctionne"
 order: 1
 publishedAt: "2026-10-15"
-updatedAt: "2026-10-16"
+updatedAt: "2026-12-10"
 ---
 
 # Démarrer, lire une application qui fonctionne
@@ -32,7 +32,7 @@ Ces nombres résultent des opérations exécutées par les assertions en fin de 
 
 ## Suivre une réservation dans le code
 
-Le programme repose sur une classe, `Inscriptions`. Son constructeur reçoit le catalogue des ateliers, et ses champs privés conservent les réservations, les notifications et le prochain identifiant. Le code extérieur passe par ses méthodes publiques. Les assertions lisent l'état avec deux getters, des accesseurs qui exécutent du code lors de la lecture d'une propriété. Ceux du programme renvoient des copies, si bien que modifier les valeurs reçues ne change pas les réservations et les notifications internes.
+Le programme repose sur une classe, `Inscriptions`. Son constructeur reçoit le catalogue des ateliers, et ses champs privés conservent les réservations, les notifications et le prochain identifiant. Le code extérieur passe par ses méthodes publiques. Les assertions lisent l'état avec deux getters, des accesseurs qui exécutent du code lors de la lecture d'une propriété. Ceux du programme renvoient des copies, donc modifier les valeurs reçues ne change pas les réservations et les notifications internes.
 
 Repérez d'abord les données à l'aide du tableau suivant, puis lisez les opérations qui les utilisent :
 

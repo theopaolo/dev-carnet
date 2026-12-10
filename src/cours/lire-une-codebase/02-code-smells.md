@@ -2,16 +2,16 @@
 title: 'Code smells'
 order: 2
 publishedAt: "2026-09-23"
-updatedAt: "2026-09-24"
+updatedAt: "2026-12-10"
 ---
 
 # Smells
 
-Tufano et al. ont étudié l'historique de 200 projets open source, soit environ 500 000 commits (["When and Why Your Code Starts to Smell Bad"](https://doi.org/10.1109/ICSE.2015.59), ICSE 2015). La plupart des smells sont présents **dès la création du fichier**. Ils n'apparaissent pas peu à peu. Le smell que tu trouves dans ton code vient souvent d'une décision de design prise le premier jour.
+Tufano et al. ont étudié l'historique de 200 projets open source, soit environ 500 000 commits (["When and Why Your Code Starts to Smell Bad"](https://doi.org/10.1109/ICSE.2015.59), ICSE 2015). Contrairement à une idée répandue, la plupart des *code smells* n'apparaissent pas peu à peu, mais sont présents **dès la création du fichier**. Le *smell* que tu trouves dans ton code vient donc souvent d'une décision de conception prise le premier jour.
 
-Une bonne partie des smells apparaît aussi **juste avant une échéance**. Le code écrit en fin de sprint, dans l'urgence, en accumule le plus.
+Une bonne partie des *smells* apparaît aussi **juste avant une échéance**, car le code écrit en fin de sprint, dans l'urgence, en accumule le plus.
 
-Les débutant·es n'en introduisent pas le plus. Ce sont les **propriétaires du fichier**, surtout sous forte charge de travail et avant une échéance. L'expérience ne protège pas.
+Ce ne sont pas non plus les profils débutants qui en introduisent le plus, mais les **propriétaires du fichier**, surtout sous forte charge de travail et avant une échéance. L'expérience seule ne protège pas.
 
 ### 🟢 Les plus simples à repérer
 
@@ -32,7 +32,7 @@ Les débutant·es n'en introduisent pas le plus. Ce sont les **propriétaires du
 | Trop de paramètres | `function f(a, b, c, d, e)` | Regrouper en objet, revoir la responsabilité |
 | Pas de gestion d'erreur | `fetch(url)` sans `.catch()` | Ajouter try/catch ou `.catch()` |
 
-### 🔴 Au niveau de l'architecture
+### 🔴 Dans l'architecture
 
 | Smell | Signal |
 | --- | --- |
@@ -44,17 +44,17 @@ Les débutant·es n'en introduisent pas le plus. Ce sont les **propriétaires du
 
 ## Astuces pratiques
 
-**Le test de la phrase.** Si tu ne peux pas expliquer ce que fait une fonction en une phrase, elle fait probablement plusieurs choses. Cherche où la couper.
+**Le test de la phrase.** Si tu ne peux pas expliquer ce que fait une fonction en une phrase, elle fait probablement plusieurs choses : cherche où la découper.
 
-**Le test du renommage.** Si trouver un nouveau nom pour une variable prend plus de 30 secondes, c'est souvent que la variable porte trop de responsabilités.
+**Le test du renommage.** Si trouver un nouveau nom pour une variable prend plus de 30 secondes, c'est souvent qu'elle porte trop de responsabilités.
 
-**Lire à voix haute.** Une ligne qui se lit naturellement à voix haute est en général claire. `if (user.isActive())` se lit bien. `if (!data[0].s !== false)` ne se lit pas.
+**Lire à voix haute.** Une ligne qui se lit naturellement à voix haute est en général claire : `if (user.isActive())` se comprend immédiatement, alors que `if (!data[0].s !== false)` oblige à décoder chaque négation.
 
-**Le canard en caoutchouc.** Explique un bout de code à voix haute, même à personne. L'endroit où tu butes est souvent l'endroit du problème.
+**Le canard en caoutchouc.** Explique un bout de code à voix haute, même seul. L'endroit où tu butes signale souvent la source du problème.
 
-**Commencer par les smells verts.** Renommer des variables et extraire les blocs dupliqués prend peu de temps et rend vite le code plus lisible. Les problèmes d'architecture viennent après, si le temps le permet.
+**Commencer par les smells verts.** Renommer des variables et extraire les blocs dupliqués prend peu de temps et rend vite le code plus lisible. Les problèmes d'architecture viennent ensuite, si le temps le permet.
 
-**Git comme filet de sécurité.** Commite après chaque modification qui fonctionne, même petite. Fais un `git stash` avant d'essayer quelque chose d'incertain. Tant que ton travail est commité, tu peux y revenir.
+**Git comme filet de sécurité.** Commite après chaque modification qui fonctionne, même petite, et fais un `git stash` avant d'essayer quelque chose d'incertain. Tant que ton travail est commité, tu peux revenir en arrière.
 
 ```bash
 # Exemples de messages explicites
@@ -69,8 +69,8 @@ git commit -m "remplace 42 par MAX_RETRY_COUNT, nombre magique sans contexte"
 
 - Felienne Hermans, [_The Programmer's Brain_](https://www.manning.com/books/the-programmers-brain) (2021, Manning)
     - [Résumé du livre par Yoan Thirion](https://yoan-thirion.gitbook.io/knowledge-base/software-craftsmanship/the-programmers-brain)
-- Martin Fowler et Kent Beck, _Refactoring: Improving the Design of Existing Code_ (1999, rééd. 2018)
-- Michael Feathers, _Working Effectively with Legacy Code_ (2004, Prentice Hall)
+- Martin Fowler et Kent Beck, _Refactoring: Improving the Design of Existing Code_ (1999, rééd. 2018)
+- Michael Feathers, _Working Effectively with Legacy Code_ (2004, Prentice Hall)
 - [Concept de code smell](https://en.wikipedia.org/wiki/Code_smell)
 - [The .NET Core Podcast, épisode 96 avec Felienne Hermans](https://dotnetcore.show/episode-96-the-programmers-brain-with-felienne-hermans/)
 - [Refactoring.Guru](https://refactoring.guru/refactoring)

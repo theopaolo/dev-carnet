@@ -2,7 +2,7 @@
 title: "Comprendre le modèle relationnel"
 order: 1
 publishedAt: "2026-10-30"
-updatedAt: "2026-10-30"
+updatedAt: "2026-12-10"
 ---
 
 # Comprendre le modèle relationnel
@@ -29,7 +29,7 @@ Dans les documentations et les journaux de requêtes, les instructions SQL sont 
 | DCL, langage de contrôle des données | Attribuer ou retirer des droits SQL | `GRANT`, `REVOKE` dans PostgreSQL et MySQL |
 | TCL, langage de contrôle des transactions | Valider ou annuler un groupe d'opérations | `BEGIN`, `COMMIT`, `ROLLBACK`, `SAVEPOINT` |
 
-Modifier la structure d'une table n'est pas sans risque, car cette opération peut aussi détruire des données. Par exemple, `DROP TABLE` supprime à la fois la table et toutes ses lignes, et retirer une colonne efface définitivement les valeurs qu'elle contenait. Le [chapitre sur les migrations](/sql-orm/06-migrations-et-documentation/) montre comment préparer ces changements sans rien perdre.
+Modifier la structure d'une table n'est pas sans risque, car cette opération peut aussi détruire des données. Par exemple, `DROP TABLE` supprime à la fois la table et toutes ses lignes, et retirer une colonne efface sans retour possible les valeurs qu'elle contenait. Le [chapitre sur les migrations](/sql-orm/06-migrations-et-documentation/) montre comment préparer ces changements sans rien perdre.
 
 Côté droits d'accès, SQLite ne gère ni comptes SQL ni instructions `GRANT` et `REVOKE`, puisque toute la base tient dans un fichier : l'accès dépend avant tout des permissions du système d'exploitation et du programme qui ouvre ce fichier. C'est donc ton application qui décide qui a le droit de modifier un projet. La [liste des fonctionnalités SQL absentes de SQLite](https://www.sqlite.org/omitted.html) détaille ce qui distingue SQLite d'un SGBD serveur.
 
@@ -49,6 +49,7 @@ Le diagramme suivant montre les cinq **tables relationnelles** du projet. Les sy
 
 ```mermaid
 erDiagram
+    accTitle: Modèle relationnel de l'Atelier
     accDescr: Un membre possède zéro à plusieurs projets. Les contributions relient les membres aux projets avec un rôle. Les projets et les étiquettes sont reliés par project_tags.
     members ||--o{ projects : "possède"
     members ||--o{ contributions : "contribue"
@@ -145,4 +146,4 @@ Chaque contrainte du schéma joue un rôle bien précis :
 | `CHECK` | Restreint les statuts à `draft`, `active`, `archived` |
 | `DEFAULT` | Fournit `draft` si l'insertion omet le statut |
 
-Garde en tête que `DEFAULT` fournit une valeur par défaut, mais ne valide rien. De même, une contrainte `UNIQUE` sur `email` ne vérifie pas que l'adresse est bien formée et ne règle pas seule la question des majuscules et minuscules. Les contrôles dans ton code et les contraintes de la base ne se remplacent pas : ils se complètent.
+Garde en tête que `DEFAULT` fournit une valeur par défaut, mais ne valide rien. De même, une contrainte `UNIQUE` sur `email` ne vérifie pas que l'adresse est bien formée et ne règle pas seule la question des majuscules et minuscules. Les contrôles dans ton code et les contraintes de la base se complètent, sans pouvoir se remplacer l'un l'autre.

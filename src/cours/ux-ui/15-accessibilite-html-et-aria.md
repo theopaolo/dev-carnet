@@ -2,7 +2,7 @@
 title: 'Accessibilité, HTML et ARIA'
 order: 15
 publishedAt: "2026-10-01"
-updatedAt: "2026-11-30"
+updatedAt: "2026-12-10"
 ---
 
 # Accessibilité, HTML et ARIA
@@ -29,7 +29,7 @@ Repérer ce qui empêche une personne d’utiliser la page, choisir le HTML adap
 
 Un élément a le **focus** lorsqu’il reçoit les actions du clavier. Son contour visible permet de le repérer. Un **contacteur** (*switch*) est un dispositif qui permet de commander l’interface avec un geste adapté.
 
-Ces situations peuvent se combiner. Un simulateur montre un effet visuel, sans reproduire l’expérience complète d’une personne. Lors d’un test utilisateur, observez les obstacles du produit sans demander aux participants de révéler un handicap. Les [vidéos du W3C sur les usages du Web](https://www.w3.org/WAI/perspective-videos/fr) montrent plusieurs de ces situations.
+Ces situations peuvent se combiner, et un simulateur montre un effet visuel sans reproduire l’expérience complète d’une personne. Lors d’un test utilisateur, observez donc les obstacles du produit sans demander aux participants de révéler un handicap. Les [vidéos du W3C sur les usages du Web](https://www.w3.org/WAI/perspective-videos/fr) illustrent plusieurs de ces situations.
 
 > "Je passe parfois 1 heure à remplir un questionnaire et, arrivée à la fin, je ne peux pas cocher la case de consentement qui n’est pas accessible au clavier."
 >
@@ -42,7 +42,7 @@ Une seule case que Tab n’atteint pas suffit à bloquer toute la démarche.
 
 Une personne qui utilise un contacteur, une personne avec une main immobilisée et un parent qui porte un enfant peuvent rencontrer un obstacle similaire face à une interaction qui exige un geste précis. Leurs expériences restent différentes.
 
-Un lecteur d’écran peut produire de la parole ou alimenter une plage braille (*braille display*). Une personne malvoyante peut utiliser le zoom, des couleurs personnalisées ou plusieurs outils à la fois. La commande vocale (*voice control*) permet de piloter l’interface par la voix. Elle ne joue pas le même rôle que la synthèse vocale (*text-to-speech*).
+Un lecteur d’écran peut produire de la parole ou alimenter une plage braille (*braille display*), tandis qu’une personne malvoyante peut utiliser le zoom, des couleurs personnalisées ou plusieurs outils à la fois. De son côté, la commande vocale (*voice control*) permet de piloter l’interface par la voix, mais elle ne joue pas le même rôle que la synthèse vocale (*text-to-speech*).
 
 Pour comprendre un besoin, observez une tâche avec les personnes concernées. Un filtre de daltonisme aide à examiner une palette, mais ne remplace ni la mesure du contraste ni un test utilisateur. Le W3C décrit ces [outils et techniques](https://www.w3.org/WAI/people-use-web/tools-techniques/), et Microsoft en tire une méthode de [conception inclusive](https://inclusive.microsoft.design/).
 
@@ -91,7 +91,7 @@ Consultez le [champ d’application RGAA](https://accessibilite.numerique.gouv.f
 
 **Le réflexe à garder**
 
-Utilisez d’abord les éléments HTML adaptés : bouton, lien, champ. Le navigateur fournit leur comportement **natif**, c’est-à-dire intégré. CSS règle leur apparence. Les attributs **ARIA** complètent, si nécessaire, les informations transmises aux technologies d’assistance. Ils n’ajoutent pas de comportement.
+Utilisez d’abord les éléments HTML adaptés (bouton, lien, champ), car le navigateur fournit déjà leur comportement **natif**, c’est-à-dire intégré, tandis que CSS règle leur apparence. Les attributs **ARIA** complètent seulement, si nécessaire, les informations transmises aux technologies d’assistance, sans ajouter de comportement.
 
 </aside>
 
@@ -117,11 +117,11 @@ Avant d’utiliser ARIA, lisez [W3C, Read Me First (en anglais)](https://www.w3.
 
 Pour choisir entre lien et bouton, demandez-vous si l’on va quelque part. Un lien mène à une page ou à un fichier. Un bouton déclenche une action : envoyer, ouvrir une aide, supprimer. Un `<a href="#" onclick="supprimer()">` est annoncé "lien" et ne réagit pas à Espace. Un bouton qui change de page avec `location.href` ne s’ouvre pas dans un nouvel onglet.
 
-Un `div onclick="..."` ne fournit pas le comportement clavier d’un bouton. Ajouter `role="button"` décrit un rôle, mais ne programme ni l’activation ni le focus. Un `tabindex="0"` le rend atteignable, mais ne suffit toujours pas. Utilisez le bouton natif.
+Un `div onclick="..."` ne fournit pas le comportement clavier d’un bouton. Ajouter `role="button"` décrit un rôle, mais ne programme ni l’activation ni le focus. Un `tabindex="0"` le rend atteignable, mais ne suffit toujours pas : utilisez le bouton natif.
 
 Structurez la page avec des titres `h1` à `h6`, des listes et des régions (*landmarks*) comme `main` et `nav`. Agrandir un paragraphe `p` ne le transforme pas en titre pour un lecteur d’écran. Sur les pages de la MJC, gardez un seul `h1`. Le RGAA n’impose pas un `h1` unique : c’est une convention de ce cours.
 
-Un lien s’active avec Entrée. Un bouton natif s’active avec Entrée ou Espace. Tab parcourt les éléments interactifs, pas tous les textes. Évitez les `tabindex` positifs, qui modifient artificiellement l’ordre de tabulation (*tab order*). [Comportement des boutons, W3C](https://www.w3.org/WAI/ARIA/apg/patterns/button/).
+Un lien s’active avec Entrée, tandis qu’un bouton natif s’active avec Entrée ou Espace. La touche Tab parcourt quant à elle les éléments interactifs et non tous les textes : évitez donc les `tabindex` positifs, qui modifient artificiellement l’ordre de tabulation (*tab order*). [Comportement des boutons, W3C](https://www.w3.org/WAI/ARIA/apg/patterns/button/).
 
 <figure class="course-media">
 <img src="/ressources/ux-ui/a11y/clavier-w3c.jpg" width="320" height="180" loading="lazy" alt="Un homme utilise son ordinateur avec une commande actionnée par la bouche.">
@@ -181,7 +181,7 @@ Le rôle bouton est déjà fourni par HTML. Il est inutile d’écrire "bouton F
 
 Si une image est le seul contenu du bouton et qu’aucun attribut ARIA ne remplace son nom, son `alt` fournit le nom du bouton. Écrivez l’action, `alt="Rechercher"`, pas le dessin, `alt="Loupe"`. [RGAA, critère 11.9](https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#11.9).
 
-### Le piège à repérer
+### Un défaut fréquent à repérer
 
 ```html
 <button aria-label="Supprimer">Recommencer</button>
@@ -191,7 +191,6 @@ Si une image est le seul contenu du bouton et qu’aucun attribut ARIA ne rempla
 <summary>Afficher la réponse et la correction</summary>
 
 Le nom annoncé est "Supprimer", alors que l’écran affiche "Recommencer". La personne qui commande à la voix utilise les mots visibles. Corrigez en supprimant cet attribut et en conservant le texte du bouton. Le nom accessible doit contenir au moins l’intitulé visible. Le RGAA le vérifie avec le [test 11.9.2](https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#11.9.2) pour un bouton de formulaire et le [test 7.1.3](https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#7.1.3) pour un composant piloté par JavaScript.
-
 
 ```html
 <button type="button">Recommencer</button>
@@ -205,7 +204,6 @@ Le nom annoncé est "Supprimer", alors que l’écran affiche "Recommencer". La 
 `aria-labelledby` désigne, par leur `id`, les éléments dont le texte fournit le nom accessible. Sur les contrôles qui acceptent un nom, il est généralement prioritaire sur `aria-label`, lui-même prioritaire sur le nom fourni par HTML. Le résultat dépend toutefois de l’élément et des références valides. Utilisez une seule source de nom quand elle suffit, puis vérifiez le résultat.
 
 N’ajoutez pas `aria-label` à tous les paragraphes ou `div`. Certains rôles interdisent le nommage. Ne masquez pas au lecteur d’écran un contrôle utilisable au clavier avec `aria-hidden="true"`. [Noms et descriptions, W3C](https://www.w3.org/WAI/ARIA/apg/practices/names-and-descriptions/).
-
 
 ```html
 <h2 id="titre-contact">Contacter la MJC</h2>
@@ -338,7 +336,7 @@ Pour un disclosure, un bouton qui affiche et masque un contenu, commencez par `<
 </details>
 ```
 
-Le navigateur gère l’ouverture, la fermeture et l’état exposé. Testez avec Tab, Entrée ou Espace. Conservez un intitulé compréhensible quand le panneau est fermé.
+Le navigateur gère seul l’ouverture, la fermeture et l’état exposé, ce que vous pouvez tester avec Tab, Entrée ou Espace. Veillez simplement à conserver un intitulé compréhensible lorsque le panneau est fermé.
 
 </details>
 
@@ -354,6 +352,6 @@ Pour réduire l’effort de compréhension, donnez une consigne par étape, util
 
 **À savoir expliquer sans votre éditeur**
 
-Pourquoi un bouton natif ? D’où vient son nom ? Comment tester son état ? Quelle personne rencontre une barrière si le contrôle est mal construit ? Passez ensuite à la [méthode de test](/ux-ui/16-tester-et-auditer/).
+Avant de passer à la [méthode de test](/ux-ui/16-tester-et-auditer/), vérifiez que vous savez expliquer pourquoi choisir un bouton natif, d’où vient son nom accessible, comment tester son état et quelles personnes rencontrent une barrière quand le contrôle est mal construit.
 
 </aside>

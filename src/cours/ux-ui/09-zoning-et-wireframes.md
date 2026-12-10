@@ -2,7 +2,7 @@
 title: 'Le zoning et les wireframes'
 order: 9
 publishedAt: "2026-09-27"
-updatedAt: "2026-11-30"
+updatedAt: "2026-12-10"
 ---
 
 # Le zoning et les wireframes
@@ -73,6 +73,7 @@ Un autre exemple montre une page d'accueil en zoning, en wireframe puis en proto
 Un wireframe, ou *maquette fil de fer*, détaille le contenu des zones : titres, textes, champs et boutons. Dans cet atelier, il reste en gris pour concentrer la discussion sur ce que la personne comprend et peut faire.
 
 Vérifiez d'abord si les horaires sont faciles à trouver, les libellés compris et les actions complètes.
+
 Voici le wireframe de la même page :
 
 <div class="diagram">
@@ -89,7 +90,7 @@ Voici le wireframe de la même page :
 
 Un rectangle barré d'une croix remplace une image.
 
-Le zoning disait "Liste des plats, avec les prix". Le wireframe écrit "Menu étudiant, 6,50 €". Inès peut maintenant comparer ce prix à son budget. Le libellé "Commander" indique l'action proposée.
+Là où le zoning disait "Liste des plats, avec les prix", le wireframe écrit "Menu étudiant, 6,50 €", ce qui permet à Inès de comparer ce prix à son budget. Le libellé "Commander" indique quant à lui l'action proposée.
 
 Le dessin laisse toutefois une décision ouverte : comment sélectionner un plat avant de commander ? Le wireframe doit trancher entre un bouton "Ajouter" sur chaque ligne et une fiche de plat qui permet de choisir. Une annotation note le comportement retenu. Un bouton dessiné indique une action possible, mais ne la fait pas encore fonctionner.
 
@@ -129,7 +130,7 @@ Pour cet atelier, restez en basse fidélité, avec de vrais libellés. Les style
 
 *Lorem ipsum* remplit une surface, mais ne permet pas de vérifier si une personne comprend quoi faire. "Rejoindre la liste d'attente" indique une autre action que "Réserver". Le message sur l'autorisation parentale permet de vérifier si un mineur comprend ce qu'il doit apporter.
 
-Les vrais libellés révèlent aussi les problèmes de longueur : un nom d'atelier peut prendre deux lignes, un bouton peut déborder. Utilisez-les dès le wireframe, avec les règles du brief. Les noms, dates et coordonnées peuvent être fictifs. Signalez les textes provisoires et gardez une longueur réaliste.
+Les vrais libellés révèlent aussi les problèmes de longueur : un nom d'atelier peut prendre deux lignes, ou un bouton peut déborder. Utilisez-les donc dès le wireframe, avec les règles du brief. Les noms, dates et coordonnées peuvent rester fictifs, à condition de signaler les textes provisoires et de garder une longueur réaliste.
 
 ## Le mockup, ou maquette graphique
 
@@ -158,7 +159,7 @@ Si une action n'a pas été préparée, notez cette limite au lieu de conclure q
 
 ### Tester dès les wireframes
 
-Vous pouvez faire ce premier essai avec des écrans en gris reliés dans Figma ou Penpot. La page [Prendre en main Figma](/ux-ui/09-2-prendre-en-main-figma/) présente l'outil. Sur papier, la personne qui teste pointe un bouton ou un lien du doigt et vous présentez la feuille correspondant au résultat. Dans les deux cas, vous observez ses choix avant de finaliser les styles.
+Vous pouvez faire ce premier essai avec des écrans en gris reliés dans Figma ou Penpot (la page [Prendre en main Figma](/ux-ui/09-2-prendre-en-main-figma/) présente l'outil). Sur papier, la personne qui teste pointe un bouton ou un lien du doigt, puis vous présentez la feuille correspondant au résultat. Dans les deux cas, vous observez ses choix avant de finaliser les styles.
 
 Si la personne cherche comment retirer le menu du panier, ajoutez ou clarifiez cette action et refaites l'essai. Les étapes pour relier les écrans et conduire le test sont détaillées dans [La maquette et le test](/ux-ui/14-maquette-et-test/).
 
@@ -194,7 +195,7 @@ Pour chaque cas, nommez le livrable et dites ce qu'il permet de vérifier :
 
 ## Ateliers : dessiner les écrans de la MJC
 
-Travaillez dans votre fichier Figma ou Penpot. Si vous découvrez Figma, faites l'atelier [Prendre en main Figma](/ux-ui/09-2-prendre-en-main-figma/#atelier--prendre-en-main-figma) entre le zoning et les wireframes. Si vous reprenez des documents UX réalisés en groupe, copiez-les et indiquez leur origine. Concevez vos propres écrans. Un camarade peut les tester.
+Travaillez dans votre fichier Figma ou Penpot. Si vous découvrez Figma, faites l'atelier [Prendre en main Figma](/ux-ui/09-2-prendre-en-main-figma/#atelier--prendre-en-main-figma) entre le zoning et les wireframes. Si vous reprenez des documents UX réalisés en groupe, copiez-les et indiquez leur origine. Concevez vos propres écrans, puis faites-les tester par un camarade.
 
 ### Le zoning
 

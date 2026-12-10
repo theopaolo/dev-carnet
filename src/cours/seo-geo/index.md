@@ -2,7 +2,7 @@
 title: 'SEO, GEO et GEA'
 order: 2.5
 publishedAt: "2026-10-01"
-updatedAt: "2026-10-02"
+updatedAt: "2026-12-10"
 ---
 
 # SEO, GEO et GEA
@@ -24,7 +24,7 @@ Le **SEO** (*Search Engine Optimization*), ou référencement naturel, consiste 
 
 Le **GEO** (*Generative Engine Optimization*) consiste à préparer les pages d'un site pour que des outils comme ChatGPT, Gemini ou Perplexity les utilisent comme sources et les citent dans leurs réponses. La personne peut alors obtenir une réponse à sa question sans visiter le site.
 
-La publicité prend aussi plusieurs formes : le **SEA** (*Search Engine Advertising*) désigne les annonces dans les moteurs de recherche, par exemple via Google Ads, tandis que le **GEA** (*Generative Engine Advertising*) désigne celles qui s'affichent avec les réponses d'une IA. Dans ce dernier cas, il faut distinguer l'annonce payante des sources citées dans la réponse.
+La publicité prend aussi plusieurs formes : le **SEA** (*Search Engine Advertising*) désigne les annonces dans les moteurs de recherche, par exemple avec Google Ads, tandis que le **GEA** (*Generative Engine Advertising*) désigne celles qui s'affichent avec les réponses d'une IA. Dans ce dernier cas, il faut distinguer l'annonce payante des sources citées dans la réponse.
 
 Le SEO et le GEO reposent sur des bases communes : les robots doivent accéder à la page, comprendre son contenu et y trouver une réponse utile. Ce travail se partage entre le développeur, qui s'occupe du HTML, des liens et du chargement, et l'équipe qui gère le site, qui fournit les tarifs, les horaires et les autres informations à publier. Les avis et les liens depuis d'autres sites contribuent aussi à faire connaître l'établissement.
 

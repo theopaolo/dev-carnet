@@ -2,7 +2,7 @@
 title: "Bases de données"
 order: 6
 publishedAt: "2026-12-01"
-updatedAt: "2026-12-09"
+updatedAt: "2026-12-10"
 ---
 
 # Bases de données
@@ -74,6 +74,7 @@ Une fois les bases du cours assimilées, les ouvrages, articles, vidéos et docu
 
 - **Définition mathématique** : la page Wikipédia [Espace vectoriel](https://fr.wikipedia.org/wiki/Espace_vectoriel) pose la notion de vecteur avant sa transposition en tableaux de nombres dans les bases de données.
 - **Guides et articles illustrés** : le [Microsoft Data Engineering Playbook sur les bases vectorielles](https://learn.microsoft.com/en-us/data-engineering/playbook/solutions/vector-database/), l'introduction [An introduction to vector databases for beginners (Xomnia)](https://xomnia.com/post/an-introduction-to-vector-databases-for-beginners/) et le dossier illustré [A Beginner-Friendly and Comprehensive Deep Dive on Vector Databases (Daily Dose of Data Science)](https://www.dailydoseofds.com/a-beginner-friendly-and-comprehensive-deep-dive-on-vector-databases/) couvrent les embeddings, les mesures de similarité, HNSW, IVF et la quantification.
+- **Comprendre HNSW simplement** : l'article [HNSW Explained: The Algorithm Powering Fast Vector Search (Tullie)](https://tullie.ai/blog/hnsw-explained-the-algorithm-powering-fast-vector-search) présente le graphe multi-couches avec l'analogie des voies express et des rues locales, la construction probabiliste des étages et l'effet concret des paramètres `M`, `ef_construction` et `ef`.
 - **Vidéo critique sur le choix d'architecture** : [Are Vector Databases Still Needed ? (IBM Technology)](https://www.youtube.com/watch?v=rXFV1ivDe6c) compare contexte long (*context rot*), recherche par mots-clés ou agentique (*écart sémantique*), index intégrés et bases vectorielles dédiées.
 - **Moteurs et extensions** : les dépôts officiels de [Qdrant](https://github.com/qdrant/qdrant), [pgvector](https://github.com/pgvector/pgvector) et [sqlite-vec](https://github.com/asg017/sqlite-vec).
 

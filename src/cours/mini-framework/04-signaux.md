@@ -2,12 +2,12 @@
 title: "Des signaux qui s'abonnent seuls"
 order: 4
 publishedAt: "2026-10-21"
-updatedAt: "2026-10-21"
+updatedAt: "2026-12-10"
 ---
 
 # Des signaux qui s'abonnent seuls
 
-Au [chapitre 3](/mini-framework/03-composants/), les composants conservaient leurs éléments au lieu de reconstruire la page. Leurs mises à jour restaient pourtant trop larges. Chaque carte s'abonnait au store entier, si bien que taper une lettre recalculait son texte alors que seul son bouton dépend du courriel.
+Au [chapitre 3](/mini-framework/03-composants/), les composants conservaient leurs éléments au lieu de reconstruire la page. Leurs mises à jour restaient pourtant trop larges. Chaque carte s'abonnait au store entier, donc taper une lettre recalculait son texte alors que seul son bouton dépend du courriel.
 
 Nous allons remplacer le store par des signaux qui déduisent les abonnements des valeurs lues par le code. Le texte d'une carte ne sera ainsi plus recalculé pendant la saisie du courriel.
 
@@ -227,7 +227,7 @@ La fonction `atelier` calcule une **valeur dérivée**, c'est-à-dire une valeur
 
 Chaque ligne crée deux effets. Le premier écrit le titre et les places, tandis que le second règle l'état du bouton. Taper une lettre ne relance que le second effet de chaque ligne. Quand une réservation réussit, `reserver` écrit un nouveau tableau dans `ateliers`. L'effet du texte se relance pour chaque ligne et, tant que le courriel n'est pas vide, celui du bouton aussi.
 
-Le suivi est plus précis qu'avec le store entier, mais il s'arrête au niveau du signal. Toutes les lignes partagent le même tableau d'ateliers. Réserver Dessin relance donc aussi les effets abonnés à ce tableau dans la ligne Photo, même si ses places n'ont pas changé.
+Le suivi est plus précis qu'avec le store entier, mais sa granularité reste celle du signal. Toutes les lignes partagent le même tableau d'ateliers. Réserver Dessin relance donc aussi les effets abonnés à ce tableau dans la ligne Photo, même si ses places n'ont pas changé.
 
 `reserver` lit `email.lire()` depuis un écouteur de clic. Aucun effet n'est en cours à ce moment, donc cette lecture ne crée pas d'abonnement. La réservation utilise le courriel au moment du clic, mais ne doit pas se rejouer lorsque le courriel change.
 

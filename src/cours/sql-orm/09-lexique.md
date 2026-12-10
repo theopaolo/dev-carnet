@@ -2,7 +2,7 @@
 title: "Lexique SQL et ORM"
 order: 9
 publishedAt: "2026-10-30"
-updatedAt: "2026-10-30"
+updatedAt: "2026-12-10"
 ---
 
 # Lexique SQL et ORM
@@ -82,7 +82,7 @@ Ce lexique rassemble les définitions utilisées tout au long du cours, avec leu
 | Unit of Work | Mécanisme qui suit des modifications d'objets et organise leur écriture dans un contexte de travail. Sa présence dépend de l'ORM. | [Outils d'accès](/sql-orm/05-sql-query-builder-orm/) |
 | DTO | Objet de transfert qui porte les données nécessaires à un échange. Sa forme peut différer de celle d'une table ou d'un objet du domaine. | [Outils d'accès](/sql-orm/05-sql-query-builder-orm/) |
 | Migration | Changement versionné du schéma ou des données, appliqué dans un historique contrôlé. | [Migrations](/sql-orm/06-migrations-et-documentation/) |
-| Seed, jeu d'initialisation | Données injectées pour un contexte précis, comme le jeu d'essai de l'Atelier. Un seed ne remplace jamais un historique de migrations. | [Migrations](/sql-orm/06-migrations-et-documentation/) |
+| Seed, jeu d'initialisation | Données injectées pour un contexte précis, comme le jeu d'essai de l'Atelier. Un seed ne remplace pas un historique de migrations. | [Migrations](/sql-orm/06-migrations-et-documentation/) |
 | Backfill | Remplissage de données existantes après l'ajout d'une nouvelle représentation, souvent par lots. | [Migrations](/sql-orm/06-migrations-et-documentation/) |
 | Dérive de schéma, schema drift | Écart entre le schéma réellement présent et celui attendu par l'historique ou le code du projet. | [Migrations](/sql-orm/06-migrations-et-documentation/) |
 | Dictionnaire de données | Description du sens des colonnes, des valeurs autorisées, des unités et des règles applicables. | [Documentation](/sql-orm/06-migrations-et-documentation/) |
@@ -102,7 +102,7 @@ Ce lexique rassemble les définitions utilisées tout au long du cours, avec leu
 | Upsert | Insertion qui prévoit une mise à jour en cas de conflit sur une contrainte ciblée. | [Écritures](/sql-orm/03-ecrire-et-proteger/) |
 | Affinité de type | Règles selon lesquelles une colonne SQLite ordinaire tente de convertir une valeur avant de la stocker, sans offrir toutes les garanties d'une table STRICT. | [Types et validation](/sql-orm/03-types-et-validation/) |
 | STRICT, table stricte | Mode de table SQLite qui exige des types de stockage compatibles, en autorisant certaines conversions sans perte. | [Types et validation](/sql-orm/03-types-et-validation/) |
-| Coercition, conversion de type | Transformation d'une valeur vers une autre représentation, comme le texte "1500" vers le nombre 1500. Elle ne valide pas à elle seule le sens de la valeur. | [Types et validation](/sql-orm/03-types-et-validation/) |
+| Coercition, conversion de type | Transformation d'une valeur vers une autre représentation, comme le texte "1500" vers le nombre 1 500. Elle ne valide pas à elle seule le sens de la valeur. | [Types et validation](/sql-orm/03-types-et-validation/) |
 | JSON | Format textuel qui représente notamment des objets et des tableaux. Stocker du JSON dans une colonne ne remplace pas pour autant une table liée. | [Types et validation](/sql-orm/03-types-et-validation/) |
 | json_each | Fonction SQLite qui expose en lignes les éléments d'un tableau ou d'un objet JSON. | [Paramètres et listes](/sql-orm/03-ecrire-et-proteger/) |
 | PRAGMA | Commande propre à SQLite qui sert à inspecter ou régler le comportement du moteur, par exemple pour activer les clés étrangères. | [Écritures](/sql-orm/03-ecrire-et-proteger/) |

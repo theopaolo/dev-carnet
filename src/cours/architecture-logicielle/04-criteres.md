@@ -2,7 +2,7 @@
 title: 'Critères d’un choix technique'
 order: 4
 publishedAt: "2026-09-23"
-updatedAt: "2026-09-24"
+updatedAt: "2026-12-10"
 ---
 
 # Les critères d'un choix technique
@@ -11,19 +11,19 @@ Compare les options à partir de critères définis avant l'évaluation. Sinon, 
 
 ## Les critères les plus communs
 
-**Maintenabilité.** Dans six mois, quelqu'un d'autre pourra-t-il comprendre, corriger et faire évoluer ce choix ? La techno est-elle documentée ? L'équipe la connaît-elle ? Trouve-t-on des réponses quand on cherche une erreur ?
+**Maintenabilité.** Demande-toi si quelqu'un d'autre pourra comprendre, corriger et faire évoluer ce choix dans six mois. La technologie dispose-t-elle d'une documentation claire, l'équipe la connaît-elle déjà, et trouve-t-on facilement des réponses lorsqu'une erreur survient ?
 
-**Complexité.** Compte les services, les dépendances et les couches que l'option ajoute. Chacun demande de la configuration, du suivi et des connaissances pour diagnostiquer une panne. Ce coût apparaît à chaque correction et à chaque évolution du projet.
+**Complexité.** Compte les services, les dépendances et les couches que l'option ajoute. Chacun demande de la configuration, du suivi et des connaissances pour diagnostiquer une panne, un coût qui réapparaît à chaque correction et à chaque évolution du projet.
 
-**Évolutivité (scaling).** Estime la charge réaliste et son évolution. Dimensionner un outil pour une charge très supérieure aux prévisions ajoute des coûts sans répondre au besoin actuel. Demande quelle charge l'option supporte et combien coûterait une migration si cette limite était dépassée.
+**Évolutivité (*scaling*).** Estime la charge réaliste et son évolution. Dimensionner un outil pour une charge très supérieure aux prévisions ajoute des coûts sans répondre au besoin actuel. Demande quelle charge l'option peut encaisser et combien coûterait une migration si cette limite était dépassée.
 
-**Délai et coût.** Intègre le temps d'apprentissage, l'implémentation, l'hébergement et les licences. Une technologie inconnue de l'équipe peut coûter plus cher qu'une option déjà maîtrisée, même si elle obtient de meilleurs résultats sur un autre critère.
+**Délai et coût.** Intègre le temps d'apprentissage, le développement, l'hébergement et les licences. Une technologie inconnue de l'équipe peut coûter plus cher qu'une option déjà maîtrisée, même si elle obtient de meilleurs résultats sur un autre critère.
 
-**Réversibilité.** Évalue le travail nécessaire pour changer d'option : migration des données, adaptation du code, formation et interruption de service. Une décision facile à inverser peut être testée rapidement. Une décision coûteuse à inverser mérite une comparaison documentée dans un ADR.
+**Réversibilité.** Évalue le travail nécessaire pour changer d'option : migration des données, adaptation du code, formation et interruption de service. Une décision facile à inverser peut être testée rapidement, alors qu'une décision coûteuse à inverser mérite une comparaison documentée dans un ADR.
 
-**Maturité de la solution.** La simplicité et la maturité sont deux critères distincts. Une solution récente peut être simple. Une solution ancienne peut accumuler de nombreuses options et demander davantage de configuration.
+**Maturité de la solution.** La simplicité et la maturité sont deux critères distincts : une solution récente peut rester simple, tandis qu'une solution ancienne accumule souvent de nombreuses options qui demandent davantage de configuration.
 
-Pour évaluer la maturité, regarde la fréquence des versions, la durée de support, le traitement des failles, le nombre de mainteneurs actifs et la stabilité des interfaces. Pour évaluer la simplicité, compte les composants, les configurations et les connaissances nécessaires à l'exploitation.
+Pour évaluer la maturité, regarde la fréquence des versions, la durée de maintenance, le traitement des failles, le nombre de mainteneurs actifs et la stabilité des interfaces. Pour évaluer la simplicité, compte les composants, les configurations et les connaissances nécessaires à l'exploitation.
 
 **Sécurité.** Vérifie les recommandations auprès des organismes et spécifications concernés, puis contrôle leur date. Consulte par exemple OWASP, les avis de sécurité associés aux CVE et les RFC. Pour le stockage des mots de passe, la [fiche OWASP Password Storage](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html) recommande Argon2id pour une nouvelle application et réserve bcrypt aux systèmes anciens où Argon2 et scrypt ne sont pas disponibles.
 
@@ -39,7 +39,7 @@ Certains projets ajoutent des critères liés aux droits d'usage, à l'organisat
 
 **Licence.** La licence définit les droits d'utilisation, de modification et de redistribution. Vérifie aussi les conditions commerciales, l'accès au code source et les possibilités d'export. Ces éléments déterminent ce que le client pourra faire si l'éditeur arrête le produit ou change ses tarifs.
 
-**Gouvernance et santé du projet.** Identifie qui maintient la technologie : une entreprise, une fondation ou une communauté. La popularité passée ne suffit pas. Regarde la fréquence des versions, le traitement des signalements de sécurité, le nombre de mainteneurs actifs, les règles de gouvernance et la politique de compatibilité. Une dépendance tenue par une seule personne ou qui rompt souvent son API augmente le travail de suivi et de migration.
+**Gouvernance et santé du projet.** Identifie qui maintient la technologie : une entreprise, une fondation ou une communauté. Comme la popularité passée ne suffit pas, regarde la fréquence des versions, le traitement des signalements de sécurité, le nombre de mainteneurs actifs, les règles de gouvernance et la politique de compatibilité. En effet, une dépendance tenue par une seule personne ou qui rompt souvent son API augmente le travail de suivi et de migration.
 
 **Souveraineté.** Demande où sont stockées les données, quelle juridiction s'applique, comment les exporter et qui peut couper le service. Pour des données personnelles ou de santé, la réglementation et le contrat peuvent imposer des conditions d'hébergement supplémentaires. Prévoir la sortie dès le choix initial permet d'estimer le format d'export, le délai et le coût d'une migration.
 
@@ -67,7 +67,7 @@ Voici une grille d'exercice pour un outil associatif de réservation de salles. 
 | Réversibilité | 2   | 3   | 6   | 5   | 10  |
 | Total |     |     | 46  |     | 45  |
 
-Dans cet exemple, le SaaS réduit le délai de mise en route et le besoin de compétences internes. L'option auto-hébergée donne davantage de contrôle sur les données, réduit le coût estimé sur trois ans et facilite la migration. Un point d'écart sépare les deux totaux : passer le poids du coût de 2 à 3 suffit à inverser le résultat. Ce genre d'écart se tranche avec le client, pas avec la grille. L'ADR conserve la comparaison et la raison du choix.
+Dans cet exemple, le SaaS réduit le délai de mise en route et le besoin de compétences internes, tandis que l'option auto-hébergée donne davantage de contrôle sur les données, réduit le coût estimé sur trois ans et facilite la migration. Un seul point d'écart sépare les deux totaux, car passer le poids du coût de 2 à 3 suffit à inverser le résultat. Ce genre d'écart se tranche donc avec le client plutôt qu'avec la grille, et l'ADR conserve la comparaison ainsi que la raison du choix.
 
 ## Évaluer aussi le coût des critères de valeur
 

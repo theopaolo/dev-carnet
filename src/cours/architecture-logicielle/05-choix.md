@@ -2,7 +2,7 @@
 title: 'Faire des choix techniques'
 order: 5
 publishedAt: "2026-09-23"
-updatedAt: "2026-09-24"
+updatedAt: "2026-12-10"
 ---
 
 # Comment faire des choix
@@ -17,6 +17,8 @@ Une décision d'architecture est un choix technique avec des conséquences qui s
 
 ```mermaid
 flowchart TD
+  accTitle: Arbre de tri entre détail de conception et décision d'architecture
+  accDescr: Si un choix technique ne touche ni la structure, ni une qualité, ni une dépendance, ni une interface, ni le déploiement, c'est un détail de conception. Sinon, si ses effets ne sont ni étendus ni coûteux à inverser, c'est une décision de conception locale, sinon c'est une décision d'architecture qui demande des critères explicites et un ADR.
   A["Un choix technique"] --> B{"Touche la structure, une qualité, une dépendance, une interface ou le déploiement ?"}
   B -- non --> F["Détail de conception"]
   B -- oui --> C{"Effets étendus, durables ou coûteux à inverser ?"}
@@ -56,7 +58,7 @@ Traite les contraintes avant la comparaison. Marque les hypothèses comme telles
 
 L'explicitation transforme une préférence en décision argumentée. "Je préfère SQLite" est une préférence. "Je choisis SQLite parce que la base restera sur la même machine que l'application et que les écritures observées sont brèves et peu fréquentes. La base ne demande pas de serveur séparé. Nous réexaminerons le choix si la contention provoque des erreurs ou si plusieurs serveurs doivent accéder aux mêmes données" est une décision. L'option reste la même, mais les critères, les observations et le seuil de réexamen sont visibles.
 
-Le même raisonnement s'applique aux critères de valeur. "Je ne veux pas de produit Google" exprime une préférence. "Je choisis une solution qui permet au client d'héberger et d'exporter ses données, car cette autonomie est une exigence de la structure ESS" formule une décision argumentée. Les valeurs peuvent guider le choix si elles sont annoncées comme des critères et accompagnées de leurs conséquences.
+Le même raisonnement s'applique aux critères de valeur. "Je ne veux pas de produit Google" exprime une préférence. "Je choisis une solution qui permet au client d'héberger et d'exporter ses données, car cette autonomie est une exigence de la structure de l'économie sociale et solidaire (ESS)" formule une décision argumentée. Les valeurs peuvent guider le choix si elles sont annoncées comme des critères et accompagnées de leurs conséquences.
 
 ## Documenter les raisons
 

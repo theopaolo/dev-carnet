@@ -2,12 +2,12 @@
 title: 'Dockerfile multi-stage'
 order: 1
 publishedAt: "2026-09-23"
-updatedAt: "2026-09-24"
+updatedAt: "2026-12-10"
 ---
 
 # Dockerfile multi-stage
 
-Un Dockerfile multi-stage déclare plusieurs étapes (stages) dans un seul fichier. Chaque environnement construit l’étape dont il a besoin.
+Un Dockerfile multi-stage déclare plusieurs étapes (*stages*) dans un seul fichier, afin que chaque environnement construise uniquement l’étape dont il a besoin.
 
 ## Exemple Python (FastAPI)
 
@@ -60,6 +60,8 @@ CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
 
 ```mermaid
 flowchart TD
+    accTitle: Étapes d'un Dockerfile multi-stage Python (FastAPI)
+    accDescr: L'étape base alimente d'une part l'étape dev pour le développement local, et d'autre part l'étape builder qui compile les dépendances avant de transmettre le résultat à l'étape production déployée en staging et en production.
     Base["base<br/>Python + config commune"]
 
     Base --> Dev["dev<br/>outils dev + reload"]
@@ -73,7 +75,7 @@ flowchart TD
     Production --> Prod["Production"]
 ```
 
-`builder` ne se déploie pas. C’est une étape intermédiaire qui compile les dépendances en wheels.
+L’étape `builder` ne se déploie pas : c’est une étape intermédiaire qui compile les dépendances en paquets *wheels*.
 
 En local, Compose demande un stage précis avec `target` :
 
@@ -101,13 +103,13 @@ CMD ["npm", "start"]
 
 Ce Dockerfile fonctionne, mais l’image finale embarque des outils inutiles en production :
 
-- TypeScript ;
-- Vite ;
-- ESLint ;
-- Vitest ;
-- fichiers source ;
-- outils de build ;
-- `devDependencies`.
+- TypeScript
+- Vite
+- ESLint
+- Vitest
+- les fichiers source
+- les outils de build
+- les `devDependencies`
 
 Le multi-stage découpe ce fichier en étapes spécialisées.
 
@@ -132,12 +134,12 @@ CMD ["npm", "run", "dev"]
 
 Cette image peut contenir :
 
-- dépendances de développement ;
-- TypeScript ;
-- Vite ;
-- hot reload ;
-- code source ;
-- outils de debug.
+- les dépendances de développement
+- TypeScript
+- Vite
+- le rechargement à chaud (*hot reload*)
+- le code source
+- les outils de débogage
 
 Compose sélectionne ce stage avec `target` :
 
@@ -169,16 +171,18 @@ COPY --from=build /app/dist ./dist
 CMD ["node", "dist/server.js"]
 ```
 
-La ligne qui compte :
+L’instruction déterminante de ce stage ne copie que le résultat compilé :
 
 ```dockerfile
 COPY --from=build /app/dist ./dist
 ```
 
-Elle copie seulement le résultat du stage `build`.
+Docker ignore ainsi les fichiers sources et les outils de compilation présents dans le stage `build`.
 
 ```mermaid
 flowchart TD
+    accTitle: Étapes d'un Dockerfile multi-stage Node.js
+    accDescr: L'étape base sert de socle aux étapes dev et build. L'étape production récupère uniquement le dossier dist produit par build grâce à COPY --from=build.
     Base["base"]
 
     Base --> Dev["dev"]
@@ -193,16 +197,16 @@ flowchart TD
 
 L’image de production n’a donc pas besoin de contenir :
 
-- les tests ;
-- ESLint ;
-- Vite ;
-- TypeScript ;
-- les outils de build ;
-- les devDependencies.
+- les tests
+- ESLint
+- Vite
+- TypeScript
+- les outils de build
+- les `devDependencies`
 
-Résultat :
+On obtient ainsi :
 
-- des images plus petites ;
-- moins de surface d’attaque ;
-- des démarrages et transferts plus rapides ;
-- une séparation claire entre build et runtime.
+- des images plus légères
+- une surface d’attaque réduite
+- des transferts et des démarrages plus rapides
+- une frontière nette entre le build et l’exécution

@@ -2,7 +2,7 @@
 title: 'La typographie et les couleurs'
 order: 12
 publishedAt: "2026-09-28"
-updatedAt: "2026-11-30"
+updatedAt: "2026-12-10"
 ---
 
 # La typographie et les couleurs
@@ -112,7 +112,7 @@ Ces six pages, tirées de Designspiration, montrent chacune une palette réduite
 
 <img src="/ressources/ux-ui/palettes-sites.webp" alt="Six maquettes de sites aux palettes différentes : orange et vert, coucher de soleil rose, noir et blanc, rose et rouge, jaune et violet, bleu et vert." width="1200" height="598" loading="lazy">
 
-Avec deux couleurs complémentaires, utilisez l'une sur les grandes surfaces et l'autre en accent. Leur opposition sur la roue ne garantit pas la lisibilité du texte. Mesurez le contraste de chaque paire texte/fond avec les couleurs exactes de votre maquette.
+Avec deux couleurs complémentaires, utilisez l'une sur les grandes surfaces et l'autre en accent. Comme leur opposition sur la roue ne garantit pas la lisibilité du texte, mesurez le contraste de chaque paire texte/fond avec les couleurs exactes de votre maquette.
 
 ## Des couleurs qui ont un rôle
 
@@ -128,7 +128,7 @@ Pour les couleurs de l'interface, choisissez des noms qui décrivent leur rôle.
 
 Le rouge pour l'erreur et le vert pour la confirmation sont des conventions. Accompagnez-les d'un message explicite, pour que l'état reste compréhensible si la personne distingue mal ces couleurs.
 
-Pour extraire une palette d'une image, utilisez [Adobe Color](https://color.adobe.com/fr/create/image) ou [Coolors](https://coolors.co/). Dans Figma, la pipette (raccourci I) prélève une couleur sur une image.
+Pour extraire une palette d'une image, utilisez [Adobe Color](https://color.adobe.com/fr/create/image) ou [Coolors](https://coolors.co/). Dans Figma, la pipette (raccourci `I`) prélève une couleur sur une image.
 
 ## Le moodboard
 
@@ -167,7 +167,7 @@ Où chercher : [Pinterest](https://www.pinterest.fr/), [Dribbble](https://dribbb
 
 Cet atelier est facultatif. Le moodboard aide à choisir un style visuel.
 
-Rassemblez 6 à 8 images qui évoquent l'ambiance de votre atelier de la MJC, sur une page "Moodboard" de votre fichier. Tirez-en 3 à 5 couleurs. Testez la police de votre charte avec le nom de votre atelier.
+Rassemblez 6 à 8 images qui évoquent l'ambiance de votre atelier de la MJC sur une page "Moodboard" de votre fichier, puis tirez-en 3 à 5 couleurs et testez la police de votre charte avec le nom de votre atelier.
 
 Rendu : le moodboard dans votre fichier de projet. Indiquez ce que vous retenez des références pour [choisir les styles](/ux-ui/13-style-guide-et-composants/#choisir-les-styles) : une couleur, un traitement des photos ou une association de polices.
 

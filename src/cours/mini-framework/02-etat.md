@@ -2,7 +2,7 @@
 title: "Un état observé et un rendu naïf"
 order: 2
 publishedAt: "2026-10-21"
-updatedAt: "2026-10-23"
+updatedAt: "2026-12-10"
 ---
 
 # Un état observé et un rendu naïf
@@ -49,7 +49,7 @@ export function creerStore<E>(initial: E): Store<E> {
 }
 ```
 
-Le paramètre de type `E` représente la forme de l'état, si bien que le framework peut conserver n'importe quelle valeur sans connaître les ateliers. `creerStore` est une [fabrique](/poo-patterns-frameworks/04-factory/#lire-une-fabrique-qui-garde-une-configuration) : les méthodes renvoyées gardent accès aux variables `etat` et `abonnes` après la fin de l'appel. Cette fermeture les protège comme des champs privés. En revanche, `lire` renvoie l'objet lui-même, sans copie. Si un appelant le modifie directement, le store ne prévient personne, donc notre application passe toujours par `ecrire`.
+Le paramètre de type `E` représente la forme de l'état, ce qui permet au framework de conserver n'importe quelle valeur sans connaître les ateliers. `creerStore` est une [fabrique](/poo-patterns-frameworks/04-factory/#lire-une-fabrique-qui-garde-une-configuration) : les méthodes renvoyées gardent accès aux variables `etat` et `abonnes` après la fin de l'appel. Cette fermeture les protège comme des champs privés. En revanche, `lire` renvoie l'objet lui-même, sans copie. Si un appelant le modifie directement, le store ne prévient personne, donc notre application passe toujours par `ecrire`.
 
 `ecrire` parcourt une copie des abonnés, `[...abonnes]`. Ainsi, une vue abonnée pendant une notification ne reçoit pas cette même notification.
 

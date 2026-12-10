@@ -2,7 +2,7 @@
 title: "Observer les performances et la concurrence"
 order: 7
 publishedAt: "2026-10-30"
-updatedAt: "2026-10-30"
+updatedAt: "2026-12-10"
 ---
 
 # Observer les performances et la concurrence
@@ -56,7 +56,7 @@ En repartant du jeu initial, lire les membres puis les projets ne demande plus q
 
 Dans une vraie application, on limite ce préchargement aux seuls membres affichés sur la page afin d'éviter de charger toute la table `projects`. Certains ORM proposent pour cela un chargement anticipé (*eager loading*) en plus du chargement à la demande (*lazy loading*), même si ce dernier n'existe pas dans tous les outils. Dans tous les cas, on vérifie le nombre réel de requêtes dans les journaux du pilote ou de l'ORM.
 
-Le coût réel dépend aussi de l'endroit où tourne la base. Comme SQLite s'exécute dans le même processus que l'application, il évite l'aller-retour réseau imposé par un serveur PostgreSQL ou MySQL, si bien que plusieurs petites requêtes peuvent y rester rapides. La page [Many Small Queries Are Efficient In SQLite](https://www.sqlite.org/np1queryprob.html) détaille cette différence. Une lecture fluide sous SQLite doit donc être réévaluée si tu changes de moteur.
+Le coût réel dépend aussi de l'endroit où tourne la base. Comme SQLite s'exécute dans le même processus que l'application, il évite l'aller-retour réseau imposé par un serveur PostgreSQL ou MySQL, ce qui permet à plusieurs petites requêtes de rester rapides. La page [Many Small Queries Are Efficient In SQLite](https://www.sqlite.org/np1queryprob.html) détaille cette différence. Une lecture rapide sous SQLite doit donc être réévaluée si tu changes de moteur.
 
 ## Regrouper les écritures d'un import
 
@@ -101,7 +101,7 @@ SELECT id, title FROM projects WHERE owner_id = 1;
 
 Le **plan d'exécution** montre la stratégie choisie par le moteur. Dans SQLite, `SEARCH` indique une recherche ciblée sur une partie des entrées, tandis que `SCAN` signale un parcours complet, qui peut porter sur un index aussi bien que sur la table. Avec seulement cinq projets, parcourir toute la table reste parfois le choix le plus rapide, car le moteur arbitre d'après les index disponibles et les statistiques de la base.
 
-La formulation exacte des plans peut varier d'une version à l'autre. On s'en sert pour diagnostiquer une requête, jamais comme d'un format fiable à analyser dans du code applicatif. La [documentation EXPLAIN QUERY PLAN](https://www.sqlite.org/eqp.html) détaille les différents parcours de tables et d'index.
+La formulation exacte des plans peut varier d'une version à l'autre. On s'en sert pour diagnostiquer une requête, pas comme d'un format fiable à analyser dans du code applicatif. La [documentation EXPLAIN QUERY PLAN](https://www.sqlite.org/eqp.html) détaille les différents parcours de tables et d'index.
 
 Un index composé `(owner_id, status)` peut accélérer une requête qui filtre sur les deux colonnes, et souvent aussi une requête qui filtre uniquement sur `owner_id`. L'ordre des colonnes dépend donc des requêtes les plus fréquentes, et on ne peut pas supposer que cet index aidera un filtre sur `status` seul sans vérifier le plan produit par le moteur.
 
@@ -170,6 +170,6 @@ La première écriture modifie une ligne, mais la seconde n'en modifie aucune pu
 
 Dans SQLite, `BEGIN IMMEDIATE` demande le droit d'écrire dès l'ouverture de la transaction. Si une autre écriture le détient déjà, la connexion attend selon sa configuration ou reçoit une erreur de verrouillage. Toutes les lectures dont dépend la décision d'écriture doivent se dérouler dans cette même transaction, et en cas de reprise, il faut relancer toute la séquence avec des données fraîches.
 
-PostgreSQL fonctionne différemment et propose des niveaux d'isolation ainsi que des verrous par ligne. On y trouve par exemple `SELECT ... FOR UPDATE`, qui ne se transpose pas tel quel dans SQLite. Retiens qu'une transaction garantit l'atomicité, mais ne rend pas automatiquement sûre n'importe quelle suite de lectures et d'écritures.
+PostgreSQL fonctionne différemment et propose des niveaux d'isolation ainsi que des verrous par ligne. On y trouve par exemple `SELECT ... FOR UPDATE`, qui ne se transpose pas tel quel dans SQLite. Une transaction garantit l'atomicité, mais elle ne rend pas automatiquement sûre n'importe quelle suite de lectures et d'écritures.
 
 Une règle comme "ne pas dépasser le nombre de places disponibles" dépend de plusieurs lignes à la fois. Un simple contrôle dans le formulaire ne suffit pas face à deux demandes simultanées : il faut une stratégie adaptée au moteur, combinant contrôle atomique ou verrouillage et gestion explicite du conflit. Pour vérifier tes choix, tu peux consulter les [garanties d'isolation de SQLite](https://www.sqlite.org/isolation.html) et le [contrôle de concurrence de PostgreSQL](https://www.postgresql.org/docs/current/mvcc.html).

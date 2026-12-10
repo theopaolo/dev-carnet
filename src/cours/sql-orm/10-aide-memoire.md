@@ -2,12 +2,12 @@
 title: "Aide-mémoire SQL et ORM"
 order: 10
 publishedAt: "2026-10-30"
-updatedAt: "2026-10-30"
+updatedAt: "2026-12-10"
 ---
 
 # Aide-mémoire SQL et ORM
 
-Cette page rassemble les formes de requêtes et les points de contrôle vus dans le cours, illustrés sur les tables de l'Atelier. Si un terme te manque, le [lexique](/sql-orm/09-lexique/) en donne la définition.
+Cette page rassemble les formes de requêtes et les points de contrôle du cours, illustrés sur les tables de l'Atelier. Si un terme te manque, le [lexique](/sql-orm/09-lexique/) en donne la définition.
 
 ## Lire, relier et compter
 
@@ -61,11 +61,11 @@ ROLLBACK;
 | Ajouter une contrainte au schéma | Migration adaptée au moteur |
 | Observer une lecture SQLite | `EXPLAIN QUERY PLAN SELECT ...` |
 
-Les `?` représentent des valeurs transmises séparément par le pilote, mais ils ne peuvent jamais remplacer un nom de table, une colonne ou un sens de tri. Le [chapitre sur les écritures](/sql-orm/03-ecrire-et-proteger/) détaille comment valider ces valeurs et traiter les erreurs.
+Les `?` représentent des valeurs transmises séparément par le pilote, mais ils ne peuvent pas remplacer un nom de table, une colonne ou un sens de tri. Le [chapitre sur les écritures](/sql-orm/03-ecrire-et-proteger/) détaille comment valider ces valeurs et traiter les erreurs.
 
 ## Adapter une requête à son moteur
 
-Un **dialecte** désigne la variante de SQL comprise par un moteur donné. Le tableau suivant récapitule les syntaxes vues dans le cours, en gardant à l'esprit que la forme des paramètres dépend aussi du pilote et que la configuration du serveur peut modifier la comparaison des textes ou l'interprétation des dates.
+Un **dialecte** désigne la variante de SQL comprise par un moteur donné. Le tableau suivant récapitule les syntaxes par dialecte, en gardant à l'esprit que la forme des paramètres dépend aussi du pilote et que la configuration du serveur peut modifier la comparaison des textes ou l'interprétation des dates.
 
 | Besoin | SQLite | PostgreSQL | MySQL |
 | --- | --- | --- | --- |

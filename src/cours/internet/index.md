@@ -1,11 +1,13 @@
 ---
 title: Internet
 publishedAt: "2026-11-12"
-updatedAt: "2026-11-12"
+updatedAt: "2026-12-10"
 ---
+
 # Internet
 
-TCP fourni une connexion sûr pour transmettre des données entre des machines dans un réseau. Il est très fiable et utilisé pour naviguer le web (http), envoyé des emails (SMTP) et transfert de fichier (FTP). 
-Ce protocole est utile pour des situations où il est nécessaire que la donnée envoyé par une machine et reçu intact par une autre machine. 
+TCP fournit une connexion fiable pour transmettre des données entre deux machines sur un réseau. Il sert notamment à naviguer sur le web (HTTP), à envoyer des e-mails (SMTP) et à transférer des fichiers (FTP).
 
-Pour To establish a connection between two devices, TCP uses a method called a three-way handshake:
+Ce protocole convient aux situations où chaque donnée envoyée par une machine doit être reçue intacte par l'autre.
+
+Pour établir une connexion entre deux appareils, TCP utilise une méthode appelée *three-way handshake* (poignée de main en trois temps).

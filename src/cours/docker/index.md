@@ -2,7 +2,7 @@
 title: Docker
 order: 0
 publishedAt: "2026-09-23"
-updatedAt: "2026-09-24"
+updatedAt: "2026-12-10"
 ---
 
 # Docker
@@ -13,15 +13,15 @@ Docker construit et exécute une application dans un environnement reproductible
 
 Les concepts principaux :
 
-- `Dockerfile` → décrit comment construire une **image**
-- `Image` → environnement exécutable immuable contenant l’application et ses dépendances
-- `Container` → instance en cours d’exécution d’une image
-- `Docker Compose` → orchestre plusieurs services et conteneurs
-- `Volume` → conserve ou partage des données en dehors du cycle de vie d’un conteneur
-- `Registry` → stocke et distribue les images Docker
-- `Git` → stocke et versionne le code source
+- `Dockerfile` → décrit comment construire une **image**
+- `Image` → environnement exécutable immuable contenant l’application et ses dépendances
+- `Container` → instance en cours d’exécution d’une image
+- `Docker Compose` → lance et coordonne plusieurs services et conteneurs
+- `Volume` → conserve ou partage des données en dehors du cycle de vie d’un conteneur
+- `Registry` → stocke et distribue les images Docker
+- `Git` → stocke et versionne le code source
 
-``` mermaid
+```mermaid
 flowchart LR
     accTitle: Cycle de vie d'une image Docker
     accDescr: Du code source au conteneur qui tourne, en passant par le registry.
@@ -44,19 +44,19 @@ flowchart LR
 
 Une **image** est un modèle **immuable**, en lecture seule, à partir duquel Docker crée des conteneurs. Elle peut contenir par exemple :
 
-- un système Linux minimal ;
-- Node.js ;
-- les dépendances npm ;
-- le code compilé ;
-- une commande de démarrage.
+- un système Linux minimal
+- Node.js
+- les dépendances npm
+- le code compilé
+- une commande de démarrage
 
-Un **conteneur** est une instance de cette image en cours d’exécution.
+Un **conteneur** est une instance de cette image en cours d’exécution.
 
 Une même image peut lancer plusieurs conteneurs avec des commandes différentes. Avec l’image `projet-api:1.0` :
 
-- le conteneur API lance `npm start` ;
-- le conteneur de migration lance `npm run db:migrate` ;
-- le conteneur worker lance `npm run worker`.
+- le conteneur API lance `npm start`
+- le conteneur de migration lance `npm run db:migrate`
+- le conteneur worker lance `npm run worker`
 
 Les trois conteneurs partagent le même environnement logiciel et exécutent chacun leur commande.
 
@@ -64,16 +64,16 @@ Les trois conteneurs partagent le même environnement logiciel et exécutent cha
 
 # Docker Compose
 
-Docker Compose décrit et orchestre une application composée de plusieurs services.
+Docker Compose décrit et coordonne une application composée de plusieurs services.
 
 Il se charge :
 
-- de construire ou récupérer les images ;
-- de créer les conteneurs ;
-- de mettre en place leur réseau ;
-- de monter les volumes ;
-- d’injecter leur configuration ;
-- de gérer certaines dépendances de démarrage.
+- de construire ou récupérer les images
+- de créer les conteneurs
+- de mettre en place leur réseau
+- de monter les volumes
+- d’injecter leur configuration
+- de gérer certaines dépendances de démarrage
 
 Exemple :
 
@@ -205,7 +205,7 @@ networks:
   backend:
 ```
 
-Le frontend contacte l’API. L’API contacte PostgreSQL. Le frontend ne peut pas joindre PostgreSQL, car ils ne partagent aucun réseau.
+Le frontend contacte l’API, qui contacte PostgreSQL. En revanche, le frontend ne peut pas joindre PostgreSQL directement, car ces deux services ne partagent aucun réseau.
 
 Pour un environnement de développement simple, le réseau `default` suffit.
 
@@ -247,11 +247,11 @@ dist
 
 Ce fichier sert à :
 
-- accélérer les builds ;
-- ne pas envoyer de fichiers inutiles ;
-- ne pas inclure un secret par accident.
+- accélérer les builds
+- éviter d’envoyer des fichiers inutiles
+- empêcher l’inclusion accidentelle d’un secret
 
-Documentation : https://docs.docker.com/reference/compose-file/build/
+Documentation : https://docs.docker.com/reference/compose-file/build/
 
 ------------------------------------------------------------------------
 
@@ -259,11 +259,11 @@ Documentation : https://docs.docker.com/reference/compose-file/build/
 
 Un conteneur possède son propre système de fichiers.
 
-Les modifications effectuées pendant son exécution sont écrites dans sa **couche writable**. Cette couche s’ajoute au-dessus de l’image, qui reste en lecture seule.
+Les modifications effectuées pendant son exécution sont écrites dans sa **couche inscriptible** (*writable layer*). Cette couche s’ajoute au-dessus de l’image, qui reste en lecture seule.
 
-Par exemple PostgreSQL écrit ses données dans : `/var/lib/postgresql/data`
+Par exemple, PostgreSQL écrit ses données dans `/var/lib/postgresql/data`.
 
-Sans volume, ces données appartiennent au conteneur. Si le conteneur est supprimé, sa **couche writable** disparaît avec lui.
+Sans volume, ces données appartiennent au conteneur. Si le conteneur est supprimé, sa **couche inscriptible** disparaît avec lui.
 
 ## Volume nommé
 
@@ -285,11 +285,11 @@ Ici `db_data` est un volume Docker.
 
 On peut supprimer puis recréer le conteneur PostgreSQL tout en conservant :
 
-- les tables ;
-- les lignes ;
-- les index ;
-- les utilisateurs ;
-- les données internes PostgreSQL.
+- les tables
+- les lignes
+- les index
+- les utilisateurs
+- les données internes de PostgreSQL
 
 Le volume possède un cycle de vie indépendant du conteneur.
 
@@ -299,7 +299,7 @@ Attention : `docker compose down` supprime les conteneurs et conserve les volume
 
 # Bind mounts
 
-Un bind mount connecte directement un fichier ou dossier de la machine hôte au conteneur.
+Un *bind mount* connecte directement un fichier ou un dossier de la machine hôte au conteneur.
 
 ``` yaml
 volumes:
@@ -387,16 +387,16 @@ Compose attend que le service se termine avec un code de sortie `0`.
 
 Cette condition convient aux :
 
-- migrations ;
-- initialisations ;
-- générations de fichiers ;
-- tâches ponctuelles.
+- migrations
+- initialisations
+- générations de fichiers
+- tâches ponctuelles
 
 ------------------------------------------------------------------------
 
 # Healthchecks
 
-Un healthcheck vérifie qu’un service répond, pas seulement que son conteneur tourne.
+Un *healthcheck* vérifie qu’un service répond, pas seulement que son conteneur tourne.
 
 Exemple PostgreSQL :
 
@@ -443,16 +443,13 @@ services:
 
 L’image peut contenir :
 
-- Node.js ;
-- l’application ;
-- Drizzle ;
-- les dépendances ;
-- les scripts npm.
+- Node.js
+- l’application
+- Drizzle
+- les dépendances
+- les scripts npm
 
-Chaque conteneur choisit ce qu’il exécute.
-
-1.  Le service `migrate` effectue son travail puis s’arrête.
-2.  Le service `api` reste actif et écoute les requêtes HTTP.
+Chaque conteneur exécute ensuite sa propre commande : le service `migrate` applique les migrations puis s’arrête, tandis que le service `api` reste actif et écoute les requêtes HTTP.
 
 Vous évitez ainsi de maintenir :
 
@@ -486,14 +483,14 @@ command: >
   '
 ```
 
-Pour un environnement de développement simple, ça passe. Un conteneur par application reste plus lisible : `app1` (Vite, port 5173) appelle `app2` (API, port 8787), qui appelle `postgres` (port 5432).
+Pour un environnement de développement simple, cette approche peut suffire. Cependant, séparer chaque application dans son propre conteneur reste plus lisible : `app1` (Vite, port 5173) appelle `app2` (API, port 8787), qui appelle `postgres` (port 5432).
 
-Vous obtenez :
+Vous obtenez ainsi :
 
-- des logs distincts ;
-- des healthchecks distincts ;
-- des redémarrages indépendants ;
-- une meilleure visibilité de l’état de chaque service.
+- des logs distincts
+- des healthchecks distincts
+- des redémarrages indépendants
+- une meilleure visibilité de l’état de chaque service
 
 Vous pouvez lancer `docker compose logs app1` ou `docker compose restart app2` sans toucher aux autres services.
 
@@ -528,10 +525,7 @@ environment:
 
 Compose remplace `${DATABASE_URL}` avant de démarrer le conteneur.
 
-La valeur vient :
-
-- du shell ;
-- d’un fichier `.env`.
+La valeur vient soit du shell, soit d’un fichier `.env`.
 
 ## Valeur par défaut
 
@@ -539,9 +533,7 @@ La valeur vient :
 POSTGRES_USER: ${POSTGRES_USER:-monapp}
 ```
 
-signifie :
-
-> utilise `POSTGRES_USER` si elle existe, sinon `monapp`.
+Cela signifie : utilisez `POSTGRES_USER` si la variable existe, sinon prenez `monapp` par défaut.
 
 ## Variable obligatoire
 
@@ -561,10 +553,10 @@ Documentation : https://docs.docker.com/compose/how-tos/environment-variables/v
 
 Ne stockez pas de vrais secrets dans :
 
-- le Dockerfile ;
-- `compose.yaml` ;
-- Git ;
-- l’image Docker.
+- le Dockerfile
+- `compose.yaml`
+- Git
+- l’image Docker
 
 À éviter :
 
@@ -573,9 +565,9 @@ environment:
   BETTER_AUTH_SECRET: abc123supersecret
 ```
 
-## `.env` local
+## `.env` local
 
-En développement, un `.env` non commité suffit en général.
+En développement, un fichier `.env` ignoré par Git suffit en général.
 
 ``` yaml
 BETTER_AUTH_SECRET=...
@@ -622,10 +614,10 @@ secrets:
 
 Le secret devient disponible dans le conteneur sous : `/run/secrets/better_auth_secret`
 
-Attention : un Docker Secret devient un **fichier**, pas une variable d’environnement. Une application qui lit `process.env.BETTER_AUTH_SECRET` ne le trouvera pas. Deux solutions :
+Attention : un Docker Secret devient un **fichier**, pas une variable d’environnement. Une application qui lit `process.env.BETTER_AUTH_SECRET` ne le trouvera donc pas. Vous avez deux options :
 
-- lire le fichier depuis l’application ;
-- injecter le secret autrement.
+- lire le fichier depuis l’application
+- injecter le secret par un autre mécanisme
 
 En développement local, un `.env` ignoré par Git suffit. En production, préférez un gestionnaire de secrets, un Docker Secret ou un secret de CI.
 
@@ -643,51 +635,32 @@ Un Dockerfile multi-stage sépare le développement, le build et la production d
 
 Pour des projets Node.js / TypeScript :
 
-1.  Utiliser le **nom du service comme hostname** : `db:5432`, `redis:6379`, `api:3000`, plutôt que des IP.
-
-2.  Ne déclarer des `networks:` explicites qu’en cas de besoin d’isolation. Le réseau `default` suffit souvent.
-
-3.  Utiliser `service_healthy` pour une base de données plutôt que `service_started` si le service suivant doit immédiatement s’y connecter.
-
-4.  Utiliser `service_completed_successfully` pour les migrations, setups ou tâches ponctuelles.
-
-5.  Ajouter un `healthcheck` aux services dont d’autres dépendent.
-
-6.  Ne pas commiter de vrais secrets dans `compose.yaml`.
-
-7.  Utiliser un `.env` ignoré par Git pour le développement et un mécanisme de secrets adapté pour la production.
-
-8.  Utiliser : `${VAR:-default}` pour les valeurs ayant un fallback acceptable.
-
-9.  Utiliser : `${VAR:?required}` pour les variables obligatoires.
-
-10. Éviter `container_name:` sans raison particulière.
-
-11. Exposer avec `ports:` uniquement les services que l’hôte doit pouvoir atteindre.
-
+1. Utiliser le **nom du service comme nom d’hôte** (*hostname*) : `db:5432`, `redis:6379`, `api:3000`, plutôt que des adresses IP.
+2. Ne déclarer des `networks:` explicites qu’en cas de besoin d’isolation, car le réseau `default` suffit souvent.
+3. Utiliser `service_healthy` pour une base de données plutôt que `service_started` si le service suivant doit immédiatement s’y connecter.
+4. Utiliser `service_completed_successfully` pour les migrations, initialisations ou tâches ponctuelles.
+5. Ajouter un `healthcheck` aux services dont d’autres dépendent.
+6. Ne pas versionner de vrais secrets dans `compose.yaml`.
+7. Utiliser un `.env` ignoré par Git pour le développement et un mécanisme de secrets adapté pour la production.
+8. Utiliser `${VAR:-default}` pour les variables qui acceptent une valeur par défaut.
+9. Utiliser `${VAR:?required}` pour les variables obligatoires.
+10. Éviter `container_name:` sans raison particulière.
+11. Exposer avec `ports:` uniquement les services que l’hôte doit pouvoir atteindre.
 12. Utiliser des volumes nommés pour les données persistantes.
-
 13. Utiliser des bind mounts pour le code source pendant le développement.
-
-14. Garder les `node_modules` Linux dans le conteneur plutôt que de réutiliser ceux de macOS ou Windows.
-
-15. Maintenir un `.dockerignore`, surtout avec `context: .`
-
-16. Utiliser une image commune avec des commandes différentes pour des services comme `api`, `migrate` et `worker` lorsqu’ils partagent le même environnement.
-
+14. Garder les `node_modules` Linux dans le conteneur plutôt que de réutiliser ceux de macOS ou Windows.
+15. Maintenir un `.dockerignore`, surtout avec `context: .`.
+16. Utiliser une image commune avec des commandes différentes pour des services comme `api`, `migrate` et `worker` lorsqu’ils partagent le même environnement.
 17. Préférer un Dockerfile multi-stage pour séparer développement, build et production.
-
 18. Construire l’image de production une seule fois, puis déployer cette même image en staging et en production.
-
-19. Identifier les images avec un numéro de version ou un SHA Git plutôt que de dépendre uniquement de `latest`.
-
-20. Lancer `docker compose config` pour voir ce que Compose va exécuter, variables résolues.
+19. Identifier les images avec un numéro de version ou un SHA Git plutôt que de dépendre uniquement de `latest`.
+20. Lancer `docker compose config` pour voir ce que Compose va exécuter, une fois les variables résolues.
 
 ------------------------------------------------------------------------
 
 # Modèle mental à retenir
 
-> **Git versionne le code. Docker construit un artefact exécutable. Le registry distribue cet artefact. Compose organise son exécution. Les volumes conservent les données qui doivent survivre aux conteneurs.**
+> **Git versionne le code source, Docker en construit un artefact exécutable et le registry distribue cet artefact. Compose coordonne ensuite l’exécution des services, tandis que les volumes conservent les données qui doivent survivre aux conteneurs.**
 
 ## Pour aller plus loin
 

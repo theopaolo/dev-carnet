@@ -2,14 +2,14 @@
 title: "Repères AI Act et RGPD"
 order: 1
 publishedAt: "2026-09-24"
-updatedAt: "2026-09-25"
+updatedAt: "2026-12-10"
 ---
 
 # Repères AI Act et RGPD
 
 Guide pratique pour les développeurs qui construisent un produit avec de l'IA ou des données personnelles : ce que disent les textes, les dates, les chiffres et ce que cela change dans le code.
 
->Ce guide sert à poser les bonnes questions. Il ne remplace pas l'avis d'un juriste ou du DPO sur un projet réel. Les numéros d'articles renvoient au règlement IA (RIA) sauf mention "RGPD".
+> Ce guide sert à poser les bonnes questions. Il ne remplace pas l'avis d'un juriste ou du DPO sur un projet réel. Les numéros d'articles renvoient au règlement IA (RIA) sauf mention "RGPD".
 
 ## L'essentiel en dix points
 
@@ -170,7 +170,7 @@ Le RIA ne régule pas l'IA en bloc. Il classe les usages en niveaux et attache d
 
 ## Classer un usage
 
-Partez de l'usage prévu, pas du nom du modèle. Posez les questions dans l'ordre. Un système peut cumuler haut risque et transparence. La question des données personnelles se pose en parallèle, quelle que soit la réponse.
+Partez de l'usage prévu, et non du nom du modèle, puis posez les questions dans l'ordre ci-dessous. Un même système peut cumuler les obligations de haut risque et de transparence, tandis que la question des données personnelles se pose en parallèle, quelle que soit la réponse.
 
 <div class="legal-flow diagram">
   <ol class="legal-flow-steps">
@@ -265,15 +265,15 @@ Le RGPD s'applique à chaque étape où passe une donnée personnelle : données
 
 Consentement, contrat, obligation légale, intérêts vitaux, mission d'intérêt public, intérêt légitime. Un organisme public, comme un collège, s'appuie sur sa mission d'intérêt public. Une entreprise invoque souvent l'intérêt légitime, à condition de mettre en balance les droits des personnes.
 
-### Les droits des personnes RGPD, articles 12 à 22
+### Les droits des personnes (RGPD, articles 12 à 22)
 
 Accès, rectification, effacement, limitation, portabilité, opposition. L'article 22 donne le droit de ne pas faire l'objet d'une décision entièrement automatisée qui produit un effet juridique ou similaire, comme un refus d'embauche sans intervention humaine.
 
-### Quand faire une AIPD RGPD, article 35
+### Quand faire une AIPD (RGPD, article 35)
 
 L'analyse d'impact est obligatoire si le traitement figure sur la liste publiée par la CNIL, ou s'il remplit au moins deux des neuf critères du CEPD : personnes vulnérables (mineurs, salariés), usage innovant comme l'IA, évaluation ou notation, décision automatisée, données sensibles, grande échelle, croisement de données, surveillance systématique, exclusion d'un droit ou d'un service. Un produit d'IA destiné à des élèves ou à des salariés remplit presque toujours deux critères.
 
-### Les transferts hors de l'UE RGPD, chapitre V
+### Les transferts hors de l'UE (RGPD, chapitre V)
 
 Appeler l'API d'un fournisseur américain transfère les données du prompt hors de l'UE. Vérifiez sur quoi le transfert repose : certification du fournisseur au Data Privacy Framework UE-États-Unis, clauses contractuelles types, ou traitement en région UE garanti par contrat. Un paramètre "zéro conservation" dans l'API ne dit rien du lieu de traitement.
 
@@ -337,7 +337,7 @@ Ouvrez le texte officiel quand une décision en dépend. Les articles de blog et
 <thead><tr><th>Document</th><th>Pourquoi l'ouvrir</th></tr></thead>
 <tbody>
 <tr><td><a href="https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:02024R1689-20260727">RIA consolidé au 27 juillet 2026</a></td><td>Lire un article à jour. Version de lecture sans valeur juridique.</td></tr>
-<tr><td><a href="https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:32024R1689">Règlement (UE) 2024/1689</a></td><td>Le texte publié au Journal officiel, qui fait foi.</td></tr>
+<tr><td><a href="https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:32024R1689">Règlement (UE) 2024/1689</a></td><td>Le texte officiel publié au Journal officiel, version juridique de référence.</td></tr>
 <tr><td><a href="https://eur-lex.europa.eu/legal-content/FR/ALL/?uri=OJ%3AL_202601744">Règlement (UE) 2026/1744, Omnibus numérique sur l'IA</a></td><td>Nouvelles dates, article 4 assoupli, délai de marquage, nouvelle interdiction.</td></tr>
 <tr><td><a href="https://www.cnil.fr/fr/entree-en-vigueur-du-reglement-europeen-sur-lia-les-premieres-questions-reponses-de-la-cnil">CNIL : premières questions-réponses sur le RIA</a></td><td>Le point de départ : pyramide, calendrier, articulation avec le RGPD. Mise à jour le 17 août 2026.</td></tr>
 <tr><td><a href="https://www.cnil.fr/fr/ia-et-rgpd-la-cnil-publie-ses-nouvelles-recommandations-pour-accompagner-une-innovation-responsable">CNIL : recommandations IA et RGPD</a></td><td>Fiches pratiques pour développer un système d'IA : base légale, information, droits.</td></tr>

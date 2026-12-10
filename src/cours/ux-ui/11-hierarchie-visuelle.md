@@ -2,7 +2,7 @@
 title: 'La hiérarchie visuelle'
 order: 11
 publishedAt: "2026-09-28"
-updatedAt: "2026-11-30"
+updatedAt: "2026-12-10"
 ---
 
 # La hiérarchie visuelle
@@ -28,9 +28,9 @@ Une couleur seule ne suffit pas à expliquer un état. Écrivez "Indisponible" o
 
 ## Où regarder en premier
 
-La hiérarchie visuelle indique quoi lire en premier. Le titre identifie la page. Les autres styles distinguent la description, les informations pratiques et les actions.
+La hiérarchie visuelle indique quoi lire en premier : le titre identifie la page, tandis que les autres styles distinguent la description, les informations pratiques et les actions.
 
-Dans une étude publiée en 2006, Gitte Lindgaard et son équipe ont recueilli des jugements sur l'attrait visuel de pages web après 50 millisecondes d'affichage. Cette première impression porte sur l'apparence de la page. Elle ne dit pas si la personne saura y réserver une séance.
+Dans une étude publiée en 2006, Gitte Lindgaard et son équipe ont recueilli des jugements sur l'attrait visuel de pages web après 50 millisecondes d'affichage. Cette première impression porte sur l'apparence de la page, mais elle ne dit pas si la personne saura y réserver une séance.
 
 Si le titre, la description et les mentions secondaires ont le même traitement, leur ordre d'importance est difficile à repérer.
 
@@ -108,7 +108,7 @@ Gardez moins d'espace entre un libellé et son champ qu'entre deux champs. Sépa
 
 Plissez les yeux devant votre écran (le *squint test*), ou floutez une capture, pour repérer les éléments qui dominent la page. Si une décoration ressort davantage que le titre ou l'action principale, revoyez sa taille, son contraste ou sa place. Vérifiez ensuite la lisibilité des textes sans le flou.
 
-Essayez sur ces trois pages. Pour chacune, qu'est-ce que vous voyez en premier ? Quel levier produit cet effet ?
+Essayez sur ces trois pages en vous demandant, pour chacune, ce que vous voyez en premier et quel levier produit cet effet.
 
 <img src="/ressources/ux-ui/site-balavoine.webp" alt="Portfolio de Clément Balavoine : une moitié noire presque vide avec un petit texte, l'autre moitié occupée par une grande photo." width="1200" height="707" loading="lazy">
 

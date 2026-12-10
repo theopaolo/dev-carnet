@@ -2,7 +2,7 @@
 title: 'Comment fonctionne un moteur de recherche'
 order: 1
 publishedAt: "2026-10-01"
-updatedAt: "2026-10-02"
+updatedAt: "2026-12-10"
 ---
 
 # Comment fonctionne un moteur de recherche
@@ -35,7 +35,7 @@ Dans sa [présentation du classement des résultats](https://www.google.com/sear
 
 ## Reconnaître les éléments d'une page de résultats
 
-La page de résultats, appelée **SERP** (Search Engine Results Page) dans les outils SEO, rassemble plusieurs types de réponses dont la présence varie selon la recherche.
+La page de résultats, appelée **SERP** (*Search Engine Results Page*) dans les outils SEO, rassemble plusieurs types de réponses dont la présence varie selon la recherche.
 
 | Élément | Comment le reconnaître |
 | --- | --- |
@@ -47,7 +47,7 @@ La page de résultats, appelée **SERP** (Search Engine Results Page) dans les o
 
 <figure class="course-figure">
 <img src="/ressources/seo-geo/google-pack-local.webp" width="900" height="1044" loading="lazy" alt="Recherche Google salle d'escalade lyon débutant. Une carte de Lyon apparaît au-dessus de trois fiches de salles avec photo, note, adresse et heure de fermeture.">
-<figcaption>Recherche "salle d'escalade lyon débutant", le 1er octobre 2026, sans compte Google. Les résultats locaux occupent le premier écran. Les notes, adresses et horaires viennent des fiches d'établissement. Capture de Google Search.</figcaption>
+<figcaption>Recherche "salle d'escalade lyon débutant" (1er octobre 2026, sans compte Google) : les résultats locaux occupent le premier écran, avec des notes, adresses et horaires issus des fiches d'établissement. Capture de Google Search.</figcaption>
 </figure>
 
 <figure class="course-figure">
@@ -59,7 +59,7 @@ Les sources de cet Aperçu IA comprennent une marque de matériel et des sites s
 
 <aside class="course-note">
 
-Cherchez "escalade lyon", puis "escalade bloc ou voie". Repérez le premier élément affiché pour chaque recherche. Pourquoi les résultats diffèrent-ils ?
+Cherchez "escalade lyon", puis "escalade bloc ou voie", et repérez le premier élément affiché pour chaque requête : pourquoi les résultats diffèrent-ils ?
 
 Pour voir les annonces, désactivez votre bloqueur de publicité, y compris celui intégré à Helium.
 

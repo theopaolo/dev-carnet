@@ -2,7 +2,7 @@
 title: 'Annexe : cheat-sheet SEO'
 order: 8
 publishedAt: "2026-10-02"
-updatedAt: "2026-10-02"
+updatedAt: "2026-12-10"
 ---
 
 # Annexe : cheat-sheet SEO
@@ -59,7 +59,7 @@ Google peut reformuler le titre et l'extrait. Le JSON-LD peut rendre une page é
 - [ ] Une page supprimée sans remplacement équivalent renvoie `404`.
 - [ ] Si un sitemap est fourni, il liste les URL canoniques à indexer et reste accessible à l'adresse déclarée.
 
-`robots.txt` contrôle l'exploration, `noindex` contrôle l'indexation. Pour lire un `noindex`, le robot doit pouvoir explorer la page. Aucun des deux ne protège les données privées : utilisez un contrôle d'accès.
+`robots.txt` contrôle l'exploration, tandis que `noindex` contrôle l'indexation. Pour lire un `noindex`, le robot doit pouvoir explorer la page. Aucun des deux ne protège les données privées : utilisez un contrôle d'accès.
 
 [Revoir les règles d'exploration](/seo-geo/02-seo-technique/#distinguer-robotstxt-et-noindex).
 
@@ -79,7 +79,7 @@ Google peut reformuler le titre et l'extrait. Le JSON-LD peut rendre une page é
 | INP : réponse aux interactions | ≤ 200 ms |
 | CLS : stabilité visuelle | ≤ 0,1 |
 
-Évaluez mobile et ordinateur séparément. Lighthouse aide au diagnostic, mais son test au chargement ne mesure pas l'INP réel des visiteurs. Utilisez les données de terrain lorsqu'elles sont disponibles. Une page rapide doit aussi répondre à la recherche. [web.dev, mesures et seuils](https://web.dev/articles/vitals).
+Évaluez mobile et ordinateur séparément. Lighthouse aide au diagnostic, mais son test au chargement ne mesure pas l'INP réel des visiteurs : consultez donc les données de terrain lorsqu'elles sont disponibles, sans oublier qu'une page rapide doit avant tout répondre à la recherche. [web.dev, mesures et seuils](https://web.dev/articles/vitals).
 
 ## Après publication
 

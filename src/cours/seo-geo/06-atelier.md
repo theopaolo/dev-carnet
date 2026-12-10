@@ -2,7 +2,7 @@
 title: "Atelier : corriger la page de Prise d'Air"
 order: 6
 publishedAt: "2026-10-01"
-updatedAt: "2026-10-02"
+updatedAt: "2026-12-10"
 ---
 
 # Atelier : corriger la page de Prise d'Air
@@ -27,7 +27,7 @@ Corrigez le HTML pour que :
 - un visiteur trouve l'adresse, les horaires et les conditions de la séance découverte sans cliquer, sur ordinateur comme sur téléphone,
 - une personne au clavier ou avec un lecteur d'écran puisse lire la page et suivre ses liens.
 
-Gardez les informations de la salle : séance de 1 h 30 à 18 €, chaussons compris, dès 8 ans, avec un adulte jusqu'à 14 ans. Les autres pages du site n'existent pas. Faites pointer les liens vers des sections de la page, par exemple `href="#tarifs"`.
+Gardez les informations de la salle : séance de 1 h 30 à 18 €, chaussons compris, dès 8 ans, avec un adulte jusqu'à 14 ans. Comme les autres pages du site n'existent pas, faites pointer les liens vers des sections de la page, par exemple `href="#tarifs"`.
 
 Lighthouse analyse seulement les pages servies en **HTTP**. Ouvrez la page avec un serveur local, par exemple Live Server dans VS Code, `npx serve` ou `python3 -m http.server`. Lancez Lighthouse avant et après vos corrections, sur Mobile, avec les catégories SEO et Accessibilité. Lighthouse ne repère pas tout : lisez aussi le code et affichez la page à 360 px de large.
 
@@ -50,7 +50,7 @@ Exemple : "Le menu utilise des `span` avec `onclick`. Je les remplace par des li
 - Le titre "Accueil" est vague et la **meta description** manque.
 - La balise `noindex` demande de ne pas indexer la page. `meta keywords` n'aide pas Google.
 - Le titre principal est un `div` et les niveaux de titres sont mal organisés.
-- Les éléments du menu sont des `span` cliquables. Tab ne les atteint pas et les robots ne suivent pas leurs adresses. Le lien "Réserver" mène à `#`.
+- Les éléments du menu sont des `span` cliquables : la touche Tab ne les atteint pas et les robots ne suivent pas leurs adresses. Le lien "Réserver" mène à `#`.
 - Les images n'ont pas d'**alternative textuelle**. L'adresse et les horaires sont uniquement dans une image.
 - Le texte d'accueil ne donne pas d'information sur la séance ou le lieu.
 - Les tarifs affichent une ancienne date et leur lien s'appelle "ici". Le PDF n'existe pas : écrivez le tarif dans la page.
@@ -73,7 +73,7 @@ Ces exercices sont facultatifs.
 <details class="course-details">
 <summary>Préparer un article pour débutants</summary>
 
-Trouvez une question dans les suggestions de Google. Proposez un titre, deux ou trois sections et un court paragraphe qui donne la réponse. Ajoutez un lien vers une page utile de Prise d'Air. Si vous utilisez une IA, indiquez ce que vous avez vérifié.
+Trouvez une question dans les suggestions de Google, puis proposez un titre, deux ou trois sections et un court paragraphe qui donne la réponse, accompagné d'un lien vers une page utile de Prise d'Air. Si vous utilisez une IA, indiquez ce que vous avez vérifié.
 
 </details>
 

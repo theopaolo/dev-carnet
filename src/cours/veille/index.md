@@ -2,7 +2,7 @@
 title: 'Veille'
 order: 9
 publishedAt: "2026-09-23"
-updatedAt: "2026-09-23"
+updatedAt: "2026-12-10"
 ---
 
 # Veille
@@ -17,30 +17,30 @@ updatedAt: "2026-09-23"
 | [Schneier on Security](https://www.schneier.com/) | Blog |
 | [No Limit Sécu](https://www.nolimitsecu.fr/) | Podcast |
 
-## RGPD & Législation
+## RGPD et législation
 
 | Source | Type |
 | --- | --- |
 | [CNIL](https://www.cnil.fr/) | Autorité officielle FR |
 | [La Quadrature du Net](https://www.laquadrature.net/) | Analyse politique |
-| [Mouton Numérique](https://mouton-numerique.org/) | Critique & société |
+| [Mouton Numérique](https://mouton-numerique.org/) | Critique et société |
 
 ## Frontend
 
-### CSS & HTML
+### CSS et HTML
 
 | Source | Type |
 | --- | --- |
 | [Ahmad Shadeed](https://ishadeed.com/) | Blog |
 | [Lea Verou](https://lea.verou.me/) | Blog |
-| [Stephanie Eckles – Modern CSS](https://moderncss.dev/) | Blog |
+| [Stephanie Eckles, Modern CSS](https://moderncss.dev/) | Blog |
 | [Bram.us](http://Bram.us) | Blog |
-| [CSS-Tricks](https://css-tricks.com/) | Blog / Référence |
+| [CSS-Tricks](https://css-tricks.com/) | Blog / référence |
 | [La Cascade](https://la-cascade.io/) | Blog FR |
 | [The HTML Review](https://thehtml.review/) | Magazine |
-| [Codrops](https://tympanus.net/codrops/) | Inspiration & tutos |
+| [Codrops](https://tympanus.net/codrops/) | Inspiration et tutoriels |
 
-### JS & Web Platform
+### JS et Web Platform
 
 | Source | Type |
 | --- | --- |
@@ -54,7 +54,7 @@ updatedAt: "2026-09-23"
 | --- | --- |
 | [Use The Index, Luke](https://use-the-index-luke.com/) | Référence SQL |
 
-## Architecture & ingénierie
+## Architecture et ingénierie
 
 | Source | Type |
 | --- | --- |
@@ -66,11 +66,11 @@ updatedAt: "2026-09-23"
 | --- | --- |
 | [Access42](https://access42.net/blog/) | Blog FR |
 
-## UX & Design
+## UX et design
 
 | Source | Type |
 | --- | --- |
-| [Stéphanie Walter](https://stephaniewalter.design/blog/) | Blog + Newsletter |
+| [Stéphanie Walter](https://stephaniewalter.design/blog/) | Blog et newsletter |
 
 ## Info généraliste tech
 
@@ -82,7 +82,7 @@ updatedAt: "2026-09-23"
 | [Smashing Magazine](https://www.smashingmagazine.com/) | Magazine |
 | [ByteByteGo](https://blog.bytebytego.com/) | Blog systèmes |
 
-## Numérique éthique & communs
+## Numérique éthique et communs
 
 | Source | Type |
 | --- | --- |
@@ -90,18 +90,18 @@ updatedAt: "2026-09-23"
 | [Standblog](https://standblog.org/blog/) | Blog FR |
 | [Low-Tech Magazine](https://solar.lowtechmagazine.com/) | Magazine |
 
-## Culture tech & inspiration
+## Culture tech et inspiration
 
 | Source | Type |
 | --- | --- |
 | [Dense Discovery](https://www.densediscovery.com/) | Newsletter |
-| [Maggie Appleton](https://maggieappleton.com/) | Digital garden |
+| [Maggie Appleton](https://maggieappleton.com/) | Jardin numérique |
 
 ## Newsletters
 
 | Source | Focus |
 | --- | --- |
-| [JavaScript Weekly](https://javascriptweekly.com/) | JS  |
+| [JavaScript Weekly](https://javascriptweekly.com/) | JS |
 | [Frontend Focus](https://frontendfoc.us/) | Frontend |
 | [Sidebar.io](http://Sidebar.io) | Design |
 | [The Pragmatic Engineer](https://newsletter.pragmaticengineer.com/) | Ingénierie |

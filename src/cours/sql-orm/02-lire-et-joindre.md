@@ -2,14 +2,14 @@
 title: "Lire et joindre les données"
 order: 2
 publishedAt: "2026-10-30"
-updatedAt: "2026-10-30"
+updatedAt: "2026-12-10"
 ---
 
 # Lire et joindre les données
 
-Imagine une page de l'Atelier qui liste les projets actifs avec le nom de leur propriétaire. Le titre se trouve dans `projects`, mais le pseudonyme du propriétaire vit dans `members`. Dans ce chapitre, on commence par interroger une seule table, puis on apprend à relier plusieurs tables sans perdre au passage les membres qui n'ont encore créé aucun projet.
+Imagine une page de l'Atelier qui liste les projets actifs avec le nom de leur propriétaire. Le titre se trouve dans `projects`, mais le pseudonyme du propriétaire vit dans `members`. Pour répondre à ce besoin, il faut savoir interroger une table avec précision, puis relier plusieurs tables sans perdre au passage les membres qui n'ont encore créé aucun projet.
 
-Toutes les requêtes qui suivent s'appuient sur le [jeu de données du cours](/sql-orm/#ressources) sans jamais le modifier, et conservent les noms anglais des tables et des colonnes.
+Toutes les requêtes qui suivent s'appuient sur le [jeu de données du cours](/sql-orm/#ressources) sans le modifier, et conservent les noms anglais des tables et des colonnes.
 
 ## Sélectionner les colonnes utiles
 
@@ -76,7 +76,7 @@ SELECT handle FROM members WHERE invited_by <> 1 ORDER BY id;
 
 La première requête ne renvoie rien, alors que la deuxième trouve bien theo et ines. Quant à la troisième, elle ne renvoie que chloe, invitée par ada (identifiant 2), et laisse de côté theo et ines.
 
-Pourquoi ce résultat ? Parce qu'en SQL, toute comparaison classique avec `NULL` (`=` ou `<>`) donne un résultat inconnu, que `WHERE` rejette aussitôt. Si tu veux inclure aussi les membres sans invitant dans la troisième requête, il faut écrire `invited_by <> 1 OR invited_by IS NULL`. À l'inverse, pour ne garder que les lignes qui possèdent une valeur, on utilise `IS NOT NULL`.
+En SQL, toute comparaison classique avec `NULL` (`=` ou `<>`) donne un résultat inconnu, que `WHERE` rejette aussitôt. Si tu veux inclure aussi les membres sans invitant dans la troisième requête, il faut écrire `invited_by <> 1 OR invited_by IS NULL`. À l'inverse, pour ne garder que les lignes qui possèdent une valeur, on utilise `IS NOT NULL`.
 
 ## Trier avant de découper
 
@@ -92,7 +92,7 @@ LIMIT 2 OFFSET 0;
 
 Cette requête renvoie `Éthique des données`, puis `Typographie variable`. Le mot-clé `DESC` trie du plus récent au plus ancien (du plus grand au plus petit), alors que `ASC`, appliqué par défaut, fait l'inverse. Ensuite, `LIMIT 2` ne garde que deux résultats et `OFFSET 0` démarre dès la première ligne.
 
-Même avec un tri stable, les données peuvent changer entre deux appels : si un nouveau projet est ajouté pendant que l'utilisateur lit la page 1, un décalage par `OFFSET` risque de lui montrer un doublon sur la page 2. Le [chapitre sur la performance](/sql-orm/07-performance-et-concurrence/) montre comment éviter ce piège avec la pagination par curseur.
+Même avec un tri stable, les données peuvent changer entre deux appels : si un nouveau projet est ajouté pendant que l'utilisateur lit la page 1, un décalage par `OFFSET` risque de lui montrer un doublon sur la page 2. Le [chapitre sur la performance](/sql-orm/07-performance-et-concurrence/) montre comment éviter ce décalage avec la pagination par curseur.
 
 ## Relier un projet à son propriétaire
 
@@ -107,7 +107,7 @@ ORDER BY p.id;
 
 Dans cette requête, `p` et `m` sont des alias temporaires pour `projects` et `members` : ils raccourcissent l'écriture et lèvent toute ambiguïté entre `p.id` et `m.id`. Le résultat contient cinq lignes, avec theo comme propriétaire des projets 1 et 3.
 
-Écrit seul, `JOIN` est un raccourci pour `INNER JOIN`. Il ne conserve que les paires qui vérifient la condition `ON` : comme ines ne possède aucun projet, elle n'apparaît tout simplement pas dans le résultat.
+Écrit seul, `JOIN` est un raccourci pour `INNER JOIN`. Il ne conserve que les paires qui vérifient la condition `ON` : comme ines ne possède aucun projet, elle n'apparaît pas dans le résultat.
 
 ## Garder aussi les membres sans projet
 
@@ -164,9 +164,9 @@ WHERE p.id = 2
 ORDER BY m.id;
 ```
 
-Sur `Typographie variable`, theo intervient comme `dev`, ada comme `auteur` et chloe comme `design`. Comme ce rôle dépend du couple membre-projet, la même personne peut tout à fait occuper un autre rôle sur un autre projet.
+Sur `Typographie variable`, theo intervient comme `dev`, ada comme `auteur` et chloe comme `design`. Comme ce rôle dépend du couple membre-projet, la même personne peut occuper un autre rôle sur un autre projet.
 
-Puisqu'un membre peut contribuer à plusieurs projets, une jointure peut le faire apparaître plusieurs fois. Si tu ne veux chaque contributeur qu'une seule fois, ajoute `SELECT DISTINCT m.id, m.handle` pour retirer les doublons. En revanche, n'utilise jamais `DISTINCT` comme rustine pour cacher une condition `ON` oubliée ou mal écrite.
+Puisqu'un membre peut contribuer à plusieurs projets, une jointure peut le faire apparaître plusieurs fois. Si tu ne veux chaque contributeur qu'une seule fois, ajoute `SELECT DISTINCT m.id, m.handle` pour retirer les doublons. En revanche, évite d'utiliser `DISTINCT` comme rustine pour cacher une condition `ON` oubliée ou mal écrite.
 
 ## Lire un lien dans la même table
 
@@ -205,7 +205,7 @@ ORDER BY COALESCE(invited.id, inviter.id), invited.id;
 
 Les huit lignes rassemblent les trois paires d'invitation, les deux membres sans invitant et les trois invitants sans invité. Ines apparaît donc deux fois, mais dans deux rôles distincts : une fois comme membre sans invitant et une fois comme invitante sans invité, alors qu'elle n'a bien qu'une seule ligne dans `members`.
 
-Ces deux jointures nécessitent [SQLite 3.39 ou plus récent](https://www.sqlite.org/releaselog/3_39_0.html), et fonctionnent donc sans souci avec la version 3.44 recommandée pour ce cours. Pour choisir la bonne jointure, demande-toi toujours quelles lignes sans correspondance tu veux garder dans le résultat.
+Ces deux jointures nécessitent [SQLite 3.39 ou plus récent](https://www.sqlite.org/releaselog/3_39_0.html), et fonctionnent donc directement avec la version 3.44 recommandée pour ce cours. Pour choisir la bonne jointure, demande-toi toujours quelles lignes sans correspondance tu veux garder dans le résultat.
 
 ## Produire toutes les combinaisons
 

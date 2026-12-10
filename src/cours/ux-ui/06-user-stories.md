@@ -2,7 +2,7 @@
 title: 'Les user stories'
 order: 6
 publishedAt: "2026-09-27"
-updatedAt: "2026-11-30"
+updatedAt: "2026-12-10"
 ---
 
 # Les user stories
@@ -38,7 +38,7 @@ En 2003, Bill Wake a proposé six critères pour vérifier une story, résumés 
 | S | Petite (_small_) | Peut-on la terminer sans la découper davantage ? |
 | T | Testable | Des critères d'acceptation permettent-ils de vérifier qu'elle est finie ? |
 
-Une story décrit un besoin. Une spécification technique décrit comment réaliser la solution.
+Une story décrit un besoin, alors qu'une spécification technique décrit comment réaliser la solution.
 
 | Spécification technique | User story |
 | --- | --- |
@@ -46,7 +46,7 @@ Une story décrit un besoin. Une spécification technique décrit comment réali
 
 ## La story map
 
-Une liste de stories ne montre pas le parcours en entier. La story map range les stories dans l'ordre où l'utilisateur les vit. Jeff Patton a rendu cette méthode populaire dans les équipes agiles.
+Une liste de stories ne montre pas le parcours en entier, alors que la story map les range dans l'ordre où l'utilisateur les vit. Jeff Patton a rendu cette méthode populaire dans les équipes agiles.
 
 Une équipe agile peut livrer un produit par petites versions, recueillir des retours, puis améliorer la suivante. La méthode Scrum est expliquée dans le cours [Stories et backlog](/stories-backlog/#la-methode-scrum).
 

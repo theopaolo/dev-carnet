@@ -2,7 +2,7 @@
 title: 'Préparer la réservation'
 order: 4
 publishedAt: "2026-09-27"
-updatedAt: "2026-09-30"
+updatedAt: "2026-12-10"
 ---
 
 # Préparer la réservation
@@ -18,10 +18,10 @@ Vous concevez le parcours qui permet de choisir un atelier, de réserver une sé
 Ces règles sont fixées pour l'exercice :
 
 - Les ateliers accueillent les 15–25 ans, débutants compris.
-- Le matériel est fourni. Prévoyez une tenue adaptée pour le sport. Un téléphone suffit pour la photo.
+- Le matériel est fourni, mais une tenue adaptée reste à prévoir pour le sport, et un téléphone suffit pour la photo.
 - La réservation demande un prénom, un nom, un âge, une adresse e-mail et une séance.
-- Les moins de 18 ans peuvent réserver. Un message leur demande d'apporter une autorisation parentale le jour de la séance.
-- Chaque séance a dix places. Quand elle est complète, on peut rejoindre une liste d'attente. La MJC contacte la personne par e-mail si une place se libère.
+- Les moins de 18 ans peuvent réserver, mais un message leur demande d'apporter une autorisation parentale le jour de la séance.
+- Chaque séance compte dix places : lorsqu'elle est complète, on peut s'inscrire sur une liste d'attente et la MJC contacte la personne par e-mail si une place se libère.
 - La confirmation rappelle l'atelier, la date, l'heure, le lieu et ce qu'il faut apporter.
 
 Choisissez une date, un horaire et un lieu fictifs pour votre séance. Si une autre information manque, proposez une solution et notez votre hypothèse.
@@ -56,6 +56,6 @@ Exemple fictif :
 | Difficulté racontée | "Je ne savais pas si les débutants étaient acceptés." |
 | Réponse prévue dans le site | Afficher "accessible aux débutants" sur la fiche, avant la réservation. |
 
-Séparez ce que la personne a raconté de ce que vous supposez. Marquez vos suppositions "à vérifier". Notez seulement un prénom ou une initiale pour identifier le récit, sans coordonnées personnelles. Ce témoignage ne représente pas tous les utilisateurs.
+Séparez ce que la personne a raconté de ce que vous supposez, en marquant vos hypothèses "à vérifier". Notez seulement un prénom ou une initiale pour identifier le récit, sans coordonnées personnelles, et gardez en tête qu'un seul témoignage ne représente pas tous les utilisateurs.
 
 Gardez cette frame pour construire ensuite votre persona et vos user stories.

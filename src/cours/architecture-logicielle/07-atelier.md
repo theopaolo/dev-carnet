@@ -2,7 +2,7 @@
 title: 'Exercice : justifier ses choix'
 order: 7
 publishedAt: "2026-09-23"
-updatedAt: "2026-09-25"
+updatedAt: "2026-12-10"
 ---
 
 # Exercice : justifier ses choix techniques
@@ -11,7 +11,7 @@ updatedAt: "2026-09-25"
 
 ## À produire
 
-À la fin de l'exercice, conservez :
+À la fin de l'exercice, conserve :
 
 - une vue de contexte du système
 - un inventaire des choix existants
@@ -23,11 +23,11 @@ updatedAt: "2026-09-25"
 
 ## 1\. Délimiter le système
 
-Dessinez une vue de contexte avec le système, les personnes qui l'utilisent et les systèmes externes. N'ajoutez pas encore les frameworks ni la base de données. Cette vue fixe ce qui appartient au projet et ce qui dépend d'un tiers.
+Dessine une vue de contexte avec le système, les personnes qui l'utilisent et les systèmes externes, sans ajouter encore les frameworks ni la base de données. Cette vue fixe ainsi ce qui appartient au projet et ce qui dépend d'un tiers.
 
 ## 2\. Inventorier les choix existants
 
-Listez les choix par niveau afin de ne pas mélanger une stratégie de déploiement avec une bibliothèque.
+Liste les choix par niveau afin de ne pas mélanger une stratégie de déploiement avec une bibliothèque.
 
 | Niveau | Exemples à chercher |
 | --- | --- |
@@ -38,23 +38,23 @@ Listez les choix par niveau afin de ne pas mélanger une stratégie de déploiem
 | accès aux données | SQL direct, ORM, dépôt |
 | dépendances | framework, bibliothèque HTTP, service tiers |
 
-Pour chaque choix, notez son origine et la portée d'un changement.
+Pour chaque choix, note son origine et la portée d'un changement.
 
 | Choix | Origine | Parties concernées par un remplacement | Coût ou risque connu |
 | --- | --- | --- | --- |
 | SQLite | tutoriel initial | accès aux données, sauvegarde, déploiement | à mesurer |
 
-Regroupez ensuite ces choix dans une fiche de stack. Précisez la technologie, sa version majeure, son rôle et les couches que la stack laisse ouvertes. Un acronyme comme MEAN ou TALL ne remplace pas cet inventaire.
+Regroupe ensuite ces choix dans une fiche de stack. Précise la technologie, sa version majeure, son rôle et les couches que la stack laisse ouvertes. Un acronyme comme MEAN ou TALL ne remplace pas cet inventaire.
 
 ## 3\. Classer les arguments
 
-Reprenez chaque justification et classez ses affirmations.
+Reprends chaque justification et classe ses affirmations.
 
 | Décision argumentée | Préférence assumée | Choix par défaut non réexaminé |
 | --- | --- | --- |
 | des critères, un contexte et des conséquences existent | "j'aime bien", "j'avais envie d'apprendre" | copié d'un tutoriel, installé par réflexe |
 
-Puis séparez les informations utilisées pour décider.
+Puis sépare les informations utilisées pour décider.
 
 | Information | Formulation du projet | Vérification prévue |
 | --- | --- | --- |
@@ -63,11 +63,11 @@ Puis séparez les informations utilisées pour décider.
 | Hypothèse |     |     |
 | Preuve |     |     |
 
-Une contrainte élimine une option. Un critère compare les options restantes. Une hypothèse demande une vérification. Une preuve cite une mesure, un document, un test ou une personne consultée.
+Une contrainte élimine une option, tandis qu'un critère sert à comparer les options restantes. Une hypothèse demande une vérification, alors qu'une preuve cite une mesure, un document, un test ou une personne consultée.
 
 ## 4\. Écrire un scénario de qualité
 
-Choisissez une qualité affectée par l'architecture, par exemple la performance, la disponibilité, la sécurité ou la maintenabilité. Décrivez la source, le stimulus, l'environnement, la partie concernée, la réponse et sa mesure.
+Choisis une qualité affectée par l'architecture, par exemple la performance, la disponibilité, la sécurité ou la maintenabilité. Décris la source, le stimulus, l'environnement, la partie concernée, la réponse et sa mesure.
 
 ```text
 Source :
@@ -78,22 +78,22 @@ Réponse attendue :
 Mesure :
 ```
 
-Une mesure comme "moins de 300 ms" doit venir d'un besoin ou d'une expérience. Si elle n'est pas encore validée, marquez-la comme hypothèse et indiquez qui doit la confirmer.
+Une mesure comme "moins de 300 ms" doit venir d'un besoin ou d'une expérience. Si elle n'est pas encore validée, marque-la comme hypothèse et indique qui doit la confirmer.
 
 ## 5\. Comparer les options
 
-Retirez d'abord les options qui ne respectent pas les contraintes. Comparez ensuite au moins deux options sur les mêmes critères. Pour chaque note ou appréciation, ajoutez une source ou le statut "hypothèse".
+Retire d'abord les options qui ne respectent pas les contraintes. Compare ensuite au moins deux options sur les mêmes critères. Pour chaque note ou appréciation, ajoute une source ou le statut "hypothèse".
 
-Si une migration est proposée, décomposez son estimation : conversion des données, adaptation du code, tests, déploiement et retour arrière. Un essai limité peut remplacer une estimation fondée uniquement sur l'intuition.
+Si une migration est proposée, décompose son estimation : conversion des données, adaptation du code, tests, déploiement et retour arrière. Un essai limité peut remplacer une estimation fondée uniquement sur l'intuition.
 
 ## 6\. Rédiger deux ADR
 
-1.  Confirmez un choix existant. Documentez son contexte, les alternatives considérées, les preuves disponibles, les hypothèses et au moins une conséquence négative.
-2.  Proposez une alternative à un choix existant. Décrivez la migration, ses risques et les conditions qui feraient abandonner ou réexaminer la proposition.
+1.  Confirme un choix existant. Documente son contexte, les alternatives considérées, les preuves disponibles, les hypothèses et au moins une conséquence négative.
+2.  Propose une alternative à un choix existant. Décris la migration, ses risques et les conditions qui feraient abandonner ou réexaminer la proposition.
 
 ## 7\. Relire avec une autre personne
 
-Faites relire vos ADR par une personne qui ne connaît pas les discussions à l’origine des décisions. Elle utilise cette grille :
+Fais relire tes ADR par une personne qui ne connaît pas les discussions à l’origine des décisions. Elle utilise cette grille :
 
 | Point de contrôle | Validé | À revoir | Commentaire |
 | --- | --- | --- | --- |

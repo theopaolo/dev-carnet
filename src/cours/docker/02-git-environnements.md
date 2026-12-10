@@ -2,21 +2,23 @@
 title: 'Docker, Git et les environnements'
 order: 2
 publishedAt: "2026-09-23"
-updatedAt: "2026-09-24"
+updatedAt: "2026-12-10"
 ---
 
 # Docker, Git et les environnements
 
 Un projet a en général trois environnements :
 
-- développement local ;
-- staging / préproduction ;
-- production.
+- développement local
+- staging / préproduction
+- production
 
-Ils ne correspondent pas forcément à trois branches Git. Le modèle à retenir :
+Ces environnements ne correspondent pas forcément à trois branches Git. Voici le flux habituel :
 
 ```mermaid
 flowchart TD
+    accTitle: Flux d'une image Docker de Git jusqu'à la production
+    accDescr: Un commit Git déclenche la CI qui construit l'image de production et la pousse dans le registry. Cette même image est ensuite déployée en staging puis en production.
     Git["Git<br/>commit abc123"]
     CI["CI"]
     Build["docker build<br/>target production"]
@@ -43,11 +45,11 @@ Un registry est un serveur qui stocke des images Docker.
 
 Exemples :
 
-- Docker Hub ;
-- GitHub Container Registry ;
-- GitLab Container Registry ;
-- Forgejo Container Registry ;
-- registry privé.
+- Docker Hub
+- GitHub Container Registry
+- GitLab Container Registry
+- Forgejo Container Registry
+- registry privé
 
 GitHub ou Forgejo peuvent donc fournir deux services différents : un dépôt Git pour le code source et un Container Registry pour les images Docker.
 
@@ -65,28 +67,28 @@ Un serveur récupère ensuite cette image précise : `docker pull git.example.or
 
 # CI/CD
 
-Un pipeline classique :
+Un pipeline classique suit les étapes suivantes :
 
-1. Le développeur fait `git push`.
-2. Forgejo Actions ou GitHub Actions lance les tests, le lint et le typecheck.
+1. Vous exécutez `git push`.
+2. Forgejo Actions ou GitHub Actions lance les tests, le lint et la vérification des types.
 3. La CI construit l’image avec `docker build`.
 4. La CI pousse l’image dans le Container Registry, par exemple `app:abc123`.
 5. Le staging déploie cette image.
 6. Après validation, la production déploie la même image.
 
-Les serveurs de staging et de production ne reconstruisent pas l’application. Ils récupèrent une image déjà construite.
+Les serveurs de staging et de production ne reconstruisent donc pas l’application : ils récupèrent une image déjà construite.
 
 ---
 
 # Développement local
 
-En local, les besoins changent. On veut :
+En local, les besoins changent et on veut disposer :
 
-- hot reload ;
-- bind mounts ;
-- debug ;
-- devDependencies ;
-- données locales.
+- du rechargement à chaud (*hot reload*)
+- de *bind mounts*
+- d’outils de débogage
+- des `devDependencies`
+- de données locales
 
 Docker Compose construit l’image au stage `dev` et lance deux conteneurs : l’API et PostgreSQL. Un bind mount place le code local dans le conteneur de l’API.
 
@@ -96,7 +98,7 @@ Un `docker compose up --build` suffit. Le registry n’intervient pas dans la bo
 
 # Staging et production
 
-Staging et production diffèrent par leur **configuration**. Le code est le même.
+Le staging et la production exécutent le même code et ne diffèrent que par leur **configuration**.
 
 ### Staging
 
@@ -114,7 +116,7 @@ DATABASE_URL=...
 BETTER_AUTH_SECRET=secret-production
 ```
 
-L’image reste la même.
+Dans les deux cas, l’image déployée reste identique.
 
 ---
 

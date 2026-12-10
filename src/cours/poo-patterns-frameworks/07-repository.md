@@ -2,7 +2,7 @@
 title: 'Préparer la persistance avec Repository'
 order: 7
 publishedAt: "2026-10-15"
-updatedAt: "2026-10-23"
+updatedAt: "2026-12-10"
 ---
 
 # Préparer la persistance avec Repository
@@ -11,7 +11,7 @@ Pour retrouver les réservations après un redémarrage, l'application devra les
 
 ## Le problème
 
-Dans le départ, `Inscriptions` garde elle-même le tableau `#reservations` et le compteur `#prochainId`. Les méthodes `listerAteliers`, `reserver` et `annuler` lisent et modifient ce tableau directement. Pour passer à une base de données, il faudrait réécrire chacune d'elles, et les requêtes vers le stockage se mêleraient aux règles de réservation.
+Dans le programme de départ, `Inscriptions` garde elle-même le tableau `#reservations` et le compteur `#prochainId`. Les méthodes `listerAteliers`, `reserver` et `annuler` lisent et modifient ce tableau directement. Pour passer à une base de données, il faudrait réécrire chacune d'elles, et les requêtes vers le stockage se mêleraient aux règles de réservation.
 
 Un [Repository](https://martinfowler.com/eaaCatalog/repository.html) présente les objets enregistrés comme une collection, derrière un contrat. Le code des règles lit et ajoute des réservations sans savoir où elles sont rangées. Ce pattern vient du catalogue de Martin Fowler, et non du livre du Gang of Four.
 
@@ -141,7 +141,7 @@ console.log("Vérifications réussies.");
 
 ## À vous
 
-Écrivez une classe `StockageRefusant` qui implémente `Reservations` et reçoit `memoire` dans son constructeur. Sa méthode `lister` lit les réservations de `memoire`, `ajouter` lance l'erreur "Enregistrement refusé" et `retirer` lance "Retrait refusé". Ajoutez ensuite ces lignes à la fin du fichier, elles doivent passer.
+Écrivez une classe `StockageRefusant` qui implémente `Reservations` et reçoit `memoire` dans son constructeur. Sa méthode `lister` lit les réservations de `memoire`, `ajouter` lance l'erreur "Enregistrement refusé" et `retirer` lance "Retrait refusé". Ajoutez ensuite ces lignes à la fin du fichier : elles doivent passer.
 
 ```ts
 const enPanne = new Inscriptions(ateliers, new StockageRefusant(memoire));
@@ -154,7 +154,7 @@ Un enregistrement refusé ne produit donc aucune confirmation, et la mémoire ga
 
 ## La même idée avec une fonction
 
-Le contrat a trois méthodes, il reste donc un objet. Cet objet n'a pourtant pas besoin d'une classe. Une fonction peut le créer avec des accolades et garder le tableau et le compteur dans ses variables locales, que le code extérieur ne peut pas atteindre.
+Le contrat regroupe trois méthodes : son implémentation reste donc un objet. Cet objet n'a pourtant pas besoin d'une classe. Une fonction peut le créer avec des accolades et garder le tableau et le compteur dans ses variables locales, que le code extérieur ne peut pas atteindre.
 
 ```ts
 function creerReservationsEnMemoire(): Reservations {

@@ -2,7 +2,7 @@
 title: "Fournir les services"
 order: 6
 publishedAt: "2026-10-21"
-updatedAt: "2026-10-21"
+updatedAt: "2026-12-10"
 ---
 
 # Fournir les services
@@ -273,7 +273,7 @@ assert.throws(() => creerPortee(() => injecter(CleLangue)), /Aucune valeur fourn
 console.log("Vérifications réussies.");
 ```
 
-La portée intérieure lit d'abord la langue fournie par sa parente, puis fournit sa propre valeur. Cette valeur masque celle du parent pour les recherches effectuées dans la portée intérieure et ses descendants. Le parent n'a pas changé, si bien qu'une lecture dans la portée extérieure renvoie toujours `"fr"`. La dernière assertion vérifie qu'une dépendance absente produit bien une erreur.
+La portée intérieure lit d'abord la langue fournie par sa parente, puis fournit sa propre valeur. Cette valeur masque celle du parent pour les recherches effectuées dans la portée intérieure et ses descendants. Le parent n'a pas changé, donc une lecture dans la portée extérieure renvoie toujours `"fr"`. La dernière assertion vérifie qu'une dépendance absente produit bien une erreur.
 
 Pour vérifier que le partage dépend du montage, ajoutez un second `<div id="app2">` à `index.html`. Montez-y une autre `PageAteliers`, avec une autre instance d'`EtatAteliers` et un autre catalogue. Fournissez chaque instance dans sa propre portée de montage, puis réservez dans la première page. Les places de la seconde doivent rester inchangées. Si les composants importaient tous la même instance depuis un module, ils partageraient au contraire les réservations.
 
@@ -293,6 +293,6 @@ Notre `injecter` exige aussi qu'une portée soit active. C'est le cas pendant le
 
 Vue et React encadrent eux aussi l'endroit où ces fonctions peuvent être appelées, mais leurs règles ne sont pas celles de notre miniature. Dans sa Composition API, Vue demande d'appeler `inject` pendant la préparation du composant. React impose d'appeler [`useContext`](https://react.dev/reference/react/useContext) au niveau supérieur d'un composant fonctionnel ou d'un Hook personnalisé, et non dans un écouteur d'événement. Le contexte d'appel fait donc partie du contrat de ces API, autant que la valeur qu'elles renvoient.
 
-Un paramètre rend les besoins du composant visibles et permet de le tester sans contexte de montage. Lorsqu'une dépendance traverse plusieurs composants qui ne l'utilisent pas, le contexte partagé évite cette transmission répétée. En échange, il faut connaître la clé, le fournisseur et le moment où la recherche est autorisée. Fournir tout l'état expose aussi toutes ses opérations publiques, même à un composant qui n'en utilise qu'une partie.
+Un paramètre rend les besoins du composant visibles et permet de le tester sans contexte de montage. En revanche, lorsqu'une dépendance traverse plusieurs composants qui ne l'utilisent pas, le contexte partagé évite cette transmission répétée. En contrepartie, il faut connaître la clé, le fournisseur et le moment où la recherche est autorisée, et fournir tout l'état expose toutes ses opérations publiques, même à un composant qui n'en utilise qu'une partie.
 
 Le framework est complet pour cette série. Le [chapitre 7](/mini-framework/07-bilan/) le compare aux frameworks réels.

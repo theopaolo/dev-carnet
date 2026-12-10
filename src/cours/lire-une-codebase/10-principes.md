@@ -2,14 +2,14 @@
 title: 'Principes et méthodos'
 order: 10
 publishedAt: "2026-09-23"
-updatedAt: "2026-09-24"
+updatedAt: "2026-12-10"
 ---
 
 # Principes et méthodos
 
 ### DRY (Don't Repeat Yourself)
 
-Chaque connaissance métier ou technique ne devrait être exprimée qu’à un seul endroit dans le code. La duplication augmente le risque d’incohérence : lorsqu’un comportement change, il faut penser à le modifier partout où il a été copié.
+Chaque connaissance métier ou technique ne devrait être exprimée qu'à un seul endroit dans le code. La duplication augmente le risque d'incohérence : lorsqu'un comportement change, il faut penser à le modifier partout où il a été copié.
 
 Le principe DRY est directement lié au code smell **Code dupliqué**. Le refactoring le plus courant consiste à extraire le comportement commun dans une fonction, une classe ou un composant réutilisable.
 
@@ -21,31 +21,31 @@ Choisis la solution la plus simple qui répond au besoin. Chaque niveau de compl
 
 La simplicité ne consiste pas à écrire le moins de code possible, mais à produire un code facile à comprendre et à faire évoluer.
 
-Quelques indicateurs qu’un code est peut-être trop complexe :
+Quelques signes qu'un code est peut-être trop complexe :
 
-- une fonction est difficile à résumer en une phrase ;
-- plusieurs niveaux d’imbrication rendent la lecture difficile ;
-- il faut relire plusieurs fois pour comprendre le comportement.
+- Une fonction est difficile à résumer en une phrase.
+- Plusieurs niveaux d'imbrication rendent la lecture difficile.
+- Il faut relire plusieurs fois un même bloc pour comprendre son comportement.
 
 ### YAGNI (You Aren't Gonna Need It)
 
-N’implémente pas aujourd’hui des fonctionnalités dont tu pourrais avoir besoin demain. Développe ce qui répond au besoin actuel.
+N'implémente pas aujourd'hui des fonctionnalités dont tu pourrais avoir besoin demain. Développe ce qui répond au besoin actuel.
 
 Le "au cas où" ajoute de la complexité, augmente le coût de maintenance et ralentit le développement, sans garantie que ce code serve un jour.
 
-YAGNI n’interdit pas de penser à l’évolution du logiciel. Il demande de **concevoir un code facile à faire évoluer** au lieu de développer des fonctionnalités hypothétiques.
+YAGNI n'interdit pas de penser à l'évolution du logiciel. Il demande de **concevoir un code facile à faire évoluer** au lieu de développer des fonctionnalités hypothétiques.
 
 ### SOLID
 
-SOLID regroupe cinq principes de conception orientée objet décrits par Robert C. Martin et popularisés sous l’acronyme SOLID par Michael Feathers.
+SOLID regroupe cinq principes de conception orientée objet décrits par Robert C. Martin et popularisés sous l'acronyme SOLID par Michael Feathers.
 
-Ce cours se concentre sur le **Single Responsibility Principle (S)**, particulièrement utile dès les premiers projets. Les autres principes deviennent surtout pertinents lorsqu’on travaille avec des abstractions, des interfaces et des architectures orientées objet plus avancées.
+Ce cours se concentre sur le **Single Responsibility Principle (S)**, particulièrement utile dès les premiers projets. Les autres principes deviennent surtout pertinents lorsqu'on travaille avec des abstractions, des interfaces et des architectures orientées objet plus avancées.
 
 ### S, Single Responsibility Principle
 
-Une classe ou une fonction ne devrait avoir qu’une seule responsabilité, c’est-à-dire une seule raison d’évoluer.
+Une classe ou une fonction ne devrait avoir qu'une seule responsabilité, c'est-à-dire une seule raison d'évoluer.
 
-Quand une unité de code remplit plusieurs rôles, une modification pour l’un peut casser l’autre, alors qu’ils n’ont rien à voir. Séparer les responsabilités rend le code plus lisible, plus testable et plus facile à maintenir.
+Quand une unité de code remplit plusieurs rôles, une modification pour l'un peut casser l'autre, alors qu'ils n'ont rien à voir. Séparer les responsabilités rend le code plus lisible, plus testable et plus facile à maintenir.
 
 | Lettre | Principe | En une phrase |
 | --- | --- | --- |

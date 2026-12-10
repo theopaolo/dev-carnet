@@ -2,7 +2,7 @@
 title: 'Le persona'
 order: 5
 publishedAt: "2026-09-27"
-updatedAt: "2026-11-30"
+updatedAt: "2026-12-10"
 ---
 
 # Le persona
@@ -53,7 +53,7 @@ Un persona rend un obstacle concret, mais vos entretiens ne couvrent pas tous le
 
 ## Atelier : créer un persona
 
-Reprenez la frame "1–2. Préparer la réservation". Créez un seul profil à partir du brief et du récit entendu : son objectif et ses principaux freins. Signalez ce que vous supposez avec "à vérifier". Notez ce que ce profil vous conduit à prévoir sur la page.
+Reprenez la frame "1–2. Préparer la réservation", puis créez un seul profil à partir du brief et du récit entendu, avec son objectif et ses principaux freins. Signalez ce que vous supposez par la mention "à vérifier", et notez enfin ce que ce profil vous conduit à prévoir sur la page.
 
 Rendu : une fiche persona dans votre fichier de projet.
 

@@ -2,7 +2,7 @@
 title: 'Faire réagir les vues avec Observer'
 order: 8
 publishedAt: "2026-10-15"
-updatedAt: "2026-10-23"
+updatedAt: "2026-12-10"
 ---
 
 # Faire réagir les vues avec Observer
@@ -96,7 +96,7 @@ Dans la classe `Inscriptions`, ajoutez les lignes marquées `+`. `abonner` et `d
  }
 ```
 
-La boucle parcourt une copie de la liste, si bien qu'un désabonnement pendant l'envoi ne la perturbe pas. Le `try` affiche l'erreur d'un observateur sans bloquer les suivants ni annuler la réservation déjà enregistrée.
+La boucle parcourt une copie de la liste, afin qu'un désabonnement pendant l'envoi ne la perturbe pas. Le `try` affiche l'erreur d'un observateur sans bloquer les suivants ni annuler la réservation déjà enregistrée.
 
 ### Étape 4, le branchement
 

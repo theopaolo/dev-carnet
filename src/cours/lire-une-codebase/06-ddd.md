@@ -2,7 +2,7 @@
 title: 'Domain-Driven Design'
 order: 6
 publishedAt: "2026-09-23"
-updatedAt: "2026-09-24"
+updatedAt: "2026-12-10"
 ---
 
 # DDD : Domain-Driven Design
@@ -11,7 +11,7 @@ Le **Domain-Driven Design (DDD)** est une approche de conception logicielle prop
 
 Evans publie gratuitement un résumé des notions du livre, sous licence Creative Commons : [Domain-Driven Design Reference](https://www.domainlanguage.com/ddd/reference/).
 
-L'approche aligne le modèle d'un logiciel sur le métier qu'il sert. On ne conçoit pas l'application autour d'une base de données, d'un framework ou d'une API. On la construit autour de la façon dont les experts du métier pensent leur travail.
+L'approche aligne le modèle d'un logiciel sur le métier qu'il sert. Au lieu de concevoir l'application autour d'une base de données, d'un framework ou d'une API, on la construit autour de la façon dont les experts du métier pensent leur travail.
 
 ## Notions pour commencer en DDD
 
@@ -37,13 +37,13 @@ itinerary
 
 Les noms "après" viennent du métier du fret : une cargaison, une spécification d'itinéraire, un itinéraire. Les noms "avant" décrivent des structures techniques.
 
-Le métier parle en termes de besoins. Les devs traduisent en tables, services, booléens, payloads, endpoints. D'autres devs retraduisent ensuite. À chaque traduction, le sens se déforme.
+Les équipes métier expriment leurs besoins avec leurs propres mots, puis les équipes de développement les traduisent en tables, services, booléens, *payloads* et *endpoints*. Quand d'autres personnes reprennent ce code, elles doivent encore le retraduire, et le sens se déforme à chaque étape.
 
 ## À quoi ça sert
 
-Sans langage commun, chaque groupe traduit pour l'autre. Dans le meilleur des cas, une ou deux personnes deviennent bilingues, et elles deviennent vite un goulot d'étranglement. Un grand projet ne peut pas reposer sur deux personnes pour traduire entre la technique et le métier.
+Sans langage commun, chaque groupe traduit pour l'autre. Dans le meilleur des cas, une ou deux personnes deviennent bilingues, mais elles deviennent vite un goulot d'étranglement. Un grand projet ne peut pas reposer sur deux personnes pour traduire entre la technique et le métier.
 
-Un langage fracturé produit des malentendus entre métier et devs, du code difficile à relire, des règles métier cachées dans des conditions techniques, des PR difficiles à relire, des bugs dus à des termes ambigus, et des refactorings qui cassent le modèle parce que personne ne sait ce qu'il représente.
+Un langage fracturé produit des malentendus entre métier et technique, du code opaque, des règles métier cachées dans des conditions techniques, des PR longues à relire, des bugs dus à des termes ambigus et des refactorings qui cassent le modèle parce que personne ne sait plus ce qu'il représente.
 
 Quand le langage change, le modèle change avec lui. Renommer `shipmentData` en `itinerary` précise le concept, pas seulement la variable.
 
@@ -69,8 +69,8 @@ Dans le code, cela peut donner : `Itinerary`, `RouteSpecification`, `routeSpecif
 
 #### Tester à voix haute
 
-Au lieu de dire : _On supprime les lignes de la table shipment puis on relance le service._
+Au lieu de dire : "On supprime les lignes de la table shipment puis on relance le service."
 
-Dis, avec le langage commun : _Quand la Route Specification change, on vérifie si l'Itinerary la satisfait encore. Sinon, le Routing Service génère un nouvel Itinerary._
+Dis plutôt, avec le langage commun : "Quand la Route Specification change, on vérifie si l'Itinerary la satisfait encore. Sinon, le Routing Service génère un nouvel Itinerary."
 
 **Le langage évolue.** Si l'équipe trouve un meilleur mot, mets à jour tout ce qui utilise l'ancien : code, documentation, tests. Le langage reste ainsi aligné sur le métier.

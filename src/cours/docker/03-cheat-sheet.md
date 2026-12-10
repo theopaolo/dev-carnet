@@ -2,21 +2,20 @@
 title: 'Docker Cheat-Sheet'
 order: 3
 publishedAt: "2026-09-23"
-updatedAt: "2026-09-24"
+updatedAt: "2026-12-10"
 ---
 
 # Docker Cheat-Sheet
 
 ## Modèle mental
 
-- `Dockerfile` → décrit comment construire une **image**
-- `Image` → environnement exécutable immuable contenant l’application et ses dépendances
-- `Container` → instance en cours d’exécution d’une image
-- `Docker Compose` → orchestre plusieurs services et conteneurs
-- `Volume` → conserve ou partage des données en dehors du cycle de vie d’un conteneur
-- `Registry` → stocke et distribue les images Docker
-- `Git` → stocke et versionne le code source  
-    
+- `Dockerfile` → décrit comment construire une **image**
+- `Image` → environnement exécutable immuable contenant l’application et ses dépendances
+- `Container` → instance en cours d’exécution d’une image
+- `Docker Compose` → lance et coordonne plusieurs services et conteneurs
+- `Volume` → conserve ou partage des données en dehors du cycle de vie d’un conteneur
+- `Registry` → stocke et distribue les images Docker
+- `Git` → stocke et versionne le code source
 
 Une même image peut lancer plusieurs conteneurs avec des commandes différentes :
 
@@ -75,7 +74,7 @@ app:1.0
 
 Une image est immuable : un nouveau build produit une nouvelle image.
 
-En développement, un **bind mount** permet cependant de modifier le code sans rebuild.
+En développement, un **bind mount** permet cependant de modifier le code sans reconstruire l'image.
 
 ## Pull / suppression
 
@@ -209,9 +208,7 @@ Depuis un conteneur :
 localhost = ce conteneur lui-même
 ```
 
-Donc depuis `api` :  
-on ne fait pas : `localhost:5432`  
-mais on indique le service : `db:5432`
+Depuis `api`, n'appelez donc pas `localhost:5432`, mais le nom du service : `db:5432`.
 
 ---
 
@@ -244,12 +241,12 @@ db_data
 
 `db_data` survit à la suppression/recréation du conteneur.
 
-Typiquement utilisé pour :
+On l'utilise notamment pour :
 
-- bases de données ;
-- uploads ;
-- fichiers utilisateurs ;
-- données applicatives persistantes.
+- les bases de données
+- les fichiers téléversés
+- les fichiers utilisateurs
+- les données applicatives persistantes
 
 ## Bind mount
 
@@ -278,7 +275,7 @@ hot reload
 | Type | Usage |
 | --- | --- |
 | bind mount | partager des fichiers avec l'hôte |
-| volume | persister des données Docker |
+| volume | conserver des données gérées par Docker |
 
 ---
 
@@ -322,13 +319,13 @@ Voir la configuration réellement résolue :
 docker compose config
 ```
 
-Pour vérifier :
+Cette commande permet de vérifier :
 
-- variables ;
-- anchors ;
-- extensions ;
-- includes ;
-- fichiers Compose combinés.
+- les variables
+- les ancres YAML
+- les extensions
+- les inclusions
+- les fichiers Compose combinés
 
 ---
 
@@ -342,7 +339,7 @@ api:
     - db
 ```
 
-Garantit l'ordre de démarrage, mais pas que PostgreSQL soit prêt.
+Cette syntaxe garantit l'ordre de démarrage des conteneurs, mais pas que PostgreSQL soit prêt à accepter des connexions.
 
 ## Avec healthcheck
 
@@ -445,14 +442,14 @@ En développement :
 .env
 ```
 
-gitignored :
+Dans `.gitignore` :
 
 ```text
 .env
 .env.*
 ```
 
-et `.dockerignore` :
+Et dans `.dockerignore` :
 
 ```text
 .env
@@ -517,9 +514,9 @@ x-api
 
 `x-*` : extension Compose.
 
-`&api` : crée une anchor YAML.
+`&api` : crée une ancre YAML.
 
-`*api` : réutilise l'anchor.
+`*api` : réutilise l'ancre.
 
 `<<:` : fusionne la configuration.
 
@@ -622,10 +619,10 @@ Un registry stocke les images Docker.
 
 Exemples :
 
-- Docker Hub ;
-- GitHub Container Registry ;
-- Forgejo Container Registry ;
-- GitLab Registry.
+- Docker Hub
+- GitHub Container Registry
+- Forgejo Container Registry
+- GitLab Registry
 
 Login :
 
@@ -658,7 +655,7 @@ docker pull \
 
 # Git → Registry → Deploy
 
-Pattern recommandé :
+Flux recommandé :
 
 ```text
 Git commit abc123
@@ -678,7 +675,7 @@ Principe :
 
 > **Build once, deploy many.**
 
-Staging et production utilisent idéalement **exactement la même image**.
+Staging et production déploient idéalement **la même image**.
 
 Ce qui change :
 
@@ -690,7 +687,7 @@ base de données
 ressources
 ```
 
-Pas le code ni l'image.
+Ni le code ni l'image ne changent.
 
 ---
 
@@ -723,7 +720,7 @@ Pour les inclure :
 docker system prune --volumes
 ```
 
-⚠️ À utiliser avec précaution.
+Attention : cette commande supprime aussi les volumes non utilisés.
 
 Avec Compose :
 
@@ -731,19 +728,13 @@ Avec Compose :
 docker compose down
 ```
 
-supprime les conteneurs et réseaux du projet mais conserve les volumes nommés.
+La commande `docker compose down` supprime les conteneurs et réseaux du projet, mais conserve les volumes nommés.
 
 ```bash
 docker compose down -v
 ```
 
-supprime aussi les volumes.
-
-Pour PostgreSQL, cela peut signifier :
-
-```text
-base de données supprimée
-```
+L'option `-v` supprime aussi les volumes. Pour PostgreSQL, cela remet la base de données à zéro.
 
 ---
 
@@ -751,12 +742,12 @@ base de données supprimée
 
 - **Image ≠ conteneur** : l'image est le modèle, le conteneur son instance.
 - Les conteneurs doivent être considérés comme **remplaçables**.
-- Les données importantes vont dans des **volumes** ou services externes.
-- `EXPOSE` documente ; `ports` / `-p` publient.
-- Entre conteneurs Compose, utiliser `db:5432`, pas une IP.
-- `localhost` dans un conteneur désigne ce conteneur.
+- Les données persistantes vont dans des **volumes** ou dans des services externes.
+- `EXPOSE` documente le port attendu, tandis que `ports` et `-p` le publient sur la machine hôte.
+- Entre conteneurs Compose, utilisez `db:5432` plutôt qu'une adresse IP.
+- Dans un conteneur, `localhost` désigne ce conteneur lui-même.
 - Un conteneur devrait généralement avoir **une responsabilité principale**.
 - Une même image peut servir à `api`, `migrate`, `worker`, etc.
 - Un Dockerfile multi-stage peut produire une image `dev` et une image `production`.
 - **Staging et production devraient idéalement utiliser la même image.**
-- Dockeriser dépend surtout du **runtime et de la plateforme de déploiement**.
+- La manière de conteneuriser un projet dépend surtout du **runtime** et de la **plateforme de déploiement**.

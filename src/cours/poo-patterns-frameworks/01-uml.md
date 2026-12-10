@@ -2,14 +2,14 @@
 title: 'UML, lire et dessiner un diagramme de classes'
 order: 10.5
 publishedAt: "2026-10-15"
-updatedAt: "2026-10-22"
+updatedAt: "2026-12-10"
 ---
 
 # UML, lire et dessiner un diagramme de classes
 
 Une réservation concerne un atelier, mais un atelier peut recevoir plusieurs réservations. Un diagramme de classes rend cette différence visible, sans parcourir tous les fichiers du programme. On y choisit les éléments à montrer, leurs données, leurs opérations et les relations qui les unissent.
 
-Dans ce chapitre, vous allez lire ces informations, puis dessiner le modèle des ateliers et des réservations. L'objectif est de pouvoir expliquer ce que chaque symbole affirme, mais aussi de reconnaître les règles que le dessin ne suffit pas à exprimer.
+Vous allez lire ces informations, puis dessiner le modèle des ateliers et des réservations, afin de pouvoir expliquer ce que chaque symbole affirme et de reconnaître les règles que le dessin ne suffit pas à exprimer.
 
 Ce chapitre fait partie des approfondissements. Pour lire les schémas des autres chapitres, les sections [Lire une classe](#lire-une-classe) et [Reconnaître les relations](#reconnaitre-les-relations) suffisent. Dessiner un modèle complet sert surtout à présenter une conception, dans un dossier technique, un entretien ou un jury.
 
@@ -38,7 +38,7 @@ classDiagram
   }
 ```
 
-`energie` est un attribut, c'est-à-dire une donnée portée par les instances de la classe. `avancer()` et `seReposer()` sont des opérations, reconnaissables à leurs parenthèses. Le type `boolean` indique que `avancer()` renvoie `true` ou `false`. `void` indique l'absence de valeur de retour. Le schéma omet ici le getter et la constante d'énergie maximale pour se concentrer sur ces trois membres.
+`energie` est un attribut, c'est-à-dire une donnée portée par les instances de la classe. `avancer()` et `seReposer()` sont des opérations, reconnaissables à leurs parenthèses. Le type `boolean` indique que `avancer()` renvoie `true` ou `false`, tandis que `void` indique l'absence de valeur de retour. Le schéma omet ici le getter et la constante d'énergie maximale pour se concentrer sur ces trois membres.
 
 Cette liste ne décrit pas le déroulement des opérations. Le type numérique de l'énergie n'impose pas non plus une valeur entre 0 et 100. Cette règle doit être précisée dans une explication et vérifiée dans le code.
 

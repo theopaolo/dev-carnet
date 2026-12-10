@@ -2,7 +2,7 @@
 title: 'Frontend, backend et rendu'
 order: 2
 publishedAt: "2026-09-23"
-updatedAt: "2026-09-24"
+updatedAt: "2026-12-10"
 ---
 
 # Frontend, backend et stratégies de rendu
@@ -19,7 +19,7 @@ Le frontend peut masquer un bouton, mais le backend doit encore refuser l'opéra
 
 Le backend s'exécute dans un environnement contrôlé par l'équipe ou son hébergeur. Il applique les règles métier qui doivent être partagées ou protégées, vérifie les autorisations, accède aux données persistantes et appelle les services qui nécessitent des secrets.
 
-Le backend n'est pas la base de données. Il contient le code qui décide comment lire et modifier les données. La base les stocke et garantit les contraintes définies dans son schéma et ses transactions.
+Le backend n'est pas la base de données : il contient le code qui décide comment lire et modifier les données, tandis que la base les stocke et garantit les contraintes définies dans son schéma et ses transactions.
 
 Le frontend envoie une requête HTTPS au backend. Le backend interroge la base avec une requête paramétrée, puis renvoie la réponse au frontend.
 
@@ -27,10 +27,12 @@ Frontend et backend peuvent vivre dans le même dépôt et être livrés ensembl
 
 ## CSR : rendu côté client
 
-Avec le client-side rendering, le serveur envoie un document HTML initial, souvent minimal, puis le navigateur charge le JavaScript. Ce code demande les données et construit l'interface.
+Avec le *client-side rendering*, le serveur envoie un document HTML initial, souvent minimal, puis le navigateur charge le JavaScript. Ce code demande les données et construit l'interface.
 
 ```mermaid
 sequenceDiagram
+  accTitle: Cycle de rendu côté client (CSR)
+  accDescr: Le navigateur demande la page à l'hébergeur web, reçoit le HTML et le JavaScript, exécute le script, appelle l'API pour obtenir les données, puis construit l'interface.
   participant N as Navigateur
   participant H as Hébergeur web
   participant A as API
@@ -46,14 +48,16 @@ Le **CSR** convient aux interfaces très interactives dont les personnes sont d�
 
 Un site rendu côté client peut être indexé par certains moteurs de recherche. Le HTML initial, les métadonnées et les aperçus de liens demandent néanmoins une vérification explicite pour chaque robot ou plateforme visée.
 
-React, Vue et Angular peuvent produire une application rendue côté client. Leur nom ne suffit pas à identifier la stratégie, car ces outils disposent aussi d'API ou de frameworks pour le **rendu serveur** et **le prérendu**. Angular utilise le CSR par défaut. Une application Nuxt configurée avec `ssr: false` ou une application SvelteKit configurée sans SSR sont deux autres exemples.
+React, Vue et Angular peuvent produire une application rendue côté client. Leur nom ne suffit pas à identifier la stratégie, car ces outils disposent aussi d'API ou de frameworks pour le **rendu serveur** et le **prérendu**. Angular utilise le CSR par défaut. Une application Nuxt configurée avec `ssr: false` ou une application SvelteKit configurée sans SSR sont deux autres exemples.
 
 ## SSR : rendu côté serveur
 
-Avec le server-side rendering, un serveur reçoit une requête pour une URL et produit le HTML de la page à ce moment-là. Il peut lire les données et personnaliser la réponse avant de l'envoyer au navigateur. La réponse contient le contenu nécessaire à l'affichage initial. Certaines données peuvent encore arriver plus tard, notamment lorsque le serveur diffuse le HTML progressivement ou que le navigateur lance d'autres requêtes.
+Avec le *server-side rendering*, un serveur reçoit une requête pour une URL et produit le HTML de la page à ce moment-là. Il peut lire les données et personnaliser la réponse avant de l'envoyer au navigateur. La réponse contient le contenu nécessaire à l'affichage initial. Certaines données peuvent encore arriver plus tard, notamment lorsque le serveur diffuse le HTML progressivement ou que le navigateur lance d'autres requêtes.
 
 ```mermaid
 sequenceDiagram
+  accTitle: Cycle de rendu côté serveur (SSR)
+  accDescr: Le navigateur demande la page au serveur de rendu, qui interroge l'API ou la base de données puis renvoie le HTML complet au navigateur.
   participant N as Navigateur
   participant S as Serveur de rendu
   participant A as API ou base de données
@@ -63,7 +67,7 @@ sequenceDiagram
   S-->>N: renvoie le HTML
 ```
 
-Le navigateur reçoit du contenu avant d'exécuter le JavaScript de l'interface. Le SSR demande un environnement capable de produire les réponses qui ne sont pas déjà dans un cache. Sa latence dépend du calcul et des appels de données réalisés avant l'envoi du HTML. Le cache réduit ce coût pour les pages qui partagent le même contenu.
+Le navigateur reçoit ainsi du contenu avant même d'exécuter le JavaScript de l'interface. En contrepartie, le SSR demande un environnement capable de produire les réponses absentes du cache, et sa latence dépend du calcul et des appels de données réalisés avant l'envoi du HTML. Un cache réduit ce coût pour les pages qui partagent le même contenu.
 
 Le SSR peut vivre dans la même application que les règles métier ou appeler un backend séparé. _Produire du HTML sur un serveur ne rend pas automatiquement ce serveur responsable de toute la logique du produit._
 
@@ -73,13 +77,13 @@ Le SSR est adapté à une page publique dont le contenu varie souvent ou dépend
 
 ## SSG : génération statique
 
-Avec la static site generation, les pages HTML sont produites pendant le build. L'hébergement distribue ensuite des fichiers déjà générés, souvent depuis un CDN.
+Avec la *static site generation*, les pages HTML sont produites pendant le build. L'hébergement distribue ensuite des fichiers déjà générés, souvent depuis un CDN.
 
 ![Le générateur de site statique transforme les sources en fichiers HTML servis aux visiteurs.](/ressources/architecture-logicielle/files/01a044d0-d4d3-7067-b60b-7938779db58e/diagram.excalidraw.svg)
 
-Le SSG convient à une documentation, un blog, un portfolio ou des pages de présentation dont le contenu change moins souvent que les consultations. Le serveur n'a pas besoin de recalculer la page pour chaque visite. Les fichiers peuvent être distribués par un hébergement statique ou un CDN.
+Le SSG convient à une documentation, un blog, un portfolio ou des pages de présentation dont le contenu change moins souvent qu'il n'est consulté. Comme le serveur n'a pas à recalculer la page à chaque visite, les fichiers peuvent être distribués par un hébergement statique ou un CDN.
 
-Une modification demande une nouvelle génération. Une page statique peut encore appeler une API dans le navigateur pour afficher une partie dynamique ou personnalisée.
+En contrepartie, toute modification impose une nouvelle génération. Une page statique peut toutefois appeler une API depuis le navigateur pour afficher une partie dynamique ou personnalisée.
 
 ## Hydratation
 
@@ -89,11 +93,11 @@ Une page visible n'est pas forcément encore interactive. Si l'hydratation charg
 
 ## SPA : navigation sans rechargement complet
 
-Une single-page application intercepte les **changements de route dans le navigateur**. Après le chargement initial, le routeur JavaScript remplace la vue et met à jour l'URL sans demander au navigateur de charger un nouveau document HTML complet.
+Une *single-page application* intercepte les **changements de route dans le navigateur**. Après le chargement initial, le routeur JavaScript remplace la vue et met à jour l'URL sans demander au navigateur de charger un nouveau document HTML complet.
 
 ![Architecture d’une SPA : le navigateur gère l’interface, la navigation et l’accès aux données du serveur.](/ressources/architecture-logicielle/files/01a044d5-281f-7229-b43b-3560d846f552/image.png)
 
-**SPA et CSR ne sont pas synonymes**. Une SPA entièrement CSR construit son premier écran dans le navigateur. Une application SSR ou SSG peut envoyer un premier HTML complet, l'hydrater, puis utiliser une navigation SPA pour les routes suivantes. Next.js, Nuxt et SvelteKit peuvent suivre ce second fonctionnement.
+**SPA et CSR ne sont pas synonymes**. Une SPA entièrement CSR construit son premier écran dans le navigateur. En revanche, une application SSR ou SSG peut envoyer un premier HTML complet, l'hydrater, puis utiliser une navigation SPA pour les routes suivantes, comme le permettent Next.js, Nuxt et SvelteKit.
 
 À l’inverse, une application multipage, ou **MPA**, laisse le navigateur demander un nouveau document HTML à chaque changement de page. Ce fonctionnement peut être rendu sur le serveur ou servi depuis des fichiers statiques.
 

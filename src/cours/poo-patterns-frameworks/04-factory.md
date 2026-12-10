@@ -2,7 +2,7 @@
 title: 'Choisir une création avec Factory'
 order: 11
 publishedAt: "2026-10-15"
-updatedAt: "2026-10-22"
+updatedAt: "2026-12-10"
 ---
 
 # Choisir une création avec Factory
@@ -32,7 +32,7 @@ console.log(sam.nom); // Sam
 console.log(lina === sam); // false
 ```
 
-`nom` est le paramètre reçu par la fonction. Dans `nom: nom`, le mot de gauche nomme la propriété de l'objet. Celui de droite désigne la valeur du paramètre. `return` renvoie l'objet à l'appelant. Comme chaque appel crée un objet distinct, la dernière comparaison indique que les deux variables ne désignent pas le même objet.
+`nom` est le paramètre reçu par la fonction. Dans `nom: nom`, le mot de gauche nomme la propriété de l'objet, et celui de droite désigne la valeur du paramètre. `return` renvoie l'objet à l'appelant. Comme chaque appel crée un objet distinct, la dernière comparaison indique que les deux variables ne désignent pas le même objet.
 
 On appelle cette fonction une **fabrique** parce qu'elle crée les objets.
 
@@ -54,7 +54,7 @@ console.log(accueil.saluer("Lina")); // Bienvenue Lina
 console.log(accueil.saluer("Sam")); // Bienvenue Sam
 ```
 
-`creerAccueil("Bienvenue ")` crée l'objet une fois. Les deux appels à `saluer` utilisent le même préfixe. La méthode garde accès au paramètre après la fin de l'appel à `creerAccueil`. Ce mécanisme s'appelle une [fermeture, ou closure](https://developer.mozilla.org/fr/docs/Web/JavaScript/Guide/Closures).
+`creerAccueil("Bienvenue ")` crée l'objet une seule fois, et les deux appels à `saluer` utilisent le même préfixe parce que la méthode garde accès au paramètre après la fin de l'appel à `creerAccueil`. Ce mécanisme s'appelle une [fermeture, ou *closure*](https://developer.mozilla.org/fr/docs/Web/JavaScript/Guide/Closures).
 
 [Factory Pattern sur Patterns.dev](https://www.patterns.dev/vanilla/factory-pattern/) montre ce mécanisme avec `createLogger` et sa méthode `log.warn`.
 
@@ -81,7 +81,7 @@ assert.equal(creerTarif("normal").appliquer(2001), 2001);
 assert.equal(creerTarif("solidaire").appliquer(0), 0);
 ```
 
-Dans cet exemple, l'objet créé implémente `Tarif`. La fonction `creerTarif` regroupe le choix de la classe et la création de cet objet. L'appelant connaît seulement le nom du tarif, par exemple lu dans un fichier d'import. Il reçoit un objet qu'il peut transmettre avec `inscriptions.reserver(2, "mia@example.test", tarifImport)`. Pour essayer cet appel, assurez-vous que l'atelier Photo possède encore une place libre.
+Dans cet exemple, l'objet créé implémente `Tarif`. La fonction `creerTarif` regroupe le choix de la classe et la création de cet objet. L'appelant connaît seulement le nom du tarif, lu par exemple dans un fichier d'import, et reçoit un objet qu'il peut transmettre avec `inscriptions.reserver(2, "mia@example.test", tarifImport)`. Pour essayer cet appel, assurez-vous que l'atelier Photo possède encore une place libre.
 
 Les classes `TarifNormal` et `TarifSolidaire` existent déjà dans le corrigé. Tant qu'un seul appel choisit le tarif, écrire directement `new TarifSolidaire()` évite d'ajouter une fonction.
 

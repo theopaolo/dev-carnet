@@ -2,14 +2,14 @@
 title: 'Patterns, styles et abstractions'
 order: 3
 publishedAt: "2026-09-23"
-updatedAt: "2026-09-24"
+updatedAt: "2026-12-10"
 ---
 
 # Patterns, styles et abstractions
 
 ### Client-serveur et séparation frontend/backend
 
-Dans une architecture client-serveur web, le navigateur envoie des requêtes à un serveur. La séparation frontend/backend place l'interface et l'API dans deux applications. Le back expose les données, le front les consomme et les affiche. Les deux applications se déploient, se versionnent et se testent séparément.
+Dans une architecture client-serveur web, le navigateur envoie des requêtes à un serveur. Lorsque l'équipe sépare le frontend et le backend, elle place l'interface et l'API dans deux applications distinctes : le back expose les données, tandis que le front les consomme et les affiche. Les deux applications peuvent ainsi se déployer, se versionner et se tester séparément.
 
 Le front, une application JavaScript, envoie des requêtes HTTP à l’API REST du back et reçoit du JSON. Seul le back accède à la base de données. Un projet peut ranger ces applications dans des dossiers `client/` et `server/`, ou dans deux dépôts distincts.
 
@@ -37,6 +37,8 @@ Laravel, Rails, Django et Symfony proposent des organisations inspirées de MVC.
 
 ```mermaid play
 flowchart LR
+  accTitle: Circulation d'une requête dans le pattern MVC
+  accDescr: Le navigateur envoie une requête au contrôleur, qui demande les données au modèle, applique les règles métier, transmet les données à la vue, puis celle-ci renvoie le HTML au navigateur.
   U["Navigateur"] -- "requête" --> C["Contrôleur"]
   C -- "demande les données" --> M["Modèle"]
   M -- "règles métier + données" --> C
@@ -64,7 +66,7 @@ Un ORM traduit entre les objets du langage et les tables SQL. Le code accède pa
 
 L'abstraction peut masquer le coût des requêtes générées. Un N+1 charge une liste, puis exécute une requête supplémentaire pour chaque élément au lieu de regrouper le chargement. Il reste invisible tant que l'équipe n'inspecte pas les requêtes ou leurs mesures. L'ORM ajoute aussi une API à apprendre. En échange, il automatise la conversion entre objets et tables et fournit généralement des requêtes paramétrées. Celles-ci réduisent le risque d'injection SQL lorsque l'application n'insère pas de fragments SQL non contrôlés.
 
-Ces patterns se situent à des niveaux différents : déploiement, organisation interne, interface, accès aux données. Les ranger par niveau évite de comparer des solutions qui ne répondent pas à la même question. Un monolithe peut utiliser MVC, exposer une API REST et accéder aux données avec un ORM. Ces choix se combinent et chacun demande sa propre justification.
+Ces patterns se situent à des niveaux différents : déploiement, organisation interne, interface et accès aux données. Les ranger par niveau évite donc de comparer des solutions qui ne répondent pas à la même question. Par exemple, un monolithe peut utiliser MVC, exposer une API REST et accéder aux données avec un ORM, car ces choix se combinent et chacun demande sa propre justification.
 
 ---
 

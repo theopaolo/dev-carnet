@@ -2,32 +2,32 @@
 title: 'Stories et backlog'
 order: 6
 publishedAt: "2026-09-23"
-updatedAt: "2026-09-25"
+updatedAt: "2026-12-10"
 ---
 
 # Stories et backlog
 
 ## Aide-mémoire
 
-**Scénario :** qui + déclencheur + parcours + résultat. 5 à 8 lignes. Aucun bouton.
+**Scénario :** un récit de 5 à 8 lignes qui rassemble un persona, un déclencheur, un parcours et un résultat, sans mentionner de bouton ni d'écran.
 
-**Story :** en tant que \___, je veux \___ afin de \___. Critères INVEST. Trop longue ? Découpez.
+**Story :** formulée selon le modèle *En tant que \___, je veux \___ afin de \___* et vérifiée avec les critères INVEST. Si une story devient trop grosse, découpez-la.
 
-**Critère d'acceptation :** étant donné \___, quand \___, alors \___. Incluez le cas vide ou le cas d'erreur.
+**Critère d'acceptation :** rédigé sous la forme *Étant donné \___, quand \___, alors \___*, en incluant toujours le cas vide ou le cas d'erreur.
 
-**User journey :** tableau (phases, actions, pensées, émotions, frictions, opportunités) pour un persona précis. Il se fait en discovery, avant le backlog, quand vous avez du temps ou des utilisateurs réels à interviewer.
+**User journey :** un tableau qui suit un persona précis (phases, actions, pensées, émotions, frictions et pistes d'amélioration). Il se construit en phase de découverte, avant le backlog, lorsque vous disposez de temps ou d'utilisateurs réels à interviewer.
 
-**Backlog :** MoSCoW, puis ordre de priorité. Le haut est détaillé, le bas reste flou. Le Won't enlève des sujets de la tête. Le backlog s'entretient chaque semaine.
+**Backlog :** d'abord trié avec MoSCoW, puis rangé par ordre de priorité. Le haut reste détaillé tandis que le bas reste volontairement flou, la catégorie *Won't* écarte les sujets hors périmètre, et l'ensemble s'entretient chaque semaine.
 
-**Tâche :** verbe d'action, 3 h maximum, découpée au dernier moment.
+**Tâche :** une action concrète formulée avec un verbe, limitée à 3 heures maximum et découpée au dernier moment.
 
-**Méthode :** une seule tâche en cours (WIP limit à 1), revue hebdo, Definition of Done écrite, démo régulière.
+**Méthode :** une seule tâche en cours à la fois (*WIP limit* à 1), une revue hebdomadaire, une *Definition of Done* écrite et des démos régulières.
 
 Trois questions à garder en tête :
 
-1.  Quel scénario cette fonctionnalité sert-elle ? (aucun : on la retire)
-2.  Comment je démontre que c'est fini ? (sans réponse, ce n'est pas une story)
-3.  Quelle est la prochaine tâche de 3 h ? (plus grosse : on découpe)
+1.  Quel scénario cette fonctionnalité sert-elle ? (Si la réponse est aucun, on la retire.)
+2.  Comment démontrer que c'est fini ? (Sans réponse claire, ce n'est pas une story.)
+3.  Quelle est la prochaine tâche de 3 heures ? (Si elle dépasse cette durée, on la découpe.)
 
 ### Backlog et user stories
 
@@ -35,10 +35,10 @@ Les scénarios et les stories partent des besoins précis des personnes qui util
 
 ### La chaîne
 
-1.  Un **besoin** ou une **envie**
-2.  des **scénarios**, sous forme de récits
-3.  des **stories** : _En tant que \[persona\], je veux \[action\] afin de \[bénéfice\]_
-4.  le **backlog**, découpé en tâches.
+1.  Un **besoin** ou une **envie**.
+2.  Des **scénarios**, sous forme de récits.
+3.  Des **stories** : *En tant que \[persona\], je veux \[action\] afin de \[bénéfice\]*.
+4.  Un **backlog**, découpé en tâches.
 
 Chaque maillon répond à une question :
 
@@ -47,7 +47,7 @@ Chaque maillon répond à une question :
 | Scénario | Qui fait quoi, dans quel contexte, pour quel résultat ? | Le parcours |
 | User story | Quelle unité de valeur livrable ? | Quelques jours |
 | Backlog | Dans quel ordre ? | Le projet entier |
-| Tâche | Quelle action faire maintenant ? | 3 heures max |
+| Tâche | Quelle action faire maintenant ? | 3 heures maximum |
 
 ## Scénarios utilisateur
 
@@ -62,15 +62,15 @@ Un scénario utilisateur est un récit court (5 à 8 lignes) qui montre une pers
 
 Exemple (**app de covoiturage étudiant**) :
 
-> Inès, 19 ans, étudiante à Villeurbanne, finit ses cours à 18h30 et rate systématiquement le dernier bus direct vers chez elle. Elle ouvre l'appli en sortant de l'amphi, voit que deux étudiants de son campus partent dans sa direction dans les 20 minutes, envoie une demande à l'un d'eux, reçoit la confirmation, et les retrouve au point de rendez-vous indiqué. Elle arrive chez elle 40 minutes plus tôt que d'habitude.
+> Inès, 19 ans, étudiante à Villeurbanne, finit ses cours à 18 h 30 et rate systématiquement le dernier bus direct vers chez elle. Elle ouvre l'application en sortant de l'amphi, voit que deux étudiants de son campus partent dans sa direction dans les 20 minutes, envoie une demande à l'un d'eux, reçoit la confirmation et les retrouve au point de rendez-vous indiqué. Elle arrive chez elle 40 minutes plus tôt que d'habitude.
 
 Contre-exemple :
 
 > L'utilisateur se connecte, accède au dashboard, clique sur le bouton de recherche, filtre les résultats et valide.
 
-Ce récit n'a ni personne, ni contexte, ni bénéfice. Il décrit une interface au lieu d'un besoin. Il pourrait s'appliquer à n'importe quelle appli, donc il n'apprend rien sur la vôtre.
+Ce récit n'a ni personne, ni contexte, ni bénéfice. Il décrit une interface au lieu d'un besoin : il pourrait s'appliquer à n'importe quelle application et n'apprend donc rien sur la vôtre.
 
-2 à 4 personas suffisent, avec 2 ou 3 scénarios chacun : le parcours principal, plus au moins un cas limite (première utilisation, panne, abandon en cours de route). Au-delà, vous passez du temps sur des cas que vous ne traiterez pas.
+Deux à quatre personas suffisent, avec deux ou trois scénarios chacun : le parcours principal, plus au moins un cas limite (première utilisation, panne ou abandon en cours de route). Au-delà, vous risquez de passer du temps sur des cas que vous ne traiterez pas.
 
 ![Comparaison de spécifications techniques et de user stories centrées sur le besoin.](/ressources/stories-backlog/files/019ebbbf-61df-773a-8c82-7914dd22b3be/34.png)
 
@@ -78,7 +78,7 @@ Ce récit n'a ni personne, ni contexte, ni bénéfice. Il décrit une interface 
 
 Le scénario est la forme légère, adaptée au rythme agile. La forme plus structurée s'appelle le **parcours utilisateur**, ou _user journey_.
 
-Un parcours utilisateur cartographie toute l'expérience d'un persona avec le produit. Le scénario est un récit libre. Le parcours est un tableau qui décompose chaque étape en plusieurs dimensions :
+Un parcours utilisateur cartographie toute l'expérience d'un persona avec le produit. Alors que le scénario est un récit libre, le parcours prend la forme d'un tableau qui décompose chaque étape en plusieurs dimensions :
 
 | Dimension | Ce qu'on y note |
 | --- | --- |
@@ -90,7 +90,7 @@ Un parcours utilisateur cartographie toute l'expérience d'un persona avec le pr
 | Points de friction | Ce qui ralentit, bloque ou décourage |
 | Opportunités | Ce qu'on pourrait améliorer à cet endroit |
 
-Le scénario suffit quand vous partez de zéro sur un produit neuf et voulez alimenter un backlog vite. Le user journey sert dans deux cas : vous reprenez un produit existant et voulez diagnostiquer toute l'expérience avant de décider quoi modifier, ou vous avez accès à de vrais utilisateurs et voulez structurer ce que vous apprenez d'eux.
+Le scénario suffit lorsque vous partez de zéro sur un produit neuf et souhaitez alimenter rapidement un backlog. Le user journey sert dans deux cas : vous reprenez un produit existant et voulez diagnostiquer toute l'expérience avant de décider quoi modifier, ou vous avez accès à de vrais utilisateurs et voulez structurer ce que vous apprenez d'eux.
 
 Le user journey se fait avant le backlog, idéalement à partir d'entretiens utilisateurs réels. On peut le construire dans un outil collaboratif (Figma, Miro) ou avec des post-its.
 
@@ -100,7 +100,7 @@ Les deux formes partent d'un persona précis et d'un objectif précis. Un user j
 
 1.  Identifiez 2 personas pour votre projet : prénom, âge, contexte, contrainte principale. Une ligne chacun.
 2.  Écrivez un scénario par persona : parcours principal pour le premier, cas limite pour le second.
-3.  Test croisé : échangez avec vos voisin·es et demandez : en lisant ce scénario, comprends-tu de quoi parle le projet, sans autre explication ?
+3.  Test croisé : échangez avec une autre personne ou un autre groupe et demandez-lui si, à la seule lecture du scénario, elle comprend de quoi parle le projet sans explication supplémentaire.
 
 ---
 
@@ -108,7 +108,7 @@ Les deux formes partent d'un persona précis et d'un objectif précis. Un user j
 
 ### Sur votre projet
 
-1.  À partir de vos scénarios, écrivez 6 à 8 user stories. Format canonique strict, avec les trois parties.
+1.  À partir de vos scénarios, écrivez 6 à 8 user stories en appliquant le format canonique complet, avec ses trois parties.
 2.  Choisissez vos 3 stories les plus importantes et écrivez 2 critères d'acceptation pour chacune, dont au moins un cas limite (vide, erreur, refus).
 3.  Passez vos 3 stories dans la grille **INVEST**. Si une story échoue à un critère, corrigez-la ou découpez-la.
 
@@ -116,7 +116,7 @@ Les deux formes partent d'un persona précis et d'un objectif précis. Un user j
 
 ## Le backlog
 
-Le backlog est la liste ordonnée de toutes vos stories. Une seule story occupe la position 1. Un backlog avec quinze items "urgents" n'a plus d'ordre, c'est une liste de courses.
+Le backlog est la liste ordonnée de toutes vos stories. Une seule story occupe la position 1 : un backlog qui comporte quinze éléments "urgents" n'a plus d'ordre, c'est une liste de courses.
 
 Faites un premier tri avec MoSCoW :
 
@@ -133,13 +133,13 @@ Ordonnez ensuite les **Must** en P1, P2, P3 selon deux critères : la valeur (qu
 
 Le haut du backlog est précis, le bas reste flou. Inutile de détailler une story prévue dans plusieurs semaines : elle changera, ou disparaîtra, à mesure que le projet se précise.
 
-Le backlog évolue et demande de l'entretien. Une story qui reste en bas depuis des semaines sans jamais monter se supprime. Sinon, vous finissez avec un cimetière de 80 items. Gardez le backlog à un seul endroit : un fichier `BACKLOG.md` dans le dépôt, un tableau physique, peu importe le support, tant qu'il n'y en a qu'un.
+Le backlog évolue et demande de l'entretien. Une story qui reste en bas depuis des semaines sans jamais monter se supprime, sinon vous finissez avec un cimetière de 80 éléments. Gardez le backlog à un seul endroit, qu'il s'agisse d'un fichier `BACKLOG.md` dans le dépôt ou d'un tableau physique : peu importe le support, tant qu'il n'y en a qu'un.
 
 ### Sur votre projet
 
-1.  Posez toutes vos stories (celles de l'exercice 2 plus celles qui vous viennent maintenant) et classez-les en MoSCoW. Visez au moins 2 items en Won't : si vous n'en avez aucun, vous n'avez pas fait de choix.
+1.  Posez toutes vos stories (celles de l'exercice 2 plus celles qui vous viennent maintenant) et classez-les en MoSCoW. Visez au moins 2 éléments en Won't : si vous n'en avez aucun, vous n'avez pas fait de choix.
 2.  Ordonnez les **Must**. Justifiez la position 1 en une phrase : valeur ou risque ?
-3.  Revue croisée avec une autre équipe. L'équipe qui écoute pose deux questions imposées : "pourquoi celle-là en premier ?" et "qu'avez-vous mis en Won't, et pourquoi ?"
+3.  Revue croisée avec une autre équipe. L'équipe qui écoute pose deux questions imposées : "Pourquoi celle-là en premier ?" et "Qu'avez-vous mis en Won't, et pourquoi ?"
 
 ---
 
@@ -154,7 +154,7 @@ Une tâche est une action qui commence par un verbe :
 - Bon : écrire le test du tri par heure de départ
 - Mauvais : backend, faire la BDD, avancer sur la recherche
 
-3 heures maximum par tâche. Au-delà, découpez. Une story se découpe en général en 3 à 8 tâches.
+Chaque tâche doit durer 3 heures au maximum : au-delà, découpez-la encore. En pratique, une story se divise généralement en 3 à 8 tâches.
 
 #### La méthode Scrum
 
@@ -171,11 +171,11 @@ Scrum complet est trop lourd pour une petite équipe. Pour vos projets, un Kanba
 
 **Backlog** → **À faire (3 max)** → **En cours (1 max)** → **Fait**
 
-La colonne **En cours** se limite à un item par personne. Vous finissez ce qui est en cours avant de commencer autre chose.
+La colonne **En cours** se limite à une tâche par personne, afin de terminer ce qui est entamé avant de commencer autre chose.
 
-Ajoutez une revue hebdo de 30 minutes : qu'est-ce qui est passé en **Fait**, qu'est-ce qui monte du **backlog**, qu'est-ce qu'on supprime. Et écrivez une **D**efinition **o**f **D**one, par exemple : **code mergé**, **_critères d'acceptation démontrés_**, **_testé par quelqu'un d'autre_**.
+Ajoutez une revue hebdomadaire de 30 minutes pour faire le point : qu'est-ce qui est passé en **Fait**, qu'est-ce qui remonte du **backlog**, et qu'est-ce qu'on supprime ? Écrivez également votre *Definition of Done* (définition de "terminé"), par exemple : code fusionné, critères d'acceptation démontrés et relecture ou test par une autre personne.
 
 ### Sur votre projet
 
 1.  Prenez la story en position 1 de votre backlog. Découpez-la en tâches de 3 h maximum, chacune commençant par un verbe d'action. Vérifiez que l'ensemble des tâches couvre les critères d'acceptation.
-2.  Écrivez votre **D**efinition **o**f **D**one en 3 lignes maximum, et fixez le jour et l'heure de votre revue hebdo. Notez-les tout de suite, avant la fin de l'exercice.
+2.  Écrivez votre *Definition of Done* en 3 lignes maximum, puis fixez le jour et l'heure de votre revue hebdomadaire. Notez-les tout de suite, avant la fin de l'exercice.

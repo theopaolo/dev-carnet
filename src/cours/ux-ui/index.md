@@ -2,7 +2,7 @@
 title: 'Design UX et UI'
 order: 2
 publishedAt: "2026-09-27"
-updatedAt: "2026-11-30"
+updatedAt: "2026-12-10"
 ---
 
 # Design UX et UI
@@ -120,6 +120,7 @@ Montrez un problème rencontré, votre solution et une correction issue d'un tes
 ## Le barème
 
 Ce barème s'applique à chaque personne.
+
 | Évaluation | Points | Ce qui est vérifié |
 | --- | --- | --- |
 | UX | 25 | Persona, story map, stories et journey tirés des entretiens et du brief |

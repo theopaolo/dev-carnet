@@ -2,14 +2,14 @@
 title: "SQL et ORM"
 order: 4.5
 publishedAt: "2026-10-30"
-updatedAt: "2026-10-30"
+updatedAt: "2026-12-10"
 ---
 
 # SQL et ORM
 
-Une application enregistre des données, les relie entre elles et les fait évoluer sans jamais casser leurs règles. Ce cours part donc des tables et du SQL brut pour comprendre ce qu'un ORM automatise vraiment, puis pour apprendre à vérifier ses requêtes, gérer ses migrations et repérer ses limites.
+Une application enregistre des données, les relie entre elles et les fait évoluer sans casser leurs règles. Ce cours part donc des tables et du SQL brut pour comprendre ce qu'un ORM automatise vraiment, puis pour apprendre à vérifier ses requêtes, gérer ses migrations et repérer ses limites.
 
-Tout au long du parcours, on s'appuie sur un même projet fil rouge : **l'Atelier**. Des membres y créent des projets, contribuent à ceux des autres avec un rôle précis et les classent à l'aide d'étiquettes. Ces cinq tables servent autant aux exemples SQL qu'à la comparaison des outils et aux exercices.
+Tout au long du parcours, les exemples s'appuient sur un même projet : **l'Atelier**. Des membres y créent des projets, contribuent à ceux des autres avec un rôle précis et les classent à l'aide d'étiquettes. Ces cinq tables servent autant aux exemples SQL qu'à la comparaison des outils et aux exercices.
 
 ## Parcourir le cours
 
@@ -44,7 +44,7 @@ Télécharge ces trois fichiers dans un nouveau dossier de travail :
 
 Ce jeu de référence rassemble 5 membres, 5 projets, 10 contributions, 6 étiquettes et 9 associations entre projets et étiquettes. Deux cas vides y ont été glissés exprès pour les exercices : Ines ne possède aucun projet et ne participe à aucune contribution, tandis que l'étiquette `sqlite` n'est rattachée à aucun projet.
 
-Tous les exemples de lecture partent de cet état initial. Quant aux exemples d'écriture, ils s'exécutent dans une transaction annulée ou dans une base en mémoire, afin de ne jamais altérer tes données de référence. Si tu testes des modifications dans un vrai projet à côté, elles restent donc indépendantes de ces exercices.
+Tous les exemples de lecture partent de cet état initial. Quant aux exemples d'écriture, ils s'exécutent dans une transaction annulée ou dans une base en mémoire, pour ne pas altérer tes données de référence. Si tu testes des modifications dans un vrai projet à côté, elles restent donc indépendantes de ces exercices.
 
 ## Outils
 

@@ -2,7 +2,7 @@
 title: 'Style guide, tokens et composants'
 order: 13
 publishedAt: "2026-09-28"
-updatedAt: "2026-11-30"
+updatedAt: "2026-12-10"
 ---
 
 # Style guide, tokens et composants
@@ -152,7 +152,8 @@ Une instance dont vous changez le libellé continue de suivre les couleurs du co
 ### Créer un composant dans Figma
 
 1. Dessinez un bouton avec un libellé et ajoutez l'auto layout avec `Maj + A`. Réglez la largeur sur "Hug", le padding avec vos variables et le texte avec votre style de libellé.
-2. Créez le composant avec `Ctrl + Alt + K`, ou `Cmd + Option + K` sur Mac.3. Sélectionnez le texte du bouton à l'intérieur du composant principal. Dans le champ de contenu du texte, dans le panneau de droite, créez une propriété de type texte et nommez-la `Libellé`. Sur une instance, un champ "Libellé" apparaît alors dans le panneau de droite.
+2. Créez le composant avec `Ctrl + Alt + K`, ou `Cmd + Option + K` sur Mac.
+3. Sélectionnez le texte du bouton à l'intérieur du composant principal. Dans le champ de contenu du texte, dans le panneau de droite, créez une propriété de type texte et nommez-la `Libellé`. Sur une instance, un champ "Libellé" apparaît alors dans le panneau de droite.
 4. Sélectionnez le composant principal. À côté de "Add property", dans le panneau de droite, choisissez "Variant". Figma transforme le composant en ensemble de variantes (*component set*). Dans la section "Properties", double-cliquez sur le nom de la propriété et renommez-la `État`, puis ajoutez les valeurs normal, focus et désactivé. Sur une instance, un menu "État" permet alors de choisir la variante.
 5. Ouvrez l'onglet "Assets" du panneau de gauche et glissez deux instances sur l'écran, avec des libellés différents. Modifiez le composant principal et observez les changements sur les deux instances.
 
@@ -185,7 +186,7 @@ Dans cet atelier, vous créez une petite bibliothèque documentée.
 
 ### L'atomic design, pour approfondir
 
-Brad Frost propose de décomposer une interface en atomes, molécules, organismes, templates et pages. Pour cet atelier, aucun classement à mémoriser : expliquez quels éléments vous réutilisez et ce qui change d'un usage à l'autre.
+Brad Frost propose de décomposer une interface en atomes, molécules, organismes, *templates* et pages. Pour cet atelier, aucun classement à mémoriser : expliquez quels éléments vous réutilisez et ce qui change d'un usage à l'autre.
 
 ## Vérifier votre compréhension
 

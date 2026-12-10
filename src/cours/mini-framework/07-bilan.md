@@ -2,7 +2,7 @@
 title: "Comparer avec les frameworks réels"
 order: 7
 publishedAt: "2026-10-21"
-updatedAt: "2026-10-21"
+updatedAt: "2026-12-10"
 ---
 
 # Comparer avec les frameworks réels
@@ -86,7 +86,7 @@ Ces limites empêchent de traiter notre miniature comme un outil prêt pour la p
 
 ## Essayer dans votre projet
 
-Suivez une réservation du clic jusqu'à l'affichage, comme dans le [trajet d'un clic](/mini-framework/01-monter/#le-trajet-dun-clic). Essayez ensuite ces situations dans votre projet ou dans notre mini framework :
+Suivez une réservation du clic jusqu'à l'affichage, comme dans le [trajet d'un clic](/mini-framework/01-monter/#le-trajet-dun-clic). Essayez ensuite ces situations dans votre projet ou dans notre mini-framework :
 
 - Réservez une place et observez la mise à jour du nombre de places.
 - Réservez dans un atelier complet. Le refus doit s'afficher sans modifier les données.
@@ -134,7 +134,7 @@ La fonction du chapitre 3 ne possède pas ce contrat. Elle renvoie donc un netto
 
 ### 4. `injecter` est-elle de l'injection de dépendances ?
 
-Selon la distinction de Martin Fowler, notre fonction `injecter` relève-t-elle de l'injection de dépendances ou du localisateur de services ? Quel code du mini framework correspond à l'autre catégorie ?
+Selon la distinction de Martin Fowler, notre fonction `injecter` relève-t-elle de l'injection de dépendances ou du localisateur de services ? Quel code du mini-framework correspond à l'autre catégorie ?
 
 <details class="course-details">
 <summary>Lire l'explication</summary>

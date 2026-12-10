@@ -2,7 +2,7 @@
 title: 'Ajouter un tarif avec Strategy'
 order: 5
 publishedAt: "2026-10-15"
-updatedAt: "2026-10-23"
+updatedAt: "2026-12-10"
 ---
 
 # Ajouter un tarif avec Strategy
@@ -57,7 +57,7 @@ class TarifSolidaire implements Tarif {
 
 ### Étape 3, le code qui utilise le contrat
 
-`reserver` reçoit maintenant un tarif et lui confie le calcul du montant. Remplacez la méthode `reserver` par celle-ci. Deux choses changent, le troisième paramètre et le calcul de `montantCentimes`.
+`reserver` reçoit maintenant un tarif et lui confie le calcul du montant. Remplacez la méthode `reserver` par celle-ci. Deux choses changent : le troisième paramètre et le calcul de `montantCentimes`.
 
 ```ts
 class Inscriptions {

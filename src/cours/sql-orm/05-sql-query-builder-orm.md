@@ -2,7 +2,7 @@
 title: "SQL, query builder et ORM"
 order: 5
 publishedAt: "2026-10-30"
-updatedAt: "2026-10-30"
+updatedAt: "2026-12-10"
 ---
 
 # SQL, query builder et ORM
@@ -11,7 +11,7 @@ Pour afficher les projets actifs de l'Atelier, ton application doit envoyer une 
 
 ## Le pilote exécute la requête
 
-Un **pilote** (ou *driver*) sert de passerelle entre ton programme et le système de gestion de base de données. Il ouvre la connexion, envoie le SQL accompagné de ses paramètres, puis retourne soit les lignes trouvées, soit une erreur. Avec SQLite, il parle directement à un moteur embarqué dans le processus de l'application, alors qu'avec PostgreSQL il dialogue le plus souvent avec un serveur distant.
+Un **pilote** (ou *driver*) relie ton programme au système de gestion de base de données. Il ouvre la connexion, envoie le SQL accompagné de ses paramètres, puis retourne soit les lignes trouvées, soit une erreur. Avec SQLite, il parle directement à un moteur embarqué dans le processus de l'application, alors qu'avec PostgreSQL il dialogue le plus souvent avec un serveur distant.
 
 Quand tu écris du SQL direct, ton code rédige lui-même le texte de la requête. Comme le pilote peut déjà transformer chaque ligne en objet JavaScript dont les propriétés reprennent les noms des colonnes, recevoir des objets ne signifie pas que tu utilises un ORM.
 
@@ -26,7 +26,7 @@ const rows = sqlite.prepare(`
 `).all('active');
 ```
 
-Cette requête renvoie les projets 1, 2 et 5, dans cet ordre. Le texte SQL décrit la structure attendue, tandis que `'active'` passe séparément comme paramètre. Comme on l'a vu dans le [chapitre sur les écritures](/sql-orm/03-ecrire-et-proteger/), cette séparation empêche une valeur extérieure de modifier la requête elle-même.
+Cette requête renvoie les projets 1, 2 et 5, dans cet ordre. Le texte SQL décrit la structure attendue, tandis que `'active'` passe séparément comme paramètre. Comme le montre le [chapitre sur les écritures](/sql-orm/03-ecrire-et-proteger/), cette séparation empêche une valeur extérieure de modifier la requête elle-même.
 
 ## Le query builder construit du SQL
 
@@ -111,9 +111,9 @@ On parle d'*object-relational impedance mismatch* pour désigner le décalage na
 
 En mémoire, deux objets distincts peuvent aussi représenter la même ligne de base de données. Si tu modifies le premier, ni le second ni la base ne changent pour autant. À l'inverse, un objet déjà chargé en mémoire peut conserver une valeur périmée si une autre requête vient de mettre à jour la ligne dans SQLite.
 
-Les relations demandent elles aussi une traduction. Ton code voit volontiers `project.tags` comme un simple tableau, alors que le schéma relationnel passe par la table de liaison `project_tags`. Même si un ORM cache cette table dans son API, elle reste indispensable côté base.
+Les relations demandent elles aussi une traduction. Ton code voit volontiers `project.tags` comme un simple tableau, alors que le schéma relationnel passe par la table de liaison `project_tags`. Même si un ORM cache cette table dans son API, elle reste nécessaire côté base.
 
-Dans le cas des contributions, le lien entre un membre et un projet porte ses propres attributs (`role` et `since`). Un simple tableau de membres perdrait ces informations, si bien que le mapping doit modéliser chaque contribution comme un objet ou une structure à part entière.
+Dans le cas des contributions, le lien entre un membre et un projet porte ses propres attributs (`role` et `since`). Un simple tableau de membres perdrait ces informations : le mapping doit donc modéliser chaque contribution comme un objet ou une structure à part entière.
 
 ```sql
 SELECT m.handle, c.role, c.since
@@ -171,7 +171,7 @@ ROLLBACK;
 
 On obtient le même résultat, mais au prix d'une jointure. De plus, ces clés étrangères ne garantissent pas à elles seules qu'un projet parent possède exactement un sous-type : si ton métier l'exige, il faudra ajouter un contrôle dédié. Selon l'ORM, charger des sous-types peut aussi déclencher des requêtes supplémentaires.
 
-Les outils ne prennent pas tous ces stratégies en charge de la même manière. La [documentation SQLAlchemy sur l'héritage](https://docs.sqlalchemy.org/en/20/orm/inheritance.html) les détaille en profondeur, tandis que [MikroORM documente notamment la table unique](https://mikro-orm.io/docs/inheritance-mapping). Vérifie donc ce que propose ta version avant d'arrêter le schéma, et demande-toi si l'héritage est vraiment nécessaire : si les variantes ne changent pas le comportement du code, une composition ou une simple colonne `kind` suffit souvent.
+Les outils ne gèrent pas tous ces stratégies de la même manière. La [documentation SQLAlchemy sur l'héritage](https://docs.sqlalchemy.org/en/20/orm/inheritance.html) les détaille en profondeur, tandis que [MikroORM documente notamment la table unique](https://mikro-orm.io/docs/inheritance-mapping). Vérifie donc ce que propose ta version avant d'arrêter le schéma, et demande-toi si l'héritage est vraiment nécessaire : si les variantes ne changent pas le comportement du code, une composition ou une simple colonne `kind` suffit souvent.
 
 ## Active Record et Data Mapper répartissent la persistance
 
@@ -197,11 +197,11 @@ Martin Fowler présente [Identity Map](https://martinfowler.com/eaaCatalog/ident
 
 ## Vérifier le SQL et les limites du typage
 
-Dès qu'une lecture embarque une relation, regarde ce que l'outil envoie vraiment à la base : le texte SQL, les paramètres, le nombre de requêtes et les colonnes renvoyées. Lire une propriété de relation peut en effet déclencher une requête cachée par ligne, un piège classique appelé problème N+1 et détaillé dans le [chapitre sur les performances](/sql-orm/07-performance-et-concurrence/).
+Dès qu'une lecture embarque une relation, regarde ce que l'outil envoie vraiment à la base : le texte SQL, les paramètres, le nombre de requêtes et les colonnes renvoyées. Lire une propriété de relation peut déclencher une requête cachée par ligne : c'est le problème N+1, détaillé dans le [chapitre sur les performances](/sql-orm/07-performance-et-concurrence/).
 
 Pense aussi à séparer trois rôles qu'on confond facilement : un type TypeScript vérifie ton code avant l'exécution puis disparaît, une validation contrôle et convertit une saisie extérieure à l'exécution, et une contrainte SQL protège l'intégrité de la base. Aucun des trois ne remplace les deux autres.
 
-Même avec un ORM, reste vigilant dès que tu repasses en SQL brut. Dans Drizzle, le [tag `sql`](https://orm.drizzle.team/docs/sql) transforme automatiquement les valeurs interpolées en paramètres sécurisés, alors que `sql.raw()` injecte directement du texte SQL : une saisie utilisateur ne doit jamais finir dans `sql.raw()`.
+Même avec un ORM, reste vigilant dès que tu repasses en SQL brut. Dans Drizzle, le [tag `sql`](https://orm.drizzle.team/docs/sql) transforme automatiquement les valeurs interpolées en paramètres sécurisés, alors que `sql.raw()` injecte directement du texte SQL : aucune saisie utilisateur ne doit passer par `sql.raw()`.
 
 De la même façon, les paramètres SQL ne servent pas à injecter un nom de table ou un sens de tri. Si ton interface laisse l'utilisateur trier les projets, associe chaque choix autorisé à une colonne connue côté serveur.
 

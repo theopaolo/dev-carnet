@@ -2,7 +2,7 @@
 title: 'POO, design patterns et frameworks'
 order: 4
 publishedAt: "2026-10-15"
-updatedAt: "2026-10-23"
+updatedAt: "2026-12-10"
 ---
 
 # POO, design patterns et frameworks
@@ -35,7 +35,7 @@ Ce parcours rassemble ce qu'un développeur TypeScript utilise le plus souvent d
 | Séparer les règles de réservation de leur stockage. | [Repository](/poo-patterns-frameworks/07-repository/) | Le module d'accès à la base de données d'un serveur Node. |
 | Prévenir plusieurs destinataires après une réservation. | [Observer](/poo-patterns-frameworks/03-observer/) | `addEventListener`, les stores et les signaux des frameworks. |
 
-Chaque séance sur un pattern utilise une copie du programme de départ. Les chapitres du mini framework se suivent et font évoluer les mêmes fichiers.
+Chaque séance sur un pattern utilise une copie du programme de départ. Les chapitres du mini-framework se suivent et font évoluer les mêmes fichiers.
 
 ## Les fiches aide-mémoire
 

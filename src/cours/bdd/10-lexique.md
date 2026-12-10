@@ -3,7 +3,7 @@ title: "Lexique des bases de données"
 order: 10
 niveau: fondamental
 publishedAt: "2026-12-08"
-updatedAt: "2026-12-09"
+updatedAt: "2026-12-10"
 ---
 
 # Lexique des bases de données
@@ -78,6 +78,9 @@ Ce lexique regroupe les notions clés du cours. Sur les autres pages, survoler o
 | Cellule de Voronoï, cellules de Voronoï | Zone de l'espace qui regroupe tous les points plus proches d'un centroïde donné que de n'importe quel autre centre. | [Index vectoriels à grande échelle](/bdd/04-index-vectoriels-echelle/#hnsw-et-ivf--deux-familles-dindex-approches) |
 | Quantification | Compression des coordonnées d'un vecteur (scalaire `int8`, produit ou binaire 1 bit) pour diviser son empreinte en mémoire vive. | [Index vectoriels à grande échelle](/bdd/04-index-vectoriels-echelle/#reduire-la-facture-memoire-par-la-quantification) |
 | Distance de Hamming | Nombre de positions où deux séquences binaires diffèrent, utilisée pour comparer très vite des vecteurs compressés en quantification binaire. | [Index vectoriels à grande échelle](/bdd/04-index-vectoriels-echelle/#reduire-la-facture-memoire-par-la-quantification) |
+| mmap, memory-mapped file | Projection d'un fichier disque dans l'espace d'adressage mémoire d'un processus, qui laisse le système d'exploitation charger et mettre en cache les pages utiles à la demande. | [Index vectoriels à grande échelle](/bdd/04-index-vectoriels-echelle/#comment-les-index-vectoriels-sont-sauvegardes-sur-disque) |
+| SIMD | Instructions matérielles du processeur qui appliquent la même opération à plusieurs nombres en parallèle, utilisées pour accélérer les calculs de distance entre vecteurs. | [Index vectoriels à grande échelle](/bdd/04-index-vectoriels-echelle/#comment-les-index-vectoriels-sont-sauvegardes-sur-disque) |
+| Table cachée, shadow table | Table SQLite interne créée automatiquement par une extension (comme FTS5 ou `sqlite-vec`) pour ranger les blocs de données et les index derrière une table virtuelle. | [Index vectoriels à grande échelle](/bdd/04-index-vectoriels-echelle/#comment-les-index-vectoriels-sont-sauvegardes-sur-disque) |
 | Recherche hybride | Combinaison d'une recherche plein texte (mots exacts) et d'une recherche vectorielle (proximité de sens) dont on fusionne les classements. | [Index vectoriels à grande échelle](/bdd/04-index-vectoriels-echelle/#recherche-hybride-fusion-rrf-et-reranking) |
 | RRF, Reciprocal Rank Fusion | Méthode de fusion qui combine plusieurs classements (plein texte et vectoriel) à partir du seul rang des documents, sans dépendre de l'échelle des scores. | [Index vectoriels à grande échelle](/bdd/04-index-vectoriels-echelle/#recherche-hybride-fusion-rrf-et-reranking) |
 | Bi-encoder | Modèle d'embedding qui encode séparément le document et la requête sans les comparer directement, ce qui permet une recherche rapide sur des millions d'entrées. | [Index vectoriels à grande échelle](/bdd/04-index-vectoriels-echelle/#recherche-hybride-fusion-rrf-et-reranking) |

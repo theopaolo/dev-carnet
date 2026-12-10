@@ -2,7 +2,7 @@
 title: 'Ressources et bibliographie'
 order: 13
 publishedAt: "2026-10-15"
-updatedAt: "2026-10-16"
+updatedAt: "2026-12-10"
 ---
 
 # Ressources et bibliographie
@@ -20,7 +20,7 @@ Ces ressources aident à comprendre les exemples TypeScript du cours et à compa
 
 Pour commencer, suivez cet ordre de lecture :
 
-1. [L'encapsulation en orientée objet, Data Transition Numérique](https://www.data-transitionnumerique.com/encapsulation-poo/). La boîte noire et l'exemple de voiture illustrent la différence entre opérations publiques et état interne, avec du code Java. Complétez cette lecture avec les [règles d'énergie de `Creature`](/poo-patterns-frameworks/01-fondations/#objets-classes-et-encapsulation), car ajouter des getters et des setters ne garantit pas à lui seul un état valide.
+1. [L'encapsulation en programmation orientée objet, Data Transition Numérique](https://www.data-transitionnumerique.com/encapsulation-poo/). La boîte noire et l'exemple de voiture illustrent la différence entre opérations publiques et état interne, avec du code Java. Complétez cette lecture avec les [règles d'énergie de `Creature`](/poo-patterns-frameworks/01-fondations/#objets-classes-et-encapsulation), car ajouter des getters et des setters ne garantit pas à lui seul un état valide.
 2. [Introduction à la programmation orientée objet, partie IV, Eric Sigoillot](https://hdd34.developpez.com/cours/artpoo/#LIV). Cette partie explique l'encapsulation, l'héritage et le polymorphisme en Pascal objet, à partir de bâtiments et de véhicules.
 3. [Bonnes pratiques objet .NET, principes SOLID, Philippe Vialatte](https://philippe.developpez.com/articles/SOLIDdotNet/). Cet article de 2008 relie cohésion, couplage et encapsulation, puis présente chaque principe avec une définition, une démarche et un exemple C#. Comparez le découpage des responsabilités avec les [exemples SOLID du cours](/poo-patterns-frameworks/01-solid/). Dans une application, remplacez les requêtes SQL par concaténation par des requêtes paramétrées.
 
@@ -73,7 +73,7 @@ La [fiche Repository de Martin Fowler](https://martinfowler.com/eaaCatalog/repos
 [Patterns.dev](https://www.patterns.dev/#patterns) couvre les mécanismes JavaScript, l'organisation des interfaces, le rendu et les performances. Ce périmètre dépasse celui des patterns orientés objet du GoF. Une fonction, un module ou une façon d'organiser les composants peut répondre au même problème sans reproduire une hiérarchie de classes.
 
 - [Observer Pattern](https://www.patterns.dev/vanilla/observer-pattern/) détaille l'abonnement, le nettoyage et la distinction avec un bus de publication et d'abonnement.
-- [Factory Pattern](https://www.patterns.dev/vanilla/factory-pattern/) montre des fonctions de création et leur configuration. Commencez par les [deux exemples JavaScript de la fiche Factory](/poo-patterns-frameworks/04-factory/), car l'article combine les fabriques avec des closures et plusieurs syntaxes compactes. Ses exemples HTTP et ses types TypeScript avancés servent à approfondir.
+- [Factory Pattern](https://www.patterns.dev/vanilla/factory-pattern/) montre des fonctions de création et leur configuration. Commencez par les [deux exemples JavaScript de la fiche Factory](/poo-patterns-frameworks/04-factory/), car l'article combine les fabriques avec des *closures* et plusieurs syntaxes compactes. Ses exemples HTTP et ses types TypeScript avancés servent à approfondir.
 - [Module Pattern](https://www.patterns.dev/vanilla/module-pattern/) traite des opérations exportées et de l'état interne d'un module.
 - [Container/Presentational Pattern](https://www.patterns.dev/react/presentational-container-pattern/) sépare l'obtention des données et leur présentation, avec des exemples React.
 

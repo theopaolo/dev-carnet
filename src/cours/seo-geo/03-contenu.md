@@ -2,7 +2,7 @@
 title: 'Le contenu : répondre aux recherches des visiteurs'
 order: 3
 publishedAt: "2026-10-01"
-updatedAt: "2026-10-02"
+updatedAt: "2026-12-10"
 ---
 
 # Le contenu : répondre aux recherches des visiteurs
@@ -39,7 +39,7 @@ Pour trouver ces formulations, appuyez-vous sur :
 
 - les suggestions que Google affiche pendant la saisie
 - le bloc "Autres questions posées" dans la page de résultats
-- les questions que les clients posent à l'accueil, au téléphone ou par mail
+- les questions que les clients posent à l'accueil, au téléphone ou par e-mail
 
 **Search Console** montrera aussi les recherches qui ont fait apparaître le site, une fois celui-ci publié.
 
@@ -63,7 +63,7 @@ Le sujet peut apparaître naturellement dans le `title`, le `h1` et le texte. Il
 
 Les repères **E-E-A-T** désignent l'expérience, l'expertise, l'autorité et la fiabilité. Google précise qu'ils ne constituent pas un facteur de classement unique. Pour le lecteur, ils se traduisent par des éléments vérifiables : qui écrit, sur quelle expérience, avec quelles sources ? [Google, contenu utile et E-E-A-T](https://developers.google.com/search/docs/fundamentals/creating-helpful-content?hl=fr).
 
-Pour Prise d'Air, une page "L'équipe" peut présenter les moniteurs, leurs qualifications réelles et un moyen de contact. Un article peut renvoyer vers la personne qui l'a rédigé. Un compte rendu d'atelier peut préciser le public accueilli, l'objectif, le déroulement, les difficultés observées et les enseignements, avec des photos autorisées. Ces détails apportent davantage au lecteur qu'une galerie sans explication.
+Pour Prise d'Air, une page "L'équipe" peut présenter les moniteurs, leurs qualifications réelles et un moyen de contact, et chaque article renvoyer vers la personne qui l'a rédigé. De même, un compte rendu d'atelier gagne à préciser le public accueilli, l'objectif, le déroulement, les difficultés observées et les enseignements, illustrés par des photos autorisées. Ces détails apportent davantage au lecteur qu'une galerie sans explication.
 
 Des articles comme "Que faut-il apporter pour sa première séance ?" ou "Comment se déroule une initiation au bloc ?" répondent aux questions de l'accueil. Rédigez-les à partir de l'expérience de l'équipe et vérifiez les conseils avant publication.
 
@@ -92,7 +92,7 @@ Une IA peut vous aider à préparer un plan ou à reformuler un texte, à condit
 
 ## Faire connaître la salle sur d'autres sites
 
-Un lien depuis un autre site vers le vôtre s'appelle un **backlink**. Un club universitaire, un office de tourisme ou un article de presse locale peut faire découvrir *Prise d'Air* et envoyer des visiteurs vers son site.
+Un lien depuis un autre site vers le vôtre s'appelle un **backlink**. Un club universitaire, un office de tourisme ou un article de presse locale peut faire découvrir Prise d'Air et envoyer des visiteurs vers son site.
 
 L'intérêt d'un backlink dépend notamment de la pertinence du site qui le publie : multiplier les liens dans des annuaires sans rapport avec l'activité n'apporte pas la même valeur qu'une mention sur un site lié à l'escalade ou à la vie locale. Acheter des liens pour manipuler le classement enfreint par ailleurs les règles de Google.
 

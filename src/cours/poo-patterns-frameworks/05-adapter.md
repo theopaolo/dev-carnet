@@ -2,7 +2,7 @@
 title: 'Lire les places du partenaire avec Adapter'
 order: 6
 publishedAt: "2026-10-15"
-updatedAt: "2026-10-23"
+updatedAt: "2026-12-10"
 ---
 
 # Lire les places du partenaire avec Adapter
@@ -29,7 +29,7 @@ Adapter place un objet intermédiaire entre notre code et le service. Notre code
 
 ### Étape 1, le contrat
 
-Le contrat exprime, avec le vocabulaire de l'application, la seule question qu'elle pose au partenaire, le nombre de places d'un atelier. Ajoutez-le après l'interface `Partenaire`.
+Le contrat exprime, avec le vocabulaire de l'application, la seule question qu'elle pose au partenaire : le nombre de places d'un atelier. Ajoutez-le après l'interface `Partenaire`.
 
 ```ts
 interface Places {
@@ -146,4 +146,4 @@ Les appels `places.disponibles(atelier.id)` deviennent `places(atelier.id)`, et 
 
 ## Pour réviser
 
-La [fiche Adapter et Facade](/ressources/poo-patterns-frameworks/fiches/adapter-facade.html) résume le pattern sur un schéma, et la [fiche Adapter de Refactoring.Guru](https://refactoring.guru/fr/design-patterns/adapter) le reprend avec d'autres exemples. La [séance Repository](/poo-patterns-frameworks/07-repository/) traite le besoin suivant, conserver les réservations après un redémarrage.
+La [fiche Adapter et Facade](/ressources/poo-patterns-frameworks/fiches/adapter-facade.html) résume le pattern sur un schéma, et la [fiche Adapter de Refactoring.Guru](https://refactoring.guru/fr/design-patterns/adapter) le reprend avec d'autres exemples. La [séance Repository](/poo-patterns-frameworks/07-repository/) traite le besoin suivant : conserver les réservations après un redémarrage.

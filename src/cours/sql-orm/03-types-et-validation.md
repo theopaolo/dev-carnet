@@ -2,14 +2,14 @@
 title: "Types et validation des données"
 order: 3.5
 publishedAt: "2026-10-30"
-updatedAt: "2026-10-30"
+updatedAt: "2026-12-10"
 ---
 
 # Types et validation des données
 
 Quand quelqu'un crée un projet, le formulaire peut demander un budget, une échéance et une adresse de contact. Une requête paramétrée empêche bien une injection SQL, mais elle n'interdit pas un montant négatif ni un 30 février. Pour éviter d'enregistrer n'importe quoi, l'application, le pilote et le SGBD jouent chacun un rôle complémentaire.
 
-Les exemples de cette page utilisent Node.js 26 et SQLite 3.44 ou plus récent. Les tables d'essai restent indépendantes des cinq tables du [jeu de l'Atelier](/sql-orm/#ressources), si bien qu'elles ne modifient pas son schéma de référence.
+Les exemples de cette page utilisent Node.js 26 et SQLite 3.44 ou plus récent. Les tables d'essai restent indépendantes des cinq tables du [jeu de l'Atelier](/sql-orm/#ressources) et ne modifient pas son schéma de référence.
 
 ## Distinguer validation, conversion et contrainte
 
@@ -34,7 +34,7 @@ Avec Node.js 26, chaque type JavaScript est traduit à sa façon avant d'atteind
 
 La [documentation de `node:sqlite`](https://nodejs.org/api/sqlite.html#type-conversion-between-javascript-and-sqlite) détaille ces correspondances. Une fois la valeur reçue, SQLite peut encore l'adapter à la colonne cible : le nombre `12`, pourtant transmis comme `real`, sera ainsi stocké comme entier dans une colonne `INTEGER`.
 
-Fais attention à un piège courant : si tu passes un objet en premier argument de `get()` ou `all()`, `node:sqlite` peut l'interpréter comme un jeu de paramètres nommés. Ne compte donc pas sur une erreur de conversion pour repérer un tableau passé par mégarde, et reporte-toi au [chapitre sur les paramètres](/sql-orm/03-ecrire-et-proteger/) pour savoir comment transmettre une liste à `IN`.
+Un comportement surprend souvent : si tu passes un objet en premier argument de `get()` ou `all()`, `node:sqlite` peut l'interpréter comme un jeu de paramètres nommés. Ne compte donc pas sur une erreur de conversion pour repérer un tableau passé par mégarde, et reporte-toi au [chapitre sur les paramètres](/sql-orm/03-ecrire-et-proteger/) pour savoir comment transmettre une liste à `IN`.
 
 De même, `undefined` se transforme silencieusement en `NULL`, ce qui peut masquer un champ oublié. Pour les types sans équivalent scalaire, il faut convertir explicitement : on passe un texte au format convenu pour une date, et une chaîne produite par `JSON.stringify` pour du JSON.
 
@@ -83,7 +83,7 @@ La requête affiche `Carnet SQL`, `1500` et `1`. À l'inverse, toutes les entré
 
 | Colonne | Valeur refusée | Règle concernée |
 | --- | --- | --- |
-| `title` | `'Té'` | La longueur minimale est trois caractères |
+| `title` | `'Té'` | La longueur minimale est de trois caractères |
 | `budget_cents` | `'douze'`, `15.5` ou `-1` | Le budget doit être un entier positif ou nul |
 | `due_at` | `'2027-02-30 09:00:00'` ou `'16/01/2027'` | La date doit exister et conserver le format convenu |
 | `contact_email` | `'ada'` | Le contrôle minimal attend une forme d'adresse |
@@ -96,7 +96,7 @@ Remarque le `CASE` autour de `json_type` : il évite d'appeler `json_type` sur u
 
 Stocker un montant dans un nombre à virgule expose aux erreurs d'arrondi binaire : dans SQLite, `0.1 + 0.2 = 0.3` est faux. Compter en centimes entiers supprime ce problème tant que les montants s'expriment au centime. Côté JavaScript, pense tout de même à vérifier que les sommes restent dans les limites des entiers exacts, ou passe à `bigint` si tu dépasses ce seuil.
 
-Pour l'échéance, l'astuce `datetime(due_at, '+0 days')` force SQLite à normaliser puis réécrire la date au format attendu, y compris sur les versions plus anciennes visées par le cours. Si le texte est illisible, la fonction renvoie `NULL`, que la comparaison avec `IS` rejette. Si la date n'existe pas, comme le 30 février, SQLite la décale au mois de mars, si bien qu'elle ne correspond plus au texte d'origine. Ce contrôle ne fixe toutefois aucun fuseau horaire : c'est à ton application d'appliquer la convention UTC (voir les [fonctions de date SQLite](https://www.sqlite.org/lang_datefunc.html)).
+Pour l'échéance, l'astuce `datetime(due_at, '+0 days')` force SQLite à normaliser puis réécrire la date au format attendu, y compris sur les versions plus anciennes visées par le cours. Si le texte est illisible, la fonction renvoie `NULL`, que la comparaison avec `IS` rejette. Si la date n'existe pas, comme le 30 février, SQLite la décale au mois de mars, donc elle ne correspond plus au texte d'origine. Ce contrôle ne fixe toutefois aucun fuseau horaire : c'est à ton application d'appliquer la convention UTC (voir les [fonctions de date SQLite](https://www.sqlite.org/lang_datefunc.html)).
 
 Le filtre SQL sur l'adresse e-mail reste volontairement simple : il élimine les erreurs grossières sans prétendre valider toutes les adresses possibles ni prouver que la boîte existe. C'est aussi à l'application de définir comment comparer la casse, par exemple en créant un index sur `lower(email)` pour garantir l'unicité sans distinguer majuscules et minuscules, après avoir vérifié les données déjà présentes.
 
@@ -149,7 +149,7 @@ Ce schéma convertit le budget reçu en texte vers un entier et transforme `"on"
 
 Ici, `due_at` attend une date ISO terminée par le suffixe UTC `Z`. Une fois l'entrée validée, `new Date(draft.due_at).toISOString().slice(0, 19).replace("T", " ")` la convertit au format SQLite du cours. Passer directement par `new Date()` ne remplacerait pas cette étape, car JavaScript corrige silencieusement certaines dates impossibles au lieu de les refuser.
 
-Pour l'appel, `parse` renvoie les données validées ou lève une exception, tandis que `safeParse` retourne un objet de résultat plus pratique pour afficher les erreurs dans un formulaire. Quelle que soit la méthode choisie, les contraintes SQL restent indispensables au moment d'écrire en base.
+Pour l'appel, `parse` renvoie les données validées ou lève une exception, tandis que `safeParse` retourne un objet de résultat plus pratique pour afficher les erreurs dans un formulaire. Quelle que soit la méthode choisie, les contraintes SQL restent nécessaires au moment d'écrire en base.
 
 ## Adapter les contrôles à PostgreSQL
 

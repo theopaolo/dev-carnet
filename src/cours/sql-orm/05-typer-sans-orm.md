@@ -2,7 +2,7 @@
 title: "Typer ses requêtes sans ORM"
 order: 5.5
 publishedAt: "2026-10-30"
-updatedAt: "2026-10-30"
+updatedAt: "2026-12-10"
 ---
 
 # Typer ses requêtes sans ORM
@@ -24,7 +24,7 @@ npm install --save-dev typescript @types/node
 npx tsc --noEmit --strict --target ES2022 --module nodenext exemple.ts
 ```
 
-L'option `--noEmit` vérifie uniquement les types sans produire de fichier JavaScript (dans une application existante, utilise simplement la commande du projet et son `tsconfig.json`). Retiens surtout que `tsc` se base uniquement sur les déclarations de ton projet : il ne se connecte pas à SQLite pour lire tes requêtes SQL.
+L'option `--noEmit` vérifie uniquement les types sans produire de fichier JavaScript (dans une application existante, utilise simplement la commande du projet et son `tsconfig.json`). En revanche, `tsc` s'appuie uniquement sur les déclarations de ton projet : il ne se connecte pas à SQLite pour lire tes requêtes SQL.
 
 ## Donner un sens aux lignes reçues
 
@@ -103,11 +103,11 @@ ORDER BY created_at, id;
 
 Le générateur déduit chaque type à partir du schéma de la base, du langage et du pilote visés : si `created_at` est un `timestamp` sous PostgreSQL, son type généré ne sera pas le même que pour notre colonne SQLite en `TEXT`.
 
-Avant de miser sur cet outil, consulte la [matrice des moteurs et langages de sqlc](https://docs.sqlc.dev/en/latest/reference/language-support.html). Son générateur TypeScript fonctionne sous forme de plugin et n'annonce que PostgreSQL et MySQL en bêta, sans prise en charge de SQLite : ce n'est pas parce que sqlc gère bien SQLite en Go qu'il offre le même parcours en TypeScript.
+Avant de miser sur cet outil, consulte la [matrice des moteurs et langages de sqlc](https://docs.sqlc.dev/en/latest/reference/language-support.html). Son générateur TypeScript fonctionne sous forme de plugin et n'annonce que PostgreSQL et MySQL en bêta, sans prendre SQLite en charge : ce n'est pas parce que sqlc gère bien SQLite en Go qu'il offre le même parcours en TypeScript.
 
 Pour le duo TypeScript et PostgreSQL, [PgTyped](https://pgtyped.dev/docs/) suit une autre piste : il se connecte directement à une base PostgreSQL pour analyser les requêtes et générer les types correspondants, ce qui suppose là encore un schéma local bien à jour.
 
-Ces deux exemples illustrent le principe de la génération de code, sans t'obliger à installer un second moteur pour finir l'atelier SQLite. Retiens surtout de vérifier la compatibilité réelle entre ton moteur, ton langage et les requêtes que le générateur sait analyser.
+Ces deux exemples illustrent le principe de la génération de code, sans t'obliger à installer un second moteur pour finir l'atelier SQLite. Avant d'adopter un générateur, vérifie toujours la compatibilité réelle entre ton moteur, ton langage et les requêtes qu'il sait analyser.
 
 ## Distinguer un gabarit marqué d'une concaténation
 
@@ -124,7 +124,7 @@ const rows = await sql`
 
 Comme l'explique la [documentation de Postgres.js](https://github.com/porsager/postgres#queries), tout repose sur la présence du marqueur `sql` : si tu l'oublies, le gabarit redevient une simple concaténation de texte vulnérable.
 
-De même, ne te fie pas au seul nom d'une bibliothèque pour juger de la sécurité d'un appel, et examine toujours la méthode utilisée. Dans Drizzle (vu dans le [chapitre sur les ORM](/sql-orm/05-sql-query-builder-orm/)), le tag `sql` gère correctement les paramètres, tandis que `sql.raw()` injecte la chaîne telle quelle dans la requête.
+De même, ne te fie pas au seul nom d'une bibliothèque pour juger de la sécurité d'un appel, et examine toujours la méthode utilisée. Dans Drizzle (présenté dans le [chapitre sur les ORM](/sql-orm/05-sql-query-builder-orm/)), le tag `sql` gère correctement les paramètres, tandis que `sql.raw()` injecte la chaîne telle quelle dans la requête.
 
 Enfin, un gabarit marqué ne règle pas la question des identifiants SQL comme les noms de tables ou de colonnes. Si l'utilisateur choisit un tri depuis l'interface, associe chaque option autorisée à une colonne connue de ton code au lieu d'injecter un texte libre.
 

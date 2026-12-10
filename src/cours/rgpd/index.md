@@ -1,15 +1,15 @@
 ---
-title: 'Le RGPD pour les développeur·euses'
+title: 'Le RGPD pour les développeurs et développeuses'
 order: 7
 publishedAt: "2026-09-23"
-updatedAt: "2026-09-24"
+updatedAt: "2026-12-10"
 ---
 
-# Le RGPD pour les développeur·euses
+# Le RGPD pour les développeurs et développeuses
 
-Pour un·e développeur·euse, le **R**èglement **G**énéral sur la **P**rotection des **D**onnées (RGPD) fait partie de l’architecture d’un projet, au même titre que les performances, le schéma de base de données, l’API ou le choix de la stack.
+En développement, le **Règlement général sur la protection des données** (RGPD) fait partie de l'architecture d'un projet, au même titre que les performances, le schéma de base de données, l'API ou le choix de la stack.
 
-Ce cours ne fait pas de vous un·e juriste. Il montre comment concevoir une application qui traite les données personnelles de façon transparente, sécurisée et proportionnée.
+L'objectif de ce cours n'est pas de former des juristes : il montre comment concevoir une application qui traite les données personnelles de façon transparente, sécurisée et proportionnée.
 
 Pour un produit d’IA, lisez aussi le chapitre [Repères AI Act et RGPD](./01-reperes-ia-act-rgpd/), avec la pyramide des risques, les rôles et la méthode de classement d’un usage.
 
@@ -25,7 +25,7 @@ Pour chaque fonctionnalité, vous devez pouvoir répondre à ces questions :
 - L’utilisateur peut-il la modifier ou la supprimer ?
 
 
-**Référence :** RGPD art. 5 : [Principes relatifs au traitement des données personnelles](https://www.cnil.fr/fr/reglement-europeen-protection-donnees/chapitre2).
+**Référence :** RGPD, art. 5 ([Principes relatifs au traitement des données personnelles](https://www.cnil.fr/fr/reglement-europeen-protection-donnees/chapitre2)).
 
 Quand on développe une fonctionnalité, on commence souvent par la base de données :
 
@@ -61,11 +61,9 @@ Dès qu’une application traite ce type d’information, le RGPD s’applique.
 
 **Références**
 
-RGPD art. 4 [(Définition des données personnelles)](https://www.cnil.fr/fr/reglement-europeen-protection-donnees/chapitre1#Article4)
-
-CNIL - [Qu’est-ce qu’une donnée personnelle ?](https://www.cnil.fr/fr/definition/donnee-personnelle)
-
-France num - [Qu’est-ce qu’une donnée personnelle ?](https://www.francenum.gouv.fr/formations/rgpd-quest-ce-quune-donnee-personnelle)
+- RGPD, art. 4 : [Définition des données personnelles](https://www.cnil.fr/fr/reglement-europeen-protection-donnees/chapitre1#Article4)
+- CNIL : [Qu'est-ce qu'une donnée personnelle ?](https://www.cnil.fr/fr/definition/donnee-personnelle)
+- France Num : [Qu'est-ce qu'une donnée personnelle ?](https://www.francenum.gouv.fr/formations/rgpd-quest-ce-quune-donnee-personnelle)
 
 ### Lister les fonctionnalités
 
@@ -109,8 +107,8 @@ _Une donnée sans usage défini ne se collecte pas._
 
 **Références**
 
-- RGPD art. 5.1.c - [Principe de minimisation](https://www.cnil.fr/fr/reglement-europeen-protection-donnees/chapitre2#Article5)
-- CNIL - [Minimisation des données](https://www.cnil.fr/fr/minimiser-les-donnees-collectees)
+- RGPD, art. 5.1.c : [Principe de minimisation](https://www.cnil.fr/fr/reglement-europeen-protection-donnees/chapitre2#Article5)
+- CNIL : [Minimisation des données](https://www.cnil.fr/fr/minimiser-les-donnees-collectees)
 
 ### Choisir la bonne base légale
 
@@ -139,8 +137,7 @@ Créer un compte revient à conclure un contrat. Les données strictement néces
 
 **Références**
 
-- [RGPD art. 6](https://www.cnil.fr/fr/reglement-europeen-protection-donnees/chapitre2#Article6)
-
+- [RGPD, art. 6](https://www.cnil.fr/fr/reglement-europeen-protection-donnees/chapitre2#Article6)
 - CNIL : [Les bases légales](https://www.cnil.fr/fr/les-bases-legales)
 - CNIL : [Le contrat](https://www.cnil.fr/fr/les-bases-legales/contrat)
 - CNIL : [Le consentement](https://www.cnil.fr/fr/les-bases-legales/consentement)
@@ -160,7 +157,7 @@ Aucune donnée ne se conserve "pour toujours" sans justification.
 
 **Références**
 
-- RGPD art. 5.1.e, [Limitation de la conservation](https://www.cnil.fr/fr/reglement-europeen-protection-donnees/chapitre2#Article5)
+- RGPD, art. 5.1.e : [Limitation de la conservation](https://www.cnil.fr/fr/reglement-europeen-protection-donnees/chapitre2#Article5)
 - CNIL : [Durées de conservation](https://www.cnil.fr/fr/passer-laction/les-durees-de-conservation-des-donnees)
 
 ### Prévoir les droits des utilisateurs
@@ -187,19 +184,19 @@ POST   /newsletter/unsubscribe
 
 **Références**
 
-- RGPD [art. 12 à 23](https://www.cnil.fr/fr/reglement-europeen-protection-donnees/chapitre3)
-- CNIL - [Les droits des personnes](https://www.cnil.fr/fr/respecter-les-droits-des-personnes/repondre-aux-demandes-dexercice-des-droits)
-- **Guide pratique durées de conservation**
+- RGPD, [art. 12 à 23](https://www.cnil.fr/fr/reglement-europeen-protection-donnees/chapitre3)
+- CNIL : [Les droits des personnes](https://www.cnil.fr/fr/respecter-les-droits-des-personnes/repondre-aux-demandes-dexercice-des-droits)
+- Guide pratique de la CNIL sur les durées de conservation
 
 ### Et ensuite ?
 
 Avec les réponses à ces questions, vous pouvez produire :
 
-- le registre des traitements (modèle CNIL) ;
-- la politique de confidentialité ;
-- les mentions d’information ;
-- la checklist Privacy by Design ;
-- les besoins techniques (API, base de données, durées de rétention, suppression).
+- le registre des traitements (modèle CNIL)
+- la politique de confidentialité
+- les mentions d'information
+- la liste de contrôle *Privacy by Design*
+- les besoins techniques (API, base de données, durées de conservation, suppression)
 
 ## Exemple de cartographie des traitements
 
@@ -209,11 +206,11 @@ Avec les réponses à ces questions, vous pouvez produire :
 | Création de compte | Authentification | Mot de passe (hash) | Contrat | Jusqu’à suppression | ✅   | Oui (changer le mot de passe) | ✅   |
 | Profil | Personnalisation | Nom | Contrat | Jusqu’à suppression | ✅   | ✅   | ✅   |
 | Profil | Personnalisation | Prénom | Contrat | Jusqu’à suppression | ✅   | ✅   | ✅   |
-| Profil | Avatar | Avatar | Consentement / Contrat\* | Jusqu’à suppression | ❌   | ✅   | ✅   |
+| Profil | Avatar | Avatar | Consentement ou contrat | Jusqu’à suppression | ❌   | ✅   | ✅   |
 | Paiement | Facturation | Adresse | Contrat | 10 ans | ✅   | Oui tant que facture non émise | Non avant délai légal |
 | Paiement | Historique d’abonnement | Date d’achat | Contrat + obligation légale | 10 ans | ✅   | ❌   | Non avant délai |
 | Paiement | Facture | Nom + adresse | Obligation légale | 10 ans | ✅   | Non après émission | Non avant délai |
-| Newsletter | Envoi d’emails | Email | Consentement | Jusqu’au retrait | ❌   | —   | ✅   |
+| Newsletter | Envoi d’e-mails | Email | Consentement | Jusqu’au retrait | ❌   | Sans objet | ✅   |
 | Sécurité | Logs de connexion | IP  | Intérêt légitime | 6 mois (à adapter) | Automatique | ❌   | Suppression automatique |
 | Support | Répondre aux demandes | Email + contenu | Contrat / intérêt légitime | Durée du support + archivage | ❌   | Non | Oui selon contexte |
 
@@ -251,10 +248,10 @@ Avec les réponses à ces questions, vous pouvez produire :
 
 **Durée de conservation :**
 
-**Peut être modifiée ? :**
+**Peut-elle être modifiée ?**
 
-**Peut être supprimée ? :**
+**Peut-elle être supprimée ?**
 
-**Qui y a accès ? :**
+**Qui y a accès ?**
 
 **Références RGPD / CNIL :**

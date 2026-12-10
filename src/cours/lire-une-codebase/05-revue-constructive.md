@@ -2,14 +2,14 @@
 title: 'Faire une revue de code constructive'
 order: 5
 publishedAt: "2026-09-23"
-updatedAt: "2026-09-25"
+updatedAt: "2026-12-10"
 ---
 
 # Faire une revue de code constructive
 
 > Une bonne review demande autant de compétences en communication qu'en technique.
 
-Une revue de code ne sert pas à trouver des fautes. Elle sert à améliorer la qualité du logiciel à plusieurs et à partager la connaissance de la codebase.
+Une revue de code ne sert pas à chercher des fautes, mais à améliorer la qualité du logiciel à plusieurs et à partager la connaissance de la codebase.
 
 ## Critères principaux
 
@@ -62,7 +62,7 @@ Appuie-toi aussi sur le [Top 10 de l'OWASP](https://owasp.org/Top10/2025/), sur 
 
 > Une review est plus utile quand le lecteur comprend tout de suite l'intention du commentaire.
 
-Les remarques n'ont pas toutes le même poids. Certaines doivent être corrigées vite, d'autres sont de simples suggestions. Sans indication, l'auteur·rice ne sait pas si la remarque est bloquante, une suggestion, une préférence ou une question.
+Les remarques n'ont pas toutes le même poids. Certaines doivent être corrigées vite, d'autres sont de simples suggestions. Sans indication, l'auteur ou l'autrice ne sait pas si la remarque est bloquante, s'il s'agit d'une suggestion, d'une préférence ou d'une question.
 
 Les [Conventional Comments](https://conventionalcomments.org/) répondent à ce besoin avec un format standard pour les commentaires de review. Il se comprend vite et se retrouve par recherche.
 
@@ -93,16 +93,12 @@ Les [Conventional Comments](https://conventionalcomments.org/) répondent à ce 
 
 ### Exemples
 
-issue: Cette fonction ne valide jamais les entrées utilisateur.  
-issue: Cette requête SQL est vulnérable à une injection.
-
-suggestion: On pourrait extraire cette logique dans une fonction `formatPrice()`.
-
-question: Pourquoi avoir choisi un tableau plutôt qu'une Map ici ?
-
-praise: J'aime beaucoup l'utilisation du langage métier dans cette API.
-
-nitpick: On pourrait harmoniser le nom avec le reste du projet (`customer` plutôt que `client`).
+- `issue:` Cette fonction ne valide pas les entrées utilisateur.
+- `issue:` Cette requête SQL est vulnérable à une injection.
+- `suggestion:` On pourrait extraire cette logique dans une fonction `formatPrice()`.
+- `question:` Pourquoi avoir choisi un tableau plutôt qu'une `Map` ici ?
+- `praise:` J'aime beaucoup l'utilisation du langage métier dans cette API.
+- `nitpick:` On pourrait harmoniser le nom avec le reste du projet (`customer` plutôt que `client`).
 
 ### Les décorations
 
@@ -110,24 +106,26 @@ Les décorations précisent le poids d'une remarque :
 
 - `(blocking)` : bloque l'acceptation tant que ce n'est pas résolu
 - `(non-blocking)` : n'empêche pas le merge
-- `(if-minor)` : à corriger seulement si le changement reste mineur.
+- `(if-minor)` : à corriger seulement si le changement reste mineur
 
 Elles peuvent aussi indiquer le domaine concerné :
 
-issue (security)  
-suggestion (readability)  
-question (domain)  
-nitpick (style)  
-praise (simplicity)  
-issue (accessibility)  
-suggestion (performance)  
+```plaintext
+issue (security)
+suggestion (readability)
+question (domain)
+nitpick (style)
+praise (simplicity)
+issue (accessibility)
+suggestion (performance)
 issue (maintainability)
+```
 
 Les deux se combinent, par exemple `issue (security, blocking)`. Au-delà de deux décorations, le commentaire devient difficile à lire.
 
 ### Pourquoi ce format
 
-Un commentaire comme _"ce n'est pas formulé correctement"_ laisse l'auteur·rice deviner s'il s'agit d'un point bloquant, d'une préférence ou d'une vraie erreur. Le label et le sujet sont obligatoires. Ils obligent à trancher l'intention avant d'écrire, ce qui réduit les allers-retours et les malentendus. Le format se cherche aussi avec `grep` : un script peut extraire tous les `issue (blocking)` d'une review ([Aaron Bos](https://aaronbos.dev/posts/case-for-conventional-comments)).
+Un commentaire comme "ce n'est pas formulé correctement" laisse l'auteur ou l'autrice deviner s'il s'agit d'un point bloquant, d'une préférence ou d'une vraie erreur. Le label et le sujet sont obligatoires : ils obligent à trancher l'intention avant d'écrire, ce qui réduit les allers-retours et les malentendus. Le format se cherche aussi avec `grep`, si un script doit extraire tous les `issue (blocking)` d'une review ([Aaron Bos](https://aaronbos.dev/posts/case-for-conventional-comments)).
 
 ### Grille de review
 

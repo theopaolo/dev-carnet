@@ -10,7 +10,7 @@ updatedAt: "2026-12-10"
 
 **Question du chapitre : comment une base vectorielle reste-t-elle rapide, précise et économe en mémoire lorsque le catalogue passe de quelques milliers à plusieurs millions de vecteurs ?**
 
-Sur une base de quelques milliers de fiches ou de photos, comparer une requête à tous les vecteurs un par un prend quelques millisecondes et ne demande aucun index spécialisé. Dès que le catalogue atteint plusieurs centaines de milliers ou plusieurs millions d'entrées, ce parcours complet s'effondre et la mémoire vive explose. Pour tenir la charge sans perdre en pertinence, les moteurs vectoriels combinent quatre leviers : les index approchés (HNSW et IVF), la compression des coordonnées par quantification, la recherche hybride avec BM25 et le reranking en seconde passe.
+Sur une base de quelques milliers de fiches ou de photos, comparer une requête à tous les vecteurs un par un prend quelques millisecondes et ne demande aucun index spécialisé. Dès que le catalogue atteint plusieurs centaines de milliers ou plusieurs millions d'entrées, ce parcours complet s'effondre et la mémoire vive explose. Pour tenir la charge sans perdre en pertinence ni tout reconstruire après un redémarrage, les moteurs vectoriels combinent des index approchés (HNSW et IVF), la compression des coordonnées par quantification, des stratégies de sauvegarde adaptées entre mémoire vive et disque, ainsi que la recherche hybride avec BM25 et le reranking en seconde passe.
 
 ## Pourquoi le parcours exact (k-NN) cède au million
 
@@ -24,7 +24,11 @@ Les bases vectorielles remplacent alors le scan exact par des index de **recherc
 
 Deux structures d'index dominent en production, que l'on utilise une extension comme `pgvector` ou une base dédiée comme Qdrant ou Milvus. Chacune repose sur une organisation géométrique différente et impose son propre arbitrage entre mémoire vive et vitesse.
 
-L'index **HNSW** (*Hierarchical Navigable Small World*) relie les vecteurs dans un graphe superposé sur plusieurs étages, inspiré des réseaux de "petits mondes". Les étages supérieurs ne gardent que quelques points très espacés reliés par de longues arêtes, comme des autoroutes pour traverser vite la carte. Lors d'une requête, le moteur entre en haut, avance vers le voisin qui réduit le plus la distance, descend d'un étage dès qu'il atteint un **minimum local** (un nœud dont aucun voisin direct sur cet étage ne rapproche davantage de la cible), puis affine rue par rue sur la couche `0` qui contient tous les vecteurs. HNSW offre une latence très faible et un rappel élevé sans phase d'entraînement lourde, mais consomme beaucoup de mémoire vive : un million de vecteurs de 1 536 flottants occupent déjà 6 gigaoctets bruts, et souvent entre 8 et 10 gigaoctets une fois les arêtes du graphe ajoutées.
+L'index **HNSW** (*Hierarchical Navigable Small World*) relie les vecteurs dans un graphe superposé sur plusieurs étages, organisé comme un réseau routier mêlant voies express et rues locales. La couche basse (couche `0`) contient tous les vecteurs avec des liens courts vers leurs voisins directs. Chaque étage au-dessus ne conserve qu'une fraction de plus en plus réduite des points, reliés par de longues arêtes qui permettent de traverser l'espace en quelques sauts.
+
+Pour décider jusqu'à quel étage monte un vecteur lors de son insertion, HNSW s'inspire d'une *liste à sauts* (*skip list*) probabiliste : tout nouveau point entre sur la couche `0`, puis le moteur tire sa hauteur maximale selon une probabilité qui décroît vite à chaque étage, un peu comme une série de tirages à pile ou face. La grande majorité des vecteurs reste uniquement au rez-de-chaussée, une petite part accède aux étages intermédiaires et seule une poignée atteint le sommet pour jouer le rôle de carrefours à longue portée.
+
+Lors d'une requête, le moteur démarre au point d'entrée tout en haut, saute vers le voisin qui réduit le plus la distance à la cible, puis descend d'un étage dès qu'il atteint un **minimum local** (un nœud dont aucun voisin direct sur cet étage ne rapproche davantage de la requête). Il répète cette descente jusqu'à la couche `0`, où il explore le voisinage rue par rue pour extraire les meilleurs résultats. HNSW offre une latence très faible et un rappel élevé sans phase d'entraînement lourde, mais consomme beaucoup de mémoire vive : un million de vecteurs de 1 536 flottants occupent déjà 6 gigaoctets bruts, et souvent entre 8 et 10 gigaoctets une fois les arêtes du graphe ajoutées.
 
 L'index **IVF** (*Inverted File*) découpe plutôt l'espace en quartiers. Pendant une phase d'entraînement par **k-means**, le moteur regroupe les vecteurs autour de `k` centres appelés **centroïdes** (`nlist`). Chaque centroïde définit une **cellule de Voronoï** (la zone qui rassemble tous les points plus proches de ce centre que de n'importe quel autre), et le moteur range chaque vecteur dans la liste de sa cellule. À la requête, le moteur compare d'abord la demande aux seuls centroïdes, choisit les `nprobe` cellules les plus proches et ne parcourt que les vecteurs qu'elles contiennent. IVF consomme moins de mémoire qu'HNSW et se construit plus vite sur de très grands volumes, au prix d'une phase d'entraînement initiale et d'un risque de rater un voisin placé juste de l'autre côté d'une frontière si `nprobe` est trop bas.
 
@@ -198,7 +202,13 @@ USING hnsw (embedding vector_cosine_ops)
 WITH (m = 16, ef_construction = 64);
 ```
 
-Les index HNSW et IVF exposent chacun des réglages qui arbitrent entre mémoire, temps de construction, latence et rappel. Sur HNSW, `M` fixe le nombre maximal de connexions par nœud (un `M` élevé améliore le rappel mais consomme plus de RAM), `efConstruction` règle l'effort de recherche lors de l'insertion, et `efSearch` ajuste la largeur explorée au moment de la requête sans reconstruire l'index. Sur IVF, `nlist` fixe le nombre de cellules (trop bas, les cellules sont trop vastes et lentes à parcourir, tandis que trop haut, l'entraînement s'allonge et des voisins sont séparés par des frontières), et `nprobe` règle combien de cellules sont visitées à chaque requête.
+Les index HNSW et IVF exposent chacun des réglages qui arbitrent entre mémoire, temps de construction, latence et rappel. Sur HNSW, trois paramètres gouvernent ce compromis :
+
+- `M` (souvent `16` au départ) fixe le nombre maximal de connexions bidirectionnelles par nœud. Un `M` plus élevé densifie le graphe et réduit le risque de rester bloqué dans un minimum local, mais fait croître la mémoire vive de façon linéaire : passer de `32` à `64` double l'empreinte des arêtes pour un gain de rappel souvent marginal.
+- `ef_construction` (souvent au moins `2 × M`, typiquement entre `64` et `200`) règle le nombre de candidats examinés lors de l'insertion de chaque vecteur. Un `ef_construction` plus élevé produit un graphe de meilleure qualité et allonge uniquement le temps de construction, sans ajouter de coût en mémoire vive ni en latence au moment des requêtes.
+- `ef_search` (parfois nommé `ef`) ajuste la largeur de la liste de candidats explorée pendant la recherche. Contrairement aux deux autres réglages, il se modifie dynamiquement requête par requête sans reconstruire l'index.
+
+Sur IVF, `nlist` fixe le nombre de cellules (trop bas, les cellules sont trop vastes et lentes à parcourir, tandis que trop haut, l'entraînement s'allonge et des voisins sont séparés par des frontières), et `nprobe` règle combien de cellules sont visitées à chaque requête.
 
 Le **filtrage par métadonnées** (par exemple `WHERE organisation_id = 42 AND statut = 'publie'`) cache aussi un piège classique. En post-filtrage, le moteur cherche d'abord les 10 meilleurs voisins dans toute la base, puis retire ceux qui n'appartiennent pas à l'organisation `42` : si cette organisation ne représente que 1 % des données, la réponse finale risque d'être vide. En pré-filtrage, on écarte d'abord les lignes non autorisées avant la recherche vectorielle, mais si la sélection reste large, un scan brut devient lent et court-circuite l'index global.
 
@@ -219,6 +229,53 @@ En production, on compense cette approximation par le motif d'**oversampling et 
 | SQ (Scalaire `int8`) | Arrondit chaque `float32` sur 1 octet | Environ ÷ 4 | Très faible perte de rappel, bon réglage par défaut |
 | PQ (Produit) | Remplace des sous-blocs par des identifiants de centroïdes | Environ ÷ 16 à ÷ 64 | Approximation plus marquée si utilisée sans rescoring |
 | BQ (Binaire 1 bit) | Projette chaque coordonnée sur `0` ou `1` | Environ ÷ 32 | Vitesse très élevée, exige un rescoring sur vecteurs complets |
+
+## Comment les index vectoriels sont sauvegardés sur disque
+
+Conserver un index vectoriel en mémoire vive garantit des réponses sous la dizaine de millisecondes, mais pose immédiatement deux problèmes d'exploitation : la RAM disparaît au moindre redémarrage (et reconstruire un graphe HNSW sur plusieurs millions de vecteurs peut prendre des dizaines de minutes, voire des heures) et coûte beaucoup plus cher que le stockage SSD. Contrairement à un [arbre B](/bdd/02-ce-que-fait-un-moteur/#un-index-est-un-arbre-trie), qui retrouve une ligne parmi des millions en trois ou quatre lectures de pages, la traversée d'un graphe HNSW multiplie les sauts aléatoires d'un nœud à un autre. Pour concilier durabilité après panne, budget mémoire et vitesse de lecture, `pgvector`, Qdrant et `sqlite-vec` adoptent trois stratégies radicalement différentes.
+
+Dans PostgreSQL, **`pgvector`** s'appuie entièrement sur le moteur de stockage existant : l'index HNSW est découpé en [pages](/bdd/02-ce-que-fait-un-moteur/#les-donnees-sont-rangees-en-pages) standard de 8 kilooctets et journalisé dans le [WAL](/bdd/02-journal-wal/) comme n'importe quelle table ou index relationnel. La page `0` stocke les métadonnées du graphe (dimensions, paramètres `m` et `ef_construction`, adresse du point d'entrée), tandis que les pages suivantes rangent les vecteurs et leurs listes de voisins. Ce choix offre une durabilité transactionnelle complète : une insertion est atomique avec les colonnes métier, et en cas de coupure électrique, PostgreSQL rejoue le WAL et retrouve l'index intact sans rien reconstruire. La contrepartie apparaît dès que le volume dépasse la mémoire disponible : un seul vecteur de 1 536 flottants pèse déjà plus de 6 kilooctets, donc il n'en tient guère qu'un par page de 8 kilooctets. Tant que l'index reste dans `shared_buffers` et le cache disque du système, la traversée demeure fluide. Dès qu'il déborde sur le SSD, chaque saut dans le graphe déclenche des lectures aléatoires dispersées et la latence bascule de quelques millisecondes à plusieurs secondes.
+
+**Qdrant** suit la logique d'un moteur spécialisé qui sépare l'écriture durable de la lecture à grande échelle grâce à trois pièces : un journal WAL, des **segments** et des fichiers projetés en mémoire (**`mmap`**). Chaque modification est d'abord écrite séquentiellement dans le WAL pour survivre aux pannes, puis ajoutée à un segment ouvert aux écritures. En arrière-plan, un optimiseur scelle et fusionne ces segments en blocs immuables dans lesquels le graphe HNSW est construit et persisté sur disque, un cycle proche de la compaction des [arbres LSM](/bdd/02-ce-que-fait-un-moteur/#arbre-b-ou-arbre-lsm). Au redémarrage, Qdrant ouvre directement les fichiers de segments déjà indexés et ne rejoue que la fin du WAL. Pour limiter la RAM consommée, Qdrant expose l'option `on_disk` et recourt à **`mmap`** (*memory-mapped file*) : le système d'exploitation projette le fichier disque directement dans l'espace d'adressage mémoire du programme, ne charge que les pages réellement consultées et les conserve dans son cache. On peut ainsi laisser la structure du graphe ou les vecteurs quantifiés en mémoire vive, tout en gardant les vecteurs complets sur disque via `mmap` pour le *rescoring* final. En contrepartie, l'indexation des nouveaux points est asynchrone et Qdrant impose d'exploiter un serveur distinct de la base relationnelle.
+
+**`sqlite-vec`** prend le contre-pied complet des graphes en mémoire pour rester fidèle à un moteur embarqué dans un seul fichier `.db`. Plutôt que de maintenir un graphe HNSW lourd, l'extension crée une table virtuelle (`vec0`) adossée à des **tables cachées** (*shadow tables*, sur le modèle de l'extension plein texte FTS5). Les vecteurs y sont tassés côte à côte dans des blocs binaires contigus de taille fixe, accompagnés d'une table de correspondance vers les identifiants de lignes et d'une carte binaire (*bitmap*) qui signale les suppressions sans réécrire tout le bloc. Lors d'une recherche, `sqlite-vec` ne saute pas de page en page : il lit ces blocs séquentiellement depuis le disque, en flux continu, avec une empreinte mémoire de quelques dizaines de mégaoctets seulement, et calcule les distances exactes par force brute en exploitant les instructions **SIMD** du processeur (qui traitent plusieurs coordonnées en une seule opération matérielle, comme AVX2 sur x86 ou NEON sur ARM). Ce design supprime tout temps de construction d'index, garantit un rappel de 100 % et hérite automatiquement des transactions ACID et du WAL de SQLite dans un seul fichier copiable. Sa limite reste la croissance linéaire du temps de scan : associée à une quantification `int8` ou binaire qui réduit le volume lu sur disque, cette stratégie sert confortablement jusqu'à quelques centaines de milliers de vecteurs, avant de céder la place à un index approché lorsque le catalogue atteint plusieurs millions d'entrées.
+
+```mermaid
+flowchart TB
+    accTitle: Stratégies de sauvegarde sur disque dans pgvector, Qdrant et sqlite-vec
+    accDescr: Comparaison de trois architectures de persistance : pgvector range le graphe HNSW dans des pages PostgreSQL de 8 ko journalisées par le WAL et mises en cache dans shared_buffers, Qdrant sépare un WAL et des segments immuables lus via mmap entre RAM et disque, et sqlite-vec tasse les vecteurs en blocs binaires dans des tables cachées SQLite lus séquentiellement avec SIMD.
+    subgraph pg["pgvector (PostgreSQL)"]
+        direction LR
+        pgw["Écriture SQL + WAL<br/>(ACID partagé)"] --> pgp["Pages 8 ko sur disque<br/>(metapage + vecteurs + voisins)"] --> pgb["Cache shared_buffers<br/>rapide tant que tout tient en RAM"]
+    end
+    subgraph qd["Qdrant (moteur dédié)"]
+        direction LR
+        qdw["WAL dédié +<br/>segment ouvert"] --> qds["Segments immuables<br/>(graphe HNSW persisté)"] --> qdm["RAM + mmap (on_disk)<br/>quantifié en RAM, brut sur disque"]
+    end
+    subgraph sq["sqlite-vec (SQLite embarqué)"]
+        direction LR
+        sqw["Transaction SQLite + WAL<br/>(fichier .db unique)"] --> sqc["Tables cachées vec0<br/>(blocs binaires contigus)"] --> sqs["Lecture séquentielle + SIMD<br/>force brute exacte, RAM minime"]
+    end
+```
+
+### Comparer les trois stratégies de sauvegarde d'un coup d'œil
+
+| Moteur | Structure sauvegardée sur disque | Durabilité après panne | Gestion RAM / disque | Limite principale |
+| --- | --- | --- | --- | --- |
+| `pgvector` | Graphe HNSW découpé en pages PostgreSQL de 8 ko | WAL natif de PostgreSQL, atomique avec les tables SQL | Pages mises en cache dans `shared_buffers` et le cache OS | Chute brutale de latence dès que l'index déborde de la RAM |
+| Qdrant | Segments immuables (graphe HNSW + vecteurs + payload) | WAL dédié rejoué au démarrage sur les segments ouverts | Mix configurable via `mmap` (`on_disk`) et quantification | Serveur séparé à synchroniser et indexation en arrière-plan |
+| `sqlite-vec` | Blocs binaires contigus dans des tables cachées (`vec0`) | WAL natif de SQLite dans un seul fichier `.db` | Flux séquentiel depuis le disque, RAM limitée à quelques dizaines de Mo | Temps de recherche linéaire (force brute SIMD), plafonne au million |
+
+<details class="course-details">
+<summary>Aller plus loin : sous le capot des fichiers de pgvector, Qdrant et sqlite-vec</summary>
+
+Sur **`pgvector`**, la construction d'un index HNSW (`CREATE INDEX ... USING hnsw`) assemble d'abord le graphe en mémoire dans l'enveloppe fixée par `maintenance_work_mem` (64 Mo par défaut dans PostgreSQL). Si le graphe dépasse ce plafond en cours de route, PostgreSQL émet un avis et bascule vers une construction sur disque dix à cinquante fois plus lente. En pratique, on augmente `maintenance_work_mem` (souvent plusieurs gigaoctets) le temps de la création d'index, et on veille à dimensionner `shared_buffers` et la RAM du serveur à la taille de l'index actif, ou à activer la quantification (`halfvec` sur 16 bits, ou binaire) pour éviter les lectures aléatoires sur disque.
+
+Sur **Qdrant**, chaque collection peut placer séparément les vecteurs bruts et le graphe HNSW en RAM ou sur disque (`on_disk: true`). Un réglage répandu en production combine les vecteurs originaux sur disque via `mmap` avec une quantification scalaire ou binaire gardée en RAM : la traversée HNSW reste en mémoire rapide, et le système ne lit sur le SSD que les 50 ou 100 vecteurs bruts retenus pour le *rescoring*.
+
+Sur **`sqlite-vec`**, déclarer `CREATE VIRTUAL TABLE docs_vec USING vec0(embedding float[768])` crée automatiquement plusieurs tables cachées dans le fichier `.db`, notamment `docs_vec_chunks` (taille de chaque bloc et *bitmap* de validité), `docs_vec_rowids` (correspondance directe entre un `rowid` et sa position `(chunk_id, chunk_offset)` pour les suppressions ou mises à jour) et `docs_vec_vector_chunks00` (les blocs binaires de vecteurs lus d'une traite par le moteur SIMD).
+
+</details>
 
 ## Recherche hybride, fusion RRF et reranking
 
@@ -282,7 +339,7 @@ Les deux documents reconnus à la fois par les mots-clés et par le sens (`Doc A
 Choisis une application que tu utilises ou que tu aimerais créer qui atteint au moins 5 millions d'entrées (par exemple un catalogue e-commerce, une plateforme de support technique ou un moteur de recherche d'articles).
 
 1. Estime la taille brute en mémoire vive de 5 millions de vecteurs de 1 536 flottants (`float32`, 4 octets par coordonnée), puis compare ce chiffre après une quantification scalaire (`int8`).
-2. Indique si tu retiens HNSW ou IVF, précise un filtre sur métadonnée qui risquerait de souffrir d'un post-filtrage, et explique comment le filtrage intégré corrige ce risque.
+2. Indique si tu retiens `sqlite-vec`, `pgvector` ou Qdrant pour ce volume et explique comment l'index est sauvegardé entre RAM et disque, puis cite un filtre sur métadonnée qui risquerait de souffrir d'un post-filtrage et comment le filtrage intégré corrige ce risque.
 3. Donne une requête concrète où la recherche hybride (BM25 + vectoriel par RRF) bat à la fois le 100 % lexical et le 100 % dense, puis précise si un reranker cross-encoder se justifie sur le top 20.
 
 <details class="course-details">
@@ -291,13 +348,13 @@ Choisis une application que tu utilises ou que tu aimerais créer qui atteint au
 Sur une plateforme de support technique de 5 millions de tickets :
 
 1. En `float32`, les vecteurs seuls occupent `5 000 000 × 1 536 × 4 octets ≈ 30,7 Go` en mémoire vive (autour de 40 à 45 Go avec les arêtes d'un graphe HNSW). Avec une quantification scalaire (`int8`), chaque coordonnée passe à 1 octet, ce qui ramène les vecteurs à environ `7,7 Go` en mémoire, complétés par un rescoring sur les vecteurs complets stockés sur disque pour le top 100.
-2. Un index HNSW quantifié en `int8` garde une latence basse en lecture temps réel. Un filtre `WHERE client_id = 812` qui ne représente que 0,2 % des tickets renverrait souvent zéro résultat en post-filtrage, alors que le filtrage intégré vérifie `client_id = 812` pendant la traversée du graphe jusqu'à rassembler les 10 résultats demandés.
+2. À 5 millions d'entrées, la force brute séquentielle de `sqlite-vec` devient trop lente en temps réel. Un moteur dédié comme Qdrant (ou `pgvector` avec un serveur doté d'assez de RAM et un `maintenance_work_mem` relevé pour la construction) s'impose : Qdrant persiste les segments HNSW sur disque via un WAL et permet de garder les vecteurs `int8` en RAM tout en laissant les vecteurs `float32` sur disque via `mmap` pour le *rescoring*. Un filtre `WHERE client_id = 812` qui ne représente que 0,2 % des tickets renverrait souvent zéro résultat en post-filtrage, alors que le filtrage intégré vérifie `client_id = 812` pendant la traversée du graphe jusqu'à rassembler les 10 résultats demandés.
 3. Sur `"Code ERR-504 quand j'exporte une facture en PDF"`, BM25 trouve exactement `ERR-504` et le vectoriel capte le contexte d'export PDF, puis la fusion RRF place en tête la fiche qui réunit les deux. Un reranker cross-encoder sur le top 20 se justifie si ces passages alimentent ensuite un assistant RAG ou un premier écran de support où la précision du top 3 est prioritaire.
 
 </details>
 
 ## À retenir
 
-1. Lorsque le volume dépasse quelques dizaines de milliers de vecteurs, un scan exact (*k-NN*) devient trop lent et cède la place aux index approchés (**ANN**), comme **HNSW** (rapide mais gourmand en RAM) ou **IVF** (cellules de Voronoï construites par *k-means*).
-2. La **quantification** (scalaire `int8`, produit ou binaire 1 bit) divise la facture mémoire par 4 à 64, à condition de compenser l'approximation par un sur-échantillonnage suivi d'un recalcul exact (*oversampling + rescoring*) sur les vecteurs complets.
+1. Lorsque le volume dépasse quelques dizaines de milliers de vecteurs, un scan exact (*k-NN*) devient trop lent et cède la place aux index approchés (**ANN**), comme **HNSW** (graphe multi-couches rapide mais gourmand en RAM) ou **IVF** (cellules de Voronoï construites par *k-means*).
+2. La **quantification** (scalaire `int8`, produit ou binaire 1 bit avec *rescoring*) et la stratégie de **sauvegarde sur disque** conditionnent le budget mémoire et la reprise après panne : `pgvector` s'appuie sur les pages de 8 ko et le WAL de PostgreSQL, Qdrant combine segments immuables, WAL et `mmap`, tandis que `sqlite-vec` privilégie un scan séquentiel SIMD sur des blocs disque sans graphe en RAM.
 3. Sur des corpus textuels qui mêlent codes exacts et langage naturel, la **recherche hybride** (BM25 + dense fusionnés par **RRF**), affinée au besoin par un **reranker cross-encoder** sur le top 20, offre une meilleure précision que chaque branche prise seule.

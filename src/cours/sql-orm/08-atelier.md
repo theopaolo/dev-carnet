@@ -2,7 +2,7 @@
 title: "Pratiquer sur l'Atelier et sur son projet"
 order: 8
 publishedAt: "2026-10-30"
-updatedAt: "2026-10-30"
+updatedAt: "2026-12-10"
 ---
 
 # Pratiquer sur l'Atelier et sur son projet
@@ -39,7 +39,7 @@ PRAGMA foreign_keys;
 SELECT COUNT(*) AS membres FROM members;
 ```
 
-Les deux dernières instructions doivent renvoyer `1` et `5`. Pour repartir de zéro, quitte avec `.quit`, ouvre une nouvelle base `:memory:` et recharge les deux fichiers, sans avoir aucun fichier à supprimer. Ces scripts servent uniquement à initialiser une base vide, si bien qu'une seconde exécution sur une base déjà chargée échoue. Tu trouveras le détail de ces commandes dans le [manuel de sqlite3](https://www.sqlite.org/cli.html).
+Les deux dernières instructions doivent renvoyer `1` et `5`. Pour repartir de zéro, quitte avec `.quit`, ouvre une nouvelle base `:memory:` et recharge les deux fichiers, sans avoir aucun fichier à supprimer. Ces scripts servent uniquement à initialiser une base vide : une seconde exécution sur une base déjà chargée échoue donc. Tu trouveras le détail de ces commandes dans le [manuel de sqlite3](https://www.sqlite.org/cli.html).
 
 ## Lire des relations sans perdre les absences
 
@@ -160,7 +160,7 @@ Le suffixe `Z` précise que la date est en UTC, car sans indication de fuseau, J
 
 Sur une base d'essai, ajoute une colonne facultative `description` à `projects`, renseigne une valeur, retire la colonne, puis ajoute-la de nouveau en suivant les étapes du [chapitre sur les migrations](/sql-orm/06-migrations-et-documentation/). Vérifie ensuite le nombre de projets et le contenu de la colonne `description`.
 
-Après l'enchaînement `up`, `down`, `up`, le schéma retrouve bien sa forme, mais la description effacée ne revient pas, comme le montre `verifier.ts` sur les cinq projets. Prends une minute pour formuler pourquoi une migration inverse ne remplace jamais une sauvegarde.
+Après l'enchaînement `up`, `down`, `up`, le schéma retrouve bien sa forme, mais la description effacée ne revient pas, comme le montre `verifier.ts` sur les cinq projets. Prends une minute pour formuler pourquoi une migration inverse ne remplace pas une sauvegarde.
 
 Reproduis ensuite le [chargement N+1](/sql-orm/07-performance-et-concurrence/#reperer-les-requetes-n1) puis sa version avec préchargement, en comparant les objets renvoyés, le cas du membre sans projet et le nombre total d'appels. Une optimisation qui économise des requêtes mais fait disparaître Ines ne répond plus au même besoin.
 
@@ -168,7 +168,7 @@ Reproduis ensuite le [chargement N+1](/sql-orm/07-performance-et-concurrence/#re
 
 Reprends la table d'essai du chapitre [Types et validation](/sql-orm/03-types-et-validation/), puis teste cinq valeurs invalides : un budget en texte, une fraction de centime, une date impossible, un booléen égal à 2 et du JSON mal formé. Vérifie que chacune est refusée avec un message clair, puis supprime cette table d'essai pour ne garder que les cinq tables de référence.
 
-Avec le fragment Zod, compare ce qui se passe pour le budget avec `"1500"`, `15.5`, une chaîne vide et `true`, puis explique la différence entre convertir une valeur et la valider. Rappelle-toi que `node exemple.ts` exécute réellement les assertions, alors que `tsc --noEmit` contrôle uniquement les types sans lancer aucune requête.
+Avec le fragment Zod, compare ce qui se passe pour le budget avec `"1500"`, `15.5`, une chaîne vide et `true`, puis explique la différence entre convertir une valeur et la valider. Contrairement à `tsc --noEmit`, qui contrôle uniquement les types sans lancer aucune requête, `node exemple.ts` exécute réellement les assertions.
 
 Enfin, teste une recherche par liste d'identifiants avec `[1, 2, 5]` puis avec un tableau vide `[]`. Les deux approches du [chapitre sur les paramètres](/sql-orm/03-ecrire-et-proteger/#passer-une-liste-a-in) doivent renvoyer exactement les mêmes lignes, et la validation de ton application doit signaler toute valeur oubliée dans un objet de paramètres nommés.
 
@@ -187,14 +187,18 @@ Ta note doit permettre à quelqu'un d'autre de reproduire la vérification de bo
 
 ## Réviser les distinctions
 
-Réponds avant d'ouvrir la correction. Pourquoi une requête paramétrée n'empêche-t-elle pas un e-mail en double ? Pourquoi un ORM ne supprime-t-il pas les migrations ? Une transaction empêche-t-elle toute mise à jour perdue ?
+Réponds à ces trois questions avant d'ouvrir la correction :
+
+1. Pourquoi une requête paramétrée n'empêche-t-elle pas un e-mail en double ?
+2. Pourquoi un ORM ne supprime-t-il pas les migrations ?
+3. Une transaction empêche-t-elle toute mise à jour perdue ?
 
 <details class="course-details">
 <summary>Vérifier ses réponses</summary>
 
 Les paramètres séparent les valeurs du SQL, ce qui empêche l'injection, mais pas les doublons. L'unicité repose sur une contrainte posée en base, complétée par la gestion de son refus dans l'application.
 
-Un ORM peut décrire le schéma souhaité et générer des requêtes, mais les migrations restent indispensables pour faire évoluer la base dans le temps sans casser l'existant. Il faut donc toujours les relire et les tester sur des données réelles ou proches de la production.
+Un ORM peut décrire le schéma souhaité et générer des requêtes, mais les migrations restent nécessaires pour faire évoluer la base dans le temps sans casser l'existant. Il faut donc toujours les relire et les tester sur des données réelles ou proches de la production.
 
 Une transaction garantit notamment l'atomicité, mais ne suffit pas à elle seule contre une mise à jour perdue. La protection dépend aussi du moment des lectures, du niveau d'isolation et de la stratégie d'écriture, par exemple en comparant un numéro de version pour signaler un conflit au lieu d'écraser une modification en silence.
 

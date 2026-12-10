@@ -2,7 +2,7 @@
 title: 'Le SEO technique'
 order: 2
 publishedAt: "2026-10-01"
-updatedAt: "2026-10-02"
+updatedAt: "2026-12-10"
 ---
 
 # Le SEO technique
@@ -79,7 +79,7 @@ Agrandir le texte d'un `div` ne suffit pas à en faire un titre dans la structur
 <p>Séance découverte : 1 h 30, 18 €, chaussons compris.</p>
 ```
 
-Utilisez aussi `header`, `nav`, `main` et `footer` pour identifier les zones de la page, et `article` si le contenu forme un ensemble autonome. Les niveaux `h1`, `h2` et `h3` décrivent une hiérarchie, leur apparence se règle en CSS. Pour ce cours, utilisez un `h1` principal. Le nombre de `h1` ne suffit pas à juger la qualité du référencement : vérifiez surtout que la structure aide à comprendre la page.
+Utilisez aussi `header`, `nav`, `main` et `footer` pour identifier les zones de la page, et `article` si le contenu forme un ensemble autonome. Les niveaux `h1`, `h2` et `h3` décrivent une hiérarchie, tandis que leur apparence se règle en CSS. Pour ce cours, utilisez un `h1` principal. Le nombre de `h1` ne suffit pas à juger la qualité du référencement : vérifiez surtout que la structure aide à comprendre la page.
 
 Google découvre les autres pages grâce aux liens `<a href>`, dont le texte doit annoncer la destination : "Voir les tarifs" plutôt que "ici". Sa documentation sur les [liens explorables](https://developers.google.com/search/docs/crawling-indexing/links-crawlable?hl=fr) détaille ces recommandations.
 

@@ -2,7 +2,7 @@
 title: 'Tester et documenter l’accessibilité'
 order: 16
 publishedAt: "2026-10-01"
-updatedAt: "2026-11-30"
+updatedAt: "2026-12-10"
 ---
 
 # Tester et documenter l’accessibilité
@@ -41,7 +41,7 @@ Le baromètre Contentsquare Foundation **2023** étudie 50 sites français, sur 
 | Médias | 44 % |
 | E-commerce | 36 % |
 
-52 % des sites étudiés sont sous 50 %, et 64 % ne publient pas leur taux. Les sites publics, soumis à une obligation depuis 2005, arrivent en tête. Le graphique suivant détaille quatre familles de critères. Il compare les obstacles étudiés dans cet échantillon de 2023.
+Parmi les sites étudiés, 52 % sont sous la barre des 50 %, et 64 % ne publient pas leur taux, tandis que les sites publics, soumis à une obligation depuis 2005, arrivent en tête. Le graphique suivant détaille quatre familles de critères afin de comparer les obstacles relevés dans cet échantillon de 2023.
 
 <figure class="course-figure">
 <img src="/ressources/ux-ui/a11y/barometre-2023.webp" width="890" height="529" loading="lazy" alt="Baromètre 2023 : résultats par secteur et par famille de critères. Les valeurs sont disponibles dans le tableau suivant.">
@@ -125,7 +125,7 @@ Le mode navigation (*browse mode*) sert à parcourir le contenu. Le mode formula
 
 </details>
 
-Sur Mac, Tab peut sauter les liens et les boutons tant que la navigation au clavier n’est pas activée. Avant de déclarer un défaut clavier, activez-la dans Réglages Système > Clavier > Navigation au clavier. Dans Safari, cochez aussi l’option de Réglages > Avancées qui fait passer Tab par chaque élément de la page. Notez le système, le navigateur et le lecteur d’écran utilisés.
+Sur Mac, Tab peut sauter les liens et les boutons tant que la navigation au clavier n’est pas activée. Avant de déclarer un défaut clavier, activez-la donc dans Réglages Système > Clavier > Navigation au clavier, puis, dans Safari, cochez l’option de Réglages > Avancées qui fait passer Tab par chaque élément de la page. Notez enfin le système, le navigateur et le lecteur d’écran utilisés.
 
 Testez sur une page locale, avec des données fictives. Notez ce qui est réellement annoncé. L’arbre d’accessibilité aide à diagnostiquer, mais ne remplace pas la restitution du lecteur d’écran. Si le lecteur ne fonctionne pas, indiquez "non testé" et notez le blocage. Consultez le guide correspondant ci-dessus pour vérifier son activation et ses réglages, puis refaites l’essai. Vous pouvez poursuivre les autres tests en conservant cette limite dans vos notes.
 
@@ -188,6 +188,6 @@ Notez vos constats dans votre dossier. Vous pouvez copier le [modèle de diagnos
 
 **Ordre de traitement**
 
-Traitez d’abord ce qui bloque la tâche, puis les difficultés qui la rendent pénible ou ambiguë. Indiquez aussi la fréquence et le périmètre. La priorité de correction et le statut de conformité sont deux informations distinctes.
+Traitez d’abord ce qui bloque la tâche, puis les difficultés qui la rendent complexe ou ambiguë. Indiquez aussi la fréquence et le périmètre. La priorité de correction et le statut de conformité sont deux informations distinctes.
 
 </aside>

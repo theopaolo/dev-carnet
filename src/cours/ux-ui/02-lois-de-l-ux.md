@@ -2,7 +2,7 @@
 title: "Les lois de l'UX"
 order: 2
 publishedAt: "2026-09-27"
-updatedAt: "2026-11-30"
+updatedAt: "2026-12-10"
 ---
 
 # Les lois de l'UX
@@ -19,7 +19,7 @@ Dans une interface :
 - Deux boutons trop proches augmentent le risque d'erreur.
 - Sur téléphone, chaque cible mesure au moins 24 × 24 pixels CSS, le minimum fixé par le [critère WCAG 2.5.8](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html). Une cible de 44 × 44 pixels laisse plus de marge au doigt.
 
-Paul Fitts a publié sa formule en 1954 : T = a + b × log₂(2D / L). T est le temps pour atteindre la cible, D la distance, L la largeur de la cible. a et b dépendent du pointeur : souris, doigt, pavé tactile. À cause du logarithme, doubler la distance ajoute toujours le même temps b, et doubler la largeur de la cible retire ce même temps. Un bouton deux fois plus large compense donc un bouton deux fois plus loin.
+Paul Fitts a publié sa formule en 1954 : T = a + b × log₂(2D / L). T est le temps pour atteindre la cible, D la distance et L la largeur de la cible. Les constantes a et b dépendent du pointeur : souris, doigt ou pavé tactile. À cause du logarithme, doubler la distance ajoute toujours le même temps b, et doubler la largeur de la cible retire ce même temps. Un bouton deux fois plus large compense donc un bouton deux fois plus loin.
 
 ## La loi de Hick
 
@@ -53,7 +53,7 @@ Dans une interface :
 - Un long formulaire est découpé en étapes, et chaque étape finie fait avancer la barre.
 - Un avantage réel déjà obtenu apparaît dès le départ, comme deux tampons offerts sur une carte de fidélité.
 
-En 2006, les chercheurs Joseph Nunes et Xavier Drèze ont distribué des cartes de fidélité dans une station de lavage. La première carte demandait 8 tampons. La seconde en demandait 10, dont 2 déjà offerts. Il fallait donc 8 lavages dans les deux cas. 19 % des clients ont rempli la première carte, et 34 % la seconde. Les auteurs ont appelé ce résultat l'effet de progression dotée (_endowed progress effect_) : une avance offerte au départ donne l'impression d'être déjà proche du but.
+En 2006, les chercheurs Joseph Nunes et Xavier Drèze ont distribué des cartes de fidélité dans une station de lavage. La première carte demandait 8 tampons, tandis que la seconde en demandait 10, dont 2 déjà offerts : il fallait donc 8 lavages dans les deux cas. Pourtant, 19 % des clients ont rempli la première carte, contre 34 % pour la seconde. Les auteurs ont appelé ce résultat l'effet de progression dotée (_endowed progress effect_) : une avance offerte au départ donne l'impression d'être déjà proche du but.
 
 La progression affichée doit correspondre aux étapes restantes. Une barre trompeuse conçue pour retenir l'utilisateur est un dark pattern.
 

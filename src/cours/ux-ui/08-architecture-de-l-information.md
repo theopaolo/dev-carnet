@@ -2,7 +2,7 @@
 title: "L'architecture de l'information"
 order: 8
 publishedAt: "2026-09-27"
-updatedAt: "2026-11-30"
+updatedAt: "2026-12-10"
 ---
 
 # L'architecture de l'information
@@ -62,7 +62,7 @@ flowchart LR
 
 ### Plat ou profond
 
-Un sitemap plat a peu de niveaux : la plupart des pages sont juste sous l'accueil, donc on les atteint en un clic. Il convient tant que le menu reste court. Un sitemap profond range les pages dans plusieurs niveaux de catégories. Le premier niveau reste court, mais une page devient difficile à trouver si sa catégorie est mal nommée. Le site de la MJC a peu de pages, donc un sitemap plat lui convient. Une boutique avec des centaines de produits a besoin de catégories.
+Un sitemap plat a peu de niveaux : la plupart des pages sont juste sous l'accueil, donc on les atteint en un clic. Il convient tant que le menu reste court. Un sitemap profond range les pages dans plusieurs niveaux de catégories. Le premier niveau reste court, mais une page devient difficile à trouver si sa catégorie est mal nommée. Le site de la MJC a peu de pages, donc un sitemap plat lui convient, alors qu'une boutique avec des centaines de produits a besoin de catégories.
 
 | | Sitemap plat | Sitemap profond |
 | --- | --- | --- |
@@ -70,6 +70,7 @@ Un sitemap plat a peu de niveaux : la plupart des pages sont juste sous l'accue
 | Ses avantages | Les pages principales sont proches de l'accueil. Le menu montre tout. | Le premier niveau reste court. On peut ajouter des pages dans chaque catégorie. |
 | Ses défauts | Le menu devient long quand les pages se multiplient. | Certaines pages sont plus difficiles à trouver si les catégories sont mal nommées. Un fil d'Ariane peut aider à se repérer. |
 | Il convient à | Un petit site, une page de réservation | Un site avec beaucoup de contenus, comme une boutique |
+
 ## La navigation
 
 La navigation relie les pages entre elles. Un site combine en général plusieurs types.

@@ -2,14 +2,14 @@
 title: 'Les bases de la programmation orientée objet'
 order: 2
 publishedAt: "2026-10-15"
-updatedAt: "2026-10-22"
+updatedAt: "2026-12-10"
 ---
 
 # Les bases de la programmation orientée objet
 
 <span id="poo-solid-et-responsabilites"></span>
 
-Dans l'application de réservation, on vérifie qu'il reste une place et que la personne n'est pas déjà inscrite avant d'ajouter son inscription. La programmation orientée objet permet de réunir un état et les opérations qui le consultent ou le modifient. On peut ainsi confier ces règles à un objet, plutôt que demander à chaque code qui l'utilise de les vérifier lui-même. Ce code est son appelant.
+Dans l'application de réservation, on vérifie qu'il reste une place et que la personne n'est pas déjà inscrite avant d'ajouter son inscription. La programmation orientée objet permet de réunir un état et les opérations qui le consultent ou le modifient. On peut ainsi confier ces règles à un objet, plutôt que de demander à chaque code qui l'utilise de les vérifier lui-même. Ce code est son appelant.
 
 On commence avec des créatures qui se présentent, avancent et se reposent, puis on retrouve ces notions dans l'application de [réservation d'ateliers](/poo-patterns-frameworks/10-exercice/). Chaque exemple s'exécute séparément, même lorsque plusieurs blocs reprennent un même nom de classe. Le [glossaire](/poo-patterns-frameworks/12-glossaire/) rassemble le vocabulaire du cours.
 
@@ -46,13 +46,13 @@ assert.equal(poisson.sePresenter(), "Je m'appelle Mina.");
 assert.notEqual(grenouille, poisson);
 ```
 
-`class Creature` donne un nom à la classe. À l'intérieur des accolades, `nom: string` déclare une propriété qui contiendra du texte. Cette annotation indique à TypeScript quel type vérifier avant l'exécution. Elle ne fournit pas de valeur à la propriété. Le constructeur s'en chargera pour chaque objet créé.
+`class Creature` donne un nom à la classe. À l'intérieur des accolades, `nom: string` déclare une propriété qui contiendra du texte. Cette annotation indique à TypeScript quel type vérifier avant l'exécution, mais ne fournit aucune valeur à la propriété : le constructeur s'en charge pour chaque objet créé.
 
 L'expression `new Creature("René")` crée une instance et appelle son `constructor`, le constructeur. Le paramètre `nom` reçoit la valeur `"René"`. Dans `this.nom = nom`, la partie droite désigne ce paramètre, tandis que `this.nom` désigne la propriété de l'objet en cours de construction. L'affectation conserve donc le nom dans cet objet.
 
 Le second `new`, avec `"Mina"`, crée un autre objet et appelle à nouveau le constructeur. Chaque instance conserve son propre nom. Changer celui de la grenouille ne changerait donc pas celui du poisson.
 
-`sePresenter()` est une méthode d'instance. Dans l'appel `grenouille.sePresenter()`, `this` désigne `grenouille`. La méthode lit donc son nom. Dans `poisson.sePresenter()`, elle lit celui de `poisson`. L'annotation `: string` après les parenthèses indique que la méthode renvoie du texte. On peut retrouver cette syntaxe dans la [présentation des classes de MDN](https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Classes).
+`sePresenter()` est une méthode d'instance. Dans l'appel `grenouille.sePresenter()`, `this` désigne `grenouille`, donc la méthode lit son nom, tandis que dans `poisson.sePresenter()` elle lit celui de `poisson`. L'annotation `: string` après les parenthèses indique que la méthode renvoie du texte. On peut retrouver cette syntaxe dans la [présentation des classes de MDN](https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Classes).
 
 ### Protéger les règles de l'objet
 
@@ -98,7 +98,7 @@ grenouille.avancer();
 console.log(grenouille.energie); // 90
 ```
 
-Le champ `#energie` est privé. L'appelant ne peut pas le lire ou le modifier directement. Le getter, c'est-à-dire l'accesseur en lecture, permet de consulter sa valeur depuis l'extérieur. La lecture `grenouille.energie`, sans parenthèses, exécute le corps de cet accesseur et renvoie le nombre conservé dans le champ privé. Elle ne rend pas ce champ modifiable.
+Le champ `#energie` est privé : l'appelant ne peut ni le lire ni le modifier directement. Le *getter*, c'est-à-dire l'accesseur en lecture, permet de consulter sa valeur depuis l'extérieur. La lecture `grenouille.energie`, sans parenthèses, exécute le corps de cet accesseur et renvoie le nombre conservé dans le champ privé. Elle ne rend pas ce champ modifiable.
 
 Au premier déplacement, le contrôle constate que la créature possède au moins 10 points. La méthode en retire 10 et renvoie `true` pour signaler la réussite. C'est pourquoi le programme affiche 90. Lorsque l'énergie est insuffisante, la méthode renvoie `false` avant la soustraction et laisse l'état inchangé. Lors du repos, le choix du minimum entre 100 et l'énergie augmentée empêche de dépasser la limite.
 
@@ -110,7 +110,7 @@ Un *setter*, ou accesseur en écriture, exécute du code lors de l'affectation d
 
 En TypeScript, une propriété ou une méthode est `public` par défaut, comme `nom` et `sePresenter()` dans le premier exemple. Le mot `private`, dans une déclaration telle que `private energie = 100`, réserve l'accès au code de cette classe pendant la vérification des types. `protected` autorise aussi le code des sous-classes, que l'on découvre [avec l'héritage](#lire-extends-super-et-implements).
 
-Les modificateurs TypeScript `private` et `protected` disparaissent du JavaScript exécuté. Ils contrôlent les accès pendant la vérification des types. La syntaxe JavaScript `#energie` contrôle aussi l'accès au champ à l'exécution. Ce champ privé n'est pas une propriété publique nommée `energie` que l'on pourrait retrouver avec une chaîne de caractères.
+Les modificateurs TypeScript `private` et `protected` disparaissent du JavaScript exécuté, car ils contrôlent les accès uniquement pendant la vérification des types. La syntaxe JavaScript `#energie` contrôle aussi l'accès au champ à l'exécution. Ce champ privé n'est pas une propriété publique nommée `energie` que l'on pourrait retrouver avec une chaîne de caractères.
 
 De même, `readonly` est un contrôle TypeScript. Dans `static readonly energieMax = 100`, il interdit de réaffecter ce membre après son initialisation. Appliqué à une propriété qui contient un objet, il empêche d'y affecter une autre référence, sans interdire les modifications des propriétés de cet objet.
 
@@ -146,7 +146,7 @@ assert.deepEqual(atelier.participants, ["Léa", "Sam"]);
 
 Pour des objets, `===` compare l'identité, donc le fait de désigner le même objet. Il ne compare pas le contenu des propriétés. La première assertion vaut ainsi `false`, même si les deux réservations possèdent initialement les mêmes valeurs, y compris le même identifiant. Le champ qui identifie une réservation dans l'application ne détermine pas l'identité de l'objet JavaScript. Après `const alias = reservation`, modifier `alias.montantCentimes` modifie au contraire la réservation que les deux variables désignent. L'alias n'en est pas une copie indépendante.
 
-`const` interdit de réaffecter une variable à une autre valeur. Il n'interdit pas de modifier les propriétés de l'objet qu'elle désigne. C'est pourquoi l'affectation à `alias.montantCentimes` est possible dans cet exemple.
+`const` interdit de réaffecter une variable à une autre valeur, mais n'empêche pas de modifier les propriétés de l'objet qu'elle désigne. C'est pourquoi l'affectation à `alias.montantCentimes` est possible dans cet exemple.
 
 La [syntaxe de décomposition `...`](https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Operators/Spread_syntax) crée ici une copie superficielle. `{ ...reservation }` produit un nouvel objet avec les valeurs de ses propriétés. Modifier le nombre `copie.montantCentimes` laisse donc l'original intact.
 
@@ -327,7 +327,7 @@ La méthode `sePresenter()` existe déjà dans la classe parente. La sous-classe
 
 `implements Presentable` demande une autre vérification. TypeScript contrôle que `Creature` fournit l'opération décrite par l'interface, avec les types compatibles. Ce mot n'ajoute donc aucun code à la classe. Avec `extends`, on hérite du code de la classe parente. Avec `implements`, on annonce explicitement un contrat de types que son propre code doit satisfaire. La [documentation des classes TypeScript](https://www.typescriptlang.org/docs/handbook/2/classes.html#implements-clauses) précise cette distinction.
 
-L'affectation à `presentation` permet ensuite d'utiliser la grenouille à travers ce contrat. Elle ne crée pas un nouvel objet et ne retire pas les capacités de la grenouille. Elle indique quelles opérations le code peut utiliser à travers cette variable. L'appel final exécute donc toujours la méthode redéfinie par la grenouille.
+L'affectation à `presentation` permet ensuite d'utiliser la grenouille à travers ce contrat. Elle ne crée pas un nouvel objet et ne retire aucune capacité à la grenouille : elle indique simplement quelles opérations le code peut utiliser à travers cette variable. L'appel final exécute donc toujours la méthode redéfinie par la grenouille.
 
 Le [typage structurel](#contrats-et-polymorphisme) accepte aussi un objet qui possède une méthode `sePresenter(): string`, sans écrire `implements Presentable`. Le [principe de Liskov](/poo-patterns-frameworks/01-solid/#remplacer-sans-rompre-le-contrat) complète cette compatibilité des types par le respect du comportement attendu.
 

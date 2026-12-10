@@ -2,7 +2,7 @@
 title: 'Atelier : tester et corriger une page'
 order: 17
 publishedAt: "2026-10-01"
-updatedAt: "2026-11-30"
+updatedAt: "2026-12-10"
 ---
 
 # Atelier : tester et corriger une page
@@ -45,7 +45,7 @@ Comparez vos observations avec la liste ci-dessous après votre premier passage.
 3. Le champ e-mail n’a pas de label.
 4. Une adresse invalide est signalée seulement par un contour rouge.
 5. Le bouton "Recommencer" est annoncé "Supprimer", à cause de son `aria-label`.
-6. Le bouton "?" n’a pas de nom clair et n’annonce pas s’il est ouvert.
+6. Le bouton `?` n’a pas de nom clair et n’annonce pas s’il est ouvert.
 7. Le lien "Cliquez ici" ne dit pas où il mène.
 8. Après "Il reste des places :", seule la couleur de la pastille donne la réponse.
 9. Le texte gris clair est trop peu contrasté.
@@ -61,13 +61,13 @@ Comparez vos observations avec la liste ci-dessous après votre premier passage.
 
 Faites une copie nommée `corrige.html`. Corrigez un problème à la fois, puis refaites le même test. Commencez par ce qui bloque : le bouton d’envoi, le champ sans label, le message d’erreur.
 
-Le bouton "?" affiche et masque une aide : c’est un *disclosure*. Remplacez "?" par un texte visible, comme "Aide sur l’adresse e-mail", puis faites changer `aria-expanded` à chaque clic. La section [Un état qui change](/ux-ui/15-accessibilite-html-et-aria/#un-etat-qui-change) montre le code.
+Le bouton `?` affiche et masque une aide : c’est un *disclosure*. Remplacez `?` par un texte visible, comme "Aide sur l’adresse e-mail", puis faites changer `aria-expanded` à chaque clic. La section [Un état qui change](/ux-ui/15-accessibilite-html-et-aria/#un-etat-qui-change) montre le code.
 
 Pour trois corrections, notez dans votre dossier le test avant et après.
 
 ## 3. Tester un vrai site
 
-Choisissez une page d’un site existant, par exemple celui de votre audit UX, ou la [démonstration du W3C](https://www.w3.org/WAI/demos/bad/before/home.html). Faites les cinq étapes. Notez un ou deux problèmes dans votre dossier, avec la personne gênée et la correction que vous proposez.
+Choisissez une page d’un site existant, par exemple celui de votre audit UX, ou la [démonstration du W3C](https://www.w3.org/WAI/demos/bad/before/home.html). Appliquez les cinq étapes, puis notez un ou deux problèmes dans votre dossier, en précisant la personne gênée et la correction que vous proposez.
 
 Ne remplissez aucun formulaire réel.
 
@@ -108,7 +108,7 @@ Répondez sans consulter le cours ni utiliser l’IA, puis comparez avec les ré
 <details class="course-details">
 <summary>Comparer avec les réponses</summary>
 
-1. Le rôle décrit l’élément aux technologies d’assistance. Il n’ajoute ni le focus ni les interactions clavier. Utilisez un bouton HTML natif, puis vérifiez qu’il déclenche l’action attendue.
+1. Le rôle décrit l’élément aux technologies d’assistance, mais n’ajoute ni le focus ni les interactions clavier. Utilisez un bouton HTML natif, puis vérifiez qu’il déclenche l’action attendue.
 2. Le nom accessible diffère du texte visible, ce qui peut gêner la compréhension et la commande vocale. Supprimez cet `aria-label` pour que le texte "Recommencer" fournisse le nom.
 3. Ajoutez un message qui explique comment corriger la saisie et associez-le au champ avec `aria-describedby`. Signalez l’état invalide avec `aria-invalid`, puis retirez cet état après correction. Vérifiez le résultat avec un lecteur d’écran.
 4. Non. Il faut aussi tester le clavier, la restitution du lecteur d’écran, l’affichage et la réalisation de la tâche. Notez les limites de vos vérifications.

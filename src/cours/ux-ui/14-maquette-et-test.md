@@ -2,7 +2,7 @@
 title: 'La maquette et le test'
 order: 14
 publishedAt: "2026-09-27"
-updatedAt: "2026-11-30"
+updatedAt: "2026-12-10"
 ---
 
 # La maquette et le test
@@ -28,9 +28,9 @@ Penpot a un mode Prototype qui fonctionne de la même façon.
 
 ## Une page en mobile et en desktop
 
-Créez le parcours mobile dans une frame de 390 px de large. Adaptez ensuite la fiche atelier à une frame de 1280 px pour l'ordinateur. Si vous avez le temps, essayez-la aussi à 320 px. Ces largeurs servent à tester la mise en page. Dans le code, les *breakpoints* sont les largeurs auxquelles la disposition change. Choisissez-les selon l'espace nécessaire au contenu.
+Créez le parcours mobile dans une frame de 390 px de large, puis adaptez la fiche atelier à une frame de 1280 px pour l'ordinateur (et à 320 px si vous avez le temps). Ces largeurs servent à tester la mise en page. Dans le code, les *breakpoints* sont les largeurs auxquelles la disposition change : choisissez-les selon l'espace nécessaire au contenu.
 
-Vérifiez les titres longs, les boutons, les messages d'erreur et l'ordre des informations. Sur grand écran, limitez la largeur du texte. Sur petit écran, empilez les éléments et laissez le texte passer à la ligne.
+Vérifiez les titres longs, les boutons, les messages d'erreur et l'ordre des informations : sur grand écran, limitez la largeur du texte, tandis que sur petit écran, vous empilez les éléments en laissant le texte passer à la ligne.
 
 Notez deux règles pour le code, par exemple : "les cartes passent en une colonne quand elles ne tiennent plus" et "le bouton occupe la largeur disponible sur téléphone". Adaptez la disposition au lieu de réduire une capture. Vous vérifierez ces règles dans le navigateur une fois la page codée.
 
@@ -87,7 +87,7 @@ Travaillez dans votre fichier de projet.
 
 Rendu : le prototype avec ses trois écrans et les états du brief, son schéma d'enchaînement et les notes pour le code. Ces notes comprennent la fiche atelier en mobile et en desktop, les règles d'adaptation, les données et le choix d'éco-conception.
 
-Si vous manquez de temps, terminez d'abord la fiche dans les deux formats, le formulaire et la confirmation. La liste peut rester en wireframe. Dessinez les messages d'erreur et de liste d'attente. Signalez les interactions manquantes : elles restent à terminer et à tester.
+Si vous manquez de temps, terminez d'abord la fiche dans les deux formats, le formulaire et la confirmation, quitte à laisser la liste en wireframe. Dessinez aussi les messages d'erreur et de liste d'attente, et signalez les interactions manquantes qui restent à terminer et à tester.
 
 ## Le test d'utilisabilité
 
@@ -127,6 +127,7 @@ Ouvrez votre fichier et vérifiez qu'il contient :
 - Le parcours cliquable et son schéma.
 - La fiche atelier en mobile et en desktop, avec un contraste mesuré.
 - Votre observation de test, la correction et ce qui reste à vérifier.
+
 ## Pour aller plus loin
 
 - [Guide de prototypage dans Figma](https://help.figma.com/hc/fr/articles/360040314193-Guide-de-prototypage-dans-Figma), aide de Figma.

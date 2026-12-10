@@ -2,12 +2,12 @@
 title: "Monter une première interface"
 order: 1
 publishedAt: "2026-10-15"
-updatedAt: "2026-11-30"
+updatedAt: "2026-12-10"
 ---
 
 # Monter une première interface
 
-L'application d'ateliers sait déjà réserver une place et refuser une demande invalide. Ce chapitre la relie à une page web. Le navigateur déclenche les actions de la personne, et une première fonction `monter` installe l'interface. C'est l'[inversion de contrôle](/poo-patterns-frameworks/08-frameworks/) que le cours POO présente avec la définition de Ralph Johnson et Brian Foote.
+L'application d'ateliers sait déjà réserver une place et refuser une demande invalide, mais elle fonctionne encore sans interface. Ce chapitre la relie à une page web : le navigateur déclenche les actions de la personne, tandis qu'une première fonction `monter` installe l'interface. On retrouve ainsi l'[inversion de contrôle](/poo-patterns-frameworks/08-frameworks/) présentée dans le cours POO avec la définition de Ralph Johnson et Brian Foote.
 
 ## Préparer le projet
 
@@ -19,7 +19,7 @@ cd ateliers-ui
 npm install
 ```
 
-Le modèle `vanilla-ts` crée une page `index.html`, qui contient un élément `<div id="app">` et charge `src/main.ts`. Vous remplacerez ce fichier plus bas. Les autres fichiers de démonstration de `src/` ne serviront pas, et vous pouvez les supprimer.
+Le modèle `vanilla-ts` crée une page `index.html`, qui contient un élément `<div id="app">` et charge `src/main.ts`. Vous remplacerez ce fichier juste après. Les autres fichiers de démonstration de `src/` ne serviront pas, et vous pouvez les supprimer.
 
 Copiez ensuite [`inscriptions.ts` du corrigé](/ressources/poo-patterns-frameworks/mini-framework/src/inscriptions.ts) dans `src/`. Il reprend les règles de réservation d'`ateliers.ts`, sans le catalogue ni les assertions. Il ajoute le type `AtelierAvecPlaces`, qui décrit un atelier accompagné de son nombre de places libres et que renvoie `listerAteliers`.
 
@@ -95,7 +95,7 @@ Le `try` regroupe l'appel à `reserver` et la préparation du message de confirm
 
 Lancez `npm run dev`, puis ouvrez l'adresse affichée, en général `http://localhost:5173`. Saisissez `lea@example.test` et cliquez sur le bouton de l'atelier Dessin. Au premier essai, le message doit confirmer la réservation 1. Cliquez à nouveau avec la même adresse pour observer le refus d'une double inscription. Le message change, mais la réservation précédente reste enregistrée.
 
-Après la première réservation, la ligne affiche pourtant toujours "places libres : 2". Le calcul des places est juste. Le décalage vient de `PageAteliers`, qui a lu les données une seule fois, au montage, puis créé un texte qui ne change plus. La réservation a modifié les données internes, sans déclencher de nouvelle lecture pour l'affichage. Il manque donc un lien entre le changement de données et la mise à jour de la vue. Le [chapitre 2](/mini-framework/02-etat/) construit ce lien.
+Après la première réservation, la ligne affiche pourtant toujours "places libres : 2". Le calcul des places est juste : le décalage vient de `PageAteliers`, qui a lu les données une seule fois, au montage, puis créé un texte qui ne change plus. La réservation a modifié les données internes, sans déclencher de nouvelle lecture pour l'affichage. Il manque donc un lien entre le changement de données et la mise à jour de la vue. Le [chapitre 2](/mini-framework/02-etat/) construit ce lien.
 
 ## Le trajet d'un clic
 

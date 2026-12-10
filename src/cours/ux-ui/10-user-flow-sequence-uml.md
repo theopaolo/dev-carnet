@@ -2,7 +2,7 @@
 title: 'User flow, séquence et UML'
 order: 10
 publishedAt: "2026-09-27"
-updatedAt: "2026-11-30"
+updatedAt: "2026-12-10"
 ---
 
 # User flow, séquence et UML
@@ -36,7 +36,7 @@ Ce tableau adapte au snack la comparaison de [Nielsen Norman Group](https://www.
 
 Un user flow détaille une étape du parcours utilisateur. Celui-ci détaille l'étape "Commander" du [journey d'Inès](/ux-ui/07-journey/#un-exemple).
 
-Les rectangles sont des écrans. Les losanges sont des questions qui ont plusieurs réponses. Les flèches portent l'action de l'utilisateur.
+Les rectangles représentent des écrans, les losanges posent des questions qui appellent plusieurs réponses, et les flèches portent l'action de l'utilisateur.
 
 ```mermaid
 flowchart TD
@@ -61,11 +61,11 @@ Nielsen Norman Group dessine aussi le user flow en _wireflow_ : les wireframes 
 
 ## Le diagramme de séquence
 
-Un diagramme de séquence montre les échanges entre plusieurs acteurs, dans l'ordre du temps. Le temps s'écoule de haut en bas.
+Un diagramme de séquence montre les échanges entre plusieurs acteurs, du haut vers le bas à mesure que le temps s'écoule.
 
 - Chaque acteur a une ligne verticale, sa ligne de vie. Un acteur peut être une personne ou un système : l'appli, le serveur, la base de données.
-- Chaque flèche est un message. Une flèche pleine envoie une demande. Une flèche en pointillés porte la réponse.
-- Un bloc `alt` montre deux cas possibles, un seul se produit. Un bloc `loop` montre une action répétée. Un bloc `opt` montre une étape facultative.
+- Chaque flèche représente un message : une flèche pleine envoie une demande, tandis qu'une flèche en pointillés porte la réponse.
+- Un bloc `alt` montre deux cas possibles dont un seul se produit, un bloc `loop` indique une action répétée et un bloc `opt` marque une étape facultative.
 
 ```mermaid
 %%{init: {"sequence": {"actorMargin": 24, "width": 110}}}%%
@@ -140,7 +140,7 @@ Certains états donnent lieu à un message, comme "Ta commande est prête".
 
 ## Atelier : le schéma d'enchaînement
 
-Le titre DWWM demande un schéma d'enchaînement des maquettes. C'est le user flow de votre réservation : ses étapes et ses choix possibles. Il fait partie du rendu individuel, avec la maquette. Le sitemap décrit, lui, l'organisation des pages du site.
+Le titre DWWM demande un schéma d'enchaînement des maquettes, qui correspond au user flow de votre réservation avec ses étapes et ses choix possibles. Il fait partie du rendu individuel, avec la maquette, alors que le sitemap décrit l'organisation des pages du site.
 
 Dans Figma, reliez des copies réduites de vos écrans ou des rectangles nommés. Indiquez l'action sur chaque flèche. Montrez au moins :
 
@@ -148,7 +148,7 @@ Dans Figma, reliez des copies réduites de vos écrans ou des rectangles nommés
 - Le formulaire, la correction d'une saisie et la confirmation.
 - Une séance complète, puis l'inscription sur liste d'attente avec un résultat distinct.
 
-Le message d'autorisation parentale apparaît dans le parcours d'une personne mineure. Il ne bloque pas sa réservation. Nommez les écrans et les états comme dans votre maquette.
+Le message d'autorisation parentale apparaît dans le parcours d'une personne mineure, sans bloquer sa réservation. Nommez les écrans et les états comme dans votre maquette.
 
 Placez le schéma dans votre fichier de projet, à côté du prototype. Vous pouvez aussi le dessiner sur papier et le photographier, ou utiliser draw.io. Vérifiez le schéma, puis les connexions de l'onglet Prototype : les flèches dessinées ne rendent pas les écrans cliquables.
 

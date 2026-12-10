@@ -2,7 +2,7 @@
 title: 'SOLID, comprendre les cinq principes'
 order: 10
 publishedAt: "2026-10-16"
-updatedAt: "2026-10-22"
+updatedAt: "2026-12-10"
 ---
 
 # SOLID, comprendre les cinq principes
@@ -103,7 +103,7 @@ assert.equal(
 );
 ```
 
-`lea.montantCentimes()` applique la règle tarifaire aux champs de `lea` et renvoie le nombre `1001`. Cette méthode ne contient aucune phrase, si bien que `Reservation` ne sait plus comment la confirmation est rédigée.
+`lea.montantCentimes()` applique la règle tarifaire aux champs de `lea` et renvoie le nombre `1001`. Cette méthode ne contient aucune phrase, donc `Reservation` ne sait plus comment la confirmation est rédigée.
 
 L'appel `new Confirmation().rediger(lea)` reçoit ensuite la réservation entière. La méthode lit son adresse, demande son montant à `montantCentimes()`, puis renvoie le même message que le premier programme. La rédaction n'a plus à savoir si le tarif était normal ou solidaire, parce que la réservation a déjà tranché cette question.
 
@@ -235,7 +235,7 @@ Dans `new Reservation(2001, new TarifAdherent())`, on crée un objet `TarifAdher
 
 Le contrôle du constructeur accepte `2001`, car c'est un entier positif situé dans la plage où JavaScript représente tous les entiers exactement. C'est ce que signifie ici *entier sûr*.
 
-Quand l'assertion appelle `montantCentimes()`, la ligne `this.#tarif.appliquer(this.#prixCentimes)` exécute la méthode de l'objet reçu. Pour cette réservation, `#tarif` désigne un `TarifAdherent`, si bien que c'est sa version d'`appliquer` qui s'exécute. Le calcul `2001 - 300` produit `1701`, et `Math.max(0, 1701)` conserve ce montant. Le second contrôle l'accepte, puis le dernier `return` le renvoie.
+Quand l'assertion appelle `montantCentimes()`, la ligne `this.#tarif.appliquer(this.#prixCentimes)` exécute la méthode de l'objet reçu. Pour cette réservation, `#tarif` désigne un `TarifAdherent` : c'est donc sa version d'`appliquer` qui s'exécute. Le calcul `2001 - 300` produit `1701`, et `Math.max(0, 1701)` conserve ce montant. Le second contrôle l'accepte, puis le dernier `return` le renvoie.
 
 La même ligne produit donc un calcul différent selon l'objet transmis. Les bases POO appellent ce mécanisme le [polymorphisme](/poo-patterns-frameworks/01-fondations/#contrats-et-polymorphisme).
 
@@ -300,19 +300,19 @@ assert.throws(() => annulerEtConfirmer(ferme), /ne peut pas être annulée/);
 assert.equal(ferme.annulee, false);
 ```
 
-Avec `flexible`, l'état est d'abord confirmé. L'appel `reservation.annuler()` met ensuite l'état d'annulation à `true`. L'exécution continue jusqu'au `return`, qui produit le message attendu. Les deux premières assertions vérifient donc le message et l'état obtenu.
+Avec `flexible`, l'état est d'abord confirmé, puis l'appel `reservation.annuler()` met l'état d'annulation à `true`. L'exécution continue jusqu'au `return`, qui produit le message attendu, et les deux premières assertions vérifient donc le message et l'état obtenu.
 
 La ligne `const ferme: Reservation = new ReservationFerme()` présente ensuite la réservation ferme comme une `Reservation`. TypeScript accepte cette sous-classe, dont la méthode `annuler()` conserve une signature compatible. Le compilateur ne vérifie pas qu'elle tient la promesse d'annulation. Le type attendu autorise donc l'appel, alors que l'objet reçu en détermine le comportement réel.
 
-Quand `annulerEtConfirmer` reçoit `ferme`, la même ligne `reservation.annuler()` lève cette fois une erreur. Le `return` n'est jamais atteint et la réservation reste confirmée. Le remplacement a rompu la promesse faite à l'appelant. C'est la violation de Liskov.
+Quand `annulerEtConfirmer` reçoit `ferme`, la même ligne `reservation.annuler()` lève cette fois une erreur. Le `return` n'est jamais atteint et la réservation reste confirmée. Le remplacement a rompu la promesse faite à l'appelant, ce qui constitue la violation de Liskov.
 
-`assert.throws` vérifie que ce contre-exemple produit bien l'erreur annoncée. Cette assertion rend la rupture observable. Elle ne rend pas le modèle correct. Un test demandant une annulation réussie pour toute `Reservation` échouerait avec `ReservationFerme`.
+`assert.throws` vérifie que ce contre-exemple produit bien l'erreur annoncée. Cette assertion rend la rupture observable, sans pour autant rendre le modèle correct. Un test demandant une annulation réussie pour toute `Reservation` échouerait avec `ReservationFerme`.
 
 ### Annoncer seulement les capacités possibles
 
-Le refus d'annuler une réservation ferme est une règle métier légitime. Il faut donc changer le contrat annoncé par le type, plutôt que permettre une annulation interdite. Les deux réservations peuvent être consultées, mais seule la réservation flexible peut être annulée.
+Le refus d'annuler une réservation ferme est une règle métier légitime. Il faut donc changer le contrat annoncé par le type, plutôt que de permettre une annulation interdite. Les deux réservations peuvent être consultées, mais seule la réservation flexible peut être annulée.
 
-Le second extrait remplace le précédent. `ReservationConsultable` permet de lire l'état, et `ReservationAnnulable` y ajoute l'opération d'annulation. La classe `ReservationFerme` implémente donc seulement `ReservationConsultable`, si bien qu'elle expose son état, toujours confirmé, sans hériter d'une méthode impossible à respecter.
+Le second extrait remplace le précédent. `ReservationConsultable` permet de lire l'état, et `ReservationAnnulable` y ajoute l'opération d'annulation. La classe `ReservationFerme` implémente donc seulement `ReservationConsultable` : elle expose son état, toujours confirmé, sans hériter d'une méthode impossible à respecter.
 
 ```ts
 import assert from "node:assert/strict";
@@ -404,7 +404,7 @@ Le principe porte le nom de [Barbara Liskov, chercheuse au MIT](https://www.csai
 
 Prenons un écran qui consulte une réservation pour afficher l'adresse du participant. Cet écran ne crée ni ne supprime de réservation. Pourtant, la classe qui prépare son affichage exige, dans son constructeur, un objet capable de lire, d'enregistrer et de supprimer.
 
-Cette exigence apparaît lorsqu'on veut consulter une archive qui ne propose que la lecture. Elle contient les données nécessaires à l'écran, mais ne satisfait pas le contrat de son constructeur. Pour réutiliser l'écran, il faut revoir ce qu'il exige de sa source, plutôt qu'inventer des opérations d'écriture sans utilité.
+Cette exigence apparaît lorsqu'on veut consulter une archive qui ne propose que la lecture. Elle contient les données nécessaires à l'écran, mais ne satisfait pas le contrat de son constructeur. Pour réutiliser l'écran, il faut revoir ce qu'il exige de sa source, plutôt que d'inventer des opérations d'écriture sans utilité.
 
 ### Avant, consulter exige aussi le contrat d'administration
 
@@ -648,7 +648,7 @@ const enPanne = new ConsultationMontant(new StockageEnPanne());
 assert.throws(() => enPanne.montant(1), /Stockage indisponible/);
 ```
 
-`ConsultationMontant` reçoit maintenant, dans son constructeur, l'objet à qui elle demandera de retrouver les réservations. Elle le garde dans son champ privé `#lecture`, si bien que l'appel `consultation.montant(1)` ne transmet plus que l'identifiant recherché. À l'intérieur, `this.#lecture.trouverParId(id)` remplace tout le chemin vers la `Map`.
+`ConsultationMontant` reçoit maintenant, dans son constructeur, l'objet à qui elle demandera de retrouver les réservations. Elle le garde dans son champ privé `#lecture`, ce qui permet à l'appel `consultation.montant(1)` de ne transmettre que l'identifiant recherché. À l'intérieur, `this.#lecture.trouverParId(id)` remplace tout le chemin vers la `Map`.
 
 La classe `LectureEnMemoire` fait le lien avec le stockage actuel. Sa méthode `trouverParId` reçoit l'identifiant et exécute `stockage.tables.reservations.get(id)`. Pour `1`, elle renvoie la réservation, puis `montant` renvoie `2000`. Pour `999`, elle renvoie `undefined` et la consultation conserve son erreur "Réservation introuvable".
 
@@ -658,7 +658,7 @@ Le principe d'inversion des dépendances, ou *Dependency Inversion Principle* (*
 
 Le contrat `LectureReservations` exprime le besoin de la consultation, plutôt que de reproduire toutes les possibilités du stockage. Dans une application répartie en modules, on le définit du côté du code métier. Le module de stockage dépend alors de ce contrat pour fournir l'opération attendue. Le module métier n'importe pas l'organisation du stockage.
 
-C'est cette relation qui est inversée. Au lieu d'adapter la consultation aux détails du stockage, on adapte le stockage au besoin annoncé par la consultation. Les deux parties dépendent du contrat. Cet exemple reste dans un seul fichier pour suivre les appels. Il illustre la séparation sans réaliser ce découpage en modules.
+C'est cette relation qui est inversée. Au lieu d'adapter la consultation aux détails du stockage, on adapte le stockage au besoin annoncé par la consultation, et les deux parties dépendent du contrat. Cet exemple reste dans un seul fichier pour suivre les appels : il illustre la séparation sans réaliser ce découpage en modules.
 
 ```mermaid
 flowchart LR
@@ -668,7 +668,7 @@ flowchart LR
   Memoire["LectureEnMemoire"] -.->|satisfait| Contrat
 ```
 
-Ces flèches représentent les dépendances du code. Elles indiquent ce que chaque partie doit connaître. Elles ne montrent pas le trajet des appels pendant l'exécution. `ConsultationMontant` appelle bien l'objet `LectureEnMemoire`, puis cet objet accède à la `Map`. Le changement concerne les connaissances nécessaires pour écrire la consultation.
+Ces flèches représentent les dépendances du code : elles indiquent ce que chaque partie doit connaître, mais ne montrent pas le trajet des appels pendant l'exécution. `ConsultationMontant` appelle bien l'objet `LectureEnMemoire`, puis cet objet accède à la `Map`. Le changement concerne les connaissances nécessaires pour écrire la consultation.
 
 Le contrat distingue aussi une absence et une panne. `undefined` signifie que la lecture a réussi sans trouver cette réservation. La classe `StockageEnPanne`, elle, lève une erreur dès qu'on lui demande une lecture. La dernière assertion vérifie que cette erreur traverse `montant` et arrive jusqu'à son appelant. La même classe `ConsultationMontant` peut donc être utilisée avec ces deux implémentations, sans changer son code. Cela ne signifie pas qu'elle peut fournir un montant lorsque le stockage est indisponible.
 
@@ -676,7 +676,7 @@ Transformer cette panne en `undefined` ferait croire qu'aucune réservation ne c
 
 Le passage de l'objet de lecture au constructeur est une **injection de dépendances**, plus précisément une injection par le constructeur. On fournit à la classe l'objet dont elle a besoin, plutôt que de lui faire choisir ou construire son stockage avec `new`. L'injection décrit cette manière de fournir un objet. DIP concerne ce que les différentes parties du programme connaissent et la direction de leurs dépendances.
 
-Passer directement l'objet `stockage` au constructeur serait aussi une injection. Mais la consultation devrait encore suivre ses tables et leur organisation. On aurait déplacé le choix de l'objet sans supprimer la connaissance du détail technique. Ici, le contrat de lecture permet de séparer ces deux questions.
+Passer directement l'objet `stockage` au constructeur serait aussi une injection, mais la consultation devrait encore suivre ses tables et leur organisation. On aurait déplacé le choix de l'objet sans supprimer la connaissance du détail technique. Ici, le contrat de lecture permet de séparer ces deux questions.
 
 L'**inversion de contrôle** désigne l'idée plus générale de confier à un autre code une partie du pilotage des appels. Un framework qui appelle votre gestionnaire lors d'un événement en est un exemple. Dans cet extrait, les appels restent visibles et on crée soi-même `new LectureEnMemoire()`. Aucun framework ni outil d'injection n'est nécessaire pour effectuer cette séparation.
 
@@ -712,4 +712,4 @@ La liste a-t-elle besoin d'une méthode d'annulation pour afficher ces deux type
 
 La liste doit recevoir des objets `ReservationConsultable`, car elle n'a besoin que de lire `annulee`. Les réservations fermes et flexibles satisfont toutes deux ce contrat. La liste peut donc afficher les deux sans connaître leurs conditions d'annulation. Cette décision suit aussi I, car le client de consultation n'exige plus une opération dont il ne se sert pas.
 
-Les assertions de la solution Liskov vérifient que les deux réservations se consultent à l'état confirmé, puis que seule la flexible change après son annulation. La seconde annulation garde le même état. Le code qui annule reçoit `ReservationAnnulable`. Passer une réservation ferme à ce code doit être refusé par TypeScript, plutôt que conduire à une annulation silencieusement ignorée.
+Les assertions de la solution Liskov vérifient que les deux réservations se consultent à l'état confirmé, puis que seule la flexible change après son annulation. La seconde annulation garde le même état. Le code qui annule reçoit `ReservationAnnulable`. Passer une réservation ferme à ce code doit être refusé par TypeScript, plutôt que de conduire à une annulation silencieusement ignorée.

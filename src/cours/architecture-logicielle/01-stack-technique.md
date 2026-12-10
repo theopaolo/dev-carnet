@@ -2,7 +2,7 @@
 title: 'Comprendre une stack technique'
 order: 1
 publishedAt: "2026-09-23"
-updatedAt: "2026-09-24"
+updatedAt: "2026-12-10"
 ---
 
 # Comprendre une stack technique
@@ -54,13 +54,10 @@ Une application dite _full stack_ comprend au moins une interface, un backend et
 
 **MEAN** regroupe quatre technologies :
 
-**M**ongoDB base de données orientée documents
-
-**E**xpress framework HTTP exécuté avec Node.js
-
-**A**ngular framework d'interface web
-
-**N**ode.js environnement d'exécution JavaScript côté serveur
+- **M**ongoDB : base de données orientée documents
+- **E**xpress : framework HTTP exécuté avec Node.js
+- **A**ngular : framework d'interface web
+- **N**ode.js : environnement d'exécution JavaScript côté serveur
 
 Dans le navigateur, Angular envoie des requêtes HTTP à Express, qui tourne sur Node.js et interroge MongoDB.
 
@@ -74,16 +71,15 @@ Dans la variante **MERN**, **R**eact remplace **A**ngular.
 
 **TALL** appartient à l'écosystème Laravel :
 
-**T**ailwind CSS production des styles à partir de classes utilitaires
-
-**A**lpine.js interactions locales dans le navigateur
-
-**L**aravel framework PHP pour les routes, les règles métier et l'accès aux services
-
-**L**ivewire composants PHP interactifs mis à jour par des requêtes au serveur
+- **T**ailwind CSS : production des styles à partir de classes utilitaires
+- **A**lpine.js : interactions locales dans le navigateur
+- **L**aravel : framework PHP pour les routes, les règles métier et l'accès aux services
+- **L**ivewire : composants PHP interactifs mis à jour par des requêtes au serveur
 
 ```mermaid
 sequenceDiagram
+  accTitle: Cycle d'une mise à jour avec Livewire dans la stack TALL
+  accDescr: Une personne modifie un composant dans le navigateur, qui envoie la mise à jour à Laravel et Livewire, lequel interroge la base de données puis renvoie le HTML mis à jour au navigateur.
   actor P as Personne
   participant N as Navigateur
   participant L as Laravel et Livewire
@@ -96,13 +92,13 @@ sequenceDiagram
   N->>N: met à jour les éléments concernés
 ```
 
-Livewire rend du HTML sur le serveur puis met à jour le document dans le navigateur. Alpine.js gère les interactions qui peuvent rester locales, comme ouvrir un menu. Cette répartition peut limiter le code JavaScript propre au projet. Elle ajoute des requêtes serveur pour les mises à jour Livewire et demande de définir quelles interactions restent dans Alpine.js.
+Livewire rend du HTML sur le serveur puis met à jour le document dans le navigateur, tandis qu'Alpine.js gère les interactions qui peuvent rester locales, comme ouvrir un menu. Cette répartition limite le code JavaScript propre au projet, mais elle ajoute des requêtes serveur pour les mises à jour Livewire et impose de définir quelles interactions restent dans Alpine.js.
 
 TALL ne précise pas la base de données, le serveur web, le système d'exploitation ou l'hébergeur. Une description exploitable pourrait donc être : **TALL** avec PostgreSQL, Nginx et Linux, déployé sur une machine virtuelle.
 
 ## Deux autres exemples
 
-**LAMP** désigne couramment Linux, Apache, MySQL et PHP. Son périmètre part du système d'exploitation et va jusqu'au langage du backend. Selon les sources, le P peut aussi désigner Perl ou Python. LAMP ne précise pas le framework PHP ni l'organisation du frontend.
+**LAMP** désigne couramment Linux, Apache, MySQL et PHP, un périmètre qui part du système d'exploitation jusqu'au langage du backend. Selon les sources, le P peut aussi désigner Perl ou Python. En revanche, LAMP ne précise ni le framework PHP ni l'organisation du frontend.
 
 Une stack n'a pas besoin d'un acronyme. Un projet peut annoncer simplement : Vue pour l'interface, Laravel pour l'API, PostgreSQL pour les données, Nginx sur Linux pour le déploiement.
 
@@ -118,7 +114,7 @@ Une stack n'a pas besoin d'un acronyme. Un projet peut annoncer simplement : Vue
 
 ## Ressources
 
-- MongoDB, [What Is the MEAN Stack?](https://www.mongodb.com/resources/languages/mean-stack), distinction entre MEAN, MERN et MEVN.
+- MongoDB, [La stack MEAN](https://www.mongodb.com/resources/languages/mean-stack), distinction entre MEAN, MERN et MEVN.
 - TALL stack, [Reactive Laravel Apps with the TALL stack](https://tallstack.dev/), composition de l'acronyme.
 - Laravel Livewire, [Hydration](https://livewire.laravel.com/docs/4.x/quickstart), échanges entre les composants PHP et le navigateur.
 - Ubuntu Server, [How to install Apache2](https://ubuntu.com/server/docs/how-to/web-services/install-apache2/), composition courante de LAMP.

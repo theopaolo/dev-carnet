@@ -2,7 +2,7 @@
 title: 'Le parcours utilisateur'
 order: 7
 publishedAt: "2026-09-27"
-updatedAt: "2026-11-30"
+updatedAt: "2026-12-10"
 ---
 
 # Le parcours utilisateur
@@ -29,7 +29,7 @@ Une carte peut montrer le parcours actuel ou celui que l'on veut concevoir. La M
 | Ce qui coince | Qu'est-ce qui la ralentit ou la fait hésiter ? |
 | La piste | Que pourrait-on changer pour l'aider ? |
 
-En haut de la carte, notez le persona, son but et ses attentes. La ligne des émotions se dessine souvent comme une courbe. Ses creux signalent des difficultés à examiner. Si l'émotion est supposée, notez-la comme une hypothèse.
+En haut de la carte, notez le persona, son but et ses attentes. La ligne des émotions se dessine souvent comme une courbe dont les creux signalent des difficultés à examiner. Si l'émotion est supposée, notez-la comme une hypothèse.
 
 ## Comment faire une journey map
 

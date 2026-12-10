@@ -2,7 +2,7 @@
 title: "Écrire et protéger les données"
 order: 3
 publishedAt: "2026-10-30"
-updatedAt: "2026-10-30"
+updatedAt: "2026-12-10"
 ---
 
 # Écrire et protéger les données
@@ -73,11 +73,11 @@ try {
 }
 ```
 
-Le terminal affiche `ada`. Lors de la seconde recherche, toute la chaîne `' OR 1 = 1 --` est traitée comme un simple pseudonyme, si bien qu'aucun membre n'est trouvé et que ni les apostrophes ni le commentaire ne sont interprétés comme du SQL.
+Le terminal affiche `ada`. Lors de la seconde recherche, toute la chaîne `' OR 1 = 1 --` est traitée comme un simple pseudonyme : aucun membre n'est donc trouvé, et ni les apostrophes ni le commentaire ne sont interprétés comme du SQL.
 
 Ce cours conserve `DatabaseSync` par cohérence avec la fiche SQL, même si Node.js 26 introduit le nom `Database` et garde `DatabaseSync` comme alias déprécié. Cette API est synchrone, donc elle bloque le thread JavaScript pendant que la requête s'exécute. Tu trouveras la liste des valeurs acceptées dans la documentation des [paramètres de node:sqlite](https://nodejs.org/api/sqlite.html#binding-parameters).
 
-Note aussi que Node.js exécute ce fichier TypeScript directement en retirant les annotations de type, sans les vérifier. Comme l'explique la [documentation du support TypeScript de Node.js](https://nodejs.org/api/typescript.html), cette vérification revient au compilateur TypeScript ou à l'éditeur, et il faut toujours des assertions ou des tests pour contrôler le résultat à l'exécution.
+Node.js exécute aussi ce fichier TypeScript directement en retirant les annotations de type, sans les vérifier. Comme l'explique la [documentation de Node.js sur TypeScript](https://nodejs.org/api/typescript.html), cette vérification revient au compilateur TypeScript ou à l'éditeur, et des assertions ou des tests restent nécessaires pour contrôler le résultat à l'exécution.
 
 Enfin, un paramètre représente uniquement une **valeur**, jamais un nom de table, une colonne ou un mot-clé. Si tu veux proposer un tri dynamique, ton code doit choisir la colonne dans une liste autorisée plutôt que de recopier un fragment fourni par l'utilisateur. La même vigilance s'impose quand on utilise les méthodes de SQL brut d'un query builder ou d'un ORM.
 
@@ -102,7 +102,7 @@ La propriété `sourceSQL` conserve la requête avec son `?`, tandis que `expand
 
 ## Nommer plusieurs paramètres
 
-Les paramètres positionnels (`?`) se remplissent dans l'ordre des arguments, si bien qu'une simple inversion peut renvoyer un résultat vide sans lever d'erreur. Les paramètres nommés évitent ce piège en associant chaque valeur à un nom explicite.
+Les paramètres positionnels (`?`) se remplissent dans l'ordre des arguments : une simple inversion peut renvoyer un résultat vide sans lever d'erreur. Les paramètres nommés évitent cette confusion en associant chaque valeur à un nom explicite.
 
 ```ts
 const filtrer = db.prepare(`
@@ -142,7 +142,7 @@ assert.deepEqual(viaJson, lignes);
 
 La fonction SQLite `json_each` transforme chaque élément du tableau JSON en ligne exploitable par `IN`. Sous PostgreSQL avec `pg`, on obtient le même résultat en passant directement un tableau à `WHERE id = ANY($1)`. Chaque moteur a donc sa propre syntaxe sur ce point.
 
-Rappelle-toi enfin qu'un paramètre ne peut pas définir la colonne de tri : écrire `ORDER BY ?` avec `"title"` trie sur une chaîne constante, et non sur la colonne `title`. Si le tri vient d'un paramètre d'URL, c'est ton code qui doit choisir le nom de la colonne dans une liste fermée.
+Enfin, un paramètre ne peut pas définir la colonne de tri : écrire `ORDER BY ?` avec `"title"` trie sur une chaîne constante, et non sur la colonne `title`. Si le tri vient d'un paramètre d'URL, c'est ton code qui doit choisir le nom de la colonne dans une liste fermée.
 
 ```ts
 const choix: string = "created_at";
@@ -163,7 +163,7 @@ Ton code doit donc aussi gérer les erreurs renvoyées par la base : il transfor
 
 ## Grouper les écritures avec une transaction
 
-Une **transaction** regroupe plusieurs opérations qui doivent réussir ensemble ou échouer ensemble. Quand on crée un projet et sa première contribution, on veut enregistrer les deux lignes ou n'en garder aucune, jamais laisser un projet orphelin.
+Une **transaction** regroupe plusieurs opérations qui doivent réussir ensemble ou échouer ensemble. Quand on crée un projet et sa première contribution, on veut enregistrer les deux lignes ou n'en garder aucune, sans laisser de projet orphelin.
 
 Tu peux placer le fragment suivant dans le `try` du programme précédent, après le chargement de `schema.sql` et `seed.sql`. La transaction est volontairement annulée à la fin pour préserver le jeu de données initial.
 
@@ -187,7 +187,7 @@ try {
 assert.equal(db.prepare("SELECT COUNT(*) AS n FROM projects").get()?.n, 5);
 ```
 
-Dans une vraie application, on termine le `try` par `COMMIT` pour valider les deux insertions. Si la seconde échoue, le bloc `catch` annule la première avec `ROLLBACK` avant de relancer l'erreur. Cette gestion explicite est indispensable, car dans SQLite une erreur sur une instruction n'annule pas automatiquement toute la transaction.
+Dans une vraie application, on termine le `try` par `COMMIT` pour valider les deux insertions. Si la seconde échoue, le bloc `catch` annule la première avec `ROLLBACK` avant de relancer l'erreur. Cette gestion explicite est nécessaire, car dans SQLite une erreur sur une instruction n'annule pas automatiquement toute la transaction.
 
 Une transaction peut aussi inclure un **point de sauvegarde** grâce à `SAVEPOINT`. On utilise ensuite `ROLLBACK TO` pour revenir à cet état, puis `RELEASE` pour retirer le point de sauvegarde, ce qui permet d'annuler une partie du travail sans ouvrir de transaction imbriquée.
 
@@ -212,7 +212,7 @@ ON CONFLICT(project_id, tag_id) DO NOTHING;
 SELECT changes() AS lignes_ajoutees;
 ```
 
-Comme le couple `(1, 1)` existe déjà, `changes()` renvoie zéro, mais une référence invalide ou toute autre erreur continuerait de remonter. Si le besoin consiste plutôt à mettre à jour la ligne existante, on utilise `ON CONFLICT ... DO UPDATE` (un _upsert_), mais uniquement quand le remplacement est vraiment voulu.
+Comme le couple `(1, 1)` existe déjà, `changes()` renvoie zéro, mais une référence invalide ou toute autre erreur continuerait de remonter. Si le besoin consiste plutôt à mettre à jour la ligne existante, on utilise `ON CONFLICT ... DO UPDATE` (un *upsert*), mais uniquement quand le remplacement est vraiment voulu.
 
 ## Lire les garanties ACID
 

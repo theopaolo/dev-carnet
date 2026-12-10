@@ -2,7 +2,7 @@
 title: "Structurer les requêtes SQL"
 order: 4
 publishedAt: "2026-10-30"
-updatedAt: "2026-10-30"
+updatedAt: "2026-12-10"
 ---
 
 # Structurer les requêtes SQL
@@ -56,7 +56,7 @@ WHERE NOT EXISTS (
 ORDER BY m.id;
 ```
 
-Ici, seule `ines` ressort. On dit que la sous-requête est _corrélée_ parce que sa condition s'appuie sur `m.id`, qui vient de la requête extérieure. Ne crains pas pour autant une avalanche d'appels réseau : c'est le moteur qui choisit le plan d'exécution le plus adapté en interne.
+Ici, seule `ines` ressort. On dit que la sous-requête est *corrélée* parce que sa condition s'appuie sur `m.id`, qui vient de la requête extérieure. Ne crains pas pour autant une avalanche d'appels réseau : c'est le moteur qui choisit le plan d'exécution le plus adapté en interne.
 
 ### Éviter le piège de `NOT IN` avec `NULL`
 
@@ -77,7 +77,7 @@ La première ne renvoie aucune ligne, parce que la colonne `invited_by` contient
 
 ## Nommer une étape avec `WITH`
 
-Une **CTE** (pour _Common Table Expression_) nomme un résultat intermédiaire le temps d'une seule requête. Dans l'exemple suivant, `counts` calcule le nombre de contributions de chaque membre, y compris ceux qui sont à zéro, puis la requête principale ne garde que ceux qui dépassent la moyenne.
+Une **CTE** (pour *Common Table Expression*) nomme un résultat intermédiaire le temps d'une seule requête. Dans l'exemple suivant, `counts` calcule le nombre de contributions de chaque membre, y compris ceux qui sont à zéro, puis la requête principale ne garde que ceux qui dépassent la moyenne.
 
 ```sql
 WITH counts AS (
@@ -110,7 +110,7 @@ ORDER BY m.id;
 
 Pour `theo` et `ines`, `origin` vaut `sans invitant` et `inviter` affiche `aucun`, sans que la base cesse pour autant de stocker `NULL`. Dans le sens inverse, `NULLIF(a, b)` renvoie `NULL` si les deux valeurs sont égales et `a` sinon : écrire `NULLIF(total, 0)` au dénominateur évite ainsi une division par zéro en produisant `NULL`.
 
-SQLite propose aussi le raccourci `iif(condition, valeur_si_vrai, valeur_si_faux)`, si bien que `iif(invited_by IS NULL, 'sans invitant', 'invité')` équivaut au `CASE` ci-dessus. Garde néanmoins `CASE` en priorité, car il fonctionne sur tous les moteurs du cours.
+SQLite propose aussi le raccourci `iif(condition, valeur_si_vrai, valeur_si_faux)` : `iif(invited_by IS NULL, 'sans invitant', 'invité')` équivaut donc au `CASE` ci-dessus. Garde néanmoins `CASE` en priorité, car il fonctionne sur tous les moteurs du cours.
 
 Quand tu calcules une proportion, surveille aussi le type des nombres : dans SQLite comme dans PostgreSQL, `1 / 2` vaut `0` parce que les deux opérandes sont des entiers. En écrivant `100.0 * 1 / 2`, le nombre à virgule force une division décimale et renvoie bien `50`.
 
@@ -126,7 +126,7 @@ ORDER BY id;
 
 L'opérateur `||` assemble des chaînes de caractères et `substr` en extrait un morceau. Tu peux aussi compter sur `trim` pour retirer les espaces aux extrémités, ainsi que sur `lower` et `upper` pour changer la casse dans les limites du moteur.
 
-Comme SQLite n'a pas de type date dédié, le cours enregistre toutes les dates en texte au même format afin qu'elles restent directement comparables. Ensuite, `date(created_at)` extrait le jour et `julianday(fin) - julianday(debut)` donne l'écart en jours (voir les [fonctions de date SQLite](https://www.sqlite.org/lang_datefunc.html)). Veille surtout à ne jamais mélanger heure locale, UTC et horodatage Unix sans conversion explicite.
+Comme SQLite n'a pas de type date dédié, le cours enregistre toutes les dates en texte au même format afin qu'elles restent directement comparables. Ensuite, `date(created_at)` extrait le jour et `julianday(fin) - julianday(debut)` donne l'écart en jours (voir les [fonctions de date SQLite](https://www.sqlite.org/lang_datefunc.html)). Évite surtout de mélanger heure locale, UTC et horodatage Unix sans conversion explicite.
 
 ### Concaténer même quand une valeur manque
 
@@ -158,11 +158,11 @@ GROUP BY p.id, p.title
 ORDER BY p.id;
 ```
 
-Pour le projet 2, on obtient ainsi `ada, chloe, theo`, tandis qu'un projet sans contributeur apparaîtrait tout de même grâce au `LEFT JOIN`, avec `NULL` dans la colonne `contributeurs`. Note que `concat`, `concat_ws`, `string_agg` et le tri interne aux agrégats sont arrivés avec [SQLite 3.44](https://www.sqlite.org/releaselog/3_44_0.html) : sur une version plus ancienne, `group_concat` assemble bien les textes mais ne garantit pas leur ordre avec cette syntaxe.
+Pour le projet 2, on obtient ainsi `ada, chloe, theo`, tandis qu'un projet sans contributeur apparaîtrait tout de même grâce au `LEFT JOIN`, avec `NULL` dans la colonne `contributeurs`. Les fonctions `concat`, `concat_ws`, `string_agg` et le tri interne aux agrégats sont arrivés avec [SQLite 3.44](https://www.sqlite.org/releaselog/3_44_0.html) : sur une version plus ancienne, `group_concat` assemble bien les textes mais ne garantit pas leur ordre avec cette syntaxe.
 
 ### Préciser les règles de recherche du texte
 
-La **collation** définit les règles qui servent à comparer et trier du texte. Par défaut dans SQLite, `LIKE` ignore la casse des lettres ASCII, mais pas celle des accents, si bien que `'é' LIKE 'É'` vaut faux. De même, les fonctions `lower` et `upper` intégrées ne gèrent pas complètement toutes les écritures Unicode.
+La **collation** définit les règles qui servent à comparer et trier du texte. Par défaut dans SQLite, `LIKE` ignore la casse des lettres ASCII, mais pas celle des accents : `'é' LIKE 'É'` vaut donc faux. De même, les fonctions `lower` et `upper` intégrées ne gèrent pas complètement toutes les écritures Unicode.
 
 Si tu veux distinguer majuscules et minuscules, utilise `GLOB`, dont les motifs emploient `*` pour une suite de caractères et `?` pour un caractère unique.
 
@@ -288,7 +288,7 @@ FROM monthly
 ORDER BY mois;
 ```
 
-Les totaux mensuels valent `1, 3, 1, 4, 1`, ce qui donne les moyennes successives `1`, `2`, `1,67`, `2,67` et `2` (les deux premières fenêtres ne comptant qu'une puis deux lignes). Note qu'un mois sans aucune contribution n'apparaîtrait pas dans la CTE : pour obtenir une vraie moyenne sur trois mois calendaires, il faudrait d'abord générer ces mois vides avec un total à zéro.
+Les totaux mensuels valent `1, 3, 1, 4, 1`, ce qui donne les moyennes successives `1`, `2`, `1,67`, `2,67` et `2` (les deux premières fenêtres ne comptant qu'une puis deux lignes). Un mois sans aucune contribution n'apparaît pas dans la CTE : pour obtenir une vraie moyenne sur trois mois calendaires, il faudrait d'abord générer ces mois vides avec un total à zéro.
 
 ## Approfondir avec une CTE récursive
 
@@ -323,7 +323,7 @@ SELECT title FROM active_projects ORDER BY id;
 DROP VIEW active_projects;
 ```
 
-La requête renvoie les projets 1, 2 et 5, puis `DROP VIEW` supprime uniquement la vue sans toucher aux projets. À l'inverse, une _vue matérialisée_ stocke le résultat sur disque et demande d'être actualisée, mais SQLite ne propose pas de `CREATE MATERIALIZED VIEW` natif (voir la [référence de `CREATE VIEW`](https://www.sqlite.org/lang_createview.html) pour les vues ordinaires).
+La requête renvoie les projets 1, 2 et 5, puis `DROP VIEW` supprime uniquement la vue sans toucher aux projets. À l'inverse, une *vue matérialisée* stocke le résultat sur disque et demande d'être actualisée, mais SQLite ne propose pas de `CREATE MATERIALIZED VIEW` natif (voir la [référence de `CREATE VIEW`](https://www.sqlite.org/lang_createview.html) pour les vues ordinaires).
 
 Comme une vue ordinaire ne met rien en cache, elle n'accélère pas les lectures par elle-même. Dans SQLite, elle est aussi en lecture seule : pour autoriser des écritures sur une vue et les reporter sur ses tables sous-jacentes, il faut créer un **trigger** (déclencheur) `INSTEAD OF`, alors que PostgreSQL accepte directement certaines écritures sur des vues simples.
 

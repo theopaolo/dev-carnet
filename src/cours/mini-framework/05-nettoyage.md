@@ -2,7 +2,7 @@
 title: "Monter et nettoyer"
 order: 5
 publishedAt: "2026-10-21"
-updatedAt: "2026-10-21"
+updatedAt: "2026-12-10"
 ---
 
 # Monter et nettoyer
@@ -177,7 +177,7 @@ Ces deux variables ont des rôles distincts. L'effet courant indique à quel cal
 
 Les composants appellent `auNettoyage` pour inscrire une fonction dans la portée courante. Si aucune portée n'est active, l'appel lève une erreur au lieu d'ignorer la demande. C'est notamment le cas dans un écouteur de clic, appelé plus tard par le navigateur. La portée reste active pendant la construction synchrone du composant ou l'exécution synchrone d'un effet, pas pendant toute la durée de vie de l'élément.
 
-Dans `Effet`, le constructeur crée une portée pour les ressources de l'effet, puis inscrit l'arrêt de l'effet auprès de la portée courante. La méthode `executer` lance ensuite la fonction dans cette portée propre, si bien que les effets enfants et les nettoyages créés pendant l'appel lui appartiennent.
+Dans `Effet`, le constructeur crée une portée pour les ressources de l'effet, puis inscrit l'arrêt de l'effet auprès de la portée courante. La méthode `executer` lance ensuite la fonction dans cette portée propre, donc les effets enfants et les nettoyages créés pendant l'appel lui appartiennent.
 
 Avant chaque nouvelle exécution, `#nettoyer` retire les abonnements et vide la portée de l'effet. Dans la liste de réservations, ce nettoyage arrête les effets des anciennes lignes avant de construire les nouvelles. Arrêter l'effet parent produit le même nettoyage et empêche toute exécution ultérieure.
 
@@ -275,7 +275,7 @@ Le raccourci montre comment le composant déclare une ressource à nettoyer. `Pa
 
 Exécutez de nouveau `node tests/fuite.ts`. Le programme affiche maintenant 3 effets relancés au lieu de 5. Avant de créer les trois nouvelles lignes, l'effet extérieur vide sa propre portée et arrête les deux effets précédents. Lui-même n'est rattaché à aucune portée parente dans ce script, il ne sera donc pas arrêté automatiquement. Le test suivant ajoute cette portée parente pour vérifier aussi l'arrêt complet.
 
-Créez ensuite `tests/portees.test.ts`, qui vérifie le démontage complet et le retrait d'un écouteur. Node.js fournit `EventTarget` et `Event`, si bien que le test n'a pas besoin de navigateur.
+Créez ensuite `tests/portees.test.ts`, qui vérifie le démontage complet et le retrait d'un écouteur. Node.js fournit `EventTarget` et `Event`, donc le test n'a pas besoin de navigateur.
 
 ```ts
 import assert from "node:assert/strict";
