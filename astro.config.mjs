@@ -6,6 +6,7 @@ import { rehypeHeadingIds } from "./src/lib/rehype-heading-ids.mjs";
 import { rehypeExternalLinks } from "./src/lib/rehype-external-links.mjs";
 import { rm } from "node:fs/promises";
 import { privateCourses } from "./src/lib/private-courses.mjs";
+import { buildCorpus } from "./scripts/build-corpus.mjs";
 
 export default defineConfig({
   output: "static",
@@ -18,6 +19,30 @@ export default defineConfig({
     ]),
   ),
   integrations: [{
+    // En dev, l'index de recherche et de l'assistant suit les cours : il est reconstruit
+    // au démarrage puis à chaque Markdown enregistré dans src/cours/.
+    name: "rag-corpus",
+    hooks: {
+      "astro:server:setup": ({ server, logger }) => {
+        const rebuild = () => {
+          try {
+            const { chunks } = buildCorpus();
+            logger.info(`Index RAG reconstruit (${chunks} passages)`);
+          } catch (err) {
+            logger.error(`Index RAG : ${err.message}`);
+          }
+        };
+        let timer;
+        const onChange = (file) => {
+          if (!file.includes("/src/cours/") || !file.endsWith(".md")) return;
+          clearTimeout(timer);
+          timer = setTimeout(rebuild, 300);
+        };
+        server.watcher.on("change", onChange).on("add", onChange).on("unlink", onChange);
+        rebuild();
+      },
+    },
+  }, {
     name: "private-course-resources",
     hooks: {
       "astro:build:done": async ({ dir }) => {

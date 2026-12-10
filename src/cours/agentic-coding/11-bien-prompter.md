@@ -1,30 +1,22 @@
 ---
-title: Formuler une tâche
+title: "Formuler une tâche"
 order: 11
+niveau: fondamental
 publishedAt: "2026-09-23"
-updatedAt: "2026-09-23"
+updatedAt: "2026-12-10"
 ---
 
 # Formuler une tâche
 
-Un agent fonctionne mieux quand il connaît le résultat attendu et la preuve qui le valide. "Améliore cette application" l’oblige à deviner. Il devinera avec assurance, et vous lirez "Done!" à propos de quelque chose que vous n’aviez pas demandé.
+**Question du chapitre : comment formuler une demande à un agent de code pour qu'il livre le résultat attendu, vérifiable et facile à relire ?**
 
-## Les quatre éléments
+Un agent travaille d'autant mieux qu'il connaît le résultat attendu et la preuve qui permet de le vérifier. Une consigne vague comme `"Améliore cette application"` l'oblige à deviner tes priorités : il choisira avec assurance une direction arbitraire et t'annoncera `"Terminé !"` sur une modification que tu n'avais pas demandée.
 
-Une demande utile contient :
+## Les quatre éléments d'une demande exploitable
 
-- l’**objectif** : le comportement à obtenir
-- le **contexte** : les points d’entrée, les erreurs, les exemples utiles
-- les **contraintes** : la portée, les conventions, ce qu’il ne faut pas toucher
-- le **critère de fin** : la preuve observable que la tâche est terminée.
+Une tâche bien cadrée réunit quatre informations : l'**objectif** (le comportement à obtenir), le **contexte** (les points d'entrée, les erreurs exactes et les exemples utiles), les **contraintes** (le périmètre autorisé, les conventions à suivre et ce qu'il ne faut pas toucher) et le **critère de fin** (la preuve observable que la tâche est terminée).
 
-Avant :
-
-```text
-Améliore mon code.
-```
-
-Après :
+La différence entre une demande floue (`"Améliore mon code"`) et une demande bornée se voit immédiatement sur un correctif ciblé :
 
 ```text
 Dans src/price.js, corrige formatPrice pour conserver le signe
@@ -33,98 +25,72 @@ Ne modifie que cette fonction.
 Lance npm test, puis montre le diff et la sortie des tests.
 ```
 
-Un autre exemple, sur une interface :
+Le même cadrage s'applique à une évolution d'interface :
 
 ```text
-Sur la page /login, empêche l’envoi du formulaire si l’adresse e-mail
+Sur la page /login, empêche l'envoi du formulaire si l'adresse e-mail
 est invalide. Réutilise le système de validation déjà présent dans
 src/forms/. La tâche est terminée quand :
-- le message d’erreur apparaît sous le champ
-- le formulaire n’est pas envoyé
+- le message d'erreur apparaît sous le champ
+- le formulaire n'est pas envoyé
 - les tests existants passent
 - un nouveau test couvre ce comportement.
 ```
 
-## Définir la fin avant de commencer
+## Définir la fin et donner des points d'entrée
 
-Pour une tâche simple, deux phrases suffisent. Pour une fonctionnalité, écrivez les critères d’acceptation avant de lancer l’agent. Quand le résultat ne correspond pas à l’attente, la cause est souvent que personne n’avait défini ce que "terminé" voulait dire.
+Pour une correction simple, deux phrases suffisent. Pour une fonctionnalité, écris les critères d'acceptation avant de lancer l'agent : lorsqu'un résultat déçoit, la cause la plus fréquente est que personne n'avait défini ce que *"terminé"* voulait dire. Un critère utile est observable par du code ou par une inspection directe : un test précis qui passe, une commande qui ne produit plus l'erreur, un comportement visible dans l'interface, une compilation sans nouvel avertissement et un diff limité aux fichiers annoncés.
 
-Des critères observables :
-
-- un test précis passe
-- une erreur ne se reproduit plus avec telle commande
-- un comportement apparaît dans l’interface
-- la compilation réussit sans nouveau warning
-- le diff ne touche que les fichiers annoncés.
-
-## Donner des points d’entrée, pas le dépôt
-
-Le modèle n’a pas besoin de tout le projet au départ. Donnez l’objectif, quelques fichiers, l’erreur connue, et laissez-le explorer :
+Inutile en revanche de copier tout le projet dans ton premier message. Donne l'objectif, quelques fichiers de départ et l'erreur complète (plutôt qu'un résumé), puis laisse le harness explorer le dépôt :
 
 ```text
 Avant de modifier quoi que ce soit, examine les appelants de formatPrice
 et les conventions de formatage déjà présentes dans le dépôt.
 ```
 
-Collez l’erreur complète plutôt qu’un résumé. Pour une interface, joignez une capture. Citez le fichier et la ligne quand vous les connaissez. Le harness sait chercher : n’en faites pas une archive ZIP textuelle.
+Pour un problème visuel, joins une capture d'écran. Cite le fichier et la ligne dès que tu les connais : le harness sait chercher avec `grep` et `read_file`, tu n'as pas besoin d'en faire une archive textuelle.
 
 ## Séparer recherche, plan et implémentation
 
-Pour un problème complexe, découpez :
-
-1. comprendre le problème, sans modifier de fichier
-2. proposer une approche et la valider
-3. implémenter.
-
-La plupart des harnesses ont un mode plan qui interdit l’écriture pendant l’exploration. Sinon, demandez-le :
+Sur un problème complexe, découpe le travail en trois temps : comprendre le problème sans rien modifier, valider un plan d'action, puis implémenter. La plupart des harnesses proposent un mode plan qui bloque l'écriture pendant l'exploration. À défaut, demande-le explicitement :
 
 ```text
 Sans modifier les fichiers, explique comment tu ajouterais un outil
 list_files(path). Cite les fichiers concernés et les vérifications à faire.
 ```
 
-Relisez le plan avant de dire "vas-y". Corriger un plan coûte moins que corriger un diff de 400 lignes. Pour trois lignes de CSS, sautez cette étape.
+Relire et corriger un plan coûte bien moins cher que de défaire un diff de 400 lignes (inutile en revanche de planifier pour trois lignes de CSS). Si ton idée reste encore floue, tu peux aussi demander à l'agent de t'interroger d'abord : `"Pose-moi les questions nécessaires pour lever les ambiguïtés, une à la fois."`
 
-Vous pouvez aussi demander à l’agent de vous interroger avant de commencer : "Pose-moi les questions nécessaires pour lever les ambiguïtés, une à la fois." C’est utile quand vous avez une idée floue de ce que vous voulez.
+## Garder une portée bornée et travailler dans Git
 
-## Garder une portée limitée
+Une tâche courte reste plus facile à exécuter, à tester, à relire et à annuler. `"Corrige la validation du formulaire de connexion"` fonctionne nettement mieux que `"Refactorise tout le frontend"`. Découpe les chantiers vastes en tranches livrables, sans pour autant saucissonner artificiellement une modification cohérente que l'agent peut traiter d'un bloc.
 
-Une tâche bornée est plus facile à exécuter, à tester, à relire et à annuler. "Corrige le comportement du formulaire de connexion" vaut mieux que "refactorise tout le frontend". Découpez une tâche énorme, sans découper artificiellement ce que l’agent peut comprendre en une fois.
+Travaille toujours sur une branche ou dans un *worktree* Git propre, et crée un commit avant de lancer l'agent. Chaque changement reste ainsi inspectable par `git diff` et réversible en une commande avec `git restore`.
 
-## Travailler dans Git
+## Vérifier le résultat, pas le discours
 
-L’agent doit pouvoir modifier librement sans détruire votre travail. Travaillez sur une branche ou dans un worktree, et commitez avant de lancer une tâche. Chaque modification reste ainsi inspectable avec `git diff` et réversible avec `git restore`.
-
-## Vérifier dans l’environnement réel
-
-"L’implémentation devrait maintenant fonctionner" n’est pas une preuve. Les signaux utiles sont un build réussi, des types et un lint sans erreur, des tests verts, l’application lancée et l’interface regardée. Un agent capable de lancer les tests doit les lancer. Demandez-lui aussi ce qu’il n’a pas pu vérifier :
+Les modèles produisent facilement des conclusions rassurantes (*"L'implémentation devrait maintenant fonctionner"*, *"J'ai soigneusement vérifié le code"*). Ce discours ne prouve rien. Les seuls signaux fiables viennent de l'environnement réel : build réussi, types et lint propres, tests verts, application lancée et diff relu ligne par ligne. Demande aussi explicitement les angles morts :
 
 ```text
-Termine par la liste des vérifications que tu n’as pas pu faire.
+Termine par la liste des vérifications que tu n'as pas pu faire.
 ```
 
-## L’agent n’est pas la CI
+Garde aussi en tête que **l'agent n'est pas la CI**. L'agent écrit du code, rédige des tests et ouvre une pull request, mais les vérifications déterministes (build, typage, lint, suite de tests, analyse de sécurité) restent exécutées par la CI, suivies d'une relecture humaine avant la fusion.
 
-L’agent écrit du code, des tests, lance les tests et commente une pull request. Les vérifications déterministes restent déterministes. L’agent ouvre une pull request, la CI lance le build, la vérification des types, le lint, les tests et l’analyse de sécurité, puis une personne relit avant la fusion.
+## Réagir quand une session dérape
 
-Ne remplacez pas `npm test` par "demande au modèle s’il pense que les tests passeraient".
-
-## Juger le résultat, pas le discours
-
-Les modèles écrivent des phrases convaincantes. "J’ai soigneusement vérifié l’implémentation" ne dit rien du code. Évaluez le diff, le comportement, les tests, le rendu et les logs. Le test vert ne remplace pas la lecture du diff, et la réponse finale de l’agent ne remplace ni l’un ni l’autre.
-
-## Quand ça part dans la mauvaise direction
-
-- Interrompez tôt. Une mauvaise piste coûte plus cher à chaque tour.
-- Après deux corrections qui n’aboutissent pas, repartez d’une session propre. Réécrivez le prompt avec ce que vous avez appris. L’historique des échecs pollue le contexte.
-- Si l’agent répète la même erreur, cherchez ce qui lui manque : une information, un outil, une règle dans `AGENTS.md`.
-- Si une consigne revient dans chaque prompt, elle a sa place dans `AGENTS.md`. Si une procédure revient, elle a sa place dans un skill.
+Si une piste part dans la mauvaise direction, interromps tôt : chaque tour supplémentaire amplifie le bruit et le coût. Après deux corrections qui n'aboutissent pas, ferme la session et repars d'un contexte propre en reformulant ton prompt avec ce que tu viens d'apprendre, car l'historique des tentatives ratées pollue la fenêtre. Enfin, quand une même erreur revient d'une session à l'autre, cherche ce qui manque au système : une règle durable dans `AGENTS.md`, une procédure dédiée dans un skill ou un outil de vérification manquant.
 
 ## Exercice
 
-Réécrivez "Améliore mon code" pour votre projet avec les quatre éléments. Faites relire la demande à une autre personne : peut-elle dire, sans vous poser de question, quand la tâche sera terminée ?
+Choisis une application que tu utilises ou que tu aimerais créer, puis identifie une amélioration concrète que tu résumerais habituellement par *"Améliore ce module"*.
 
-## Sources
+1. Réécris cette demande avec les quatre éléments (objectif, contexte avec points d'entrée, contraintes de périmètre et critère de fin observable).
+2. Indique si la tâche mérite une phase de planification préalable sans écriture, et écris le prompt de cette première passe si c'est le cas.
+3. Liste les trois vérifications concrètes que tu contrôles sur le diff et dans le terminal avant d'accepter le résultat.
 
-- [OpenAI, guide de prompting pour Codex](https://developers.openai.com/cookbook/examples/gpt-5/codex_prompting_guide)
-- [Anthropic, "Claude Code best practices"](https://www.anthropic.com/engineering/claude-code-best-practices)
+## À retenir
+
+1. Une tâche confiée à un agent gagne en fiabilité lorsqu'elle réunit quatre éléments précis : objectif, contexte (points d'entrée et erreurs exactes), contraintes de périmètre et critère de fin vérifiable.
+2. Sur un chantier non trivial, séparer exploration, planification et implémentation sur une branche Git propre évite les diffs massifs impossibles à relire.
+3. On juge le travail d'un agent sur des preuves réelles (diff, tests, build, CI et rendu observé), jamais sur l'assurance de sa réponse finale, et on repart d'une session propre dès que deux corrections échouent de suite.

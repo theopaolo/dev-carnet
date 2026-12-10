@@ -1,27 +1,30 @@
 ---
-title: Anatomie d’un harness
+title: "Anatomie d'un harness"
 order: 4
+niveau: fondamental
 publishedAt: "2026-09-23"
-updatedAt: "2026-09-24"
+updatedAt: "2026-12-10"
 ---
 
-# Anatomie d’un harness
+# Anatomie d'un harness
 
-La boucle du chapitre précédent tient en trente lignes. Un harness utilisable en demande beaucoup plus. Ce chapitre découpe le travail en huit responsabilités. Chacune répond à une panne observable : une boucle infinie, un outil mal choisi, un secret qui fuit, une tâche déclarée finie sans preuve.
+**Question du chapitre : quelles responsabilités un harness doit-il assumer autour de la boucle pour qu'un agent reste fiable, observable et maîtrisable en production ?**
 
-## 1. Orchestration et arrêt
+La boucle de base d'un agent tient en trente lignes de code, mais un harness utilisable au quotidien demande bien plus. Chacune des huit responsabilités qui suivent répond à une panne concrète observée sur le terrain : une boucle infinie, un outil mal choisi, un secret qui fuit dans les journaux ou une tâche déclarée finie sans aucune preuve.
 
-L’orchestrateur appelle le modèle et les outils, puis transmet leurs résultats à l’étape suivante. Il gère les erreurs, les nouvelles tentatives, les délais et les budgets. Les conditions d’arrêt du [chapitre 3](../03-boucle-agentique/) en font partie.
+## Orchestration et arrêt
 
-Une nouvelle tentative automatique demande de la prudence. Relancer une lecture est sans risque. Relancer une écriture après un délai dépassé peut l’exécuter deux fois, car la première a pu réussir alors que la réponse s’est perdue.
+L'orchestrateur appelle le modèle et les outils, transmet leurs résultats au tour suivant et gère les erreurs, les nouvelles tentatives, les délais et les budgets (voir [la boucle agentique](/agentic-coding/03-boucle-agentique/#conditions-darret)).
 
-## 2. Construction du contexte
+Une nouvelle tentative automatique demande de la prudence. Relancer une lecture de fichier après un délai dépassé ne pose aucun problème. En revanche, relancer une écriture ou un appel d'API non idempotent risque de l'exécuter deux fois, car la première tentative a pu réussir alors que sa réponse s'est perdue en chemin.
 
-Le harness choisit ce que le modèle voit à chaque appel : instructions système, règles du projet, demande de l’utilisateur, extraits de fichiers, résultats récents, plan en cours, souvenirs relus depuis un stockage externe. La fenêtre est limitée, donc le harness sélectionne, résume ou compacte. Le [chapitre 5](../05-context-engineering/) y est consacré.
+## Construction du contexte
 
-## 3. Interface des outils
+Le harness décide de ce que le modèle voit à chaque appel : instructions système, règles du projet, demande initiale, extraits de fichiers, résultats récents, plan en cours et éléments relus depuis une mémoire externe. Comme la fenêtre de contexte a une taille finie, le harness doit sélectionner, résumer ou compacter les informations inutiles (voir [le context engineering](/agentic-coding/05-context-engineering/)).
 
-Un outil expose au modèle un nom, une description, un schéma d’arguments et un format de résultat. Voici la définition de `read_file` dans le mini-harness, au format envoyé à OpenRouter :
+## Interface des outils
+
+Un outil expose au modèle quatre éléments : un nom, une description, un schéma d'arguments et un format de résultat. Voici comment `read_file` est déclaré dans `mini-harness` au format envoyé à OpenRouter :
 
 ```json
 {
@@ -44,44 +47,31 @@ Un outil expose au modèle un nom, une description, un schéma d’arguments et 
 }
 ```
 
-La description fait partie de l’interface entre l’agent et la machine. Un nom vague, des arguments ambigus ou un résultat de 5 000 lignes augmentent les erreurs de sélection. Un bon outil est simple, décrit précisément, observable, limité, et renvoie un message d’erreur qui aide à corriger l’appel.
+La description d'un outil fait partie intégrante de l'interface entre le modèle et la machine. Un nom vague, des arguments ambigus ou un retour brut de 5 000 lignes multiplient les erreurs de sélection. Un bon outil reste simple, borné et renvoie un message d'erreur exploitable qui aide le modèle à corriger son appel suivant.
 
-Le schéma décrit l’appel attendu. Il ne le valide pas. `additionalProperties: false` indique au modèle de ne pas ajouter d’argument, mais c’est `executeTool` qui vérifie réellement les valeurs reçues. Ni l’un ni l’autre ne constitue une permission.
+Attention à une confusion fréquente : le schéma JSON décrit l'appel attendu, mais il ne le valide pas et ne constitue pas une permission. L'option `additionalProperties: false` indique au modèle de ne pas ajouter d'argument, mais c'est bien le code d'exécution du harness (`executeTool`) qui contrôle réellement les valeurs reçues et les droits d'accès.
 
-## 4. Vérification
+## Vérification
 
-Après une action, l’agent a besoin d’une observation exploitable. `commande terminée` apporte peu. La sortie des tests, une erreur du compilateur, une capture d’écran ou une réponse d’API structurée permettent au modèle de comparer le résultat à l’objectif.
+Après une modification, l'agent a besoin d'une observation exploitable pour savoir si son action a réussi. Un message générique comme `commande terminée` apporte très peu d'information. À l'inverse, la sortie d'une suite de tests, une erreur du compilateur, une capture d'écran, un diff Git, une validation de schéma JSON ou un contrôle métier écrit en code déterministe permettent au modèle de comparer le résultat réel à l'objectif.
 
-- tests unitaires et de bout en bout
-- analyse statique, formatage, vérification des types
-- validation d’un schéma JSON
-- comparaison visuelle d’une interface
-- lecture d’un diff
-- contrôle métier écrit en code déterministe.
+[OpenAI décrit ce principe](https://openai.com/index/harness-engineering/) dans son retour d'expérience sur Codex : l'agent lance lui-même les tests, les linters et les outils d'inspection, et les contraintes d'architecture sont vérifiées par du code plutôt que par de simples recommandations en prose.
 
-[OpenAI décrit ce principe](https://openai.com/index/harness-engineering/) dans son retour d’expérience sur Codex : l’agent lance lui-même les tests, les linters et les outils d’inspection, et les contraintes d’architecture sont vérifiées par du code.
+## État, mémoire et sessions
 
-## 5. État, mémoire et sessions
+L'état d'une session regroupe tout ce qui décrit l'avancement courant : messages, actions exécutées, résultats, plan et budget restant. La mémoire conserve ce qui doit survivre au-delà d'une session. Pour permettre de reprendre une tâche longue après une coupure, le harness enregistre des points de contrôle réguliers (voir [mémoire et état](/agentic-coding/06-memoire/)).
 
-L’état représente l’avancement : messages, actions exécutées, résultats, plan, budget restant. La mémoire conserve ce qui doit servir plus tard. Pour reprendre une tâche, le harness enregistre un point de contrôle. Le [chapitre 6](../06-memoire/) détaille ces mécanismes.
+## Isolation, permissions et secrets
 
-## 6. Isolation, permissions et secrets
+Les outils donnent à l'agent un effet direct sur le monde extérieur. Le harness limite ce rayon d'action en combinant cinq barrières : l'exécution isolée (conteneur, machine virtuelle ou WebAssembly), des permissions accordées au plus juste, une liste explicite des hôtes réseau autorisés, une confirmation humaine avant toute action destructive ou coûteuse, et la conservation des secrets hors de la fenêtre de contexte.
 
-Les outils donnent à l’agent un effet sur le monde. Le harness limite cet effet :
+La règle de fond ne varie pas : le modèle peut demander une action, mais une politique extérieure au modèle décide seule si elle est autorisée (voir [permissions et prompt injection](/agentic-coding/10-securite/)).
 
-- exécution isolée dans un conteneur, une machine virtuelle ou WASM
-- permissions accordées au plus juste
-- liste explicite des hôtes réseau accessibles
-- confirmation humaine avant une action destructive, coûteuse ou externe
-- secrets gardés hors de la fenêtre de contexte.
+## Observabilité
 
-Le modèle peut demander une action. Une politique extérieure au modèle décide si elle est autorisée. Le [chapitre 10](../10-securite/) en fait le tour.
+Les journaux et traces doivent permettre de reconstruire exactement ce que l'agent a fait : appels au modèle et versions utilisées, outils appelés avec leurs arguments et résultats, erreurs, tokens consommés, latence, validations humaines et identifiant de session.
 
-## 7. Observabilité
-
-Les traces doivent permettre de reconstruire ce que le système a fait : appels au modèle et versions, outils appelés avec leurs arguments et résultats, erreurs, consommation de tokens, latence, validations humaines, identifiant de session.
-
-La suite objectif, fichiers lus, commandes, modifications, tests forme une **trajectoire** :
+La suite formée par l'objectif, les fichiers lus, les commandes exécutées, les modifications et les tests constitue une **trajectoire** :
 
 ```text
 objectif
@@ -94,50 +84,49 @@ objectif
  → réponse finale
 ```
 
-Relire une trajectoire montre pourquoi un agent échoue : une information arrivée trop tard, un outil manquant, une règle inutile, une action répétée, une tâche déclarée terminée sans test.
+Relire une trajectoire révèle vite la cause d'un échec : une information arrivée trop tard, un outil manquant, une règle inutile, une action répétée ou une tâche déclarée finie sans test. [OpenTelemetry](https://opentelemetry.io/) fournit un format commun pour collecter traces et métriques, mais il ne remplace pas les événements métier nécessaires pour comprendre une décision.
 
-[OpenTelemetry](https://opentelemetry.io/) sert de format commun pour les traces et les métriques. Il ne remplace pas les événements métier nécessaires pour comprendre une décision.
+## Évaluations
 
-## 8. Évaluations
+Les tests unitaires vérifient le code du harness, tandis que les **évaluations** mesurent le comportement du système complet sur un jeu de tâches représentatives. Une évaluation utile consigne la tâche et l'état initial du dépôt, les outils et permissions disponibles, un critère de réussite vérifiable par du code, le nombre maximal d'étapes, le coût et la latence observés, ainsi que les versions exactes du modèle, du prompt et du harness.
 
-Les tests vérifient le code du harness. Les évaluations vérifient le comportement du système sur un ensemble de tâches représentatives. Une évaluation utile précise :
-
-- la tâche et l’état initial du dépôt
-- les outils et permissions disponibles
-- le critère de réussite, vérifiable par du code
-- le nombre maximal d’étapes
-- le coût, la latence et les erreurs observés
-- la version du modèle, du prompt et du harness.
-
-Gardez chaque échec comme test de régression. Vous saurez ainsi distinguer une amélioration du modèle d’une amélioration du harness.
+Conserver chaque échec réel comme test de régression évite de naviguer à vue : tu sais alors si un gain vient d'une mise à jour du modèle ou d'une amélioration du harness.
 
 ## Prompt, contexte et harness
 
-Ces trois niveaux se complètent. Ils ne forment pas une chronologie où l’un remplacerait l’autre.
+Le prompt engineering, le context engineering et le harness engineering se complètent sans se remplacer. Le premier porte sur la formulation d'un appel précis, le deuxième sur les informations visibles par le modèle à cet instant, et le troisième sur l'exécution contrôlée de toute la tâche.
 
-| Niveau | Question | Exemple |
+| Niveau | Question centrale | Exemple concret |
 | --- | --- | --- |
-| Prompt engineering | Comment formuler l’instruction de cet appel ? | Rôle, tâche et format de réponse |
-| Context engineering | Quelles informations le modèle doit-il voir maintenant ? | Fichiers, résultats d’outils et souvenirs utiles |
+| Prompt engineering | Comment formuler l'instruction de cet appel ? | Rôle, tâche et format de réponse |
+| Context engineering | Quelles informations le modèle doit-il voir maintenant ? | Fichiers, résultats d'outils et souvenirs utiles |
 | Harness engineering | Comment le système exécute-t-il la tâche de façon contrôlée ? | Boucle, outils limités, état, mesures |
 
 ## Commencer petit
 
-La tentation est de dessiner un routeur, un planificateur, un critique, un superviseur et un agent qui supervise les agents avant d’avoir lancé une seule tâche. Commencez plutôt par un modèle, quelques outils et une boucle. Puis ajoutez une couche en réponse à une panne observée :
+La tentation classique consiste à concevoir un routeur, un planificateur, un critique et un superviseur avant d'avoir exécuté la moindre tâche. Mieux vaut démarrer avec un modèle, quelques outils et une boucle simple, puis n'ajouter une brique qu'en réponse à une panne réellement observée.
 
-| Problème observé | Réponse |
+| Problème observé | Réponse adaptée |
 | --- | --- |
 | Le modèle oublie des informations | Travailler le contexte |
-| Il lui manque une capacité | Ajouter un outil |
+| Une capacité manque pour agir | Ajouter un outil |
 | Une procédure revient souvent | Écrire un skill |
-| Le contexte devient trop gros | Compaction ou sous-agent |
+| Le contexte devient trop volumineux | Compaction ou sous-agent |
 | Une opération est dangereuse | Permission ou isolation |
-| Les sessions deviennent longues | Mémoire externe |
+| Les sessions s'étendent sur plusieurs jours | Mémoire externe |
 
-Les modèles progressent plus vite que l’orchestration. En 2024, un agent pouvait avoir besoin d’une machine à états détaillée. Les modèles de 2026 planifient seuls une bonne partie du travail. Évitez de coder dans le harness une intelligence que le modèle fournit déjà. Le harness fournit les outils, le contexte, le retour d’information, les permissions et le critère de réussite. Le modèle choisit les actions.
+Les modèles progressent plus vite que l'orchestration. Une machine à états rigide utile en 2024 peut devenir un frein avec des modèles récents qui planifient seuls une grande partie du travail. Évite donc de coder dans le harness une logique que le modèle gère déjà : le harness fournit les outils, le contexte, les retours de vérification, les permissions et le critère de réussite, tandis que le modèle choisit les actions.
 
-## Sources
+## Exercice
 
-- [OpenAI, "Harness engineering: leveraging Codex in an agent-first world"](https://openai.com/index/harness-engineering/)
-- [Anthropic, "Building effective agents"](https://www.anthropic.com/engineering/building-effective-agents)
-- [Anthropic, "Writing effective tools for agents"](https://www.anthropic.com/engineering/writing-tools-for-agents)
+Choisis une application que tu utilises ou que tu aimerais créer, puis imagine qu'un agent doit y automatiser une tâche récurrente (par exemple mettre à jour des dépendances ou corriger des erreurs signalées par un linter).
+
+1. Rédige le contrat d'un outil utile à cette tâche (nom, description précise, arguments attendus et exemple de message d'erreur exploitable).
+2. Liste deux vérifications déterministes que le harness doit lancer après chaque modification pour prouver que la tâche progresse.
+3. Décris une panne plausible (boucle infinie, commande dangereuse ou secret exposé) et indique quelle responsabilité du harness la prévient.
+
+## À retenir
+
+1. Un harness utilisable en production couvre huit responsabilités complémentaires : orchestration, contexte, interface des outils, vérification déterministe, état et mémoire, sécurité, observabilité des trajectoires et évaluations.
+2. Le schéma JSON d'un outil ne remplace ni la validation des arguments ni les permissions : c'est toujours le code du harness, à l'extérieur du modèle, qui contrôle et autorise chaque action.
+3. On conçoit un harness en partant d'une boucle simple et de quelques outils, puis en n'ajoutant de la complexité qu'en réponse à une panne réellement observée dans les trajectoires.

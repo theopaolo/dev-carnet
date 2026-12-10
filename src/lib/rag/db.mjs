@@ -1,5 +1,5 @@
 // Schéma et ouverture en lecture seule de `corpus.sqlite3` (node:sqlite natif).
-import { existsSync } from "node:fs";
+import { statSync } from "node:fs";
 import { resolve } from "node:path";
 import { DatabaseSync } from "node:sqlite";
 
@@ -48,16 +48,22 @@ export function initSchema(db) {
   `);
 }
 
-let cachedDb = null;
+let cached = null;
 
 /**
- * Ouvre `corpus.sqlite3` en lecture seule, une fois pour tout le serveur.
- * Retourne `null` si l'index n'a pas encore été construit (`npm run corpus`).
+ * Ouvre `corpus.sqlite3` en lecture seule et garde la connexion pour les requêtes suivantes.
+ * Si le fichier a été reconstruit (en dev, à chaque modification d'un cours), la connexion
+ * est rouverte. Retourne `null` si l'index n'a pas encore été construit (`npm run corpus`).
  */
 export function openCorpusDb() {
-  if (cachedDb) return cachedDb;
   const path = process.env.CARNET_CORPUS_DB || resolve(process.cwd(), "dist/corpus.sqlite3");
-  if (!existsSync(path)) return null;
-  cachedDb = new DatabaseSync(path, { readOnly: true });
-  return cachedDb;
+  const stat = statSync(path, { throwIfNoEntry: false });
+  if (!stat) return cached?.db ?? null;
+  if (cached?.mtimeMs !== stat.mtimeMs) {
+    // Une requête encore en cours peut utiliser l'ancienne connexion : on la ferme plus tard.
+    const ancienne = cached?.db;
+    if (ancienne) setTimeout(() => ancienne.close(), 60_000).unref();
+    cached = { db: new DatabaseSync(path, { readOnly: true }), mtimeMs: stat.mtimeMs };
+  }
+  return cached.db;
 }

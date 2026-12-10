@@ -48,10 +48,8 @@ if (import.meta.main) {
     return true;
   });
 
-  let updated = 0;
+  const aFaire = [];
   let skipped = 0;
-  let failed = 0;
-
   for (const page of pages) {
     const extracted = extractChunks(page.md, {
       sourceId: page.id,
@@ -60,40 +58,49 @@ if (import.meta.main) {
       pageTitle: page.title,
       url: page.url,
     });
-
-    const prev = summaries[page.id];
-    if (!args.force && prev && prev.hash === extracted.bodyHash) {
-      skipped++;
-      continue;
-    }
-
-    process.stdout.write(`Résumé : ${page.id}… `);
-    try {
-      const result = await resumerChapitre(modeles, extracted.chunks, extracted.titre);
-      if (!result) {
-        console.log("échec (citations non vérifiées)");
-        failed++;
-        continue;
-      }
-      summaries[page.id] = {
-        hash: extracted.bodyHash,
-        essential: result.essential,
-        points: result.points,
-      };
-      updated++;
-      console.log(`OK (${result.points.length} points vérifiés)`);
-    } catch (err) {
-      console.log(`erreur : ${err.message}`);
-      failed++;
-    }
+    if (!args.force && summaries[page.id]?.hash === extracted.bodyHash) skipped++;
+    else aFaire.push({ id: page.id, extracted });
   }
+  console.log(`${aFaire.length} résumés à générer, ${skipped} inchangés.`);
 
-  mkdirSync(dirname(OUT_PATH), { recursive: true });
-  const sorted = Object.fromEntries(
-    Object.entries(summaries).sort(([a], [b]) => a.localeCompare(b)),
-  );
-  writeFileSync(OUT_PATH, JSON.stringify(sorted, null, 2) + "\n");
-  console.log(
-    `Résumés : ${updated} générés, ${skipped} inchangés, ${failed} échecs (${Object.keys(sorted).length} disponibles).`,
-  );
+  let updated = 0;
+  let failed = 0;
+  // Quatre chapitres à la fois : assez pour aller vite sans buter sur les limites d'OpenRouter.
+  const travailleur = async () => {
+    for (let item; (item = aFaire.shift());) {
+      const { id, extracted } = item;
+      try {
+        const result = await resumerChapitre(modeles, extracted.chunks, extracted.titre);
+        if (!result) {
+          console.log(`${id} : échec (citations non vérifiées)`);
+          failed++;
+          continue;
+        }
+        summaries[id] = {
+          hash: extracted.bodyHash,
+          essential: result.essential,
+          points: result.points,
+        };
+        updated++;
+        console.log(`${id} : OK (${result.points.length} points vérifiés)`);
+      } catch (err) {
+        console.log(`${id} : erreur, ${err.message}`);
+        failed++;
+      }
+    }
+  };
+
+  try {
+    await Promise.all(Array.from({ length: 4 }, travailleur));
+  } finally {
+    // Une interruption garde les résumés déjà payés.
+    mkdirSync(dirname(OUT_PATH), { recursive: true });
+    const sorted = Object.fromEntries(
+      Object.entries(summaries).sort(([a], [b]) => a.localeCompare(b)),
+    );
+    writeFileSync(OUT_PATH, JSON.stringify(sorted, null, 2) + "\n");
+    console.log(
+      `Résumés : ${updated} générés, ${skipped} inchangés, ${failed} échecs (${Object.keys(sorted).length} disponibles).`,
+    );
+  }
 }

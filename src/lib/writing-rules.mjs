@@ -1,7 +1,7 @@
 // Règles de rédaction des cours modulaires, décrites dans REDACTION.md.
 // Un cours modulaire se découpe par parcours et alimente un RAG : chaque chapitre et chaque
 // section doivent se lire seuls. Les autres cours entrent dans la liste une fois relus.
-export const modularCourses = ["bdd"];
+export const modularCourses = ["bdd", "agentic-coding"];
 
 export const levels = ["fondamental", "approfondissement", "avancé"];
 

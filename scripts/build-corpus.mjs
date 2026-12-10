@@ -1,7 +1,7 @@
 // Construit `dist/corpus.sqlite3` (lecture seule en production) à partir de `src/cours/`
 // et du cache de plongements `src/data/embeddings-cache.json`.
 // Aucun appel réseau : le build Docker reste déterministe.
-import { existsSync, mkdirSync, readFileSync, rmSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, renameSync, rmSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { DatabaseSync } from "node:sqlite";
@@ -25,9 +25,11 @@ export function buildCorpus({
   courseFilter,
 } = {}) {
   mkdirSync(dirname(outPath), { recursive: true });
-  if (existsSync(outPath)) rmSync(outPath);
+  // Construit à côté puis remplace d'un coup : le serveur de dev ne lit jamais un index à moitié écrit.
+  const tmpPath = `${outPath}.tmp`;
+  rmSync(tmpPath, { force: true });
 
-  const db = new DatabaseSync(outPath);
+  const db = new DatabaseSync(tmpPath);
   initSchema(db);
 
   const cache = lireJson(cachePath, { model: "", dimensions: 0, vectors: {} });
@@ -85,6 +87,7 @@ export function buildCorpus({
   }
 
   db.close();
+  renameSync(tmpPath, outPath);
   return { pages: pages.length, chunks: totalChunks, embeddedChunks, resumesPerimes, outPath };
 }
 

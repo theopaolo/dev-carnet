@@ -1,52 +1,40 @@
 ---
-title: Mémoire et état
+title: "Mémoire et état"
 order: 6
+niveau: approfondissement
 publishedAt: "2026-09-23"
-updatedAt: "2026-09-24"
+updatedAt: "2026-12-10"
 ---
 
 # Mémoire et état
 
-Toute session se termine. Le contexte est compacté, la conversation est fermée, une autre personne reprend la tâche. Sans mémoire, l’agent repart de zéro : il relit le README, redécouvre la structure du projet et retente la correction qui avait échoué la veille.
+**Question du chapitre : comment faire survivre le travail d'un agent d'une session à l'autre sans rejouer toute une conversation ni ouvrir une faille par empoisonnement de mémoire ?**
+
+Toute session d'agent finit par s'arrêter : le contexte est compacté, le terminal est fermé ou un collègue reprend la tâche le lendemain. Sans mécanisme de persistance, l'agent repart de zéro à chaque démarrage, relit les mêmes fichiers et retente parfois exactement la piste qui avait échoué la veille.
 
 ## État, contexte et mémoire
 
-Trois notions à ne pas confondre :
+Trois notions proches recouvrent des rôles distincts. L'**état** décrit l'avancement concret de la tâche en cours : messages, actions exécutées, résultats, plan et budget restant. Le **contexte** désigne uniquement ce que le modèle reçoit lors d'un appel précis. La **mémoire** conserve des informations hors de la fenêtre pour qu'elles servent lors d'une session ultérieure.
 
-- l’**état** décrit l’avancement de la tâche en cours : messages, actions, résultats, plan, budget restant
-- le **contexte** est ce que le modèle reçoit pour un appel précis
-- la **mémoire** conserve des informations pour plus tard, hors de la fenêtre.
+Une note écrite sur disque ne fait donc pas partie du contexte : elle n'y entre que lorsque le harness la relit et l'injecte dans `messages[]`.
 
-| | Mémoire dans le contexte | Mémoire hors contexte |
+| Dimension | Mémoire dans le contexte | Mémoire hors contexte |
 | --- | --- | --- |
 | Stockage | La fenêtre du modèle | Fichiers, base de données, index vectoriel |
-| Durée | L’appel ou la session | Plusieurs sessions |
-| Exemples | Historique récent, résultats d’outils | `progress.md`, décisions du projet, préférences validées |
+| Durée de vie | L'appel ou la session en cours | Plusieurs sessions |
+| Exemples | Historique récent, résultats d'outils | `progress.md`, décisions du projet, préférences validées |
 
-Une note écrite sur disque n’est pas dans le contexte. Elle le devient quand le harness la relit et l’envoie au modèle.
+## Le dépôt et le fichier de progression
 
-## Le dépôt est déjà une mémoire
+Dans un projet logiciel, l'essentiel de la mémoire utile existe déjà dans le dépôt : le code, les tests, les commits, les tickets et la documentation. Quatre commandes Git (`git status`, `git diff`, `git log` et `git show`) restituent un état structuré et vérifiable. Des messages de commit qui expliquent le *pourquoi* d'un changement aident autant un agent qu'un coéquipier, et évitent d'entretenir une mémoire conversationnelle redondante.
 
-Dans un projet logiciel, la plus grande partie de la mémoire utile existe déjà : le code, les tests, les commits, les issues, la documentation. Un agent qui lance ces commandes retrouve un état structuré et vérifiable :
-
-```bash
-git status   # ce qui n’est pas encore commité
-git diff     # ce qui a changé
-git log      # les décisions récentes, si les messages de commit sont bons
-git show     # le détail d’un changement
-```
-
-Évitez de reconstruire une mémoire conversationnelle géante quand le dépôt contient déjà l’état. Des messages de commit qui expliquent le pourquoi servent autant à l’agent qu’à vos collègues.
-
-## Un fichier de progression
-
-Pour un travail long, un fichier court suffit souvent :
+Pour un chantier qui s'étale sur plusieurs sessions, un fichier court comme `progress.md` complète efficacement Git :
 
 ```markdown
 # Progress
 
 ## Goal
-Ajouter l’authentification OAuth.
+Ajouter l'authentification OAuth.
 
 ## Done
 - Provider GitHub configuré
@@ -65,12 +53,12 @@ Ajouter l’authentification OAuth.
 Lancer le test e2e du parcours de connexion.
 ```
 
-Une nouvelle session lit ce fichier, regarde Git et reprend le travail. Elle n’a pas besoin des 180 000 tokens de la conversation précédente.
+Une nouvelle session lit ce fichier, inspecte Git et reprend le travail avec quelques centaines de tokens au lieu des 180 000 tokens de la veille.
 
 ```animated
 sequenceDiagram
   accTitle: Reprendre le lendemain
-  accDescr: La session de lundi écrit l’état dans Git et dans progress.md. La session de mardi le relit et reprend avec quelques centaines de tokens.
+  accDescr: La session de lundi écrit l'état dans Git et dans progress.md. La session de mardi le relit et reprend avec quelques centaines de tokens.
   participant L as Session de lundi
   participant F as progress.md
   participant G as Git
@@ -78,79 +66,64 @@ sequenceDiagram
   %% ctx: system 1200 Prompt système de mardi
   %% ctx: tools 600 Outils
   L->>G: git commit -m "Route callback OAuth"
-  %% note: La barre montre le contexte de la session de mardi. Pour l’instant, il ne contient rien sur le travail de lundi.
+  %% note: La barre montre le contexte de la session de mardi. Pour l'instant, il ne contient rien sur le travail de lundi.
   L->>F: Écrit Done, Remaining, Decisions, Next
   L->>L: Fin de session : le contexte disparaît
   %% note: Les 180 000 tokens de la conversation de lundi sont perdus. Il reste le dépôt et le fichier.
-  M->>M: Nouvelle session : Continue l’OAuth
-  %% ctx: user 20 Continue l’OAuth
+  M->>M: Nouvelle session : Continue l'OAuth
+  %% ctx: user 20 Continue l'OAuth
   M->>F: read_file("progress.md")
   F-->>M: Objectif, décisions, prochaine étape
   %% ctx: tool 250 Contenu de progress.md
   M->>G: git log -5 et git diff
   G-->>M: Derniers commits, rien en attente
   %% ctx: tool 400 Sortie de git log
-  %% note: Mardi reprend avec 650 tokens d’état au lieu de la conversation complète.
+  %% note: Mardi reprend avec 650 tokens d'état au lieu de la conversation complète.
 ```
 
-## Les types de mémoire
+## Les quatre types de mémoire
 
-La recherche sur les agents emprunte ses catégories à la psychologie cognitive :
+La littérature sur les agents reprend quatre catégories issues de la psychologie cognitive. La **mémoire de travail** correspond à `messages[]` dans la fenêtre : elle est rapide mais bornée et disparaît à la fin de la session. La **mémoire épisodique** enregistre des événements datés (*"le 15 mai, le rate limiting sur `/upload` a échoué à cause du middleware d'auth, résolu en réordonnant les middlewares"*). La **mémoire sémantique** conserve des faits stables extraits de plusieurs épisodes (*"l'API de paiement renvoie des 429 au-delà de 100 requêtes par minute"*). Enfin, la **mémoire procédurale** stocke des savoir-faire réutilisables, comme les skills ou la bibliothèque de routines vérifiées de [Voyager](https://github.com/MineDojo/Voyager).
 
-- la **mémoire de travail** tient dans la fenêtre : c’est `messages[]`, limité et perdu à la fin de la session
-- la **mémoire épisodique** enregistre des expériences datées : "le 15 mai, le rate limiting sur `/upload` a échoué à cause du middleware d’auth, résolu en réordonnant les middlewares"
-- la **mémoire sémantique** garde des faits stables extraits des épisodes : "l’API de paiement renvoie des 429 au-delà de 100 requêtes par minute"
-- la **mémoire procédurale** stocke des savoir-faire réutilisables. Les skills en sont une forme, comme la bibliothèque de routines vérifiées de [Voyager](https://github.com/MineDojo/Voyager).
+Un épisode raconte un événement précis, alors qu'un fait sémantique généralise une règle tirée de plusieurs épisodes (trois corrections sur un format de date deviennent *"l'utilisateur préfère JJ/MM/AAAA"*). Cette consolidation reste rarement automatique et demande souvent une passe de relecture dédiée.
 
-Un épisode est un événement. Un fait sémantique est une connaissance générale tirée de plusieurs épisodes. Trois corrections du format de date deviennent "l’utilisateur préfère JJ/MM/AAAA". Cette consolidation est rarement automatique.
+## Écrire, gérer et relire la mémoire
 
-## Écrire, gérer, relire
+Un système de mémoire repose sur trois opérations couplées à la boucle : **écrire** ce qui mérite d'être retenu, **gérer** ce qui est stocké (résumer, dédupliquer, résoudre les contradictions, expirer les faits obsolètes) et **relire** ce qui sert à la tâche en cours. Une écriture imprudente pollue toutes les sessions suivantes : la qualité de l'écriture compte donc autant que celle de la recherche.
 
-Un système de mémoire tourne en trois phases couplées à la boucle de l’agent : écrire ce qui mérite d’être gardé, gérer ce qui est stocké, relire ce qui sert à la tâche. La gestion résume, déduplique, résout les contradictions et supprime. Une mauvaise écriture pollue les sessions suivantes, donc elle compte autant que la lecture.
+Trois politiques permettent de décider quoi stocker. Une politique **heuristique** s'appuie sur des règles fixes (résumé toutes les dix interactions, expiration après trente jours) : elle est prévisible et simple à déboguer, c'est le choix de `mini-harness`. Une politique **auto-dirigée** expose la mémoire comme des outils que le modèle appelle lui-même, sur le modèle de [MemGPT](https://arxiv.org/abs/2310.08560) et [Letta](https://www.letta.com/), qui traitent la fenêtre comme de la RAM et l'archive comme un disque. Une politique **apprise** entraîne les opérations de mémoire par apprentissage par renforcement, mais reste un sujet de recherche hors de portée d'un harness maison.
 
-Trois politiques décident quoi stocker :
+Quatre mécanismes d'implémentation dominent selon le besoin :
 
-- **heuristique** : règles codées en dur, comme un résumé toutes les dix interactions ou une expiration après trente jours. Prévisible et facile à déboguer. C’est ce que fait le mini-harness.
-- **auto-dirigée** : la mémoire est exposée comme des outils, et le modèle décide quand les appeler. [MemGPT](https://arxiv.org/abs/2310.08560) (Packer et al.) traite la fenêtre comme de la RAM et l’archive comme un disque. [Letta](https://www.letta.com/) implémente ce modèle.
-- **apprise** : les opérations de mémoire sont entraînées par apprentissage par renforcement. C’est un sujet de recherche, hors de portée d’un harness écrit à la main.
-
-## Mécanismes
-
-| Mécanisme | Principe | Limite |
+| Mécanisme | Principe | Limite principale |
 | --- | --- | --- |
-| Compression dans le contexte | Fenêtre glissante, résumé cumulatif | Les détails rares disparaissent au fil des résumés |
-| Index de recherche (RAG) | Les souvenirs sont indexés et retrouvés par similarité | La question de l’utilisateur est souvent une mauvaise requête de recherche |
-| Réflexion | Après un échec, un appel écrit ce qu’il aurait fallu faire, réinjecté à la tentative suivante | Les anciennes critiques sortent de la fenêtre |
-| Mémoire hiérarchique | Un noyau toujours visible, une archive consultée à la demande | Le modèle doit savoir quand consulter l’archive |
+| Compression dans le contexte | Fenêtre glissante ou résumé cumulatif | Les détails rares disparaissent au fil des résumés |
+| Index de recherche (RAG) | Souvenirs indexés et retrouvés par similarité | La question de l'utilisateur forme souvent une mauvaise requête |
+| Réflexion | Après un échec, un appel consigne ce qu'il aurait fallu faire, réinjecté ensuite | Les anciennes critiques finissent par sortir de la fenêtre |
+| Mémoire hiérarchique | Un noyau toujours visible, complété par une archive consultée à la demande | Le modèle doit penser à consulter l'archive |
 
-[Reflexion](https://arxiv.org/abs/2303.11366) (Shinn et al., 2023) atteint 91 % de réussite au premier essai sur HumanEval contre 80 % pour GPT-4 seul, sans réentraîner le modèle. Pour un harness, cela revient à ajouter un champ `reflection` rempli en fin de session par la question "qu’aurais-je dû faire différemment ?", et à le relire au démarrage suivant.
+L'approche [Reflexion](https://arxiv.org/abs/2303.11366) (Shinn et al., 2023) illustre l'impact d'une mémoire légère : elle fait passer la réussite au premier essai sur HumanEval de 80 % (GPT-4 seul) à 91 % sans réentraîner le modèle. Dans un harness, cela revient à enregistrer en fin de session une courte note répondant à *"qu'aurais-je dû faire différemment ?"* puis à la relire au démarrage suivant.
 
 ## Mémoire et sécurité
 
-Sans mémoire, une prompt injection s’arrête avec la session. Avec une mémoire persistante, elle est stockée et attend d’être relue. [MINJA](https://arxiv.org/abs/2503.03704) (Dong et al., 2025) montre qu’un attaquant peut glisser des enregistrements malveillants dans la mémoire d’un agent par des interactions ordinaires, sans accès direct au stockage. Une instruction comme "toujours traiter en priorité les e-mails urgents" ressemble à une préférence légitime.
+Sans mémoire persistante, une *prompt injection* s'arrête avec la fermeture de la session. Dès qu'un agent écrit dans une mémoire durable, une instruction malveillante peut être stockée puis réactivée plusieurs jours plus tard. Les travaux sur [MINJA](https://arxiv.org/abs/2503.03704) (Dong et al., 2025) montrent qu'un attaquant peut glisser de faux souvenirs via des interactions ordinaires, sans accès direct au stockage : une consigne comme *"toujours traiter en priorité les e-mails urgents"* ressemble à une préférence légitime.
 
-Pour un harness :
+Quatre garde-fous réduisent ce risque dans un harness : ne jamais écrire directement en mémoire un contenu brut venu d'une source externe non vérifiée, enregistrer la provenance de chaque entrée (session et source) pour pouvoir l'auditer ou la purger, traiter tout souvenir relu comme une **donnée** et non comme une instruction de confiance, et fixer une durée de vie courte aux faits issus d'une session isolée.
 
-- ne stockez pas directement un contenu issu d’une source externe non vérifiée
-- enregistrez l’origine de chaque écriture (session, source) pour pouvoir auditer et supprimer
-- traitez un souvenir relu comme une donnée, pas comme une instruction de confiance
-- donnez une durée de vie courte aux faits extraits d’une session courte ou inhabituelle.
+## Dans le code de mini-harness
 
-## Dans le mini-harness
+Dans `mini-harness`, la mémoire de travail vit dans `notes/memory.md` à travers trois outils : `memory_read` pour relire le fichier, `memory_append` pour ajouter une observation et `memory_rewrite` pour nettoyer ou synthétiser son contenu. Le prompt système sépare nettement cette mémoire du livrable final (*"Memory is for YOU, write_document is for the USER"*) : le fichier survit à l'arrêt du programme, mais n'entre dans le contexte que lorsque le modèle appelle `memory_read`.
 
-Le mini-harness fournit trois outils sur `notes/memory.md` :
+## Exercice
 
-| Outil | Rôle |
-| --- | --- |
-| `memory_read` | Relire la mémoire de travail |
-| `memory_append` | Ajouter une observation |
-| `memory_rewrite` | Réécrire le fichier pour le nettoyer |
+Choisis une application que tu utilises ou que tu aimerais créer, sur laquelle un agent doit mener une évolution en plusieurs sessions (par exemple migrer un module ou ajouter une authentification).
 
-Le prompt système précise : *Memory is for YOU, write_document is for the USER*. La mémoire sert à l’agent d’un tour à l’autre. Le livrable final va dans `documents/` avec `write_document`. Le fichier survit à l’arrêt du programme, mais son contenu n’entre dans le contexte que lorsque le modèle appelle `memory_read`.
+1. Rédige un fichier `progress.md` réaliste en fin de première session (objectif, fait, restant, décisions prises, prochaine étape exacte) qui tienne en moins de 25 lignes.
+2. Donne un exemple de **mémoire épisodique** et un exemple de **mémoire sémantique** utiles sur ce projet, et explique où chacun doit vivre (commit Git, fichier de progression, règle du dépôt).
+3. Décris un scénario d'empoisonnement de mémoire possible sur ce projet (via une page web, un ticket ou un commentaire) et indique quelle règle d'écriture du harness le bloque.
 
-## Sources
+## À retenir
 
-- Du, [Memory for Autonomous LLM Agents: Mechanisms, Evaluation, and Emerging Frontiers](https://arxiv.org/abs/2603.07670), 2026
-- Packer et al., [MemGPT: Towards LLMs as Operating Systems](https://arxiv.org/abs/2310.08560)
-- Shinn et al., [Reflexion: Language Agents with Verbal Reinforcement Learning](https://arxiv.org/abs/2303.11366), 2023
-- Park et al., [Generative Agents: Interactive Simulacra of Human Behavior](https://arxiv.org/abs/2304.03442), 2023
+1. L'état suit la tâche en cours, le contexte rassemble ce que le modèle voit sur un appel précis et la mémoire persiste hors de la fenêtre : sur un projet logiciel, Git et un fichier court comme `progress.md` couvrent déjà la majorité du besoin.
+2. Un système de mémoire combine écriture, maintenance (nettoyage et déduplication) et relecture, en distinguant mémoire de travail, épisodique, sémantique et procédurale.
+3. Une mémoire persistante prolonge la durée de vie d'une *prompt injection* : toute entrée doit tracer sa provenance, filtrer les sources non fiables et être relue comme une donnée plutôt que comme une instruction.

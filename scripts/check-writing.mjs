@@ -21,7 +21,7 @@ for (const course of modularCourses) {
     const file = `${course}/${name}`;
     const md = readFileSync(new URL(file, cours), "utf8");
     if (/^hidden: true$/m.test(md.split("---")[1])) continue;
-    for (const { line, message } of checkPage(md, { index: name === "index.md" })) {
+    for (const { line, message } of checkPage(md, { index: name === "index.md" || name.endsWith("-lexique.md") })) {
       errors.push(`src/cours/${file}:${line} ${message}`);
     }
     for (const { line, path, hash } of internalLinks(md)) {

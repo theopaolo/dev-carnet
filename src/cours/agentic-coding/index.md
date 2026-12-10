@@ -1,59 +1,42 @@
 ---
-title: Agentic coding
+title: "Agentic coding"
 order: 1
 publishedAt: "2026-09-23"
-updatedAt: "2026-09-25"
+updatedAt: "2026-12-10"
 ---
 
 # Agentic coding
 
-Ce cours explique comment fonctionne un agent de code comme Claude Code, Codex, OpenCode ou Pi. Il sépare ce que fait le modèle de ce que fait le programme autour de lui, le harness.
+Un agent de code comme Claude Code, Codex, OpenCode ou Pi ne se résume pas à un modèle de langage branché sur un terminal. Comprendre ce qui relève du modèle et ce qui relève du programme autour de lui (le **harness**) change complètement la façon dont tu pilotes ces outils, diagnostiques leurs erreurs et sécurises tes dépôts. Ce cours démonte la mécanique complète d'un agent de code, de la boucle de *tool calling* jusqu'au context engineering, aux skills, à MCP et aux évaluations.
 
-> Un agent de code est un programme qui prépare un contexte, interroge un modèle, exécute des outils autorisés, observe leurs résultats et recommence jusqu’à une condition d’arrêt.
+> Un agent de code est un programme qui prépare un contexte, interroge un modèle, exécute des outils autorisés, observe leurs résultats et recommence jusqu'à une condition d'arrêt.
 
-> Le modèle demande. Le harness décide et exécute. L’outil agit sur l’environnement. Le résultat revient dans le contexte.
+Tu peux suivre ce cours si tu utilises surtout un chat en copier-coller et n'as encore jamais configuré d'agent de code ni de clé d'API. Aucune connaissance en apprentissage automatique n'est requise.
 
-## Prérequis
+## Projet exemple : mini-harness
 
-Vous pouvez suivre ce cours si vous utilisez surtout un chat avec copier-coller et n’avez pas encore configuré d’agent de code ni de clé d’API. Aucune connaissance en apprentissage automatique n’est nécessaire.
+Pour rendre chaque mécanisme observable, la plupart des chapitres s'appuient sur un même dépôt minimal : **mini-harness**, une boucle ReAct écrite en TypeScript avec Bun, reliée à OpenRouter et équipée de sept outils (`read_file`, `write_document`, `memory_read`, `memory_append`, `memory_rewrite`, `run_js` et l'ajout de `list_files` en TP). Le script `demo-harness.ts` rejoue aussi les pannes classiques de la boucle sans compte ni clé d'API.
 
-## Objectifs
+Si tu utilises le point d'accès gratuit d'OpenRouter pour pratiquer, garde en tête que ces sessions sont journalisées : n'y envoie jamais de donnée confidentielle ou personnelle, et ne publie jamais une clé d'API.
 
-Ce cours vous aide à :
+Les diagrammes animés de ce cours se lisent pas à pas avec les boutons ‹ et ›. La barre sous chaque diagramme affiche le contenu de `messages[]` à l'étape en cours, avec des ordres de grandeur de tokens choisis pour illustrer la dynamique du contexte.
 
-- distinguer modèle, fournisseur d’API, harness, outil et environnement
-- expliquer le trajet d’un appel d’outil et de son résultat
-- distinguer contexte courant, mémoire externe et règles de projet
-- formuler une tâche avec un résultat observable
-- retracer une requête dans le mini-harness TypeScript fourni
-- vérifier une affirmation de l’agent avec le code ou une expérience
-- rédiger un `AGENTS.md` utile pour votre projet
-- ajouter et tester un outil dans un harness
-- créer un skill et l’utiliser sur une tâche réelle.
+## Pour aller plus loin
 
-## Chapitres
+Une fois les bases du cours assimilées, les ouvrages, articles d'ingénierie et spécifications ci-dessous permettent d'approfondir chaque couche.
 
-1. [Du chat à l’agent](01-du-chat-a-l-agent/) : ce qu’est un LLM et ce qu’il ne sait pas faire seul.
-2. [Les harnesses de code](02-harnesses/) : les couches d’un système agentique et les outils existants, en interface graphique, dans l’IDE ou dans le terminal.
-3. [La boucle agentique](03-boucle-agentique/) : function calling, `messages[]` et conditions d’arrêt.
-4. [Anatomie d’un harness](04-anatomie-harness/) : les huit responsabilités du programme autour du modèle.
-5. [Context engineering](05-context-engineering/) : choisir ce que le modèle voit à chaque appel.
-6. [Mémoire et état](06-memoire/) : reprendre un travail d’une session à l’autre.
-7. [Écrire un AGENTS.md](07-agents-md/) : les instructions permanentes d’un dépôt.
-8. [Créer un skill](08-skills/) : une procédure chargée seulement quand la tâche la demande.
-9. [MCP](09-mcp/) : brancher des outils et des services externes.
-10. [Permissions et prompt injection](10-securite/) : où placer la frontière de confiance.
-11. [Formuler une tâche](11-bien-prompter/) : objectif, contexte, contraintes et critère de fin.
-12. [Vers l’AI engineering](12-ai-engineering/) : RAG, embeddings, routage de modèles et boucles longues.
-13. [Exercices et quiz](13-exercices/) : trois TP et des questions de révision.
+### Ouvrages et guides d'ingénierie
 
-## Pour pratiquer
+- ***AI Engineering: Building Applications with Foundation Models* (2025)**, de Chip Huyen (O'Reilly) : la référence complète sur la conception de systèmes logiciels autour de modèles de fondation (prompts, RAG, outils, évaluations, coûts et latence).
+- **[Building effective agents (Anthropic)](https://www.anthropic.com/engineering/building-effective-agents)** et **[Trustworthy agents in practice (Anthropic)](https://www.anthropic.com/research/trustworthy-agents)** : séparation entre workflows et agents, couches d'un système agentique et principes de sûreté.
+- **[Harness engineering: leveraging Codex in an agent-first world (OpenAI)](https://openai.com/index/harness-engineering/)** et **[Writing effective tools for agents (Anthropic)](https://www.anthropic.com/engineering/writing-tools-for-agents)** : conception d'outils, boucles de vérification et retours d'expérience en production.
 
-- Le dépôt `mini-harness` : une boucle ReAct en TypeScript avec Bun, sept outils et trois TP dans `exercises/`.
-- `demo-harness.ts` : une trace rejouable avec un faux modèle, sans compte ni clé d’API.
-- Une clé [OpenRouter](https://openrouter.ai/) pour appeler un modèle depuis le mini-harness.
-- OpenCode ou Pi installé sur votre machine.
+### Contexte, mémoire et recherche
 
-Le point d’accès gratuit d’OpenRouter journalise les sessions. Ne lui envoyez aucune donnée confidentielle ou personnelle, et ne publiez jamais une clé d’API.
+- **[Effective context engineering for AI agents (Anthropic)](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)**, **[Context Rot (Chroma Research, 2025)](https://www.trychroma.com/research/context-rot)** et **[Lost in the Middle (Liu et al., 2023)](https://arxiv.org/abs/2307.03172)** : pourquoi la qualité se dégrade avant la limite de la fenêtre.
+- **[ReAct (Yao et al., 2022)](https://arxiv.org/abs/2210.03629)**, **[Reflexion (Shinn et al., 2023)](https://arxiv.org/abs/2303.11366)**, **[MemGPT (Packer et al.)](https://arxiv.org/abs/2310.08560)** et **[Contextual Retrieval (Anthropic)](https://www.anthropic.com/news/contextual-retrieval)** : boucle raisonnement/action, mémoire hiérarchique et récupération documentaire.
 
-Les diagrammes animés de ce cours se lisent pas à pas avec les boutons ‹ et ›. La barre sous chaque diagramme montre le contenu de `messages[]` à l’étape affichée. Les nombres de tokens sont des ordres de grandeur choisis pour l’exemple.
+### Standards ouverts et sécurité
+
+- **[AGENTS.md](https://agents.md/)**, **[Agent Skills](https://agentskills.io/)** et **[Model Context Protocol (MCP)](https://modelcontextprotocol.io/docs/learn/architecture)** : les trois spécifications ouvertes pour les règles de dépôt, les procédures réutilisables et la connexion aux outils externes.
+- **[OWASP LLM01:2025 Prompt Injection](https://genai.owasp.org/llmrisk/llm01-prompt-injection/)** et **[The lethal trifecta for AI agents (Simon Willison)](https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/)** : modèles de menace et défenses déterministes autour des agents.

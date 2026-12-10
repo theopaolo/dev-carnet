@@ -1,91 +1,62 @@
 ---
-title: Vers l’AI engineering
+title: "Vers l'AI engineering"
 order: 12
+niveau: avancé
 publishedAt: "2026-09-23"
-updatedAt: "2026-09-23"
+updatedAt: "2026-12-10"
 ---
 
-# Vers l’AI engineering
+# Vers l'AI engineering
 
-Jusqu’ici, le modèle servait à écrire votre code. L’AI engineering consiste à construire des logiciels dont le modèle fait partie : un support client qui répond à partir de la documentation, un outil qui classe des tickets, un assistant intégré à un produit. Les briques sont celles de ce cours : contexte, outils, boucles, évaluations. Ce chapitre ouvre sur ce qui vient après les deux jours.
+**Question du chapitre : comment passer d'un agent qui aide à écrire du code à la conception d'applications logicielles intégrant elles-mêmes des modèles, des workflows, du RAG et des évaluations ?**
+
+Utiliser un agent pour coder n'est qu'une moitié du sujet. L'**AI engineering** consiste à concevoir des logiciels dont un ou plusieurs modèles font partie intégrante : un support client qui répond à partir de la documentation, un outil qui classe des tickets ou un assistant métier intégré à un produit. On y retrouve les mêmes briques : contexte, outils, boucles, récupération d'information et évaluations.
 
 ## Un autre métier que le machine learning
 
-Chip Huyen distingue les deux dans [AI Engineering](https://www.oreilly.com/library/view/ai-engineering/9781098166298/) (O’Reilly, 2025). Le machine learning engineer entraîne des modèles à partir de données. L’AI engineer part d’un modèle existant, appelé par API, et construit le système autour : prompts, récupération d’informations, outils, évaluation, coûts, latence, interface. Le travail ressemble plus au développement d’un produit qu’à la recherche.
+Chip Huyen trace une ligne nette entre les deux disciplines dans *AI Engineering* (O'Reilly, 2025). Le *machine learning engineer* conçoit et entraîne des modèles à partir de jeux de données. L'*AI engineer* part d'un modèle existant, appelé par API ou hébergé localement, et construit le système logiciel autour : prompts, récupération d'informations, outils, évaluations, maîtrise des coûts, latence et interface. Le travail relève davantage de l'ingénierie produit que de la recherche.
 
-## Le LLM augmenté
-
-Anthropic appelle **augmented LLM** la brique de base : un modèle relié à des outils, à un mécanisme de récupération d’informations et à une mémoire. Les outils sont par exemple un shell, une API ou un navigateur. La récupération passe par des documents, une recherche ou du RAG. La mémoire garde l’état et les décisions.
-
-Un agent de code est un LLM augmenté dont les outils agissent sur un dépôt. La même brique sert à des applications qui n’ont rien à voir avec le code.
+La brique de base qu'Anthropic appelle **augmented LLM** (LLM augmenté) relie un modèle à des outils (shell, API, navigateur), à une récupération de documents (recherche lexicale, SQL ou RAG) et à une mémoire. Un agent de code n'est qu'un LLM augmenté dont les outils agissent sur un dépôt, et la même architecture alimente des applications très éloignées du développement.
 
 ## Workflows et agents
 
-Tous les systèmes n’ont pas besoin d’une boucle autonome. Dans ["Building effective agents"](https://www.anthropic.com/engineering/building-effective-agents), Anthropic sépare les **workflows**, dont le chemin est écrit dans le code, des **agents**, où le modèle choisit la prochaine étape.
+Tout problème ne réclame pas une boucle autonome. Dans ["Building effective agents"](https://www.anthropic.com/engineering/building-effective-agents), Anthropic sépare les **workflows**, dont l'enchaînement est écrit dans le code, des **agents**, où le modèle décide lui-même de la prochaine étape. Un workflow reste plus prévisible, moins cher et plus facile à tester qu'un agent : commence toujours par le motif le plus simple qui règle le problème.
 
-| Motif | Principe | Exemple |
+| Motif | Principe | Exemple concret |
 | --- | --- | --- |
-| Chaîne de prompts | Chaque appel traite la sortie du précédent | Rédiger, puis traduire, puis vérifier le ton |
-| Routage | Un premier appel classe la demande et l’envoie au bon traitement | Ticket de facturation ou ticket technique |
-| Parallélisation | Plusieurs appels sur la même entrée, résultats combinés | Trois relectures indépendantes d’un contrat |
+| Chaîne de prompts | Chaque appel traite la sortie du précédent | Rédiger, traduire, puis vérifier le ton |
+| Routage | Un premier appel classe la demande vers le bon traitement | Ticket de facturation ou ticket technique |
+| Parallélisation | Plusieurs appels sur la même entrée, résultats combinés | Trois relectures indépendantes d'un contrat |
 | Orchestrateur et exécutants | Un modèle découpe la tâche et délègue | Modifier dix fichiers dans un dépôt |
-| Évaluateur et optimiseur | Un appel produit, un autre critique, on boucle | Traduction relue jusqu’à validation |
+| Évaluateur et optimiseur | Un appel produit, un autre critique, on boucle | Traduction relue jusqu'à validation |
 | Agent | Le modèle choisit ses actions en boucle | Claude Code, OpenCode |
 
-Commencez par le motif le plus simple qui résout le problème. Un workflow est plus prévisible, moins cher et plus facile à tester qu’un agent.
+## Router vers plusieurs modèles
 
-## Choisir plusieurs modèles
-
-Une application IA n’appelle pas forcément un seul grand modèle. Elle peut router chaque étape vers le modèle adapté :
+Une application IA en production appelle rarement un seul grand modèle pour tout faire. Elle route chaque étape vers le modèle le mieux dimensionné :
 
 ```text
 application
    ↓
 routeur
-   ├── petit modèle          → classer un e-mail
-   ├── modèle de code        → générer une requête SQL
-   ├── modèle multimodal     → lire une facture scannée
-   ├── modèle d’embedding    → transformer un texte en vecteur
-   ├── reranker              → trier des résultats de recherche
-   ├── speech-to-text        → transcrire un appel
+   ├── petit modèle           → classer un e-mail
+   ├── modèle de code         → générer une requête SQL
+   ├── modèle multimodal      → lire une facture scannée
+   ├── modèle d'embedding     → transformer un texte en vecteur
+   ├── reranker               → trier des résultats de recherche
+   ├── speech-to-text         → transcrire un appel
    └── modèle de raisonnement → planifier une migration
 ```
 
-Les **modèles de raisonnement** consacrent plus de calcul à un problème avant de répondre. Ils aident à analyser une erreur ou à comparer des stratégies, avec plus de latence et de coût. Plus de raisonnement ne corrige pas un mauvais contexte ou des outils mal définis.
+Les **modèles de raisonnement** consacrent davantage de calcul interne avant de répondre : ils aident à diagnostiquer une panne complexe ou à comparer des architectures, au prix d'une latence et d'un coût plus élevés. Plus de calcul de raisonnement ne compense toutefois jamais un contexte mal construit ou des outils ambigus.
 
-Beaucoup de grands modèles utilisent une architecture **Mixture of Experts** : un routeur interne n’active qu’une partie des paramètres pour chaque token. Le modèle gagne en capacité sans que chaque calcul utilise tous ses paramètres. Les "experts" sont une organisation interne du réseau, pas des spécialistes du JavaScript ou du droit.
+De nombreux grands modèles reposent aussi sur une architecture **Mixture of Experts** (MoE) : un routeur interne n'active qu'une fraction des paramètres pour chaque token, ce qui augmente la capacité totale sans multiplier le coût de chaque calcul. Ces *"experts"* sont une spécialisation mathématique interne au réseau, pas des modules thématiques dédiés au JavaScript ou au droit.
 
-## Embeddings
+## Embeddings, RAG et recherche agentique
 
-Un modèle d’**embedding** ne produit pas de texte. Il transforme un texte en vecteur de nombres :
+Un modèle d'**embedding** convertit un texte (ou une image) en un tableau de nombres de taille fixe afin que deux contenus proches par le sens se retrouvent voisins dans l'espace vectoriel (voir [les bases vectorielles en profondeur](/bdd/04-bases-vectorielles/)).
 
-```text
-"annuler une réservation"  →  [0.14, -0.82, 0.31, 0.07, …]   1 024 dimensions
-```
-
-Deux textes de sens proche donnent des vecteurs proches, même sans mot commun : "annuler une réservation" et "se faire rembourser un séjour". La proximité se mesure souvent par la similarité cosinus. Les embeddings servent à la recherche sémantique, au regroupement de documents, à la détection de doublons et au RAG.
-
-## RAG
-
-Le **Retrieval-Augmented Generation** ([Lewis et al., 2020](https://arxiv.org/abs/2005.11401)) ajoute au contexte du modèle des extraits retrouvés dans vos documents. Le modèle répond à partir de ces extraits au lieu de sa seule mémoire d’entraînement, et peut citer ses sources.
-
-### Indexer
-
-L’indexation se fait une fois, puis à chaque mise à jour des documents. Chaque document est découpé en segments. Un modèle d’embedding transforme chaque segment en vecteur. La base vectorielle stocke ces vecteurs avec les métadonnées du segment : titre, source et date.
-
-La **segmentation** (*chunking*) découpe chaque document en morceaux. C’est l’étape qui décide le plus de la qualité des réponses :
-
-- des segments trop longs mélangent plusieurs sujets et diluent la similarité
-- des segments trop courts perdent le contexte : "il faut prévenir 48 h avant" ne dit plus de quoi il s’agit
-- un chevauchement de quelques phrases entre segments évite de couper une idée en deux
-- un découpage qui suit la structure (titres, paragraphes, fonctions pour du code) vaut mieux qu’un découpage tous les 500 caractères
-- les métadonnées (titre, source, date) permettent de filtrer et de citer.
-
-Anthropic propose le [contextual retrieval](https://www.anthropic.com/news/contextual-retrieval) : ajouter à chaque segment une phrase qui le situe dans son document avant de le vectoriser. Leurs mesures donnent 49 % d’échecs de récupération en moins, et 67 % avec un reranker.
-
-### Répondre
-
-À chaque question, l’application retrouve les segments proches, les trie, puis envoie les meilleurs au modèle. Regardez ce qui arrive dans le contexte :
+Le **RAG** (*Retrieval-Augmented Generation*, Lewis et al., 2020) injecte dans le contexte les extraits les plus pertinents retrouvés dans tes documents pour que le modèle réponde à partir de sources vérifiables. La qualité du système dépend d'abord de la **segmentation** (*chunking*) : découper selon la structure réelle (titres, paragraphes, fonctions), ajouter un léger chevauchement et attacher des métadonnées (`titre`, `source`, `date`) pour filtrer et citer. L'approche [contextual retrieval](https://www.anthropic.com/news/contextual-retrieval) d'Anthropic ajoute même une phrase de situation à chaque segment avant vectorisation, réduisant de 49 % les échecs de récupération (et de 67 % avec un reranker).
 
 ```animated
 sequenceDiagram
@@ -111,54 +82,34 @@ sequenceDiagram
   %% note: 900 tokens utiles au lieu de 8 000. Le RAG est du context engineering.
   A->>M: Instructions, question et 3 segments
   M-->>A: Réponse avec citations
-  %% ctx: assistant 180 Réponse citant l’article 4 des CGV
+  %% ctx: assistant 180 Réponse citant l'article 4 des CGV
   A-->>U: Réponse et liens vers les sources
 ```
 
-La recherche vectorielle rate les correspondances exactes : un numéro de commande, un nom de fonction, un code d’erreur. La **recherche hybride** combine les vecteurs avec une recherche par mots-clés comme BM25. Le **reranker** est un modèle qui lit la question et chaque segment ensemble. Il est plus précis que la similarité entre vecteurs, et plus lent, donc on l’applique aux 20 ou 50 premiers résultats seulement.
+La recherche purement vectorielle confond facilement les références exactes (numéro de commande, nom de fonction, code d'erreur) : on la combine donc souvent avec une recherche lexicale BM25 (**recherche hybride**) puis un **reranker** qui trie finement les 20 meilleurs candidats. Sur un dépôt de code où les identifiants exacts dominent, une **recherche agentique** (`grep`, `glob`, `read_file`) surpasse souvent un index vectoriel tout en évitant tout index dérivé à maintenir.
 
-### RAG ou recherche par l’agent
+## Évaluer et faire tourner des boucles longues
 
-Claude Code n’indexe pas votre dépôt dans une base vectorielle. Il cherche avec `grep` et `glob`, lit les fichiers, puis cherche encore. Pour du code, où les noms exacts comptent, cette recherche par l’agent marche souvent mieux qu’un index de similarité, et elle n’a pas d’index à maintenir. Le RAG classique reste utile pour de grands corpus de texte, des documents qui changent peu et des réponses qui doivent citer leurs sources.
+Comme un harness (voir [anatomie d'un harness](/agentic-coding/04-anatomie-harness/#evaluations)), une application IA se pilote par des **évaluations** : un jeu de questions représentatives, des assertions déterministes en code (format JSON, présence d'une citation, montant exact), un juge automatique (*LLM-as-judge*) calibré sur un échantillon noté à la main, et l'ajout de chaque incident de production comme test de régression. Sur un RAG, mesure toujours séparément la **récupération** (les bons extraits remontent-ils ?) et la **génération** (la réponse reste-t-elle fidèle aux extraits ?) afin de savoir quelle étape corriger.
 
-## Évaluer une application IA
-
-Une application IA a besoin d’évaluations comme un harness ([chapitre 4](../04-anatomie-harness/)) :
-
-- un jeu de questions représentatives avec les réponses attendues
-- des vérifications en code quand c’est possible : format JSON, présence d’une citation, montant exact
-- un modèle juge (*LLM-as-judge*) pour les critères flous, lui-même vérifié sur un échantillon noté à la main
-- chaque erreur trouvée en production, ajoutée au jeu comme cas de régression.
-
-Pour un RAG, mesurez séparément la récupération (le bon segment fait-il partie des 3 retenus ?) et la génération (la réponse est-elle fidèle aux segments ?). Sinon, vous ne saurez pas quelle étape corriger.
-
-## Boucles longues
-
-Un agent peut travailler des heures si on le relance tant que le critère de fin n’est pas atteint. Geoffrey Huntley a popularisé la [boucle Ralph Wiggum](https://ghuntley.com/ralph/), volontairement simple :
+Pour des chantiers longs, un agent peut aussi tourner en mode sans interface (`claude -p`, `codex exec`, `opencode run`) dans une CI ou sur des issues. Geoffrey Huntley a popularisé ce principe sous le nom de [boucle Ralph Wiggum](https://ghuntley.com/ralph/) :
 
 ```bash
 while :; do cat PROMPT.md | agent ; done
 ```
 
-`PROMPT.md` décrit l’objectif et renvoie vers un fichier de progression. Chaque itération repart d’un contexte vide, lit l’état, avance d’un pas, lance les tests et met à jour la progression. La qualité du résultat dépend moins de l’orchestration que du critère de fin, des tests et de l’état écrit sur disque.
+Chaque itération repart d'un contexte vide, lit l'état dans Git et un fichier de progression, avance d'un pas, lance les tests et met à jour la progression. La fiabilité d'une boucle longue dépend moins de la sophistication de l'orchestrateur que de la clarté du critère de fin, de la qualité des tests et de l'état persisté sur disque.
 
-La plupart des harnesses ont un mode sans interface pour ces usages : `claude -p`, `codex exec`, `opencode run`. On peut alors lancer un agent dans une CI, sur chaque issue étiquetée, ou en parallèle dans plusieurs worktrees. Le harness devient une brique de votre propre système.
+## Exercice
 
-## La suite
+Choisis une application que tu utilises ou que tu aimerais créer, et conçois une fonctionnalité qui intègre un modèle d'IA (par exemple triage de tickets, assistant sur documentation interne ou contrôle qualité de contenus).
 
-Quelques directions à suivre après le cours :
+1. Choisis le motif d'architecture le plus simple adapté (workflow fixe, routage, chaîne de prompts, RAG ou agent autonome) et explique pourquoi un motif plus complexe serait inutile.
+2. Indique quels modèles tu combines (petit modèle, embedding, reranker, modèle principal) et où intervient chaque étape.
+3. Définis deux métriques d'évaluation concrètes (au moins une vérifiable par du code déterministe) pour détecter les régressions avant mise en production.
 
-- les modèles progressent plus vite que l’orchestration : une logique qui compense une faiblesse du modèle devient inutile quelques mois plus tard
-- les agents lancés en arrière-plan, qui livrent une pull request au lieu d’une conversation
-- les [recursive language models](https://alexzhang13.github.io/blog/2025/rlm/), où le modèle manipule son propre contexte comme une variable dans un environnement de code
-- la sécurité des agents qui ont une mémoire persistante et un accès au réseau.
+## À retenir
 
-Construisez d’abord la version minimale : un modèle, une boucle, quelques outils. Ajoutez une couche quand une panne observée la justifie.
-
-## Sources
-
-- Chip Huyen, [AI Engineering: Building Applications with Foundation Models](https://www.oreilly.com/library/view/ai-engineering/9781098166298/), O’Reilly, 2025
-- [Anthropic, "Building effective agents"](https://www.anthropic.com/engineering/building-effective-agents)
-- [Anthropic, "Introducing Contextual Retrieval"](https://www.anthropic.com/news/contextual-retrieval)
-- Lewis et al., [Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks](https://arxiv.org/abs/2005.11401), 2020
-- Geoffrey Huntley, [Ralph Wiggum as a software engineer](https://ghuntley.com/ralph/)
+1. L'**AI engineering** construit des produits fiables autour de modèles existants (contexte, outils, récupération, routage et évaluations), en commençant toujours par le motif le plus simple (workflow avant agent autonome).
+2. Un système en production combine souvent plusieurs modèles spécialisés (petit modèle rapide, embedding, reranker, modèle principal) et choisit entre recherche hybride RAG et recherche agentique (`grep`/`glob`) selon la nature du corpus.
+3. Une application IA comme une boucle longue sans interface ne tient en production que grâce à des évaluations mesurant séparément chaque étape et à des critères de fin vérifiables par du code.

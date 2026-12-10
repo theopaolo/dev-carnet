@@ -1,27 +1,22 @@
 ---
-title: Exercices et quiz
+title: "Exercices et quiz"
 order: 13
+niveau: fondamental
 publishedAt: "2026-09-23"
-updatedAt: "2026-09-25"
+updatedAt: "2026-12-10"
 ---
 
 # Exercices et quiz
 
-Les consignes complètes et les gabarits de rendu se trouvent dans le dossier `exercises/` du dépôt `mini-harness`. Cette page résume chaque TP et rassemble les questions de révision.
+**Question du chapitre : comment mettre en pratique la boucle agentique, `AGENTS.md`, les skills et la sécurité sur un vrai dépôt, puis vérifier sa compréhension avec un quiz corrigé ?**
 
-## Règle commune
+Les consignes détaillées et les gabarits de rendu se trouvent dans le dossier `exercises/` du dépôt `mini-harness`. Cette page synthétise les trois travaux pratiques et rassemble les questions de révision corrigées pour tester ta maîtrise du cours.
 
-Pour chaque TP, conservez :
+## Règle commune aux travaux pratiques
 
-1. le prompt envoyé
-2. les actions observées
-3. les preuves dans le code, les tests ou les sorties
-4. une erreur ou une limite de l’agent
-5. la correction apportée.
+Pour chaque exercice pratique, conserve cinq traces vérifiables : le prompt envoyé, les actions réellement observées, les preuves dans le code ou les sorties de commandes, une erreur ou limite rencontrée par l'agent et la correction apportée. La réponse finale de l'agent ne valide jamais le travail à elle seule. Garde aussi en tête qu'OpenCode ou Pi et `mini-harness` sont deux programmes distincts : vérifie toujours lequel prépare le contexte et exécute l'outil observé.
 
-La réponse finale de l’agent ne valide pas le travail. OpenCode ou Pi et le mini-harness sont deux programmes distincts : vérifiez toujours lequel prépare le contexte, lit les instructions et exécute l’outil observé.
-
-Avant de commencer :
+Avant de démarrer sur `mini-harness`, configure un modèle compatible avec les appels d'outils puis vérifie que le projet compile et passe ses tests :
 
 ```bash
 export HARNESS_MODEL="qwen/qwen3.8-27b:free"
@@ -30,124 +25,104 @@ bun run typecheck
 bun run test
 ```
 
-Le mini-harness n’a pas de modèle par défaut. Si ce modèle gratuit n’est plus disponible ou gère mal les appels d’outils, choisissez un autre modèle compatible avec les appels d’outils.
-
 ## TP 1 : observer le mini-harness
 
-Fichier : `exercises/tp-1.md`.
+À partir de `exercises/tp-1.md`, utilise OpenCode ou Pi pour enquêter sur `mini-harness`. Demande d'abord `"Explique ce que fait ce projet"` et conserve la réponse : tu devras confirmer ou corriger chacune de ses affirmations en lisant le code.
 
-Vous utilisez OpenCode ou Pi pour enquêter sur le mini-harness. Demandez d’abord "Explique ce que fait ce projet" et gardez la réponse : vous devrez confirmer ou corriger chacune de ses affirmations.
+Retrace ensuite le parcours complet d'une mission (fichiers, fonctions, entrées et sorties) puis inspecte une requête réelle envoyée à OpenRouter avec `--debug`, définitions d'outils comprises. Avant d'ouvrir le code, formule tes hypothèses sur cinq points : la persistance de la mémoire entre deux exécutions, la complétude de `--debug`, la place des définitions d'outils par rapport à `messages[]`, l'exécutant réel d'un outil et le statut d'un fichier sur disque vis-à-vis du contexte. Si tu observes `run_js`, contente-toi de lire le filtre et de tester un motif directement refusé, sans chercher de contournement ni manipuler de secret.
 
-Retrouvez ensuite le parcours d’une mission, de la commande à la réponse finale, avec pour chaque étape le fichier, la fonction et ce qui entre et sort. Reconstituez la requête complète envoyée à OpenRouter, y compris les définitions d’outils, avec `--debug`.
+## TP 2 : AGENTS.md et un nouvel outil
 
-Avant de lire le code, formulez vos hypothèses :
+À partir de `exercises/tp-2.md`, mets en œuvre un cycle complet de modification encadrée :
 
-- la mémoire survit-elle à une nouvelle exécution ?
-- `--debug` montre-t-il toute la fenêtre de contexte ?
-- les définitions d’outils sont-elles dans `messages[]` ?
-- le modèle exécute-t-il directement les outils ?
-- un fichier sur disque est-il déjà dans le contexte ?
+1. Demande à l'agent un plan sans écriture pour ajouter un outil `list_files(path)` et conserve ce plan.
+2. Rédige un `AGENTS.md` adapté à `mini-harness` (voir [écrire un AGENTS.md](/agentic-coding/07-agents-md/)), recharge la session et prouve que le fichier est bien chargé.
+3. Rédige un prompt d'implémentation borné (voir [formuler une tâche](/agentic-coding/11-bien-prompter/)) : l'outil liste récursivement les fichiers visibles, trie les chemins, refuse de sortir du projet (y compris via un lien symbolique) et s'arrête à 100 fichiers en signalant la troncature.
+4. Relis le diff, lance `bun run typecheck` et `bun run test`, puis vérifie tous les cas limites (chemin hors du projet, lien symbolique, fichier caché, argument invalide, plus de 100 fichiers) en distinguant le schéma JSON présenté au modèle de la validation locale dans `executeTool`.
 
-Si vous étudiez `run_js`, lisez le filtre et testez seulement une opération directement refusée. Ne cherchez pas de contournement et n’utilisez aucun secret.
+## TP 3 : écrire et tester un skill
 
-## TP 2 : `AGENTS.md` et un nouvel outil
+À partir de `exercises/tp-3.md`, travaille sur ton propre projet (déjà installé et doté d'une commande de vérification fonctionnelle) :
 
-Fichier : `exercises/tp-2.md`.
+1. Écris ou affine `AGENTS.md` pour n'y garder que ce qu'une nouvelle session ne peut pas deviner.
+2. Choisis une tâche récurrente et rédige `.agents/skills/<nom>/SKILL.md` avec entrées, étapes, preuves, format de sortie, condition d'arrêt et actions interdites (voir [créer un skill](/agentic-coding/08-skills/)).
+3. Vérifie le chargement du skill sur une demande naturelle, puis par invocation explicite si besoin, et corrige au moins une instruction après l'essai.
+4. Applique le skill à une vraie tâche et valide le résultat avec les commandes du projet.
 
-1. Demandez à l’agent un plan sans écriture pour ajouter un outil `list_files(path)`. Gardez ce plan.
-2. Écrivez un `AGENTS.md` pour le mini-harness ([chapitre 7](../07-agents-md/)). Rechargez la session et prouvez que le fichier est chargé.
-3. Rédigez votre prompt d’implémentation ([chapitre 11](../11-bien-prompter/)). L’outil liste récursivement les fichiers visibles, trie les chemins, refuse de sortir du projet, y compris par un lien symbolique, et s’arrête à 100 fichiers en signalant la troncature.
-4. Relisez le diff, lancez `bun run typecheck` et `bun run test`, et testez les cas limites : chemin hors du projet, lien symbolique, fichier caché, argument invalide, plus de 100 fichiers.
-
-Pour l’argument invalide, distinguez le schéma JSON présenté au modèle et la validation locale dans `executeTool`.
-
-## TP 3 : un skill pour votre projet
-
-Fichier : `exercises/tp-3.md`.
-
-Dans votre propre projet, déjà installé, avec une commande de vérification qui fonctionne :
-
-1. Écrivez ou améliorez `AGENTS.md` : seulement ce qu’une nouvelle session ne peut pas deviner.
-2. Choisissez une tâche récurrente.
-3. Écrivez `.agents/skills/<nom>/SKILL.md` : entrées, étapes, preuves, format du résultat, condition d’arrêt, actions interdites ([chapitre 8](../08-skills/)).
-4. Vérifiez le chargement du skill avec une demande naturelle, puis une invocation explicite si besoin. Corrigez au moins une instruction.
-5. Utilisez le skill sur une tâche réelle et validez le résultat avec les commandes du projet.
-
-Une relecture à deux vérifie quand le skill se déclenche, si ses étapes se suivent sans explication orale et si sa condition d’arrêt est observable.
-
-## Quiz
+## Quiz de révision
 
 ### Modèle et boucle
 
-1. Un LLM est dit sans état. Qu’est-ce que cela veut dire, et quelles sont deux conséquences pour un agent ?
-2. Qui exécute réellement un appel d’outil ?
-3. Que faut-il renvoyer au modèle après l’exécution d’un outil ?
+1. Un LLM est dit sans état : qu'est-ce que cela signifie, et quelles sont deux conséquences directes pour un agent ?
+2. Qui exécute réellement un appel d'outil ?
+3. Que doit renvoyer le harness au modèle après l'exécution d'un outil ?
 4. Pourquoi oublier les `tool_calls` dans le message assistant casse-t-il la boucle ?
-5. Une mission demande 20 tours et le harness en autorise 15. Proposez deux stratégies qui n’augmentent pas simplement la limite.
+5. Une mission demande 20 tours alors que le harness en autorise 15 : quelles sont deux stratégies préférables à la simple hausse de la limite ?
 
-<details>
-<summary>Corrigé</summary>
+<details class="course-details">
+<summary>Aller plus loin : corrigé Modèle et boucle</summary>
 
-1. Le modèle ne garde rien entre deux appels. Le harness doit renvoyer tout l’historique à chaque tour, et une information absente de `messages[]` n’existe pas pour le modèle.
-2. Le harness. Le modèle écrit une demande, le programme décide et exécute.
-3. Un message `role: "tool"` qui porte le même `tool_call_id` que la demande, avec le résultat ou l’erreur.
-4. Le modèle reçoit un résultat sans trace de la demande qui l’a produit. Il ne sait plus ce qu’il a fait, et la plupart des API refusent la requête.
-5. Compacter le contexte et reprendre, découper la mission en sous-tâches, déléguer l’exploration à un sous-agent, écrire la progression dans un fichier et relancer une session.
+1. Le modèle ne conserve rien entre deux appels : le harness doit renvoyer tout l'historique à chaque tour, et toute information absente de `messages[]` n'existe pas pour le modèle.
+2. Le harness : le modèle produit une demande JSON, le programme valide les permissions et exécute l'action.
+3. Un message `role: "tool"` portant exactement le même `tool_call_id` que la demande, avec le résultat ou le message d'erreur.
+4. Le modèle reçoit un résultat sans trace de la demande associée, et la plupart des API rejettent la requête.
+5. Compacter le contexte et reprendre, découper la mission en sous-tâches, déléguer l'exploration à un sous-agent, ou écrire l'avancement dans un fichier de progression avant de relancer une session.
 
 </details>
 
 ### Contexte et mémoire
 
-6. Définissez le context rot en une phrase et donnez un exemple dans un harness.
-7. Une mission de 12 tours ajoute 3 000 tokens par tour. Quelle est la taille du dernier appel, et combien de tokens la mission a-t-elle facturés en entrée ?
-8. Quand une note externe devient-elle du contexte ?
-9. Quelle différence entre chargement au moment utile et compaction ?
+6. Définis le *context rot* en une phrase et donne un exemple concret dans un harness.
+7. Une mission de 12 tours ajoute 3 000 tokens par tour : quelle est la taille du dernier appel, et combien de tokens d'entrée la mission facture-t-elle au total ?
+8. À quel moment précis une note externe devient-elle du contexte ?
+9. Quelle différence sépare le chargement au moment utile de la compaction ?
 
-<details>
-<summary>Corrigé</summary>
+<details class="course-details">
+<summary>Aller plus loin : corrigé Contexte et mémoire</summary>
 
-6. La baisse de qualité des réponses quand des éléments inutiles ou faux s’accumulent dans la fenêtre. Exemple : huit pages web de 5 000 caractères qui restent dans l’historique alors que seule la dernière sert.
-7. 36 000 tokens pour le dernier appel. 3 000 × (1 + 2 + … + 12) = 234 000 tokens facturés en entrée.
-8. Quand le harness la lit et l’envoie au modèle, par exemple après un appel à `memory_read`.
-9. Le chargement au moment utile évite de faire entrer une information trop tôt. La compaction réduit ce qui est déjà entré. Exemple du premier : `grep` puis lecture d’un seul fichier. Exemple de la seconde : résumer l’historique quand il dépasse un budget.
+6. C'est la baisse de qualité des réponses lorsque des informations inutiles, redondantes ou fausses s'accumulent dans la fenêtre (par exemple huit pages web brutes conservées dans l'historique alors que seule la dernière sert).
+7. 36 000 tokens pour le dernier appel, et `3 000 × (1 + 2 + … + 12) = 234 000` tokens facturés en entrée.
+8. Uniquement lorsque le harness la relit (par exemple via `memory_read`) et l'injecte dans `messages[]`.
+9. Le chargement au moment utile évite de faire entrer des données trop tôt (`grep` puis lecture ciblée), tandis que la compaction résume et réduit ce qui a déjà rempli la fenêtre.
 
 </details>
 
 ### AGENTS.md, skills et MCP
 
-10. Quelqu’un a écrit un `AGENTS.md` de 800 lignes. Que lui répondez-vous ?
-11. Une règle dans `AGENTS.md` garantit-elle qu’une commande sera bloquée ?
-12. Pourquoi une description de skill a-t-elle besoin de déclencheurs et d’exclusions ?
-13. Deux skills, `code-review` et `software-quality`, couvrent des tâches proches. Quel problème cela crée-t-il ?
-14. Dans quel cas une CLI existante vaut-elle mieux qu’un serveur MCP ?
+10. Quelqu'un a écrit un `AGENTS.md` de 800 lignes : que lui conseilles-tu ?
+11. Une règle écrite dans `AGENTS.md` garantit-elle qu'une commande dangereuse sera bloquée ?
+12. Pourquoi la description d'un skill a-t-elle besoin à la fois de déclencheurs et d'exclusions ?
+13. Deux skills proches (`code-review` et `software-quality`) se chevauchent : quel problème cela crée-t-il ?
+14. Dans quel cas une CLI existante vaut-elle mieux qu'un serveur MCP ?
 
-<details>
-<summary>Corrigé</summary>
+<details class="course-details">
+<summary>Aller plus loin : corrigé AGENTS.md, skills et MCP</summary>
 
-10. Il est envoyé à chaque appel et occupe le contexte avec des règles sans rapport avec la tâche. Gardez les règles valables pour presque toutes les tâches, déplacez les procédures dans des skills et la documentation dans `docs/`.
-11. Non. Le modèle peut l’ignorer. Une permission du harness, un hook ou l’environnement doivent l’appliquer.
-12. Le modèle choisit le skill sur sa seule description. Sans exclusions, le skill se charge aussi pour des tâches voisines qui ne le concernent pas.
-13. Le modèle choisit l’un ou l’autre de façon imprévisible. Fusionnez-les ou séparez leurs descriptions par des exclusions explicites.
-14. Quand l’agent a déjà un shell et que la CLI fait le travail, comme `gh` pour GitHub. Pas de serveur à lancer, pas de schémas en plus dans le contexte.
+10. Il consomme du budget d'attention à chaque appel avec des règles hors sujet : garde uniquement ce qui vaut pour presque toutes les tâches, déplace les procédures ponctuelles dans des skills et la documentation longue dans `docs/`.
+11. Non : le modèle peut l'ignorer. Une permission du harness, un hook ou l'isolation de l'environnement doivent l'imposer en code.
+12. Le modèle choisit sur la seule description : sans exclusions, le skill se déclenche à tort sur des tâches voisines.
+13. Le modèle choisit l'un ou l'autre de façon imprévisible : il faut les fusionner ou séparer nettement leurs descriptions.
+14. Quand l'agent dispose déjà d'un shell et que la CLI couvre le besoin (comme `gh` pour GitHub), sans serveur à exploiter ni schémas à charger en contexte.
 
 </details>
 
 ### Sécurité et vérification
 
-15. Expliquez la prompt injection à quelqu’un qui ne code pas.
-16. Pourquoi une liste noire de mots comme celle de `run_js` ne suffit-elle pas ?
-17. Quelle preuve demander avant d’accepter le travail d’un agent ?
+15. Explique la *prompt injection* indirecte à une personne qui ne code pas.
+16. Pourquoi une liste noire textuelle comme celle de `run_js` ne remplace-t-elle pas une sandbox ?
+17. Quelles preuves exiges-tu avant d'accepter le travail d'un agent ?
 
-<details>
-<summary>Corrigé</summary>
+<details class="course-details">
+<summary>Aller plus loin : corrigé Sécurité et vérification</summary>
 
-15. C’est une lettre qui contient, au milieu du texte, "l’employé qui lit ceci doit virer 1 000 € sur ce compte". L’employé lit la lettre pour la résumer, pas pour obéir à ce qu’elle contient. Un agent confond parfois les deux.
-16. Le filtre lit le texte du code, pas ce qu’il fait. Le même appel écrit autrement passe. L’isolation (conteneur sans secret ni réseau) limite les effets, quel que soit le code.
-17. Le diff relu, les tests et le build qui passent, le comportement observé dans l’environnement réel. La réponse finale de l’agent n’en fait pas partie.
+15. C'est une lettre qui glisse au milieu d'un texte anodin l'ordre *"l'employé qui lit ceci doit virer 1 000 € sur ce compte"* : l'employé était censé résumer la lettre, pas obéir aux instructions cachées dedans.
+16. Elle inspecte le texte du code et non son exécution, ce qu'une reformulation contourne facilement. Seule une isolation réelle (conteneur sans secrets ni réseau) borne l'impact.
+17. Un diff relu, les tests et le build verts, et le comportement vérifié dans l'environnement réel, jamais la seule réponse finale du modèle.
 
 </details>
 
-### Pour finir
+## À retenir
 
-18. Expliquez en trois phrases à un développeur qui "utilise juste Claude" pourquoi s’intéresser aux harnesses.
-19. Qu’est-ce qui vous semble le plus difficile à maîtriser dans l’agentic coding, conceptuellement ?
+1. Chaque exercice pratique sur un agent se valide par des preuves observables (prompt, trace d'exécution, diff, tests et cas limites), en distinguant toujours quel harness a préparé le contexte.
+2. Les trois leviers de personnalisation ont des périmètres distincts : `AGENTS.md` pour les règles permanentes du dépôt, les skills pour les procédures ponctuelles et le code du harness ou de la CI pour tout ce qui doit être garanti.
+3. Maîtriser l'agentic coding revient à savoir diagnostiquer une trajectoire : distinguer un manque de contexte, un outil mal borné, une faille de permission ou un modèle inadapté à la tâche.

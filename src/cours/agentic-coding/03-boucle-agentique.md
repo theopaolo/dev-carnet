@@ -1,26 +1,25 @@
 ---
-title: La boucle agentique
+title: "La boucle agentique"
 order: 3
+niveau: fondamental
 publishedAt: "2026-09-23"
-updatedAt: "2026-09-23"
+updatedAt: "2026-12-10"
 ---
 
 # La boucle agentique
 
-Derrière les interfaces des chapitres précédents, la boucle est la même :
+**Question du chapitre : comment la boucle d'un harness fait-elle dialoguer le modèle et les outils message par message, et qu'est-ce qui l'empêche de tourner sans fin ?**
 
-> exécuter un outil, récupérer son résultat, l’ajouter au contexte, rappeler le modèle.
-
-Ce chapitre suit cette boucle message par message, puis la retrouve dans le code du mini-harness.
+Derrière un terminal, un IDE ou une application web, tous les agents de code exécutent la même boucle : appeler le modèle, exécuter l'outil demandé, ajouter son résultat au contexte et rappeler le modèle jusqu'à obtenir une réponse finale. Comprendre ce cycle message par message permet de diagnostiquer la majorité des pannes d'un agent.
 
 ## Deux tours de function calling
 
-Prenez la demande "Lis `README.md` et résume le projet". Le harness a besoin de deux appels au modèle. Le premier renvoie une demande d’outil. Le second renvoie la réponse finale, une fois le fichier lu. Avancez pas à pas et arrêtez-vous avant le résultat de l’outil : que sait le modèle à cet instant ?
+Prenons la demande `"Lis README.md et résume le projet"`. Le harness a besoin de deux appels successifs au modèle : le premier renvoie une demande d'outil, et le second produit la réponse finale une fois le fichier lu. Avance pas à pas dans le diagramme et arrête-toi avant le retour de l'outil pour observer ce que le modèle sait à chaque instant.
 
 ```animated
 sequenceDiagram
   accTitle: Deux tours de function calling
-  accDescr: Le modèle demande un outil, le harness l’exécute, le résultat revient dans messages[].
+  accDescr: Le modèle demande un outil, le harness l'exécute, le résultat revient dans messages[].
   participant U as Personne
   participant H as Harness
   participant M as Modèle
@@ -29,14 +28,14 @@ sequenceDiagram
   %% ctx: tools 150 Définition de read_file
   U->>H: Lis README.md et résume le projet
   %% ctx: user 15 Lis README.md et résume le projet
-  %% note: Le harness ajoute la demande à messages[]. Le modèle ne l’a pas encore vue.
+  %% note: Le harness ajoute la demande à messages[]. Le modèle ne l'a pas encore vue.
   H->>M: messages[] + définition des outils
   %% note: Le modèle reçoit le contexte. Il ne connaît pas le dépôt.
   M-->>H: tool_call call_1 : read_file("README.md")
   %% ctx: assistant 25 tool_call call_1 : read_file("README.md")
-  %% note: Écrire read_file(...) ne lit pas le fichier. Le modèle renvoie une demande d’outil avec un identifiant.
+  %% note: Écrire read_file(...) ne lit pas le fichier. Le modèle renvoie une demande d'outil avec un identifiant.
   H->>H: Contrôle de permission
-  %% note: Le harness valide les arguments et la permission avant d’exécuter.
+  %% note: Le harness valide les arguments et la permission avant d'exécuter.
   H->>T: read_file("README.md")
   T-->>H: Contenu du fichier
   %% ctx: tool 800 Résultat de call_1 : contenu de README.md
@@ -45,11 +44,11 @@ sequenceDiagram
   %% note: Le modèle ne garde rien entre deux appels. Le harness renvoie tout le contexte.
   M-->>H: Réponse finale
   %% ctx: assistant 180 Résumé du projet
-  %% note: Pas de nouvelle demande d’outil : la boucle s’arrête.
+  %% note: Pas de nouvelle demande d'outil : la boucle s'arrête.
   H-->>U: Résumé du projet
 ```
 
-Le harness tient un tableau `messages[]`. Chaque appel au modèle reçoit ce tableau en entier, avec la liste des outils disponibles. À la fin des deux tours, il contient :
+Le harness maintient un tableau `messages[]` et l'envoie en entier à chaque appel au modèle, accompagné de la liste des outils disponibles. À la fin des deux tours, ce tableau contient cinq entrées :
 
 ```json
 [
@@ -68,33 +67,35 @@ Le harness tient un tableau `messages[]`. Chaque appel au modèle reçoit ce tab
 ]
 ```
 
-Ce format est celui de Chat Completions, utilisé par OpenRouter et le mini-harness. L’API d’Anthropic et la Responses API d’OpenAI utilisent d’autres enveloppes. Le cycle reste le même.
+Ce format correspond à l'API Chat Completions utilisée par OpenRouter et par `mini-harness`. L'API d'Anthropic et la Responses API d'OpenAI emploient d'autres enveloppes JSON, mais la mécanique de boucle reste identique.
 
 ## Les deux règles de la boucle
 
-**Le message assistant garde ses `tool_calls`.** Sans lui, le modèle reçoit un résultat d’outil sans savoir qu’il l’a demandé. La plupart des API refusent alors la requête.
+Deux invariants maintiennent l'historique `messages[]` cohérent d'un tour à l'autre.
+
+D'abord, **le message assistant doit conserver ses `tool_calls`**. Si le harness oublie d'enregistrer la demande avant d'ajouter le résultat de l'outil, le modèle reçoit une observation qu'il n'a jamais demandée et la plupart des API rejettent la requête.
 
 ```typescript
 // Le message complet, avec ses tool_calls
 messages.push(turn.message);
 ```
 
-**Chaque appel reçoit un résultat avec le même identifiant.** `call_1` relie la demande à son observation. Quand le modèle demande trois outils dans le même tour, il reçoit trois résultats, chacun avec son `tool_call_id`.
+Ensuite, **chaque appel d'outil doit recevoir un résultat portant le même identifiant**. L'identifiant `call_1` relie une demande précise à son observation. Lorsque le modèle demande trois outils dans un même tour, le harness renvoie trois messages `role: "tool"`, chacun relié à son `tool_call_id`.
 
 ```typescript
 messages.push({ role: "tool", tool_call_id: toolUse.id, content: result });
 ```
 
-La condition de sortie vient du modèle : quand sa réponse ne contient plus de demande d’outil, il a terminé. Le harness ajoute ses propres limites, décrites plus bas.
+La sortie normale de la boucle vient du modèle : dès que sa réponse ne contient plus de `tool_calls`, il considère la tâche terminée. Le harness impose aussi ses propres garde-fous d'arrêt pour encadrer les dérives.
 
 ## Une erreur est aussi une observation
 
-Si `README.md` n’existe pas, le harness ne s’arrête pas. Il renvoie l’erreur comme résultat de l’outil. Le modèle peut alors chercher le fichier ailleurs, demander une précision ou expliquer l’échec. Il ne doit pas inventer le contenu.
+Si `README.md` n'existe pas, le harness ne plante pas et n'interrompt pas la session. Il renvoie simplement le message d'erreur comme résultat de l'outil, ce qui permet au modèle de changer de stratégie : explorer le dossier, demander une précision ou signaler l'absence du fichier sans inventer son contenu.
 
 ```animated
 sequenceDiagram
   accTitle: Un outil qui échoue
-  accDescr: L’erreur revient au modèle comme un résultat normal, et il change de stratégie.
+  accDescr: L'erreur revient au modèle comme un résultat normal, et il change de stratégie.
   participant H as Harness
   participant M as Modèle
   participant T as Outils
@@ -107,7 +108,7 @@ sequenceDiagram
   H->>T: read_file("README.md")
   T-->>H: Erreur : README.md introuvable
   %% ctx: tool 12 Erreur : README.md introuvable
-  %% note: Le harness renvoie l’erreur avec role: tool et tool_call_id: call_1. La boucle continue.
+  %% note: Le harness renvoie l'erreur avec role: tool et tool_call_id: call_1. La boucle continue.
   H->>M: messages[]
   M-->>H: tool_call call_2 : list_files(".")
   %% ctx: assistant 20 list_files(".")
@@ -126,7 +127,7 @@ sequenceDiagram
   %% ctx: assistant 180 Résumé du projet
 ```
 
-Jouez le rôle du harness. Le modèle demande `read_file("README.md")` et le fichier est absent. Le résultat à renvoyer est :
+Si tu joues le rôle du harness face à un appel `read_file("README.md")` sur un fichier absent, voici exactement le message que tu ajoutes à `messages[]` :
 
 ```json
 { "role": "tool", "tool_call_id": "call_1", "content": "Erreur : README.md introuvable" }
@@ -134,12 +135,12 @@ Jouez le rôle du harness. Le modèle demande `read_file("README.md")` et le fic
 
 ## La boucle complète
 
-Une mission réelle demande plusieurs tours. Chaque tour ajoute une demande d’outil et son résultat. Le contexte grandit jusqu’à la réponse finale. Cette vue place le harness au centre, parce que chaque message passe par lui : le modèle et les outils ne se parlent jamais directement.
+Une tâche réelle demande plusieurs tours. Chaque tour ajoute une demande d'outil et son résultat, ce qui fait grossir le contexte jusqu'à la réponse finale. Le harness reste au centre de chaque échange : le modèle et les outils ne communiquent jamais directement.
 
 ```animated loop
 sequenceDiagram
   accTitle: La boucle agentique
-  accDescr: Chaque tour ajoute une demande d’outil et son résultat. Le contexte grandit jusqu’à la réponse finale.
+  accDescr: Chaque tour ajoute une demande d'outil et son résultat. Le contexte grandit jusqu'à la réponse finale.
   participant U as Personne
   participant H as Harness
   participant M as Modèle
@@ -156,7 +157,7 @@ sequenceDiagram
     H->>T: read_file("price.js")
     T-->>H: 48 lignes
     %% ctx: tool 700 Contenu de price.js
-    %% note: Les résultats d’outils pèsent le plus lourd dans le contexte.
+    %% note: Les résultats d'outils pèsent le plus lourd dans le contexte.
     H->>M: messages[]
     %% note: Deuxième tour. Le contexte contient maintenant le fichier lu.
     M-->>H: tool_call edit_file("price.js", …)
@@ -175,14 +176,14 @@ sequenceDiagram
   H->>M: messages[]
   M-->>H: Réponse finale
   %% ctx: assistant 150 Diff et résultat des tests
-  %% note: Le modèle répond sans demander d’outil. Le harness arrête la boucle.
+  %% note: Le modèle répond sans demander d'outil. Le harness arrête la boucle.
   H-->>U: Diff et résultat des tests
 ```
 
-En pseudo-code, avec les limites que le modèle ne contrôle pas :
+En pseudo-code, la boucle intègre les limites que le modèle ne contrôle pas :
 
 ```text
-charger l’état de la session
+charger l'état de la session
 
 tant que le budget autorise une nouvelle étape :
   construire le contexte utile
@@ -191,53 +192,44 @@ tant que le budget autorise une nouvelle étape :
   si le modèle produit une réponse finale :
     valider et retourner la réponse
 
-  vérifier que l’action respecte la politique d’accès
-  exécuter l’outil dans l’environnement prévu
-  ajouter le résultat à l’état de la session
+  vérifier que l'action respecte la politique d'accès
+  exécuter l'outil dans l'environnement prévu
+  ajouter le résultat à l'état de la session
 
 demander une décision humaine ou arrêter la tâche
 ```
 
-## Conditions d’arrêt
+## Conditions d'arrêt
 
-La boucle s’arrête quand le modèle répond sans demander d’outil. Le harness en ajoute d’autres, parce qu’un modèle peut répéter la même action, rester bloqué sur une erreur ou accumuler des coûts :
+S'appuyer uniquement sur la décision du modèle pour arrêter la boucle est risqué : un modèle peut répéter la même commande, tourner en rond sur une erreur ou accumuler des coûts d'API. Le harness ajoute donc cinq conditions d'arrêt externes : un nombre maximal de tours, un budget de tokens ou de dépense, un délai maximal (*timeout*) par appel au modèle ou à un outil, un blocage en cas d'action interdite ou d'échecs répétés, et une pause pour validation humaine sur les opérations sensibles.
 
-- nombre maximal de tours
-- budget de tokens ou de coût atteint
-- délai dépassé pour un appel au modèle ou à un outil
-- action interdite ou échecs répétés
-- validation humaine nécessaire.
+Dans `mini-harness`, ces limites sont fixées à 15 tours, 120 secondes par appel au modèle et 60 secondes par outil. Au-delà de 15 tours, le programme s'arrête proprement avec le message `Arrêt propre: maximum de 15 tours dépassé.`
 
-Le mini-harness fixe 15 tours, 120 secondes par appel au modèle et 60 secondes par outil. Au-delà de 15 tours, il s’arrête avec le message `Arrêt propre: maximum de 15 tours dépassé.`
+## Le patron ReAct
 
-## ReAct
-
-[ReAct](https://arxiv.org/abs/2210.03629) (Yao et al., 2022) décrit cette alternance entre raisonnement, action et observation :
+Le patron [ReAct](https://arxiv.org/abs/2210.03629) (Yao et al., 2022) formalise cette alternance entre raisonnement (*Reasoning*), action (*Acting*) et observation :
 
 ```text
 Tour 1 : raisonnement → "Je dois lire ce fichier"
          action       → read_file("README.md")
          observation  → "# Mini harness…"
 
-Tour 2 : raisonnement → "J’ai ce qu’il faut"
+Tour 2 : raisonnement → "J'ai ce qu'il faut"
          réponse finale
 ```
 
-Dans un harness, on observe les demandes d’outil et les réponses. Le raisonnement interne du modèle n’est pas toujours visible, et le texte qu’il affiche ne reflète pas forcément son calcul.
+Dans un harness réel, on observe surtout les demandes d'outils et les réponses. Le raisonnement interne du modèle n'est pas toujours exposé, et le texte qu'il affiche avant un appel ne reflète pas nécessairement l'intégralité de son calcul.
 
-Une machine à états ou un graphe fixe une partie du chemin à l’avance. Une boucle ReAct laisse le modèle choisir la prochaine action. Les deux approches coexistent souvent dans le même système.
+Une machine à états ou un graphe fixe une partie du parcours à l'avance, alors qu'une boucle ReAct laisse le modèle choisir la prochaine action. En pratique, les deux approches se combinent souvent dans un même système : un workflow fixe encadre les grandes étapes, et une boucle ReAct traite les parties ouvertes.
 
-## Dans le code du mini-harness
+## Dans le code de mini-harness
 
-Toute la boucle tient dans `src/app/harness.ts`. Trois endroits suffisent pour la lire :
+Toute la boucle de `mini-harness` tient dans `src/app/harness.ts`. Trois passages résument son fonctionnement : la ligne `49` enregistre le message assistant complet avec ses `tool_calls` (`messages.push(turn.message)`), les lignes `79` à `83` ajoutent chaque résultat d'outil avec son `tool_call_id`, et la ligne `86` relance le tour suivant avec `continue`.
 
-| Ligne | Code | Rôle |
-| --- | --- | --- |
-| 49 | `messages.push(turn.message)` | Garder le message assistant et ses `tool_calls` |
-| 79 à 83 | `messages.push({ role: "tool", tool_call_id: toolUse.id, content: result })` | Ajouter chaque résultat avec son identifiant |
-| 86 | `continue` | Rappeler le modèle au tour suivant |
+<details class="course-details">
+<summary>Aller plus loin : rejouer les pannes de la boucle sans clé d'API</summary>
 
-La trace rejouable montre ce qui casse quand l’un de ces messages manque. Elle n’utilise ni réseau ni clé d’API :
+Le script `cours/demo-harness.ts` rejoue cinq scénarios sans réseau ni clé d'API pour montrer exactement ce qui casse lorsqu'un message manque dans `messages[]` :
 
 ```bash
 bun cours/demo-harness.ts normal          # la boucle complète
@@ -247,16 +239,24 @@ bun cours/demo-harness.ts tool-error      # fichier absent, puis récupération
 bun cours/demo-harness.ts max-turns       # arrêt par la limite de tours
 ```
 
-Avant chaque incident, demandez quel message va manquer dans `messages[]` et qui devait l’ajouter.
-
-Avec un vrai modèle, `--debug` affiche la requête avant chaque appel : options, outils disponibles et messages numérotés.
+Avant de lancer chaque incident, essaie de deviner quel message manque dans `messages[]` et quel composant (modèle ou harness) devait l'ajouter. Avec un vrai modèle, l'option `--debug` affiche la requête complète avant chaque appel :
 
 ```bash
 bun run index.ts --debug "Lis README.md et résume le projet"
 ```
 
-## Sources
+</details>
 
-- Yao et al., [ReAct: Synergizing Reasoning and Acting in Language Models](https://arxiv.org/abs/2210.03629), 2022
-- [Anthropic, "Building effective agents"](https://www.anthropic.com/engineering/building-effective-agents)
-- [OpenAI, guide du function calling](https://developers.openai.com/api/docs/guides/function-calling)
+## Exercice
+
+Choisis une application que tu utilises ou que tu aimerais créer, et imagine une tâche simple confiée à un agent (par exemple corriger un bug dans une fonction de calcul ou ajouter une route).
+
+1. Écris la suite des messages ajoutés à `messages[]` sur deux tours complets (un appel de lecture, un appel de test ou d'édition, puis la réponse finale), en précisant les rôles (`system`, `user`, `assistant`, `tool`) et les `tool_call_id`.
+2. Décris ce que le harness doit renvoyer si le premier outil échoue (fichier absent ou commande en erreur) pour permettre au modèle de récupérer sans halluciner.
+3. Choisis trois conditions d'arrêt adaptées à cette tâche (nombre de tours, délai maximal, validation humaine) et justifie chaque seuil.
+
+## À retenir
+
+1. La boucle agentique maintient un tableau `messages[]` renvoyé en entier à chaque appel : le harness doit y conserver le message assistant avec ses `tool_calls` et associer chaque résultat d'outil à son `tool_call_id`.
+2. Une erreur d'outil ne fait pas planter le harness : elle revient au modèle comme une observation normale (`role: "tool"`), ce qui lui permet d'ajuster sa stratégie au tour suivant.
+3. Comme un modèle peut tourner en rond ou accumuler des coûts, le harness complète la condition de sortie naturelle par des garde-fous externes (nombre maximal de tours, budget, délais et validations humaines).
