@@ -3,6 +3,8 @@ title: 'Méthodologie de projet numérique'
 order: 5
 publishedAt: "2026-09-23"
 updatedAt: "2026-12-10"
+theme: concevoir
+summary: "Trois façons de démarrer et d'organiser un projet numérique : une commande client, un projet personnel utilitaire ou un projet né d'une envie."
 ---
 
 # Méthodologie de projet numérique

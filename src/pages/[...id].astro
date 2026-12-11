@@ -3,18 +3,22 @@ import { pageUrl } from "../lib/urls";
 import { render } from "astro:content";
 import { getCourses } from "../lib/courses";
 import Lesson from "../layouts/Lesson.astro";
+import ChapterQuiz, { type ChapterQuizData } from "../components/ChapterQuiz.astro";
 import ChapterSummary, { type ChapterSummaryData } from "../components/ChapterSummary.astro";
+import quizzesRaw from "../data/chapter-quizzes.json";
 import summariesRaw from "../data/chapter-summaries.json";
 import { loadCoursePages } from "../lib/rag/corpus-files.mjs";
 import { empreinteCorps } from "../lib/rag/markdown.mjs";
 
 export async function getStaticPaths() {
   const { all } = await getCourses();
-  // Un résumé généré avant la dernière modification du chapitre n'est plus affiché.
+  // Un résumé ou quiz généré avant la dernière modification du chapitre n'est plus affiché.
   const summaries = summariesRaw as Record<string, ChapterSummaryData>;
+  const quizzes = quizzesRaw as Record<string, ChapterQuizData>;
   const hashes = new Map(loadCoursePages().map((p) => [p.id, empreinteCorps(p.md)]));
   const summaryOf = (id: string) =>
     summaries[id]?.hash === hashes.get(id) ? summaries[id] : undefined;
+  const quizOf = (id: string) => (quizzes[id]?.hash === hashes.get(id) ? quizzes[id] : undefined);
   return all.map((c) => {
     // Chapitre précédent / suivant dans le même cours (l'index compte comme premier)
     const course = c.id.split("/")[0];
@@ -24,22 +28,26 @@ export async function getStaticPaths() {
         (a, b) => Number(a.id !== course) - Number(b.id !== course) || a.data.order - b.data.order,
       );
     const i = siblings.indexOf(c);
-    // Position : l'index du cours est la présentation, les chapitres comptent à partir de 1
+    // Position : l'index du cours est la présentation et les annexes ne comptent pas, les chapitres
+    // comptent à partir de 1. n = 0 masque la position
+    const numbered = siblings.slice(1).filter((x) => !x.data.annexe);
     return {
       params: { id: c.id },
       props: {
         c,
         prev: siblings[i - 1],
         next: siblings[i + 1],
-        n: i,
-        total: siblings.length - 1,
+        n: numbered.indexOf(c) + 1,
+        total: numbered.length,
         chapterSummary: summaryOf(c.id),
+        chapterQuiz: quizOf(c.id),
+        isChapterPage: c.id !== course && !/(?:lexique|glossaire)$/.test(c.id),
       },
     };
   });
 }
 
-const { c, prev, next, n, total, chapterSummary } = Astro.props;
+const { c, prev, next, n, total, chapterSummary, chapterQuiz, isChapterPage } = Astro.props;
 const { Content, headings } = await render(c);
 const dateFormat = new Intl.DateTimeFormat("fr-FR", { dateStyle: "long", timeZone: "UTC" });
 ---
@@ -56,6 +64,7 @@ const dateFormat = new Intl.DateTimeFormat("fr-FR", { dateStyle: "long", timeZon
     </span>
   </p>
   {chapterSummary && <ChapterSummary pageId={c.id} summary={chapterSummary} />}
+  {isChapterPage && <ChapterQuiz pageId={c.id} pageTitle={c.data.title} quiz={chapterQuiz} />}
   <Content />
   {(prev || next) && (
     <nav class="pager" aria-label="Chapitres">

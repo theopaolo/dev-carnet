@@ -1,7 +1,7 @@
 // Règles de rédaction des cours modulaires, décrites dans REDACTION.md.
 // Un cours modulaire se découpe par parcours et alimente un RAG : chaque chapitre et chaque
 // section doivent se lire seuls. Les autres cours entrent dans la liste une fois relus.
-export const modularCourses = ["bdd", "agentic-coding"];
+export const modularCourses = ["bdd", "agentic-coding", "architecture-logicielle", "internet"];
 
 export const levels = ["fondamental", "approfondissement", "avancé"];
 
@@ -48,7 +48,7 @@ function bodyLines(md) {
 }
 
 // Retourne la liste des écarts : { line, message }
-export function checkPage(md, { index = false } = {}) {
+export function checkPage(md, { index = false, lexique = false, course = "" } = {}) {
   const errors = [];
   const report = (line, message) => errors.push({ line, message });
   const { fields } = frontmatter(md);
@@ -61,7 +61,21 @@ export function checkPage(md, { index = false } = {}) {
       if (pattern.test(plain)) report(number, message);
     }
   }
-  if (index) return errors;
+  if (lexique) return errors;
+  if (index) {
+    // Un accueil (index.md) ne doit pas répéter la liste des chapitres déjà affichée dans la sidebar
+    const chapterLink = course
+      ? new RegExp(`^\\s*(?:[-*]|\\d+\\.)\\s+\\[[^\\]]+\\]\\(\\/${course}\\/\\d{2}-[^)]+\\)`)
+      : /^\s*(?:[-*]|\d+\.)\s+\[[^\]]+\]\(\/[a-z0-9-]+\/\d{2}-[^)]+\)/;
+    const listedChapters = prose.filter((l) => chapterLink.test(l.text));
+    if (listedChapters.length >= 3) {
+      report(
+        listedChapters[0].number,
+        "l'accueil ne doit pas répéter la liste des chapitres déjà affichée dans la navigation",
+      );
+    }
+    return errors;
+  }
 
   if (!levels.includes(fields.niveau)) {
     report(1, `frontmatter niveau manquant ou invalide (${levels.join(", ")})`);

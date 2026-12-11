@@ -76,6 +76,15 @@ export const collections = {
         status: z.enum(["draft", "published"]).default("published"),
         // Sur l'index.md d'un cours : projet guidé, listé dans la section Ateliers de l'accueil
         atelier: z.boolean().default(false),
+        // Sur l'index.md d'un cours : groupe de l'accueil. Sans thème, le cours est listé en fin de page
+        theme: z.enum(["concevoir", "construire", "outils"]).optional(),
+        // Sur l'index.md d'un cours : présentation de l'accueil, 25 mots au plus. Sinon, le premier paragraphe
+        summary: z
+          .string()
+          .refine((s) => s.split(/\s+/).length <= 25, "25 mots au plus")
+          .optional(),
+        // Sur un chapitre : lexique, aide-mémoire, crédits. Hors numérotation, listé à part sur l'accueil
+        annexe: z.boolean().default(false),
         // Sur un chapitre : niveau de base, voir REDACTION.md
         niveau: z.enum(["fondamental", "approfondissement", "avancé"]).optional(),
       })

@@ -4,6 +4,7 @@ order: 10
 niveau: fondamental
 publishedAt: "2026-12-08"
 updatedAt: "2026-12-10"
+annexe: true
 ---
 
 # Lexique des bases de données

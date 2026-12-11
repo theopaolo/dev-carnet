@@ -3,6 +3,7 @@ title: 'Glossaire'
 order: 12
 publishedAt: "2026-10-15"
 updatedAt: "2026-10-16"
+annexe: true
 ---
 
 # Glossaire

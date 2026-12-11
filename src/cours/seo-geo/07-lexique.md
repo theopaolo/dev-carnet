@@ -3,6 +3,7 @@ title: 'Lexique'
 order: 7
 publishedAt: "2026-10-01"
 updatedAt: "2026-10-02"
+annexe: true
 ---
 
 # Lexique

@@ -8,11 +8,11 @@ document.querySelector("[data-theme-toggle]")?.addEventListener("click", () => {
   document.dispatchEvent(new Event("themechange"));
 });
 
-// Focus : une colonne, sans barre latérale ni sommaire, pour lire ou projeter. Mémorisé d'un chapitre à l'autre
+// Focus : une colonne, sans barre latérale ni sommaire, pour lire ou projeter. Mémorisé d'un chapitre à l'autre. Absent de l'accueil
 const present = document.querySelector("[data-present-toggle]");
 
-present.setAttribute("aria-pressed", String("present" in root.dataset));
-present.addEventListener("click", () => {
+present?.setAttribute("aria-pressed", String("present" in root.dataset));
+present?.addEventListener("click", () => {
   const on = !("present" in root.dataset);
   if (on) root.dataset.present = "";
   else delete root.dataset.present;

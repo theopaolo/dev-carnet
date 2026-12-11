@@ -5,6 +5,14 @@ export interface CourseGroup {
   chapters: CollectionEntry<"cours">[];
 }
 
+// Pages annexes d'un cours : construites hors de la collection (src/pages/<cours>/…), affichées
+// avec la barre latérale du cours et listées après ses chapitres
+export const coursePages: Record<string, { id: string; title: string }[]> = {
+  "architecture-logicielle": [
+    { id: "architecture-logicielle/carte", title: "Carte des architectures" },
+  ],
+};
+
 // Un cours = son index.md (id sans "/") et ses chapitres, triés par `order`.
 // Un cours sans chapitre est une fiche d'une page.
 // Un brouillon (status: draft sur l'index.md) est construit mais absent des listes :

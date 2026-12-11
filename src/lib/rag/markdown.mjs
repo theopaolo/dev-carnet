@@ -154,8 +154,10 @@ export function extraireParties(md, titreParDefaut) {
     } else if (atx) {
       fermer();
       const niveau = atx[1].length;
-      const propre = nettoyerLigne(atx[2]);
-      const slug = slugTitre(slugger, propre);
+      // "## Titre {#ancre}" : ancre imposée, pour les pages dont les ancres ne viennent pas du titre
+      const [, texteTitre, ancre] = atx[2].match(/^(.*?)(?:\s*\{#([\w-]+)\})?$/);
+      const propre = nettoyerLigne(texteTitre);
+      const slug = ancre ?? slugTitre(slugger, propre);
       if (niveau === 1 && !sectionTitle && propre === titre) {
         // Le H1 reprend le titre de la page : on ne crée pas de section redondante, mais le slugger
         // a bien consommé le H1 comme le fait rehype-heading-ids.

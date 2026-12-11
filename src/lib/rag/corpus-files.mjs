@@ -4,8 +4,10 @@
 //   et les `.md` à la racine de `src/cours/` ;
 // - résout `<!-- include ... -->` ;
 // - marque les cours `status: draft` avec `isDraft: true`.
+// Avec `annexes: true`, ajoute les pages construites hors de `src/cours/` (la carte des architectures).
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { basename, join } from "node:path";
+import { architectures, lignes } from "../../data/architectures.mjs";
 import { privateCourses } from "../private-courses.mjs";
 import { parseFrontMatter } from "./markdown.mjs";
 
@@ -21,11 +23,43 @@ function expandIncludes(md, root = COURS_ROOT) {
   });
 }
 
+// La carte des architectures (src/pages/architecture-logicielle/carte.astro) en Markdown :
+// une section par fiche, avec pour ancre l'id de la fiche, celui que la page affiche.
+function carteMarkdown() {
+  const fiches = architectures.map((a) => {
+    const ligne = lignes.find((l) => l.id === a.ligne);
+    return [
+      `## ${a.nom} {#${a.id}}`,
+      a.idee,
+      `Échelle : ${ligne.nom}. ${ligne.question}`,
+      `Origine : ${a.origine}.`,
+      `Les pièces : ${a.pieces}`,
+      `Comment elles se parlent : ${a.echanges}`,
+      `Ce qui est interdit : ${a.interdit}`,
+      `Utile quand : ${a.utile}`,
+      `Le piège : ${a.piege}`,
+      `Avec quoi la combiner : ${a.accords}`,
+      `À tester : ${a.exercice}`,
+      `Pour lire : ${a.lecture}`,
+    ].join("\n\n");
+  });
+  return `---\ntitle: "Carte des architectures"\n---\n\n${fiches.join("\n\n")}\n`;
+}
+
+const annexPages = [
+  {
+    id: "architecture-logicielle/carte",
+    course: "architecture-logicielle",
+    title: "Carte des architectures",
+    markdown: carteMarkdown,
+  },
+];
+
 /**
  * Retourne toutes les pages publiques + brouillons (hors cours privés et pages `hidden: true`),
  * triées par cours puis par `order`.
  */
-export function loadCoursePages({ root = COURS_ROOT, courseFilter } = {}) {
+export function loadCoursePages({ root = COURS_ROOT, courseFilter, annexes = false } = {}) {
   const entries = readdirSync(root, { recursive: true, encoding: "utf8" })
     .filter((rel) => {
       if (!rel.endsWith(".md")) return false;
@@ -66,6 +100,22 @@ export function loadCoursePages({ root = COURS_ROOT, courseFilter } = {}) {
       url: `/${id}/`,
       md,
     });
+  }
+
+  if (annexes) {
+    for (const { id, course, title, markdown } of annexPages) {
+      // Une annexe suit son cours : absente s'il est filtré, privé ou masqué
+      if (!courseMeta.has(course)) continue;
+      rawPages.push({
+        id,
+        course,
+        isIndex: false,
+        title,
+        order: 999,
+        url: `/${id}/`,
+        md: markdown(),
+      });
+    }
   }
 
   return rawPages

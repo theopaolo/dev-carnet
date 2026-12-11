@@ -3,6 +3,8 @@ title: 'Veille'
 order: 9
 publishedAt: "2026-09-23"
 updatedAt: "2026-12-10"
+theme: outils
+summary: "Des sources à suivre en sécurité, frontend, accessibilité, UX, bases de données et culture tech, avec des newsletters et des podcasts."
 ---
 
 # Veille

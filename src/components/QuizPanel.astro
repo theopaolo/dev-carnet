@@ -1,0 +1,106 @@
+---
+import { base } from "../lib/urls";
+interface Props {
+  courseId?: string;
+  pageId?: string;
+}
+const { courseId, pageId } = Astro.props;
+const isChapter = Boolean(pageId && courseId && pageId !== courseId);
+const suggestions =
+  courseId === "bdd"
+    ? [
+        "Le journal WAL et la reprise après panne",
+        "Index HNSW, IVF et quantification",
+        "MVCC et concurrence",
+      ]
+    : [
+        "Le journal WAL et les transactions",
+        "Architecture logicielle et découplage",
+        "Index, requêtes SQL et performance",
+      ];
+---
+
+<aside
+  class="quiz-panel"
+  id="quiz-panel"
+  aria-label="Quiz transversal"
+  hidden
+  data-quiz-api={`${base}/api/quiz`}
+  data-course-id={courseId}
+  data-page-id={pageId}
+>
+  <header class="ask-head">
+    <h2>Quiz transversal</h2>
+    <button type="button" class="button" data-quiz-reset hidden>
+      Nouveau quiz
+    </button>
+    <button type="button" class="button" data-quiz-close aria-label="Fermer le panneau de quiz">
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        aria-hidden="true"
+      >
+        <path d="M6 6l12 12M18 6 6 18" />
+      </svg>
+    </button>
+  </header>
+  <div class="quiz-body">
+    <div class="quiz-empty">
+      <p>
+        Choisissez un thème pour générer un quiz à la demande à partir des passages pertinents du
+        carnet. Chaque correction renvoie au passage exact qui la prouve.
+      </p>
+      <div class="quiz-suggestions" aria-label="Idées de thèmes">
+        {suggestions.map((theme) => (
+          <button type="button" class="quiz-chip" data-quiz-suggest={theme}>
+            {theme}
+          </button>
+        ))}
+      </div>
+    </div>
+    <div class="quiz-stage" data-quiz-panel-stage />
+  </div>
+  <form class="ask-form quiz-form" novalidate>
+    <textarea
+      rows="2"
+      placeholder="Thème du quiz (ex. : le WAL et les transactions)"
+      aria-label="Thème du quiz"
+    ></textarea>
+    <div class="ask-form-row">
+      <div class="quiz-controls">
+        {courseId ? (
+          <label class="ask-scope">
+            Dans
+            <select data-quiz-scope>
+              <option value="all" selected>
+                tous les cours
+              </option>
+              <option value="course">ce cours</option>
+              {isChapter && <option value="chapter">ce chapitre</option>}
+            </select>
+          </label>
+        ) : (
+          <span class="ask-scope">Dans tous les cours</span>
+        )}
+        <label class="ask-scope">
+          <select data-quiz-count aria-label="Nombre de questions">
+            <option value="4">4 questions</option>
+            <option value="5" selected>
+              5 questions
+            </option>
+            <option value="6">6 questions</option>
+          </select>
+        </label>
+      </div>
+      <button type="submit" class="ask-send" disabled>
+        Générer
+      </button>
+    </div>
+  </form>
+</aside>
+<script>
+  import "../scripts/quiz.js";
+</script>

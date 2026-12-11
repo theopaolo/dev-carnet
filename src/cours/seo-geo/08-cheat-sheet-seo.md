@@ -3,6 +3,7 @@ title: 'Annexe : cheat-sheet SEO'
 order: 8
 publishedAt: "2026-10-02"
 updatedAt: "2026-12-10"
+annexe: true
 ---
 
 # Annexe : cheat-sheet SEO

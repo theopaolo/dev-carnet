@@ -1,132 +1,181 @@
 ---
-title: 'ADR'
+title: "ADR"
 order: 6
+niveau: fondamental
 publishedAt: "2026-09-23"
 updatedAt: "2026-12-10"
 ---
 
 # ADR
 
-## Documenter les décisions techniques
+**Question du chapitre : comment consigner une décision d'architecture pour qu'une équipe comprenne encore ses raisons six mois plus tard ?**
 
-Michael Nygard a proposé les ADR (*Architecture Decision Records*) en 2011, dans un billet intitulé "[Documenting Architecture Decisions](https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions)". Il part d'un constat concret : les documents d'architecture volumineux sont difficiles à lire et à maintenir. Quand les raisons d'un choix ne sont pas écrites, une nouvelle équipe risque de le conserver ou de le remplacer sans connaître les contraintes auxquelles il répondait.
+Lorsqu'une nouvelle développeuse arrive sur un projet et découvre une base de données inattendue ou un découpage surprenant, le code lui montre comment le système fonctionne, jamais pourquoi il a été construit ainsi. Les discussions qui ont mené au choix ont disparu dans des fils de messagerie ou des réunions oubliées. Les **ADR** (*Architecture Decision Records*) répondent à ce problème par une méthode légère : un fichier court par décision, écrit en texte brut et versionné dans le même dépôt que le code.
 
-Nygard propose un fichier court par décision, stocké dans le dépôt avec le code. Le livre _Software Architecture: The Hard Parts_ (Ford, Richards, Sadalage, Dehghani, 2021) utilise aussi des ADR pour suivre les décisions prises au fil d'un projet.
+## Pourquoi les grands documents d'architecture échouent
 
-## Format d'un ADR
+Michael Nygard a formalisé les ADR en 2011 à partir d'un constat récurrent sur les projets logiciels : les dossiers d'architecture de cinquante pages rédigés au démarrage sont presque toujours abandonnés dès les premières semaines de développement. Ils demandent trop d'effort pour être mis à jour à chaque changement de cap, finissent par contredire le code réel et personne ne leur fait plus confiance.
+
+Un ADR inverse cette approche. Au lieu de maintenir un document global qui décrit l'état complet du système, l'équipe tient un journal chronologique de décisions courtes (une à deux pages au maximum), rangées dans un dossier du dépôt comme `docs/adr/` et numérotées dans l'ordre (`0001-`, `0002-`, `0003-`). Comme chaque fichier vit dans Git aux côtés du code, une même pull request peut modifier le logiciel et enregistrer la décision qui explique ce changement.
+
+## Anatomie d'un ADR complet
+
+Le modèle d'origine de Michael Nygard repose sur cinq éléments : un titre court, un statut, le contexte, la décision et les conséquences. En pratique, ajouter trois sections courtes (**contraintes et critères**, **hypothèses et preuves**, **alternatives considérées** et **réexamen**) rend la décision beaucoup plus facile à relire et à remettre en question le jour où le projet évolue.
+
+Voici un ADR complet rédigé pour **La Nef**, une salle de concerts associative de 450 places exploitée par deux développeurs.
 
 ```markdown
-# ADR-007 : SQLite comme base de données
----
-auteur: Théo
-domaine : backend
-status-validated : 2026-07-07
----
+# ADR-004 : Rendu hybride pour le site public et l'outil interne de La Nef
+
+- Statut : Accepté
+- Date : 2026-04-12
+- Auteurs : Camélia, Théo
+- Périmètre : frontend et rendu web
 
 ## Contexte
-L'outil de gestion des membres de l'association est utilisé depuis un seul poste et contient environ 400 enregistrements. L'association n'a pas d'administrateur système et ne souhaite pas maintenir un serveur de base de données. L'équipe connaît SQL.
+La Nef expose trois ensembles de pages aux besoins opposés : des pages fixes
+(accès, histoire, mentions légales) qui changent moins de dix fois par an,
+une programmation publique avec jauge de places qui reçoit des pics de 1 500
+requêtes en trois minutes à l'ouverture d'une vente, et un outil interne de
+production utilisé chaque jour par six permanents authentifiés. L'équipe compte
+deux développeurs qui maîtrisent TypeScript et ne dispose pas d'administrateur
+système dédié.
 
 ## Contraintes et critères
-Contraintes : la base reste sur la même machine que l'application et la sauvegarde doit pouvoir être réalisée sans administration de serveur.
-Critères : temps d'exploitation, facilité de sauvegarde, prise en charge des écritures observées et coût de migration.
+Contraintes : les pages de concerts doivent être indexables par les moteurs de
+recherche et affichables en moins d'une seconde sur réseau mobile 4G.
+Critères : temps du premier affichage, résistance aux pics de billetterie,
+simplicité d'exploitation et coût de maintenance pour deux personnes.
 
 ## Hypothèses et preuves
-L'association confirme qu'un seul poste utilise actuellement l'application. Le volume et la durée des écritures n'ont pas encore été mesurés. Le coût d'une migration vers PostgreSQL reste une hypothèse tant qu'un essai n'a pas validé le schéma et les requêtes.
+Les journaux de la saison passée (preuve) confirment un pic maximal de 920
+requêtes en trois minutes lors de l'ouverture d'un concert complet. L'objectif
+de 1 500 requêtes en trois minutes intègre une marge de croissance (hypothèse
+à revérifier après la rentrée d'automne).
 
 ## Décision
-Nous utilisons SQLite. La base tient dans un fichier et ne demande aucun serveur de base de données à installer ni à maintenir.
+Nous utilisons un rendu hybride : génération statique (SSG) pour les pages
+fixes, rendu serveur (SSR) avec cache HTTP de 30 secondes sur les pages de
+programmation publiques, et rendu côté client (CSR) pour l'outil interne de
+production. Les routes de réservation et de paiement restent en SSR sans cache.
 
 ## Alternatives considérées
-PostgreSQL auto-hébergé : prend en charge davantage d'écritures concurrentes, mais ajoute un serveur à administrer.
-Airtable ou autre SaaS : ne demande pas d'administration de serveur, mais stocke les données personnelles des membres chez un tiers. Cette option ne respecte pas la contrainte d'hébergement définie avec l'association.
+Application 100 % CSR (SPA) : hébergement très simple, mais premier affichage
+plus lent sur mobile et vérification SEO fragile pour les fiches concerts.
+Application 100 % SSR sans cache : fraîcheur absolue, mais charge CPU élevée
+au moment des pics de mise en vente et risque de saturation de la base.
 
 ## Conséquences
-Le déploiement ne nécessite pas de serveur de base de données. Une sauvegarde consiste à copier le fichier SQLite lorsque l'application n'écrit pas dedans.
-
-SQLite ne traite qu'une écriture à la fois par fichier. Des transactions courtes peuvent se succéder, mais une charge d'écriture soutenue peut produire de l'attente ou des erreurs de verrouillage.
+Positives : les pages fixes et la programmation encaissent un pic de trafic
+sans solliciter la base à chaque visite, et l'outil interne reste réactif.
+Négatives : trois politiques de cache et de déploiement cohabitent dans le
+même projet. Une erreur de configuration (par exemple lire un cookie de
+session dans un composant partagé) peut faire basculer une page statique ou
+mise en cache en SSR dynamique. Le nombre de places affiché sur la fiche
+concert peut avoir jusqu'à 30 secondes de retard avant l'entrée dans le tunnel
+de réservation.
 
 ## Réexamen
-L'association et l'équipe conviennent de rouvrir la décision si l'application doit accéder directement au fichier depuis plusieurs machines, si elle doit fonctionner sur plusieurs serveurs, ou si les mesures montrent que plus de 1 % des écritures dépassent 500 ms ou échouent à cause d'un verrou sur une période de sept jours.
+Nous rouvrons cette décision si les tests de charge montrent plus de 1 % de
+requêtes en erreur lors d'un pic de 1 500 requêtes en trois minutes, si le
+décalage de 30 secondes provoque des abandons répétés au panier, ou si
+l'équipe décide de séparer l'outil interne dans un dépôt indépendant.
 ```
 
-Le format de Nygard contient un titre, un statut, le contexte, la décision et ses conséquences. Les sections "alternatives considérées", "hypothèses et preuves" et "réexamen" n'en faisaient pas partie. Elles conservent les options écartées, l'incertitude restante et les conditions qui rendraient la décision caduque.
+Chaque section remplit une fonction précise. Le **contexte** pose les chiffres et les limites humaines sans jugement de valeur. Les **alternatives considérées** évitent qu'un collègue propose six mois plus tard une piste déjà écartée pour de bonnes raisons. Les **conséquences** assument explicitement ce que l'équipe perd. Enfin, la section **réexamen** fixe des seuils observables qui éviteront de débattre à l'intuition.
 
-## Version minimale
+## Adapter la taille au risque avec la version minimale
 
-Une petite décision peut tenir en quelques lignes.
+Un ADR n'a pas besoin de faire deux pages lorsque le choix reste circonscrit et peu risqué. Une décision sur une bibliothèque HTTP ou un outil de formatage tient très bien en dix lignes, à condition de conserver le contexte et au moins une conséquence négative.
 
 ```markdown
-# ADR-003 : fetch natif plutôt qu'Axios
+# ADR-003 : Utiliser fetch natif plutôt qu'Axios
+
+- Statut : Accepté
+- Date : 2026-03-18
 
 ## Contexte
-Application simple, navigateurs modernes uniquement.
+L'outil interne cible uniquement des navigateurs récents et Node.js 22 LTS,
+qui fournissent tous l'API fetch nativement.
 
 ## Décision
-Utiliser fetch natif pour les appels HTTP.
+Utiliser fetch natif enveloppé dans une petite fonction interne pour les appels
+à l'API de La Nef.
 
 ## Conséquences
-+ aucune dépendance supplémentaire à auditer et à mettre à jour
-+ API fournie par les navigateurs ciblés
-- gestion du JSON et des erreurs un peu plus verbeuse
++ Une dépendance externe en moins à auditer et à mettre à jour.
++ API standard connue de l'équipe et sans surpoids dans le bundle client.
+- Gestion des erreurs HTTP (statuts 4xx et 5xx) et des délais d'attente à
+  écrire nous-mêmes dans la fonction d'enveloppe.
 ```
 
-Adapte le niveau de détail aux effets de la décision : un choix de base de données peut demander une page, alors qu'un choix de bibliothèque tient souvent en dix lignes. Dans les deux cas, indique le contexte et au moins une conséquence négative.
+Dosée au risque réel de la décision, cette sobriété empêche l'écriture d'ADR de devenir une corvée bureaucratique. Un changement de base de données ou d'authentification mérite une page complète, alors qu'un choix de client HTTP tient en un écran.
 
-> Plus de modèles : [modèles d'ADR en français](https://github.com/architecture-decision-record/architecture-decision-record/tree/main/locales/fr/mod%C3%A8les)
+## Remplacer un ADR sans jamais le réécrire
 
-## Règles de rédaction et de suivi
+Une règle fondamentale gouverne le cycle de vie d'un ADR : **un ADR accepté ne se réécrit jamais quand l'équipe change d'avis**. Modifier l'ancien fichier effacerait les raisons pour lesquelles le système a fonctionné d'une certaine manière pendant des mois.
 
-### Remplacer un ADR sans effacer l'ancien
-
-Ne réécris pas un ADR accepté lorsqu'une décision change. Rédige un nouvel ADR, marque l'ancien comme remplacé et ajoute une référence vers son successeur. L'historique montre alors dans quel contexte chaque décision s'appliquait.
+Lorsque le contexte évolue et rend une décision caduque, l'équipe rédige un nouvel ADR avec un nouveau numéro, y décrit le nouveau contexte et le nouveau choix, puis passe le statut de l'ancien ADR à **Remplacé** en ajoutant un lien vers son successeur.
 
 ```mermaid
 stateDiagram-v2
-  accTitle: Cycle de vie d'un ADR
-  accDescr: Un ADR commence à l'état Proposé, puis passe à Accepté ou Rejeté après revue d'équipe. Un ADR accepté passe à l'état Remplacé lorsqu'un nouvel ADR prend sa place.
-  [*] --> Proposé
-  Proposé --> Accepté : revue d'équipe
-  Proposé --> Rejeté : revue d'équipe
-  Accepté --> Remplacé : un nouvel ADR le remplace
-  Remplacé --> [*]
+    accTitle: Cycle de vie d'un ADR
+    accDescr: Un ADR naît à l'état Proposé, puis passe à Accepté ou Rejeté après revue d'équipe. Un ADR accepté n'est pas réécrit : lorsqu'un choix change, un nouvel ADR le fait passer à l'état Remplacé.
+    [*] --> Proposé
+    Proposé --> Accepté : revue d'équipe
+    Proposé --> Rejeté : revue d'équipe
+    Accepté --> Remplacé : un nouvel ADR prend le relais
+    Remplacé --> [*]
 ```
 
-### Décrire le contexte
+<details class="course-details">
+<summary>Aller plus loin : exemple de remplacement entre deux ADR</summary>
 
-SQLite répond ici à un usage depuis un seul poste, avec environ 400 enregistrements et sans administrateur système. Un service qui reçoit de nombreuses écritures simultanées et exige une haute disponibilité poserait d'autres contraintes. Sans volume, mode d'accès, compétences disponibles et exigences d'exploitation, le nom de la technologie ne suffit pas à juger le choix.
+Imagine qu'une association culturelle ait d'abord adopté **ADR-002 : SQLite embarqué pour la gestion des adhérents** en 2025, parce que l'outil tournait sur un seul poste pour 400 membres sans administrateur système. Un an plus tard, l'association ouvre un portail web sur deux serveurs pour assurer la continuité pendant les mises à jour : le seuil de réexamen inscrit dans ADR-002 est franchi.
 
-### Rester court
+L'équipe crée alors **ADR-011 : Migrer vers PostgreSQL géré en France**, qui référence `Remplace : ADR-002`, détaille le plan de migration des données, le surcoût mensuel accepté et la simplification du déploiement multi-serveurs. Dans ADR-002, on change uniquement l'en-tête en `Statut : Remplacé par ADR-011`. Toute personne qui parcourt `docs/adr/` comprend en deux minutes pourquoi SQLite a existé, combien de temps il a suffi et quel fait précis a déclenché la migration.
 
-Nygard recommande une ou deux pages. Un format court réduit le temps de rédaction et permet de relire les décisions avec le code.
+</details>
 
-### Versionner les ADR avec le code
+## Rédiger et relire un ADR en équipe
 
-Range les fichiers Markdown dans un dossier comme `docs/adr/` et numérote-les (`001-`, `002-`). Le même historique relie alors une décision aux changements de code concernés.
+La valeur d'un dossier d'ADR se mesure à sa lisibilité pour quelqu'un qui n'a pas assisté aux discussions. Six habitudes de rédaction font toute la différence :
 
-### Nommer les conséquences négatives
+- **Chiffrer le contexte.** Écrire "l'application reçoit beaucoup de trafic" ne permet aucune vérification. Préciser "450 places, pic de 1 500 requêtes en trois minutes, deux développeurs" ancre immédiatement le choix dans la réalité.
+- **Rester concis.** Une à deux pages suffisent. Si un ADR s'étire sur cinq pages, il mélange probablement plusieurs décisions qui gagneraient à être séparées.
+- **Versionner avec le code.** Placer les fichiers dans `docs/adr/` relie directement chaque décision aux commits et aux pull requests qui la mettent en œuvre.
+- **Assumer au moins une conséquence négative.** Un ADR qui ne cite que des avantages traduit un manque de recul ou une analyse orientée pour défendre une préférence.
+- **Rendre l'incertitude visible.** Distinguer explicitement ce qui a été mesuré (preuve) de ce qui reste estimé (hypothèse), en précisant comment vérifier chaque hypothèse décisive.
+- **Poser un seuil de réexamen observable.** Éviter les formules vagues comme "si les performances se dégradent" au profit d'un signal concret ("si plus de 1 % des écritures dépassent 500 ms sur sept jours" ou "si le service passe sur plusieurs machines").
 
-Liste au moins un coût, une limite ou un risque. Si aucune conséquence négative n'apparaît, la comparaison des options est probablement incomplète.
+En équipe, un ADR se relit dans une pull request exactement comme du code. Les *conventional comments* (commentaires préfixés par leur intention) aident à garder une revue précise et constructive :
 
-### Rendre l'incertitude visible
+```text
+question: le seuil de 1 500 requêtes en trois minutes vient-il des journaux de
+la saison passée ou d'une hypothèse de l'équipe ?
 
-Sépare les faits observés des hypothèses. Pour chaque hypothèse qui peut changer la décision, indique la mesure, le test ou la personne qui permettra de la vérifier. Une estimation sans décomposition ni essai reste une hypothèse.
+issue (blocking): aucune conséquence négative n'est listée dans l'ADR, alors
+que le cache de 30 secondes crée un décalage sur le stock affiché.
 
-L'équipe peut relire un ADR dans la même pull request que le code concerné. Les *conventional comments* s'appliquent aussi à ce document :
+suggestion: mentionner explicitement le plan de migration si le nombre de
+serveurs passe à deux.
 
-```plaintext
-question: le seuil de 1 % sur sept jours vient-il d'un besoin validé ou d'une hypothèse de l'équipe ?
-
-issue (blocking): aucune conséquence négative listée, or tout choix a un coût. Qu'est-ce qu'on perd avec cette option ?
-
-praise: la section "Réexamen" donne des événements et une mesure observables.
+praise: les critères de réexamen sont mesurables et liés aux métriques réelles.
 ```
 
-Quand une revue de code soulève un choix structurant, par exemple "pourquoi un ORM ici ?", demande un ADR plutôt que de disperser la décision dans le fil de discussion de la pull request.
+Dès qu'une discussion dans une revue de code touche à un choix structurant (par exemple "pourquoi introduire un ORM ici ?"), demander un court ADR évite que la raison du choix reste enfouie dans un fil de commentaires impossible à retrouver trois mois plus tard.
 
-## Ressources
+## Exercice
 
-- Michael Nygard, "[Documenting Architecture Decisions](https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions)" (2011) : le billet d'origine, très court.
-- Ford, Richards, Sadalage, Dehghani, _Software Architecture: The Hard Parts_ (2021) : des ADR appliqués à un récit de projet.
-- Clements et al., _Documenting Software Architectures_ (SEI) : une méthode plus détaillée pour documenter une architecture.
-- Martin Fowler, [Architecture Decision Record](https://martinfowler.com/bliki/ArchitectureDecisionRecord.html).
-- SQLite, [Appropriate Uses For SQLite](https://www.sqlite.org/whentouse.html) : limites liées aux accès réseau et aux écritures concurrentes.
+Choisis une application que tu utilises ou que tu aimerais créer, puis rédige deux ADR distincts :
+
+1. Un **ADR minimal** (une dizaine de lignes) pour un choix ciblé et peu risqué, par exemple une bibliothèque utilitaire ou un outil de validation, comprenant le contexte, la décision, deux conséquences positives et au moins une conséquence négative.
+2. Un **ADR complet** (avec contexte chiffré, contraintes et critères, hypothèses et preuves, alternatives considérées, conséquences positives et négatives, et seuil de réexamen mesurable) pour une décision structurante comme la base de données, l'authentification ou le mode de rendu.
+
+Exemple de couple cohérent pour une librairie indépendante : `ADR-001` (complet) justifie le choix d'un monolithe modulaire avec PostgreSQL géré pour le catalogue et les commandes (seuil de réexamen : temps de réponse p95 supérieur à 400 ms pendant sept jours malgré l'indexation), et `ADR-002` (minimal) choisit un formatage natif des prix avec `Intl.NumberFormat` plutôt qu'une bibliothèque externe.
+
+## À retenir
+
+1. Un ADR consigne une décision d'architecture dans un fichier court, versionné avec le code, afin de préserver le contexte, les alternatives écartées et les raisons du choix dans la durée.
+2. Un ADR accepté ne se réécrit pas quand le contexte change : l'équipe crée un nouvel ADR qui remplace l'ancien et conserve ainsi l'historique complet des arbitrages.
+3. La qualité d'un ADR tient à quatre preuves de sérieux : un contexte chiffré, la séparation entre preuves et hypothèses, au moins une conséquence négative assumée et un seuil de réexamen observable.

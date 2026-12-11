@@ -188,7 +188,7 @@ const formaterExtraits = (retenus) =>
   retenus.map((c, i) => `[${i + 1}] ${c.titre}\n${c.texte}`).join("\n\n");
 
 /** Juge d'entailment adapté de Thot : vérifie que chaque passage prouve toute la phrase. */
-async function juger(modeles, affirmations, signal) {
+export async function juger(modeles, affirmations, signal) {
   if (!modeles.jugeActif || !modeles.soutenir || !affirmations.length) {
     return { soutenues: affirmations, erreurs: [], jugeIndisponible: false };
   }

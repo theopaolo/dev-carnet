@@ -3,6 +3,8 @@ title: 'SEO, GEO et GEA'
 order: 2.5
 publishedAt: "2026-10-01"
 updatedAt: "2026-12-10"
+theme: construire
+summary: "Les bases du référencement sur les moteurs de recherche et auprès des IA, et les corrections qu'un développeur peut apporter à une page."
 ---
 
 # SEO, GEO et GEA

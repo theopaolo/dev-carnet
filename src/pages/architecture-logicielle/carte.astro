@@ -1,0 +1,645 @@
+---
+import Lesson from "../../layouts/Lesson.astro";
+import { dessinerCroquis } from "../../lib/croquis.mjs";
+import { escapeHtml } from "../../lib/html.mjs";
+import { lignes, architectures } from "../../data/architectures.mjs";
+import { croquis } from "../../data/architectures-croquis.mjs";
+
+// Dans accords, [texte](#id) devient un lien vers une autre fiche
+const lierFiches = (texte: string) =>
+  escapeHtml(texte).replace(/\[([^\]]+)\]\(#([\w-]+)\)/g, '<a href="#$2">$1</a>');
+
+// Source Mermaid d'un schéma : le titre et la légende deviennent accTitle et accDescr
+const sourceMermaid = (source: string, titre: string, legende: string) => {
+  const [type, ...suite] = source.split("\n");
+  return [type, `    accTitle: ${titre}`, `    accDescr: ${legende}`, ...suite].join("\n");
+};
+
+const description =
+  "Vingt-quatre architectures logicielles rangées par échelle, avec pour chacune un croquis, ses règles, son piège, ses combinaisons et un exercice.";
+---
+
+<Lesson
+  title="Carte des architectures"
+  id="architecture-logicielle/carte"
+  description={description}
+>
+  <div class="carte">
+    <div class="carte-grille">
+      <header class="carte-tete">
+        <h1>Carte des architectures</h1>
+        <p class="carte-chapo">
+          Vingt-quatre architectures rangées par échelle. Chaque ligne du plan correspond à une
+          échelle du logiciel, et chaque station à une architecture. Une fiche montre les pièces, la
+          façon dont elles se parlent et ce qui est interdit.
+        </p>
+        <p class="carte-intro">
+          La plupart des exercices reprennent la même petite API de bibliothèque (livres, membres,
+          emprunts). Une fois construite en couches, tu peux la refaire en hexagonal ou en tranches
+          verticales et compter les fichiers que chaque changement touche.
+        </p>
+      </header>
+
+      <nav class="plan" id="plan" aria-label="Plan des architectures">
+        <p class="plan-vues">
+          <a class="button" href="#tableau">
+            Tableau
+          </a>
+        </p>
+        <div class="plan-lignes">
+          {lignes.map((ligne) => (
+            <div class="plan-ligne" data-l={ligne.id}>
+              <p class="plan-nom">{ligne.nom}</p>
+              <p class="plan-question">{ligne.question}</p>
+              <ol class="plan-voie">
+                {architectures
+                  .filter((a) => a.ligne === ligne.id)
+                  .map((a) => (
+                    <li>
+                      <a href={`#${a.id}`}>
+                        <span class="plan-station" />
+                        {a.nom}
+                      </a>
+                    </li>
+                  ))}
+              </ol>
+            </div>
+          ))}
+        </div>
+      </nav>
+
+      <div class="carte-vues">
+        {architectures.map((a, i) => {
+          const ligne = lignes.find((l) => l.id === a.ligne);
+          const schema = croquis[a.id];
+          const prev = architectures[i - 1];
+          const next = architectures[i + 1];
+          return (
+            <article class="vue fiche" id={a.id} data-l={a.ligne}>
+              <p class="fiche-ligne">
+                <span class="fiche-ligne-nom">{ligne.nom}</span>
+                {ligne.question}
+              </p>
+              <h2>
+                <span class="plan-station" />
+                {a.nom}
+              </h2>
+              <p class="fiche-origine">{a.origine}</p>
+              <p class="fiche-idee">{a.idee}</p>
+              {schema.mermaid ? (
+                <pre
+                  class="diagram"
+                  data-play={schema.play}
+                ><div class="mermaid">{sourceMermaid(schema.mermaid, a.nom, schema.legende)}</div></pre>
+              ) : (
+                <figure class="croquis">
+                  <Fragment set:html={dessinerCroquis(`croquis-${a.id}`, schema, a.ligne, a.nom)} />
+                  <figcaption>{schema.legende}</figcaption>
+                </figure>
+              )}
+              <dl>
+                <dt>Les pièces</dt>
+                <dd>{a.pieces}</dd>
+                <dt>Comment elles se parlent</dt>
+                <dd>{a.echanges}</dd>
+                <dt>Ce qui est interdit</dt>
+                <dd>{a.interdit}</dd>
+                <dt>Utile quand</dt>
+                <dd>{a.utile}</dd>
+                <dt>Le piège</dt>
+                <dd>{a.piege}</dd>
+                <dt>Avec quoi la combiner</dt>
+                <dd set:html={lierFiches(a.accords)} />
+              </dl>
+              <div class="fiche-exercice">
+                <h3>À tester</h3>
+                <p>{a.exercice}</p>
+              </div>
+              <p class="fiche-lecture">Pour lire : {a.lecture}</p>
+              <nav class="carte-pager" aria-label="Fiches voisines">
+                <p class="carte-pager-pos">
+                  Fiche {i + 1} sur {architectures.length}
+                  <button type="button" class="button" data-vers-plan hidden>
+                    Retour au plan
+                  </button>
+                </p>
+                {prev && (
+                  <a rel="prev" href={`#${prev.id}`} aria-keyshortcuts="p" data-l={prev.ligne}>
+                    <span class="carte-pager-label">
+                      Précédente <kbd aria-hidden="true">P</kbd>
+                    </span>
+                    <span class="carte-pager-titre">
+                      <span class="plan-station" />
+                      {prev.nom}
+                    </span>
+                  </a>
+                )}
+                {next && (
+                  <a rel="next" href={`#${next.id}`} aria-keyshortcuts="s" data-l={next.ligne}>
+                    <span class="carte-pager-label">
+                      Suivante <kbd aria-hidden="true">S</kbd>
+                    </span>
+                    <span class="carte-pager-titre">
+                      <span class="plan-station" />
+                      {next.nom}
+                    </span>
+                  </a>
+                )}
+              </nav>
+            </article>
+          );
+        })}
+
+        <section class="vue" id="tableau" aria-labelledby="tableau-titre">
+          <h2 id="tableau-titre">Tableau comparatif</h2>
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Architecture</th>
+                <th scope="col">Ce qui est interdit</th>
+                <th scope="col">Utile quand</th>
+              </tr>
+            </thead>
+            {lignes.map((ligne) => (
+              <tbody data-l={ligne.id}>
+                <tr>
+                  <th class="tableau-ligne" colspan="3" scope="rowgroup">
+                    {ligne.nom}
+                  </th>
+                </tr>
+                {architectures
+                  .filter((a) => a.ligne === ligne.id)
+                  .map((a) => (
+                    <tr>
+                      <th scope="row">
+                        <a href={`#${a.id}`}>{a.nom}</a>
+                      </th>
+                      <td>{a.interdit}</td>
+                      <td>{a.utile}</td>
+                    </tr>
+                  ))}
+              </tbody>
+            ))}
+          </table>
+        </section>
+      </div>
+    </div>
+  </div>
+</Lesson>
+
+<script>
+  import "../../scripts/carte.js";
+</script>
+
+<!-- Global : les croquis sont insérés en HTML brut, et le zoom les copie hors de la page -->
+<style is:global>
+  @layer components {
+    /* Stylo bleu et stylo rouge des croquis, une couleur par ligne du plan */
+    .carte {
+      --pen: #1f4fd1;
+      --red: #c4302b;
+      --amber: #a86a12;
+      --font-hand: "Kalam", "Comic Sans MS", "Chalkboard SE", cursive;
+      container-type: inline-size;
+    }
+
+    @media screen {
+      [data-theme="dark"] .carte {
+        --pen: #8fb0ff;
+        --red: #ff8f85;
+        --amber: #f0b45a;
+      }
+    }
+
+    .carte [data-l="1"] {
+      --line: var(--accent-stroke);
+    }
+    .carte [data-l="2"] {
+      --line: var(--pen);
+    }
+    .carte [data-l="3"] {
+      --line: var(--amber);
+    }
+    .carte [data-l="4"] {
+      --line: var(--store-stroke);
+    }
+
+    /* Format du carnet : la colonne de lecture, et le plan à la place du sommaire */
+    .page:has(> .content > .carte) {
+      grid-template-columns: minmax(0, 66rem);
+    }
+
+    html[data-present] .shell:not(.shell-home) .content > .carte:not(.diagram) {
+      max-width: none;
+    }
+
+    .carte-grille {
+      max-width: 48rem;
+      margin-inline: auto;
+    }
+
+    .carte-chapo {
+      font-size: 1.25rem;
+      line-height: 1.5;
+      color: var(--text-muted);
+    }
+
+    .carte-intro {
+      color: var(--text-muted);
+    }
+
+    .carte :is(a, button):focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    /* Station : un rond à l'encre de sa ligne, comme sur un plan de métro */
+    .plan-station {
+      flex: none;
+      display: inline-block;
+      width: 1.125rem;
+      height: 1.125rem;
+      background: var(--bg-page);
+      border: 4px solid var(--line, var(--text));
+      border-radius: 50%;
+    }
+
+    /* Plan : une voie verticale par ligne. Sous la largeur du carnet, il se pose sur du papier
+       quadrillé avant la fiche */
+    .plan {
+      --grid: color-mix(in srgb, var(--border) 45%, transparent);
+      margin: 28px 0 40px;
+      padding: 16px 14px 20px;
+      background-color: var(--bg-page);
+      background-image:
+        linear-gradient(var(--grid) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+      background-size: 14px 14px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+    }
+
+    .plan-vues {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0 0 20px;
+    }
+
+    .plan-vues [aria-current] {
+      color: var(--accent-text);
+      background: var(--accent-fill);
+      border-color: var(--accent-stroke);
+    }
+
+    .plan-lignes {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr));
+      gap: 24px 16px;
+    }
+
+    .plan-nom {
+      margin: 0;
+      font: 700 1.25rem/1.2 var(--font-hand);
+      color: var(--line);
+    }
+
+    .plan-question {
+      margin: 2px 0 0;
+      font-size: 0.875rem;
+      line-height: 1.45;
+      color: var(--text-muted);
+    }
+
+    .plan-voie {
+      position: relative;
+      margin: 8px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .plan-voie::before {
+      content: "";
+      position: absolute;
+      top: 14px;
+      bottom: 14px;
+      left: calc(6px + 0.4375rem);
+      width: 4px;
+      background: var(--line);
+      border-radius: 2px;
+    }
+
+    .plan-voie li {
+      margin: 0;
+    }
+
+    .plan-voie a {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 40px;
+      padding: 4px 8px 4px 6px;
+      font-size: 0.875rem;
+      line-height: 1.25;
+      color: var(--text-muted);
+      text-decoration: none;
+      border-radius: 6px;
+    }
+
+    .plan-voie a:hover {
+      color: var(--heading);
+    }
+
+    .plan-voie a:hover .plan-station,
+    .plan-voie [aria-current] .plan-station,
+    .carte-pager a:hover .plan-station {
+      background: var(--line);
+    }
+
+    /* Fiche affichée : la position courante du sommaire, avec la station pleine */
+    .plan-voie [aria-current] {
+      font-weight: 600;
+      color: var(--heading);
+      background: color-mix(in srgb, var(--line) 12%, transparent);
+    }
+
+    /* Une vue à la fois : la fiche visée par l'adresse, sinon la première. Sans script, les liens
+       du plan suffisent */
+    .vue {
+      display: grid;
+      gap: 14px;
+      align-content: start;
+    }
+
+    @media screen {
+      .vue:not(:target) {
+        display: none;
+      }
+      .carte:not(:has(.vue:target)) .vue:first-child {
+        display: grid;
+      }
+    }
+
+    :where(.vue) :is(h2, h3, h4, p, dl, dd, figure, table) {
+      margin: 0;
+    }
+
+    .vue h2 {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 0;
+      font-size: 1.75rem;
+      line-height: 1.2;
+      border: 0;
+    }
+
+    /* Fiche : une page de carnet, le croquis au milieu, l'exercice au stylo rouge */
+    .fiche-ligne {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 2px 12px;
+      font-size: 0.875rem;
+      line-height: 1.45;
+      color: var(--text-muted);
+    }
+
+    .fiche-ligne-nom {
+      font: 700 1.25rem/1.2 var(--font-hand);
+      color: var(--line);
+    }
+
+    .fiche h2 {
+      margin-top: -6px;
+    }
+
+    .fiche-origine,
+    .fiche-lecture {
+      font-size: 0.875rem;
+      line-height: 1.5;
+      color: var(--text-muted);
+    }
+
+    .fiche-origine {
+      margin-top: -6px;
+    }
+
+    .fiche-idee {
+      font-size: 1.1875rem;
+      line-height: 1.55;
+    }
+
+    .fiche .croquis {
+      margin: 6px 0;
+    }
+
+    .fiche dt:not(:first-child) {
+      margin-top: 12px;
+    }
+
+    .fiche dt {
+      font-weight: 700;
+      color: var(--heading);
+    }
+
+    .fiche-exercice {
+      display: grid;
+      gap: 2px;
+      margin-block: 6px;
+      color: var(--red);
+    }
+
+    .fiche-exercice h3 {
+      font: 700 1.25rem/1.2 var(--font-hand);
+      color: inherit;
+    }
+
+    .fiche-exercice p {
+      font: 400 1.1875rem/1.45 var(--font-hand);
+    }
+
+    /* Le texte posé sur une boîte teintée n'a pas besoin du liseré couleur papier */
+    .croquis text.in-box.in-box {
+      stroke: none;
+    }
+
+    /* Les schémas Mermaid ne sont pas numérotés : une seule fiche est affichée à la fois */
+    .fiche .diagram {
+      margin: 6px 0;
+    }
+
+    .fiche .diagram-caption .fig {
+      display: none;
+    }
+
+    /* Fiches voisines : le pager de fin de chapitre, avec la station de chaque fiche */
+    .carte-pager {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 18px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+    }
+
+    .carte-pager-pos {
+      grid-column: 1 / -1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.875rem;
+      color: var(--text-muted);
+    }
+
+    .carte-pager a {
+      display: grid;
+      gap: 2px;
+      padding: 10px 14px;
+      color: var(--node-text);
+      text-decoration: none;
+      background: var(--node-fill);
+      border: 1.25px solid var(--node-stroke);
+      border-radius: 6px;
+      box-shadow: 0 2px 0 var(--node-shadow);
+    }
+
+    .carte-pager a[rel="next"] {
+      grid-column: 2;
+      justify-items: end;
+    }
+
+    .carte-pager-label {
+      font-size: 0.8125rem;
+      color: var(--node-sub);
+    }
+
+    .carte-pager-titre {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+      line-height: 1.4;
+    }
+
+    .carte-pager kbd {
+      margin-left: 4px;
+      padding: 0 4px;
+      font:
+        0.6875rem "Roboto Mono",
+        monospace;
+      border: 1px solid var(--border-strong);
+      border-radius: 3px;
+    }
+
+    @media (hover: none) {
+      .carte-pager kbd {
+        display: none;
+      }
+    }
+
+    /* Tableau : une rubrique par ligne du plan */
+    #tableau table {
+      margin: 0;
+    }
+
+    #tableau th[scope="row"] {
+      font-size: inherit;
+      color: var(--heading);
+      border-bottom-color: var(--border);
+    }
+
+    #tableau tbody tr:last-child th {
+      border-bottom: 0;
+    }
+
+    #tableau th[scope="row"] a {
+      text-decoration-color: var(--line);
+      text-underline-offset: 4px;
+    }
+
+    #tableau .tableau-ligne {
+      padding-top: 20px;
+      font: 700 1.25rem/1.2 var(--font-hand);
+      color: var(--line);
+    }
+
+    .carte [hidden] {
+      display: none;
+    }
+
+    /* Largeur du carnet : le plan prend la colonne du sommaire et suit la lecture */
+    @container (min-width: 56rem) {
+      .carte-grille {
+        display: grid;
+        grid-template-columns: minmax(0, 48rem) 15rem;
+        column-gap: 48px;
+        align-items: start;
+        max-width: none;
+      }
+      .carte-tete,
+      .carte-vues {
+        grid-column: 1;
+      }
+      .plan {
+        grid-column: 2;
+        grid-row: 1 / span 2;
+        position: sticky;
+        top: 4.75rem;
+        max-height: calc(100vh - 6.25rem);
+        margin: 0;
+        padding: 0 0 0 12px;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        scrollbar-width: thin;
+        scrollbar-color: var(--border-strong) transparent;
+        background: none;
+        border: 0;
+        border-left: 1px solid var(--border);
+        border-radius: 0;
+      }
+      .plan-vues {
+        margin-bottom: 10px;
+      }
+      .plan-lignes {
+        display: block;
+      }
+      .plan-ligne + .plan-ligne {
+        margin-top: 8px;
+      }
+      .plan-nom {
+        font-size: 1.125rem;
+      }
+      .plan-question,
+      [data-vers-plan] {
+        display: none;
+      }
+      .plan-voie {
+        margin-top: 2px;
+      }
+      .plan-voie::before {
+        top: 12px;
+        bottom: 12px;
+      }
+      .plan-voie a {
+        min-height: 0;
+        padding-block: 3px;
+      }
+    }
+
+    @media print {
+      .plan,
+      .carte-pager {
+        display: none;
+      }
+      .vue {
+        margin-bottom: 24pt;
+      }
+      .fiche {
+        break-inside: avoid;
+      }
+    }
+  }
+</style>

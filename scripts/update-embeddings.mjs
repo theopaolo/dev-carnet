@@ -42,7 +42,7 @@ if (import.meta.main) {
   const vectors = reset ? {} : { ...existing.vectors };
   let dimensions = reset ? 0 : Number(existing.dimensions || 0);
 
-  const pages = loadCoursePages({ courseFilter: args.course });
+  const pages = loadCoursePages({ courseFilter: args.course, annexes: true });
   const pending = [];
   const seen = new Set();
 

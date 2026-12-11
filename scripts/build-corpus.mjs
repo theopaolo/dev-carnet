@@ -1,4 +1,4 @@
-// Construit `dist/corpus.sqlite3` (lecture seule en production) à partir de `src/cours/`
+// Construit `dist/corpus.sqlite3` (lecture seule en production) à partir de `src/cours/`, des pages annexes
 // et du cache de plongements `src/data/embeddings-cache.json`.
 // Aucun appel réseau : le build Docker reste déterministe.
 import { existsSync, mkdirSync, readFileSync, renameSync, rmSync } from "node:fs";
@@ -15,6 +15,7 @@ const ROOT = fileURLToPath(new URL("../", import.meta.url));
 const DEFAULT_OUT = resolve(ROOT, "dist/corpus.sqlite3");
 const EMBEDDINGS_CACHE = resolve(ROOT, "src/data/embeddings-cache.json");
 const SUMMARIES = resolve(ROOT, "src/data/chapter-summaries.json");
+const QUIZZES = resolve(ROOT, "src/data/chapter-quizzes.json");
 
 // Un cache illisible fait échouer le build : mieux vaut ça qu'une recherche sans vecteurs.
 const lireJson = (path, vide) => (existsSync(path) ? JSON.parse(readFileSync(path, "utf8")) : vide);
@@ -34,11 +35,13 @@ export function buildCorpus({
 
   const cache = lireJson(cachePath, { model: "", dimensions: 0, vectors: {} });
   const resumes = lireJson(SUMMARIES, {});
-  const pages = loadCoursePages({ courseFilter });
+  const quiz = lireJson(QUIZZES, {});
+  const pages = loadCoursePages({ courseFilter, annexes: true });
 
   let totalChunks = 0;
   let embeddedChunks = 0;
   const resumesPerimes = [];
+  const quizPerimes = [];
 
   db.exec("BEGIN");
   try {
@@ -67,6 +70,8 @@ export function buildCorpus({
 
       const resume = resumes[page.id];
       if (resume && resume.hash !== extracted.bodyHash) resumesPerimes.push(page.id);
+      const q = quiz[page.id];
+      if (q && q.hash !== extracted.bodyHash) quizPerimes.push(page.id);
 
       totalChunks += inserted.length;
       if (cache.model && cache.dimensions > 0) {
@@ -88,7 +93,14 @@ export function buildCorpus({
 
   db.close();
   renameSync(tmpPath, outPath);
-  return { pages: pages.length, chunks: totalChunks, embeddedChunks, resumesPerimes, outPath };
+  return {
+    pages: pages.length,
+    chunks: totalChunks,
+    embeddedChunks,
+    resumesPerimes,
+    quizPerimes,
+    outPath,
+  };
 }
 
 if (import.meta.main) {
@@ -100,6 +112,11 @@ if (import.meta.main) {
   if (res.resumesPerimes.length) {
     console.warn(
       `Résumés masqués car le chapitre a changé depuis (npm run summaries) : ${res.resumesPerimes.join(", ")}`,
+    );
+  }
+  if (res.quizPerimes.length) {
+    console.warn(
+      `Quiz statiques masqués car le chapitre a changé depuis (npm run quizzes) : ${res.quizPerimes.join(", ")}`,
     );
   }
 }

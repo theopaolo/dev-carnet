@@ -3,6 +3,8 @@ title: "SQL et ORM"
 order: 4.5
 publishedAt: "2026-10-30"
 updatedAt: "2026-12-10"
+theme: construire
+summary: "Partir des tables et du SQL brut pour comprendre ce qu'un ORM automatise, vérifier ses requêtes, gérer ses migrations et repérer ses limites."
 ---
 
 # SQL et ORM

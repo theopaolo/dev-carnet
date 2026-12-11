@@ -62,8 +62,20 @@ test("la question d'ouverture et les trois phrases à retenir sont exigées", ()
   assert.equal(checkPage(md).length, 2);
 });
 
-test("l'accueil d'un cours n'est contrôlé que pour les expressions interdites", () => {
-  assert.deepEqual(checkPage("# Cours\n\nTexte.", { index: true }), []);
+test("l'accueil d'un cours n'est contrôlé que pour les expressions interdites et les listes de chapitres", () => {
+  assert.deepEqual(
+    checkPage("# Cours\n\nTexte.\n\n- [Doc](https://example.com)", { index: true }),
+    [],
+  );
+  const sidebarDump = [
+    "# Cours",
+    "",
+    "1. [Un](/demo/01-un/)",
+    "2. [Deux](/demo/02-deux/)",
+    "3. [Trois](/demo/03-trois/)",
+  ].join("\n");
+  assert.match(messages(sidebarDump, { index: true, course: "demo" })[0], /navigation/);
+  assert.deepEqual(checkPage("# Lexique\n\n| Terme | Sens |", { lexique: true }), []);
 });
 
 test("les liens internes gardent leur ancre", () => {

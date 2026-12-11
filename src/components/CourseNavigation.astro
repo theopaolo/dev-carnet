@@ -1,5 +1,5 @@
 ---
-import type { CourseGroup } from "../lib/courses";
+import { coursePages, type CourseGroup } from "../lib/courses";
 import { base, pageUrl } from "../lib/urls";
 import Pocket from "./Pocket.astro";
 interface Props {
@@ -28,6 +28,13 @@ const { id, group, sheets, navLabel } = Astro.props;
           <li>
             <a href={pageUrl(c.id)} aria-current={c.id === id ? "page" : undefined}>
               {c.data.title}
+            </a>
+          </li>
+        ))}
+        {(coursePages[group.course.id] ?? []).map((page) => (
+          <li>
+            <a href={pageUrl(page.id)} aria-current={page.id === id ? "page" : undefined}>
+              {page.title}
             </a>
           </li>
         ))}

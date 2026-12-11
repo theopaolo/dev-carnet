@@ -3,7 +3,7 @@ title: "La boucle agentique"
 order: 3
 niveau: fondamental
 publishedAt: "2026-09-23"
-updatedAt: "2026-12-10"
+updatedAt: "2026-12-11"
 ---
 
 # La boucle agentique
@@ -12,13 +12,13 @@ updatedAt: "2026-12-10"
 
 Derrière un terminal, un IDE ou une application web, tous les agents de code exécutent la même boucle : appeler le modèle, exécuter l'outil demandé, ajouter son résultat au contexte et rappeler le modèle jusqu'à obtenir une réponse finale. Comprendre ce cycle message par message permet de diagnostiquer la majorité des pannes d'un agent.
 
-## Deux tours de function calling
+## Deux tours de tool calling
 
 Prenons la demande `"Lis README.md et résume le projet"`. Le harness a besoin de deux appels successifs au modèle : le premier renvoie une demande d'outil, et le second produit la réponse finale une fois le fichier lu. Avance pas à pas dans le diagramme et arrête-toi avant le retour de l'outil pour observer ce que le modèle sait à chaque instant.
 
 ```animated
 sequenceDiagram
-  accTitle: Deux tours de function calling
+  accTitle: Deux tours de tool calling
   accDescr: Le modèle demande un outil, le harness l'exécute, le résultat revient dans messages[].
   participant U as Personne
   participant H as Harness
@@ -80,13 +80,30 @@ D'abord, **le message assistant doit conserver ses `tool_calls`**. Si le harness
 messages.push(turn.message);
 ```
 
-Ensuite, **chaque appel d'outil doit recevoir un résultat portant le même identifiant**. L'identifiant `call_1` relie une demande précise à son observation. Lorsque le modèle demande trois outils dans un même tour, le harness renvoie trois messages `role: "tool"`, chacun relié à son `tool_call_id`.
+Ensuite, **chaque appel d'outil doit recevoir un résultat portant le même identifiant**. L'identifiant `call_1` relie une demande précise à son observation. Lorsque le modèle demande trois outils dans un même tour, le harness renvoie trois messages `role: "tool"`, chacun relié à son `tool_call_id`. Si un résultat manque, l'API refuse aussi la requête suivante.
 
 ```typescript
-messages.push({ role: "tool", tool_call_id: toolUse.id, content: result });
+messages.push({ role: "tool", tool_call_id: toolCall.id, content: result });
 ```
 
-La sortie normale de la boucle vient du modèle : dès que sa réponse ne contient plus de `tool_calls`, il considère la tâche terminée. Le harness impose aussi ses propres garde-fous d'arrêt pour encadrer les dérives.
+La sortie normale de la boucle vient du modèle : dès que sa réponse ne contient plus de `tool_calls`, il considère la tâche terminée. Le harness ne devine pas cet état à partir du texte. L'API le lui donne dans un champ dédié, `finish_reason` dans Chat Completions et `stop_reason` dans l'API d'Anthropic :
+
+| Valeur renvoyée | Sens | Réaction du harness |
+| --- | --- | --- |
+| `tool_calls` (`tool_use` chez Anthropic) | Le modèle demande un ou plusieurs outils | Exécuter les outils, ajouter les résultats, rappeler le modèle |
+| `stop` (`end_turn`) | Le modèle a terminé sa réponse | Sortir de la boucle et rendre la réponse |
+| `length` (`max_tokens`) | La réponse a été coupée par la limite de tokens de sortie | Ne pas la traiter comme finale : relancer avec une limite plus haute ou signaler l'échec |
+
+`mini-harness` normalise ces valeurs en deux états, `tool_use` et `end_turn`, quel que soit le modèle choisi sur OpenRouter. Le harness impose enfin ses propres garde-fous d'arrêt pour encadrer les dérives.
+
+<details class="course-details">
+<summary>Aller plus loin : appels parallèles et raisonnement entrelacé</summary>
+
+Un modèle peut demander plusieurs outils dans un même message, par exemple lire `src/price.ts` et `src/price.test.ts` d'un coup. Le message assistant porte alors un tableau `tool_calls` de deux entrées, et le harness renvoie deux messages `role: "tool"` avant de rappeler le modèle. Le harness peut exécuter deux lectures en parallèle, mais il exécute deux écritures sur le même fichier l'une après l'autre. Certaines API laissent désactiver ce comportement (`parallel_tool_calls: false` chez OpenAI).
+
+Les modèles de raisonnement ajoutent une contrainte. Avec la réflexion étendue d'Anthropic, le message assistant contient des blocs `thinking` avant ses appels d'outils, et le harness doit les renvoyer tels quels, signature comprise, au tour suivant. S'il les retire, l'API rejette la requête ou le modèle perd le fil de son raisonnement entre deux outils. Cette règle s'ajoute aux deux invariants de la boucle : on conserve le message assistant complet, sans le nettoyer.
+
+</details>
 
 ## Une erreur est aussi une observation
 
@@ -135,7 +152,7 @@ Si tu joues le rôle du harness face à un appel `read_file("README.md")` sur un
 
 ## La boucle complète
 
-Une tâche réelle demande plusieurs tours. Chaque tour ajoute une demande d'outil et son résultat, ce qui fait grossir le contexte jusqu'à la réponse finale. Le harness reste au centre de chaque échange : le modèle et les outils ne communiquent jamais directement.
+Une tâche réelle demande plusieurs tours. Chaque tour ajoute une demande d'outil et son résultat, ce qui fait grossir le contexte jusqu'à la réponse finale. Le harness reste au centre de chaque échange : le modèle et les outils ne communiquent jamais directement. Les outils côté serveur, comme la recherche web hébergée par le fournisseur, font exception : l'API les exécute sans passer par le harness.
 
 ```animated loop
 sequenceDiagram
@@ -147,22 +164,22 @@ sequenceDiagram
   participant T as Outils
   %% ctx: system 1200 Prompt système
   %% ctx: tools 600 Définitions de read_file, edit_file, bash
-  U->>H: Corrige formatPrice pour les montants négatifs
+  U->>H: Dans Comptoir, corrige formatPrice pour les montants négatifs
   %% ctx: user 40 Corrige formatPrice pour les montants négatifs
   loop Tant que le modèle demande un outil
     H->>M: messages[]
     %% note: Premier tour. Le modèle ne connaît que la mission et la liste des outils.
-    M-->>H: tool_call read_file("price.js")
-    %% ctx: assistant 25 read_file("price.js")
-    H->>T: read_file("price.js")
+    M-->>H: tool_call read_file("src/price.ts")
+    %% ctx: assistant 25 read_file("src/price.ts")
+    H->>T: read_file("src/price.ts")
     T-->>H: 48 lignes
-    %% ctx: tool 700 Contenu de price.js
+    %% ctx: tool 700 Contenu de src/price.ts
     %% note: Les résultats d'outils pèsent le plus lourd dans le contexte.
     H->>M: messages[]
     %% note: Deuxième tour. Le contexte contient maintenant le fichier lu.
-    M-->>H: tool_call edit_file("price.js", …)
-    %% ctx: assistant 120 edit_file("price.js", …)
-    H->>T: edit_file("price.js", …)
+    M-->>H: tool_call edit_file("src/price.ts", …)
+    %% ctx: assistant 120 edit_file("src/price.ts", …)
+    H->>T: edit_file("src/price.ts", …)
     T-->>H: Fichier modifié
     %% ctx: tool 40 Diff appliqué
     H->>M: messages[]
@@ -207,6 +224,8 @@ Dans `mini-harness`, ces limites sont fixées à 15 tours, 120 secondes par appe
 
 ## Le patron ReAct
 
+*Approfondissement*
+
 Le patron [ReAct](https://arxiv.org/abs/2210.03629) (Yao et al., 2022) formalise cette alternance entre raisonnement (*Reasoning*), action (*Acting*) et observation :
 
 ```text
@@ -224,7 +243,9 @@ Une machine à états ou un graphe fixe une partie du parcours à l'avance, alor
 
 ## Dans le code de mini-harness
 
-Toute la boucle de `mini-harness` tient dans `src/app/harness.ts`. Trois passages résument son fonctionnement : la ligne `49` enregistre le message assistant complet avec ses `tool_calls` (`messages.push(turn.message)`), les lignes `79` à `83` ajoutent chaque résultat d'outil avec son `tool_call_id`, et la ligne `86` relance le tour suivant avec `continue`.
+*Approfondissement*
+
+Toute la boucle de [mini-harness](https://github.com/theopaolo/miniharness) tient dans la fonction `runHarness` de `src/app/harness.ts`. Trois passages résument son fonctionnement : l'enregistrement du message assistant complet (`messages.push(turn.message)`), l'ajout de chaque résultat d'outil avec son `tool_call_id`, et le `continue` qui relance le tour suivant. `mini-harness` n'a pas d'outil d'édition : il écrit seulement des livrables dans `documents/`. La page sur [les outils d'édition de fichiers](/agentic-coding/03-outils-edition/) montre comment les vrais harnesses modifient un fichier et pourquoi ces outils échouent.
 
 <details class="course-details">
 <summary>Aller plus loin : rejouer les pannes de la boucle sans clé d'API</summary>
@@ -249,11 +270,30 @@ bun run index.ts --debug "Lis README.md et résume le projet"
 
 ## Exercice
 
-Choisis une application que tu utilises ou que tu aimerais créer, et imagine une tâche simple confiée à un agent (par exemple corriger un bug dans une fonction de calcul ou ajouter une route).
+Dans **Comptoir**, la boutique en ligne d'une librairie indépendante, un agent doit corriger `formatPrice` dans `src/price.ts` pour que `formatPrice(-150)` renvoie `"-1,50 €"` au lieu de `"-2,-50 €"`. Tu peux aussi imaginer une tâche équivalente sur une application que tu utilises ou que tu aimerais créer.
 
-1. Écris la suite des messages ajoutés à `messages[]` sur deux tours complets (un appel de lecture, un appel de test ou d'édition, puis la réponse finale), en précisant les rôles (`system`, `user`, `assistant`, `tool`) et les `tool_call_id`.
-2. Décris ce que le harness doit renvoyer si le premier outil échoue (fichier absent ou commande en erreur) pour permettre au modèle de récupérer sans halluciner.
-3. Choisis trois conditions d'arrêt adaptées à cette tâche (nombre de tours, délai maximal, validation humaine) et justifie chaque seuil.
+1. Écris la suite des messages ajoutés à `messages[]` pour deux appels d'outils (une lecture, puis une édition) suivis de la réponse finale, en précisant les rôles et les `tool_call_id`.
+2. Décris ce que le harness doit renvoyer si la lecture échoue parce que le fichier s'appelle en réalité `src/money/price.ts`.
+3. Choisis trois conditions d'arrêt adaptées à cette tâche et justifie chaque seuil.
+
+<details class="course-details">
+<summary>Exemple de réponse attendue (auto-vérification)</summary>
+
+```text
+system    : prompt système du harness
+user      : Corrige formatPrice pour que formatPrice(-150) renvoie "-1,50 €"
+assistant : tool_calls [call_1 read_file("src/price.ts")]
+tool      : tool_call_id call_1, contenu de src/price.ts
+assistant : tool_calls [call_2 edit_file("src/price.ts", …)]
+tool      : tool_call_id call_2, "Fichier modifié"
+assistant : réponse finale avec le diff
+```
+
+Si la lecture échoue, le harness ajoute `{ "role": "tool", "tool_call_id": "call_1", "content": "Erreur : src/price.ts introuvable" }`. Le modèle peut alors chercher la fonction avec `grep` ou lister `src/` au lieu d'inventer le contenu du fichier.
+
+Trois seuils raisonnables pour un correctif d'une fonction : 10 tours (au-delà, l'agent tourne en rond sur une tâche aussi petite), 120 secondes par appel au modèle et une confirmation humaine avant toute commande autre que `npm test`.
+
+</details>
 
 ## À retenir
 

@@ -3,6 +3,8 @@ title: "Bases de données"
 order: 6
 publishedAt: "2026-12-01"
 updatedAt: "2026-12-10"
+theme: construire
+summary: "Choisir où et comment stocker les données : ce que fait un moteur, les familles de bases, la réplication et le local-first."
 ---
 
 # Bases de données

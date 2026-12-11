@@ -3,6 +3,8 @@ title: "Documenter son projet web"
 order: 0
 publishedAt: "2026-09-23"
 updatedAt: "2026-09-25"
+theme: concevoir
+summary: "Documenter un projet web déjà développé, pour qu'une autre personne puisse le lancer, le comprendre et le modifier sans explications à l'oral."
 ---
 
 # Documenter son projet web

@@ -3,6 +3,8 @@ title: 'Le RGPD pour les développeurs et développeuses'
 order: 7
 publishedAt: "2026-09-23"
 updatedAt: "2026-12-10"
+theme: concevoir
+summary: "Concevoir une application qui traite les données personnelles de façon transparente, sécurisée et proportionnée, avec des repères sur l'AI Act."
 ---
 
 # Le RGPD pour les développeurs et développeuses

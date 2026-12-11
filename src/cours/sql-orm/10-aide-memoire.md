@@ -3,6 +3,7 @@ title: "Aide-mémoire SQL et ORM"
 order: 10
 publishedAt: "2026-10-30"
 updatedAt: "2026-12-10"
+annexe: true
 ---
 
 # Aide-mémoire SQL et ORM

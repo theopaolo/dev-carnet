@@ -1,12 +1,13 @@
 ---
 import type { MarkdownHeading } from "astro";
-import { getCourses, intro } from "../lib/courses";
+import { coursePages, getCourses, intro } from "../lib/courses";
 import { pageUrl } from "../lib/urls";
 import { readGlossary } from "../lib/glossary.mjs";
 import PageHead from "../components/PageHead.astro";
 import SiteHeader from "../components/SiteHeader.astro";
 import SearchDialog from "../components/SearchDialog.astro";
 import AskPanel from "../components/AskPanel.astro";
+import QuizPanel from "../components/QuizPanel.astro";
 import CourseNavigation from "../components/CourseNavigation.astro";
 import TableOfContents from "../components/TableOfContents.astro";
 import "../styles/theme.css";
@@ -22,6 +23,9 @@ const { title, id = "", headings = [], description } = Astro.props;
 const { all, groups, sheets } = await getCourses();
 const page = all.find((entry) => entry.id === id);
 const course = all.find((entry) => entry.id === id.split("/")[0]);
+// Une page annexe (coursePages) est indexée comme un chapitre (src/lib/rag/corpus-files.mjs)
+const annexe = coursePages[course?.id ?? ""]?.some((entry) => entry.id === id);
+const pageId = page || annexe ? id : undefined;
 const group = groups.find((group) => group.course === course && group.chapters.length > 0);
 const glossary = group?.chapters.find((entry) => /(?:lexique|glossaire)$/.test(entry.id));
 const definitions = glossary && glossary.id !== id ? await readGlossary(glossary.body ?? "") : [];
@@ -48,11 +52,7 @@ const summary = text.length > 200 ? text.slice(0, cutoff > 0 ? cutoff : 199) + "
       navLabel={navLabel}
       printUrl={group && pageUrl(`${group.course.id}/imprimer`)}
     />
-    <SearchDialog
-      courseUrl={course && pageUrl(course.id)}
-      courseId={course?.id}
-      pageId={id || undefined}
-    />
+    <SearchDialog courseUrl={course && pageUrl(course.id)} courseId={course?.id} pageId={pageId} />
     <div class:list={["shell", !id && "shell-home"]}>
       {id && <CourseNavigation id={id} group={group} sheets={sheets} navLabel={navLabel} />}
       <div class="page">
@@ -74,7 +74,8 @@ const summary = text.length > 200 ? text.slice(0, cutoff > 0 ? cutoff : 199) + "
         {toc.length > 0 && <TableOfContents headings={toc} />}
       </div>
     </div>
-    <AskPanel courseId={course?.id} pageId={id || undefined} />
+    <AskPanel courseId={course?.id} pageId={pageId} />
+    <QuizPanel courseId={course?.id} pageId={pageId} />
     <div hidden>
       {definitions.map((entry, i) => (
         <span id={`definition-${i}`} data-glossary-terms={JSON.stringify(entry.terms)}>

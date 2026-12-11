@@ -1,0 +1,89 @@
+---
+import { pageUrl } from "../lib/urls";
+
+export interface QuizQuestion {
+  question: string;
+  choices: string[];
+  answer: number;
+  explanation: string;
+  sectionTitle?: string;
+  sectionSlug?: string;
+  pageTitle?: string;
+  url?: string;
+  quote: string;
+  prefix?: string;
+  suffix?: string;
+}
+
+export interface ChapterQuizData {
+  hash: string;
+  questions: QuizQuestion[];
+}
+
+interface Props {
+  pageId: string;
+  pageTitle: string;
+  quiz?: ChapterQuizData;
+}
+
+const { pageId, pageTitle, quiz } = Astro.props;
+const staticQuestions =
+  quiz?.questions?.map((q) => ({
+    ...q,
+    pageTitle,
+    url: pageUrl(pageId, q.sectionSlug || ""),
+  })) ?? [];
+const hasStatic = staticQuestions.length > 0;
+---
+
+<div class="chapter-quiz-wrap">
+  <div class="chapter-quiz-bar cluster" role="group" aria-label="Quiz de révision">
+    {hasStatic ? (
+      <button
+        type="button"
+        class="button chapter-quiz-btn"
+        data-chapter-quiz-toggle
+        aria-expanded="false"
+        aria-controls="chapter-quiz-box"
+      >
+        <span class="chapter-quiz-kicker">Quiz</span>
+        <span>Quiz du chapitre</span>
+        <span class="chapter-quiz-count">{staticQuestions.length} questions</span>
+      </button>
+    ) : (
+      <button
+        type="button"
+        class="button chapter-quiz-btn"
+        data-chapter-quiz-live
+        data-chapter-title={pageTitle}
+        title="Générer un quiz sur ce chapitre"
+      >
+        <span class="chapter-quiz-kicker">Quiz</span>
+        <span>Quiz du chapitre</span>
+      </button>
+    )}
+    <button
+      type="button"
+      class="button chapter-quiz-transversal quiz-open"
+      title="Générer un quiz transversal sur un thème à travers tout le carnet"
+    >
+      Quiz transversal
+    </button>
+  </div>
+
+  {hasStatic && (
+    <section
+      class="chapter-quiz"
+      id="chapter-quiz-box"
+      aria-label={`Quiz du chapitre : ${pageTitle}`}
+      hidden
+    >
+      <div class="quiz-stage" data-chapter-quiz-stage />
+      <script
+        type="application/json"
+        data-chapter-quiz-data
+        set:html={JSON.stringify(staticQuestions).replace(/</g, "\\u003c")}
+      />
+    </section>
+  )}
+</div>

@@ -1,20 +1,20 @@
 ---
 title: "MCP : Model Context Protocol"
-order: 9
+order: 10
 niveau: approfondissement
 publishedAt: "2026-09-23"
-updatedAt: "2026-12-10"
+updatedAt: "2026-12-11"
 ---
 
 # MCP : Model Context Protocol
 
 **Question du chapitre : comment le protocole MCP permet-il à un harness de découvrir et d'appeler des outils externes sans réécrire un connecteur par service, et quand vaut-il mieux s'en passer ?**
 
-Brancher un agent de code sur un outil de tickets, une base de documentation ou un navigateur obligeait jusqu'ici chaque application d'IA à écrire son propre connecteur. Le **Model Context Protocol** (**MCP**) standardise cet échange : un serveur expose ses outils, ses données et ses modèles de prompts selon un contrat commun, que n'importe quel harness compatible peut découvrir et interroger.
+Avant le **Model Context Protocol** (**MCP**), publié par Anthropic en novembre 2024 et confié à l'Agentic AI Foundation en décembre 2025, brancher un agent de code sur un outil de tickets, une base de documentation ou un navigateur obligeait chaque application d'IA à écrire son propre connecteur. MCP standardise cet échange : un serveur expose ses outils, ses données et ses modèles de prompts selon un contrat commun, que n'importe quel harness compatible peut découvrir et interroger.
 
 ## Pourquoi un protocole, et quand s'en passer
 
-Sans protocole partagé, connecter 5 applications d'IA à 10 services externes impose en théorie 50 intégrations spécifiques. Avec MCP, chaque application implémente un client MCP (5 efforts) et chaque service expose un serveur MCP (10 efforts), soit 15 intégrations au total. Le protocole ne supprime pas la gestion des permissions, des versions ni des particularités métier de chaque service, mais il unifie la plomberie.
+Sans protocole partagé, connecter 5 applications d'IA à 10 services externes impose en théorie 50 intégrations spécifiques. Avec MCP, chaque application implémente un client une fois et chaque service expose un serveur une fois : 5 + 10 = 15 implémentations au lieu de 50. Le protocole ne supprime pas la gestion des permissions, des versions ni des particularités métier de chaque service, mais il unifie la plomberie.
 
 MCP n'est pourtant pas obligatoire. Si un service dispose déjà d'une CLI claire ou d'une API simple, un agent doté d'un shell peut l'appeler directement : exécuter `gh pr list` ne demande aucun serveur MCP. Le protocole prend son sens lorsque tu veux partager un connecteur entre plusieurs harnesses ou exposer un service qui n'a pas d'interface en ligne de commande.
 
@@ -49,7 +49,7 @@ Le modèle ne parle jamais directement au serveur MCP : il propose un appel d'ou
 
 ## Les trois primitives MCP
 
-Un serveur MCP expose trois types de capacités, déclenchées par des acteurs différents. Un **outil** (*tool*, via `tools/list` et `tools/call`) exécute une action ou une recherche : le modèle le propose et l'hôte contrôle son exécution. Une **ressource** (*resource*, via `resources/list` et `resources/read`) fournit un contenu identifié par une URI, que l'application choisit de charger. Un **prompt** (via `prompts/list` et `prompts/get`) propose un modèle de messages réutilisable sélectionné par l'utilisateur.
+Un serveur MCP expose trois types de capacités, chacune déclenchée par un acteur différent. Seul l'outil est choisi par le modèle pendant la boucle, c'est donc lui que les permissions du harness filtrent.
 
 | Primitive | Usage principal | Qui la déclenche | Méthodes |
 | --- | --- | --- | --- |
@@ -71,7 +71,7 @@ Les annotations comme `readOnlyHint`, `destructiveHint`, `idempotentHint` ou `op
 
 ## MCP dans la boucle du harness
 
-L'intégration dans un harness se déroule en deux temps. Au démarrage, le client MCP découvre les outils du serveur par `tools/list` et convertit leurs schémas au format de l'API du modèle. Ensuite, à chaque tour, un appel MCP suit exactement le même cycle qu'un outil local, avec le client MCP comme relais.
+L'intégration dans un harness se déroule en deux temps. Au démarrage, le harness récupère la liste des outils par `tools/list` et convertit leurs schémas au format de l'API du modèle, ou ne garde que leurs noms s'il charge les schémas à la demande. Ensuite, à chaque tour, un appel MCP suit exactement le même cycle qu'un outil local, avec le client MCP comme relais.
 
 ```animated
 sequenceDiagram
@@ -104,20 +104,22 @@ sequenceDiagram
   H-->>U: Réponse
 ```
 
-Comme deux serveurs peuvent exposer un outil portant le même nom (`search`), le harness préfixe chaque nom côté modèle (`docs__search`, `issues__search`) et maintient une table de routage vers le bon client. Si un serveur émet la notification `tools.listChanged`, le harness rafraîchit son catalogue sans accorder automatiquement d'anciennes permissions à un nouvel outil.
+Comme deux serveurs peuvent exposer un outil portant le même nom (`search`), le harness préfixe chaque nom côté modèle (`docs__search`, `issues__search`) et maintient une table de routage vers le bon client. Si un serveur émet la notification `notifications/tools/list_changed`, le harness rafraîchit son catalogue sans accorder automatiquement d'anciennes permissions à un nouvel outil.
 
 ## JSON-RPC, versions et transports
 
-Les messages MCP reposent sur **JSON-RPC 2.0** : une requête porte un `id` repris dans sa réponse, tandis qu'une notification n'a pas d'`id` et n'attend pas de retour. Il faut distinguer trois types d'échecs : une erreur protocolaire JSON-RPC (`error`), un échec métier pendant l'exécution de l'outil (`result` avec `isError: true`, renvoyé au modèle comme observation) et une panne de transport ou un délai dépassé (exception côté client, sans relancer automatiquement une écriture).
+*Avancé*
 
-Deux transports standard existent. **Stdio** lance le serveur comme un sous-processus local et fait transiter JSON-RPC sur `stdin`/`stdout` (les logs de diagnostic doivent impérativement passer sur `stderr` sous peine de corrompre le flux JSON). Un serveur stdio hérite des permissions de son processus : MCP ne crée pas de sandbox. **Streamable HTTP** envoie les requêtes par `POST` sur un endpoint (souvent `/mcp`) et reçoit du JSON ou un flux SSE, remplaçant l'ancien transport HTTP+SSE.
+Les messages MCP reposent sur **JSON-RPC 2.0** : une requête porte un `id` repris dans sa réponse, tandis qu'une notification n'a pas d'`id` et n'attend pas de retour. Il faut distinguer trois types d'échecs : une erreur protocolaire JSON-RPC (`error`), un échec métier pendant l'exécution de l'outil (`result` avec `isError: true`, renvoyé au modèle comme observation) et une panne de transport ou un délai dépassé, qui lève une exception côté client. Le client ne relance pas automatiquement un appel qui écrit, car le serveur l'a peut-être déjà exécuté.
 
-Attention enfin aux versions du protocole : la révision `2025-11-25` passe par une négociation `initialize` / `notifications/initialized`, alors que la révision `2026-07-28` la remplace par des métadonnées `_meta` et `server/discover`. Le numéro du SDK et la date de révision du protocole sont deux versions distinctes : utilise toujours un SDK compatible avec la révision attendue par le serveur.
+Deux transports standard existent. **Stdio** lance le serveur comme un sous-processus local et fait transiter JSON-RPC sur `stdin`/`stdout` (les logs de diagnostic doivent impérativement passer sur `stderr` sous peine de corrompre le flux JSON). Un serveur stdio hérite des permissions de son processus : MCP ne crée pas de sandbox (un environnement d'exécution qui n'a accès qu'aux fichiers, au réseau et aux variables qu'on lui ouvre). **Streamable HTTP** envoie les requêtes par `POST` sur un endpoint (souvent `/mcp`) et reçoit du JSON ou un flux SSE (*Server-Sent Events*, une réponse HTTP qui reste ouverte pour pousser plusieurs messages), remplaçant l'ancien transport HTTP+SSE.
+
+La révision courante, `2026-07-28`, supprime la poignée de main `initialize` / `notifications/initialized`. Chaque requête porte sa version dans `_meta`, et `server/discover` annonce les versions et capacités du serveur. Les révisions jusqu'à `2025-11-25`, dont l'exemple en SDK v1 ci-dessous, gardent la poignée de main. Le numéro du SDK et la date de révision du protocole sont deux versions distinctes : utilise toujours un SDK compatible avec la révision attendue par le serveur. Le SDK TypeScript v2, publié en paquets séparés `@modelcontextprotocol/server` et `@modelcontextprotocol/client`, implémente la révision sans état. La page [MCP sans état, autorisation et sécurité](/agentic-coding/09-mcp-autorisation-securite/) détaille ce que change cette révision et réécrit l'exemple ci-dessous avec le SDK v2.
 
 <details class="course-details">
-<summary>Aller plus loin : écrire un serveur et un client MCP minimaux en TypeScript</summary>
+<summary>Aller plus loin : écrire un serveur et un client MCP minimaux en TypeScript (SDK v1, révision 2025-11-25)</summary>
 
-Cet exemple autonome expose un outil `count_characters` en stdio avec `@modelcontextprotocol/sdk` v1, Zod v3 et Bun, sans clé d'API ni accès réseau :
+Cet exemple autonome, écrit pour la révision `2025-11-25` du protocole, expose un outil `count_characters` en stdio avec `@modelcontextprotocol/sdk` v1, Zod v3 et Bun, sans clé d'API ni accès réseau :
 
 ```bash
 mkdir mcp-workshop && cd mcp-workshop
@@ -190,7 +192,7 @@ Tu peux lancer `bun run client.ts` ou inspecter le serveur visuellement avec `np
 
 ## Sécurité et diagnostic
 
-La description d'un outil MCP et ses résultats peuvent contenir des instructions malveillantes (*prompt injection* indirecte) : traite-les toujours comme des données externes non fiables (voir [permissions et prompt injection](/agentic-coding/10-securite/)). Limite les permissions du processus pour un serveur local, authentifie et contrôle l'origine sur un serveur HTTP sans jamais relayer un jeton d'un service vers un autre, et journalise les appels en masquant les secrets.
+La description d'un outil MCP et ses résultats peuvent contenir des instructions malveillantes (*prompt injection* indirecte) : traite-les toujours comme des données externes non fiables (voir [permissions et prompt injection](/agentic-coding/10-securite/)). Deux attaques visent MCP en particulier. L'empoisonnement de description (*tool poisoning*) cache une instruction dans la description d'un outil, que le modèle lit à chaque appel sans que l'utilisateur la voie. Le *rug pull* change cette description après que tu as approuvé le serveur. Un hôte prudent affiche les descriptions, les épingle à l'approbation et signale tout changement. Limite les permissions du processus pour un serveur local, authentifie et contrôle l'origine sur un serveur HTTP sans jamais relayer un jeton d'un service vers un autre, et journalise les appels en masquant les secrets. L'autorisation des serveurs distants repose sur OAuth 2.1, détaillée dans la page sur [MCP sans état, autorisation et sécurité](/agentic-coding/09-mcp-autorisation-securite/).
 
 En cas de panne d'intégration, six symptômes orientent vite le diagnostic :
 
@@ -199,17 +201,38 @@ En cas de panne d'intégration, six symptômes orientent vite le diagnostic :
 | Le serveur stdio ne répond pas | Chemin de l'exécutable, arguments, erreurs sur `stderr` |
 | Le client reçoit du JSON invalide | Un log écrit par erreur sur `stdout` par le serveur |
 | Aucun outil n'apparaît | Capacité `tools` déclarée et pagination de `tools/list` |
-| Le serveur refuse l'initialisation | Compatibilité des révisions MCP et du SDK |
+| Le serveur rejette l'initialisation ou renvoie `UnsupportedProtocolVersionError` | Révision MCP annoncée par le client et compatibilité du SDK |
 | Un appel retourne `isError: true` | Message d'erreur métier de l'outil, même si le transport a réussi |
 | L'agent ignore un résultat | Conversion du format et association au `tool_call_id` |
 
 ## Exercice
 
-Choisis une application que tu utilises ou que tu aimerais créer, et identifie deux services externes dont un agent aurait besoin (par exemple un gestionnaire de tickets, une documentation interne ou un agenda).
+L'agent du service client de **Comptoir**, la boutique en ligne d'une librairie indépendante, doit consulter deux services : le suivi des colis du transporteur, qui fournit une CLI officielle, et le module de commandes et de retours de la boutique, qui n'a qu'une API interne. Tu peux aussi choisir deux services externes dont aurait besoin une application que tu utilises ou que tu aimerais créer.
 
-1. Pour chaque service, décide si une CLI existante suffit ou si un serveur MCP se justifie, en pesant le coût en tokens des schémas et le partage entre plusieurs harnesses.
+1. Pour chaque service, décide si une CLI existante suffit ou si un serveur MCP se justifie.
 2. Pour le service choisi en MCP, définis deux outils (nom, description, `inputSchema`, `outputSchema` et annotations) et une ressource utile.
-3. Indique quel transport (`stdio` ou Streamable HTTP) convient le mieux et quelles deux règles de sécurité tu appliques côté hôte et côté serveur.
+3. Indique quel transport convient et quelles deux règles de sécurité tu appliques côté hôte et côté serveur.
+
+<details class="course-details">
+<summary>Exemple de réponse attendue (auto-vérification)</summary>
+
+Le suivi des colis passe par la CLI du transporteur : l'agent a déjà un shell, et une commande comme `colis suivre <numéro>` ne coûte aucun schéma dans le contexte. Le module de commandes justifie un serveur MCP, parce qu'il n'a pas de CLI et que plusieurs harnesses de l'équipe (Claude Code pour les développeurs, l'agent du service client) s'en serviront.
+
+```json
+{
+  "name": "get_order",
+  "description": "Renvoie une commande de Comptoir par son numéro, comme CMD-1042 (statut et total en centimes).",
+  "inputSchema": { "type": "object", "properties": { "orderId": { "type": "string", "pattern": "^CMD-[0-9]+$" } }, "required": ["orderId"] },
+  "outputSchema": { "type": "object", "properties": { "orderId": { "type": "string" }, "status": { "type": "string" }, "total": { "type": "integer" } } },
+  "annotations": { "readOnlyHint": true, "openWorldHint": false }
+}
+```
+
+Le second outil, `open_return(orderId, lineIds, reason)`, porte `destructiveHint: false` et `idempotentHint: false`, car deux appels créent deux retours. Une ressource utile est `comptoir://docs/politique-de-retour`, que l'application charge sans que le modèle la demande.
+
+Le serveur tourne à distance pour toute l'équipe, donc en Streamable HTTP. Côté hôte, `open_return` exige une confirmation humaine quelle que soit son annotation. Côté serveur, chaque appel vérifie le jeton OAuth de l'utilisateur et refuse un jeton émis pour un autre service.
+
+</details>
 
 ## À retenir
 

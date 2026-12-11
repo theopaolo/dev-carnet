@@ -35,6 +35,16 @@ describe("RAG markdown & chunking", () => {
   });
 
   it("drops a heading that only introduces subsections", () => {
+    const fiche = extractChunks("## Oignon et Clean {#oignon}\n\nLe domaine au centre.\n", {
+      sourceId: "a/carte",
+      courseId: "a",
+      courseTitle: "A",
+      pageTitle: "Carte",
+      url: "/a/carte/",
+    }).chunks[0];
+    assert.equal(fiche.section_slug, "oignon");
+    assert.equal(fiche.section_title, "Oignon et Clean");
+
     const { chunks } = extractChunks("## Parent\n\n### Enfant\n\nUn paragraphe.\n", {
       sourceId: "x/y",
       courseId: "x",

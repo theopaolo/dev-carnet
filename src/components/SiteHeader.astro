@@ -30,40 +30,52 @@ const { course, showChapters = false, navLabel, printUrl } = Astro.props;
     <button type="button" class="button ask-open" title="Poser une question sur le cours">
       Question
     </button>
+    <button
+      type="button"
+      class="button quiz-open"
+      title="Générer un quiz transversal sur le carnet"
+    >
+      Quiz
+    </button>
     {showChapters && (
       <a class="button chapters-link" href="#chapitres">
         {navLabel}
       </a>
     )}
-    <div class="size-btns cluster" role="group" aria-label="Taille du texte">
-      <button type="button" class="button" data-size-step="-1" aria-label="A− réduire le texte">
-        A−
-      </button>
-      <button type="button" class="button" data-size-step="1" aria-label="A+ agrandir le texte">
-        A+
-      </button>
-    </div>
-    <button
-      type="button"
-      class="button present-toggle"
-      data-present-toggle
-      aria-pressed="false"
-      title="Masquer la barre latérale et le sommaire"
-    >
-      <svg
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-        aria-hidden="true"
-      >
-        <circle cx="12" cy="12" r="3" />
-        <path d="M3 7V5a2 2 0 0 1 2-2h2m10 0h2a2 2 0 0 1 2 2v2m0 10v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2" />
-      </svg>
-      Focus
-    </button>
+    {/* Réglages de lecture : seulement sur une page de cours ou une fiche */}
+    {showChapters && (
+      <>
+        <div class="size-btns cluster" role="group" aria-label="Taille du texte">
+          <button type="button" class="button" data-size-step="-1" aria-label="A− réduire le texte">
+            A−
+          </button>
+          <button type="button" class="button" data-size-step="1" aria-label="A+ agrandir le texte">
+            A+
+          </button>
+        </div>
+        <button
+          type="button"
+          class="button present-toggle"
+          data-present-toggle
+          aria-pressed="false"
+          title="Masquer la barre latérale et le sommaire"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <circle cx="12" cy="12" r="3" />
+            <path d="M3 7V5a2 2 0 0 1 2-2h2m10 0h2a2 2 0 0 1 2 2v2m0 10v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2" />
+          </svg>
+          Focus
+        </button>
+      </>
+    )}
     <button type="button" class="button more-toggle" popovertarget="header-more">
       Plus
     </button>

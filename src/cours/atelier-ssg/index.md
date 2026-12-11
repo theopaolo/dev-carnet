@@ -4,6 +4,7 @@ order: 8
 publishedAt: "2026-09-23"
 updatedAt: "2026-12-10"
 atelier: true
+summary: "Se demander de quoi un site a vraiment besoin, puis construire et publier un blog statique avec Astro, sans backend."
 ---
 # Mini-blog ou quand se passer d'un backend
 

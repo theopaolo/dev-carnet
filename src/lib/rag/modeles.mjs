@@ -21,9 +21,12 @@ export function configFromEnv(env = process.env) {
     url: val("CARNET_OPENROUTER_URL", "https://openrouter.ai/api/v1"),
     reclasseur: val("CARNET_RERANK_MODEL", "cohere/rerank-4-pro"),
     generation: val("CARNET_RAG_MODEL", "deepseek/deepseek-v4.1-flash-1017"),
+    // Même modèle que la génération : il a un hébergeur sans rétention (ZDR), condition de chaque appel.
+    quiz: val("CARNET_QUIZ_MODEL", val("CARNET_RAG_MODEL", "deepseek/deepseek-v4.1-flash-1017")),
     soutien: val("CARNET_JUDGE_MODEL", "deepseek/deepseek-v4.1-flash-1017"),
     plongement: (env.CARNET_EMBED_MODEL ?? "cohere/embed-v4").trim(),
     effort: val("CARNET_RAG_EFFORT", "none"),
+    effortQuiz: val("CARNET_QUIZ_EFFORT", "none"),
     effortSoutien: val("CARNET_JUDGE_EFFORT", "none"),
     seuil,
     jugeActif: val("CARNET_JUDGE_ENABLED", "1") !== "0",
@@ -80,11 +83,11 @@ export function lireVerdict(choix) {
   );
 }
 
-function corpsChat(modele, messages, maxTokens, raisonnement = "none") {
+function corpsChat(modele, messages, maxTokens, raisonnement = "none", temperature = 0) {
   const corps = {
     model: modele,
     messages,
-    temperature: 0,
+    temperature,
     max_tokens: maxTokens,
     provider: { sort: "throughput", zdr: true, data_collection: "deny" },
   };
@@ -158,10 +161,10 @@ export function openrouter(config) {
     throw new PanneModele(derniere);
   }
 
-  async function chat(modele, messages, maxTokens, raisonnement = "none", signal) {
+  async function chat(modele, messages, maxTokens, raisonnement = "none", signal, temperature = 0) {
     const json = await post(
       "/chat/completions",
-      corpsChat(modele, messages, maxTokens, raisonnement),
+      corpsChat(modele, messages, maxTokens, raisonnement, temperature),
       signal,
     );
     const choix = json.choices?.[0];
@@ -222,6 +225,27 @@ export function openrouter(config) {
         }
       }
       throw new PanneModele("Le générateur a rendu une sortie vide.", "MODEL_EMPTY_RESPONSE");
+    },
+
+    async genererQuiz(messages, signal) {
+      const modele = config.quiz;
+      for (const budget of [3000, 6000]) {
+        const { texte, coupe } = await chat(
+          modele,
+          messages,
+          budget,
+          config.effortQuiz ?? "none",
+          signal,
+          0.2,
+        );
+        if (texte.trim() && (!coupe || budget === 6000)) {
+          return { texte, modele };
+        }
+      }
+      throw new PanneModele(
+        "Le générateur de quiz a rendu une sortie vide.",
+        "MODEL_EMPTY_RESPONSE",
+      );
     },
 
     async reformuler(questionPrecedente, question, signal) {

@@ -7,7 +7,8 @@ const dist = new URL("dist/client/", root);
 const format = new Intl.DateTimeFormat("fr-FR", { dateStyle: "long", timeZone: "UTC" });
 let count = 0;
 for (const path of readdirSync(new URL("src/cours/", root), { recursive: true })) {
-  if (!path.endsWith(".md") || path.split("/").at(-1).startsWith("_")) continue;
+  if (!path.endsWith(".md") || !path.includes("/") || path.split("/").at(-1).startsWith("_"))
+    continue;
   if (privateCourses.includes(path.split("/")[0])) continue;
   const md = readFileSync(new URL(`src/cours/${path}`, root), "utf8");
   const frontmatter = md.split("---")[1];

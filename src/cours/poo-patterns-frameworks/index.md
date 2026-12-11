@@ -3,6 +3,8 @@ title: 'POO, design patterns et frameworks'
 order: 4
 publishedAt: "2026-10-15"
 updatedAt: "2026-12-10"
+theme: construire
+summary: "Classes, encapsulation, interfaces et design patterns en TypeScript, d'un élevage de créatures à une application de réservation, jusqu'aux frameworks."
 ---
 
 # POO, design patterns et frameworks

@@ -81,9 +81,11 @@ Quand tu rédiges ou relis le matériel d'accompagnement hors de `carnet-de-dev`
 - **Un mini-exemple hors-liste.** Pour tout atelier pratique, ajoute un exemple compact sur un cas neutre (ex. la librairie en ligne) qui montre le format exact attendu sans mâcher les cas des élèves.
 - **Questionnaires notés sans barème affiché côté élève.** N'affiche pas le nombre de points à côté des questions dans la partie `## Questions`. Place le total et la répartition uniquement dans `## Corrigé et barème (sur X points)`. Choisis des nombres ronds qui évitent les fractions tordues et vérifie que chaque question correspond exactement à ce qui a été enseigné.
 
-## 6. Vérification obligatoire avant de livrer
+## 6. Consolidation et vérification obligatoire avant de livrer
 
-Après chaque création ou réécriture dans `carnet-de-dev`, exécute ces trois contrôles et corrige toute anomalie avant de conclure :
+Après chaque première passe importante ou pour remettre un cours existant au niveau de `bdd/`, applique la procédure de la skill `.agents/skills/consolider-cours-carnet/SKILL.md` (audit quantitatif + revue éditoriale à contexte neuf + synchronisation du lexique).
+
+Après chaque création ou réécriture dans `carnet-de-dev`, exécute ces contrôles et corrige toute anomalie avant de conclure :
 
 1. **Build statique Astro** :
    ```sh
@@ -95,5 +97,9 @@ Après chaque création ou réécriture dans `carnet-de-dev`, exécute ces trois
    ```
 3. **Contrôle ponctuation, tics de style et accessibilité Mermaid** :
    ```sh
-   python3 .agents/skills/redaction-cours-carnet/scripts/scan-cours.py src/cours/bdd/
+   python3 .agents/skills/redaction-cours-carnet/scripts/scan-cours.py src/cours/<cours>/
+   ```
+4. **Audit comparatif du cours** :
+   ```sh
+   node scripts/audit-cours.mjs <cours>
    ```

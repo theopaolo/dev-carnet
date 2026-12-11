@@ -3,6 +3,8 @@ title: 'Stories et backlog'
 order: 6
 publishedAt: "2026-09-23"
 updatedAt: "2026-12-10"
+theme: concevoir
+summary: "Écrire des scénarios et des stories à partir des besoins des personnes qui utiliseront le projet, puis les ranger dans un backlog."
 ---
 
 # Stories et backlog

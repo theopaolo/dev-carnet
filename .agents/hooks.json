@@ -1,0 +1,11 @@
+{
+  "cours-consolidation-gate": {
+    "Stop": [
+      {
+        "type": "command",
+        "command": "node ./hooks/check-cours-on-stop.mjs",
+        "timeout": 20
+      }
+    ]
+  }
+}

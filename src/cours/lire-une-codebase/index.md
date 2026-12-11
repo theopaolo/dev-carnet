@@ -3,6 +3,8 @@ title: 'Lire, comprendre et améliorer une codebase'
 order: 4
 publishedAt: "2026-09-23"
 updatedAt: "2026-12-10"
+theme: construire
+summary: "Entrer dans une codebase inconnue sans s'y perdre, nommer ce qui bloque, puis l'améliorer par petites étapes sûres."
 ---
 
 # Lire, comprendre et améliorer une codebase

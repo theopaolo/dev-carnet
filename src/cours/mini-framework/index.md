@@ -4,6 +4,7 @@ order: 1
 publishedAt: "2026-10-15"
 updatedAt: "2026-11-30"
 atelier: true
+summary: "Écrire un petit framework d'interface en TypeScript, un pattern orienté objet par chapitre, pour reconnaître ensuite les mécanismes de React, Vue ou Svelte."
 ---
 
 # Construire un mini-framework

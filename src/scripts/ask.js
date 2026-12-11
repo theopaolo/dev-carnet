@@ -37,7 +37,11 @@ function setOpen(open) {
   panel.hidden = !open;
   root.toggleAttribute("data-ask", open);
   for (const button of openers) button.setAttribute("aria-expanded", String(open));
-  if (!open) controller?.abort();
+  if (open) {
+    window.dispatchEvent(new CustomEvent("carnet:panel-open", { detail: { panel: "ask" } }));
+  } else {
+    controller?.abort();
+  }
   save();
 }
 
@@ -232,6 +236,10 @@ function init() {
   render();
   // Rouvert d'une page à l'autre, sauf là où il recouvrirait le texte dès l'arrivée
   setOpen(Boolean(saved.open) && !overlay.matches && !("shared" in root.dataset));
+
+  window.addEventListener("carnet:panel-open", (event) => {
+    if (event.detail?.panel !== "ask" && !panel.hidden) setOpen(false);
+  });
 
   for (const button of openers) {
     button.setAttribute("aria-controls", "ask-panel");

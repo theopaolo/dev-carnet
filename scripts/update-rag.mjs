@@ -13,5 +13,6 @@ const lancer = (script, options = args) =>
 
 lancer("update-embeddings.mjs");
 lancer("update-summaries.mjs");
+lancer("update-quizzes.mjs");
 // L'index couvre toujours tout le carnet, quel que soit le filtre de cours.
 lancer("build-corpus.mjs", []);

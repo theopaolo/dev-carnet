@@ -3,6 +3,8 @@ title: 'Design UX et UI'
 order: 2
 publishedAt: "2026-09-27"
 updatedAt: "2026-12-10"
+theme: concevoir
+summary: "Concevoir le parcours d'inscription d'une MJC, des premiers entretiens jusqu'à la maquette testée et accessible."
 ---
 
 # Design UX et UI

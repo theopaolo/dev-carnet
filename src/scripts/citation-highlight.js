@@ -4,7 +4,7 @@ import { locateCitation } from "../lib/cite-locate.mjs";
 
 const STORAGE_KEY = "carnet:cite";
 const SKIP =
-  "button:not(.glossary-term), svg, .diagram, .toc-inline, .pager, .note-card, .chapter-summary";
+  "button:not(.glossary-term), svg, .diagram, .toc-inline, .pager, .note-card, .chapter-summary, .chapter-quiz, .chapter-quiz-wrap, .quiz-panel";
 
 function buildTextIndex(root) {
   const nodes = [];
@@ -165,7 +165,9 @@ export function initCitationHighlight() {
     // Efface le surlignage temporaire quand l'apprenant clique ailleurs dans le document
     if (
       document.querySelector("mark.cite-highlight") &&
-      !event.target.closest?.("mark.cite-highlight, dialog.search, .ask-panel")
+      !event.target.closest?.(
+        "mark.cite-highlight, dialog.search, .ask-panel, .quiz-panel, .chapter-quiz",
+      )
     ) {
       clearCitationHighlight();
     }
