@@ -1,5 +1,6 @@
-// Hook Stop (Antigravity) : bloque la fin du tour si des fichiers édités dans src/cours/
+// Hook Stop (Antigravity et Claude Code) : bloque la fin du tour si des fichiers édités dans src/cours/
 // présentent des écarts de rédaction (REDACTION.md) ou de style/ponctuation (scan-cours.py).
+// Antigravity le déclare dans .agents/hooks.json, Claude Code dans .claude/settings.json.
 import { existsSync, readFileSync } from "node:fs";
 import { spawnSync } from "node:child_process";
 import path from "node:path";
@@ -28,12 +29,16 @@ function toCourseEntry(rel) {
   const parts = clean.split("/");
   const course = parts[2];
   const name = parts.at(-1);
-  if (!course || !name || name.startsWith("_") || name === "AGENTS.md") return null;
+  if (!course || !name || name.startsWith("_") || name === "AGENTS.md" || name === "CLAUDE.md")
+    return null;
   if (course === "documentation") return null;
   const abs = path.join(repoRoot, clean);
   if (!existsSync(abs)) return null;
   return { rel: clean, abs, course, name };
 }
+
+// Outils d'écriture : write_file et edit_file (Antigravity), Write, Edit et MultiEdit (Claude Code)
+const editTool = /write_file|edit_file|"name":"(Write|Edit|MultiEdit)"/;
 
 function getTranscriptEditedFiles(transcriptPath) {
   if (!transcriptPath || !existsSync(transcriptPath)) return null;
@@ -41,7 +46,7 @@ function getTranscriptEditedFiles(transcriptPath) {
     const raw = readFileSync(transcriptPath, "utf8");
     const found = new Set();
     for (const line of raw.split("\n")) {
-      if (!line.includes("write_file") && !line.includes("edit_file")) continue;
+      if (!editTool.test(line)) continue;
       for (const m of line.matchAll(/src\/cours\/[a-z0-9-]+\/[a-zA-Z0-9._-]+\.md/g)) {
         found.add(m[0]);
       }
@@ -73,16 +78,21 @@ function getGitModifiedFiles() {
 }
 
 const input = readStdin();
+const claudeCode = input.hook_event_name === "Stop";
 
 // Ne relance jamais en boucle ni sur une terminaison anormale
-if (input.continuationActive || (input.terminationReason && input.terminationReason !== "NO_TOOL_CALL")) {
+if (
+  input.continuationActive ||
+  input.stop_hook_active ||
+  (input.terminationReason && input.terminationReason !== "NO_TOOL_CALL")
+) {
   process.stdout.write("{}\n");
   process.exit(0);
 }
 
 // Priorise les fichiers réellement édités dans la session courante pour éviter les faux positifs
 // sur d'autres cours en cours de travail en parallèle ; repli sur git status hors session.
-const fromTranscript = getTranscriptEditedFiles(input.transcriptPath);
+const fromTranscript = getTranscriptEditedFiles(input.transcriptPath ?? input.transcript_path);
 const modified = fromTranscript ?? getGitModifiedFiles();
 
 if (modified.length === 0) {
@@ -124,7 +134,8 @@ if (issues.length > 0) {
   const preview = issues.slice(0, 15).join("\n");
   const extra = issues.length > 15 ? `\n... et ${issues.length - 15} autre(s) signalement(s).` : "";
   const payload = {
-    decision: "continue",
+    // Claude Code attend "block" pour reprendre le tour avec la raison, Antigravity "continue"
+    decision: claudeCode ? "block" : "continue",
     reason:
       `Des écarts éditoriaux ou structurels subsistent dans src/cours/ (${issues.length}) :\n` +
       `${preview}${extra}\n` +
