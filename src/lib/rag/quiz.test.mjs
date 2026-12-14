@@ -9,6 +9,7 @@ import {
   creerQuizTransversal,
   diversifierExtraits,
   genererQuizChapitre,
+  passageQuizzable,
   verifierQuiz,
 } from "./quiz.mjs";
 import { filtrePerimetre, indexerSource } from "./recherche.mjs";
@@ -100,10 +101,48 @@ describe("Quiz grounded verification & generation", () => {
     );
   });
 
+  it("keeps code blocks and link lists out of the quiz", () => {
+    const md = `# Chapitre
+
+## Pourquoi un journal
+
+Le journal enregistre chaque modification avant de toucher aux pages de données. Après une panne, le moteur le rejoue pour retrouver un état cohérent sans perdre de transaction confirmée.
+
+## Configurer
+
+\`\`\`ts
+import { realpath } from "node:fs/promises";
+const chemin = await realpath("./data/base.sqlite3");
+console.log("Base ouverte depuis", chemin, "avec le journal activé en mode WAL.");
+\`\`\`
+
+## Pour aller plus loin
+
+- [Documentation officielle de SQLite sur le WAL](https://sqlite.org/wal.html)
+- [Le chapitre sur le MVCC](../05-mvcc/) : la suite
+- [PostgreSQL et son journal d'écriture anticipée](https://www.postgresql.org/docs/current/wal-intro.html)
+`;
+    const { chunks } = extractChunks(md, {
+      sourceId: "bdd/test",
+      courseId: "bdd",
+      courseTitle: "Bases",
+      pageTitle: "Chapitre",
+      url: "/bdd/test/",
+    });
+    const parSection = Object.fromEntries(chunks.map((c) => [c.section_slug, c]));
+    assert.equal(parSection["pourquoi-un-journal"].prose, 1);
+    assert.ok(parSection.configurer.prose < 0.5);
+    assert.ok(parSection["pour-aller-plus-loin"].prose < 0.5);
+    assert.deepEqual(
+      chunks.filter(passageQuizzable).map((c) => c.section_slug),
+      ["pourquoi-un-journal"],
+    );
+  });
+
   it("drops a question whose keyed answer the judge does not support", async () => {
-    const chunks = [
-      { texte: "Le journal WAL enregistre toute modification avant de toucher aux pages." },
-    ];
+    const prose =
+      "Le journal WAL enregistre toute modification avant de toucher aux pages. Après une panne, le moteur rejoue le journal pour retrouver un état cohérent.";
+    const chunks = [{ texte: prose }, { texte: prose }];
     const question = (n, bonne) => ({
       question: `Question ${n} ?`,
       choices: [bonne, "B", "C", "D"],

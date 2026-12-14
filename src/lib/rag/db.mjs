@@ -30,6 +30,7 @@ export function initSchema(db) {
       fin INTEGER NOT NULL,
       texte TEXT NOT NULL,
       rappel TEXT NOT NULL,
+      prose REAL NOT NULL DEFAULT 1,
       hash TEXT NOT NULL
     );
 

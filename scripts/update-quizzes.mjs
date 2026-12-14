@@ -8,7 +8,7 @@ import { fileURLToPath } from "node:url";
 import { loadCoursePages } from "../src/lib/rag/corpus-files.mjs";
 import { extractChunks } from "../src/lib/rag/markdown.mjs";
 import { configFromEnv, openrouter } from "../src/lib/rag/modeles.mjs";
-import { genererQuizChapitre } from "../src/lib/rag/quiz.mjs";
+import { aMatierePourQuiz, genererQuizChapitre } from "../src/lib/rag/quiz.mjs";
 
 const ROOT = fileURLToPath(new URL("../", import.meta.url));
 const OUT_PATH = resolve(ROOT, "src/data/chapter-quizzes.json");
@@ -60,7 +60,9 @@ if (import.meta.main) {
       pageTitle: page.title,
       url: page.url,
     });
-    if (!args.force && quizzes[page.id]?.hash === extracted.bodyHash) skipped++;
+    // Aide-mémoire ou annexe de liens : la page n'affiche pas de quiz, l'ancien ne sert plus.
+    if (!aMatierePourQuiz(extracted.chunks)) delete quizzes[page.id];
+    else if (!args.force && quizzes[page.id]?.hash === extracted.bodyHash) skipped++;
     else aFaire.push({ id: page.id, extracted });
   }
   console.log(`${aFaire.length} quiz à générer (${cfg.quiz}), ${skipped} inchangés.`);

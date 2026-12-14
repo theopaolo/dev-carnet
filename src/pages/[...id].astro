@@ -8,14 +8,21 @@ import ChapterSummary, { type ChapterSummaryData } from "../components/ChapterSu
 import quizzesRaw from "../data/chapter-quizzes.json";
 import summariesRaw from "../data/chapter-summaries.json";
 import { loadCoursePages } from "../lib/rag/corpus-files.mjs";
-import { empreinteCorps } from "../lib/rag/markdown.mjs";
+import { empreinteCorps, extractChunks } from "../lib/rag/markdown.mjs";
+import { aMatierePourQuiz } from "../lib/rag/quiz.mjs";
 
 export async function getStaticPaths() {
   const { all } = await getCourses();
   // Un résumé ou quiz généré avant la dernière modification du chapitre n'est plus affiché.
   const summaries = summariesRaw as Record<string, ChapterSummaryData>;
   const quizzes = quizzesRaw as Record<string, ChapterQuizData>;
-  const hashes = new Map(loadCoursePages().map((p) => [p.id, empreinteCorps(p.md)]));
+  const pages = loadCoursePages();
+  const hashes = new Map(pages.map((p) => [p.id, empreinteCorps(p.md)]));
+  const avecQuiz = new Set(
+    pages
+      .filter((p) => aMatierePourQuiz(extractChunks(p.md, { sourceId: p.id }).chunks))
+      .map((p) => p.id),
+  );
   const summaryOf = (id: string) =>
     summaries[id]?.hash === hashes.get(id) ? summaries[id] : undefined;
   const quizOf = (id: string) => (quizzes[id]?.hash === hashes.get(id) ? quizzes[id] : undefined);
@@ -42,17 +49,19 @@ export async function getStaticPaths() {
         chapterSummary: summaryOf(c.id),
         chapterQuiz: quizOf(c.id),
         isChapterPage: c.id !== course && !/(?:lexique|glossaire)$/.test(c.id),
+        hasQuizMatter: avecQuiz.has(c.id),
       },
     };
   });
 }
 
-const { c, prev, next, n, total, chapterSummary, chapterQuiz, isChapterPage } = Astro.props;
+const { c, prev, next, n, total, chapterSummary, chapterQuiz, isChapterPage, hasQuizMatter } =
+  Astro.props;
 const { Content, headings } = await render(c);
 const dateFormat = new Intl.DateTimeFormat("fr-FR", { dateStyle: "long", timeZone: "UTC" });
 ---
 
-<Lesson title={c.data.title} id={c.id} headings={headings}>
+<Lesson title={c.data.title} id={c.id} headings={headings} chapterQuiz={hasQuizMatter}>
   <p class="lesson-dates cluster">
     <span>
       Publié le :{" "}
@@ -64,7 +73,9 @@ const dateFormat = new Intl.DateTimeFormat("fr-FR", { dateStyle: "long", timeZon
     </span>
   </p>
   {chapterSummary && <ChapterSummary pageId={c.id} summary={chapterSummary} />}
-  {isChapterPage && <ChapterQuiz pageId={c.id} pageTitle={c.data.title} quiz={chapterQuiz} />}
+  {isChapterPage && hasQuizMatter && (
+    <ChapterQuiz pageId={c.id} pageTitle={c.data.title} quiz={chapterQuiz} />
+  )}
   <Content />
   {(prev || next) && (
     <nav class="pager" aria-label="Chapitres">

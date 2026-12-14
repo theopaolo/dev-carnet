@@ -16,6 +16,7 @@ const RE_BALISE = /<!--[\s\S]*?-->|<\/?[a-z][^>]*>/gi;
 const RE_GRAS = /(\*\*|__)(?=\S)(.+?)(?<=\S)\1/g;
 const RE_BARRE = /~~(?=\S)(.+?)(?<=\S)~~/g;
 const RE_ITALIQUE = /\*(?=\S)(.+?)(?<=\S)\*/g;
+const RE_URL = /<?https?:\/\/\S+>?/g;
 const RE_SOULIGNE = /(?<![\p{L}\p{N}])_(?=\S)(.+?)(?<=\S)_(?![\p{L}\p{N}])/gu;
 
 const ENTITES = {
@@ -66,6 +67,16 @@ function nettoyerLigne(s) {
 }
 
 /**
+ * Une ligne faite d'un lien et de quelques mots (« [Docker docs](…) : la doc ») n'apprend rien :
+ * les listes « Pour aller plus loin » donnent sinon des questions du type « quel lien mène à X ? ».
+ */
+function estLigneDeLien(brut) {
+  const reste = brut.replace(RE_LIEN, "").replace(RE_REFERENCE, "").replace(RE_URL, "");
+  if (reste === brut) return false;
+  return reste.split(/\s+/).filter((mot) => /\p{L}{2,}/u.test(mot)).length < 6;
+}
+
+/**
  * Lit le front matter YAML en tête d'un fichier Markdown de Carnet.
  */
 export function parseFrontMatter(md) {
@@ -110,17 +121,20 @@ export function extraireParties(md, titreParDefaut) {
   let sectionTitle = "";
   let sectionSlug = "";
   let courant = "";
+  let liens = 0;
 
   const fermer = () => {
     if (courant) {
-      parties.push({ texte: courant, sectionTitle, sectionSlug });
+      parties.push({ texte: courant, sectionTitle, sectionSlug, liens });
       courant = "";
+      liens = 0;
     }
   };
 
-  const ajouter = (ligne, nouvelleLigne) => {
+  const ajouter = (ligne, nouvelleLigne, lien = false) => {
     if (!ligne) return;
     courant = courant ? `${courant}${nouvelleLigne ? "\n" : " "}${ligne}` : ligne;
+    if (lien) liens += longueur(ligne);
   };
 
   const lignes = body.split("\n");
@@ -183,8 +197,8 @@ export function extraireParties(md, titreParDefaut) {
       ajouter(cellules, true);
     } else {
       const puce = ligne.match(/^\s*(?:[-*+]|(\d+)[.)])\s+(.*)$/);
-      const texteLigne = nettoyerLigne(puce ? puce[2] : ligne.replace(/^\s{0,3}(?:>\s?)+/, ""));
-      ajouter(texteLigne, Boolean(puce));
+      const brut = puce ? puce[2] : ligne.replace(/^\s{0,3}(?:>\s?)+/, "");
+      ajouter(nettoyerLigne(brut), Boolean(puce), estLigneDeLien(brut));
     }
   }
   fermer();
@@ -228,6 +242,10 @@ export function extractChunks(md, { sourceId, courseId, courseTitle, pageTitle, 
     const debut = premier.debut;
     const fin = courant.at(-1).fin;
     const texte = courant.map((b) => b.texte).join(SEPARATEUR);
+    // Part du passage écrite en phrases : ni bloc de code, ni ligne de lien. Le quiz l'utilise.
+    const total = courant.reduce((n, b) => n + b.fin - b.debut, 0);
+    const horsProse = courant.reduce((n, b) => n + b.horsProse, 0);
+    const prose = total ? Math.round((1 - horsProse / total) * 100) / 100 : 1;
     const sectionTitle = premier.sectionTitle;
     const sectionSlug = premier.sectionSlug;
     const chunkTitre = sectionTitle ? `${effectiveTitle} — ${sectionTitle}` : effectiveTitle;
@@ -246,6 +264,7 @@ export function extractChunks(md, { sourceId, courseId, courseTitle, pageTitle, 
       fin,
       texte,
       rappel,
+      prose,
       hash: sha256(`${sourceId}\n${sectionSlug}\n${texte}`),
     });
     courant = [];
@@ -266,11 +285,13 @@ export function extractChunks(md, { sourceId, courseId, courseTitle, pageTitle, 
         while (espace > debut && !/\s/.test(caracteres[espace - 1])) espace--;
         if (espace > debut) fin = espace;
       }
+      const n = fin - debut;
       courant.push({
         ...b,
         debut: b.debut + debut,
         fin: b.debut + fin,
         texte: caracteres.slice(debut, fin).join(""),
+        horsProse: b.code ? n : b.liens ? (n * b.liens) / caracteres.length : 0,
       });
       debut = fin;
       if (debut < caracteres.length) fermer();

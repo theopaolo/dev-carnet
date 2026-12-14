@@ -3,9 +3,10 @@ import { base } from "../lib/urls";
 interface Props {
   courseId?: string;
   pageId?: string;
+  chapterQuiz?: boolean;
 }
-const { courseId, pageId } = Astro.props;
-const isChapter = Boolean(pageId && courseId && pageId !== courseId);
+const { courseId, pageId, chapterQuiz } = Astro.props;
+const isChapter = Boolean(chapterQuiz && pageId && courseId && pageId !== courseId);
 const suggestions =
   courseId === "bdd"
     ? [

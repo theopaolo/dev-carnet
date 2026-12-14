@@ -49,15 +49,15 @@ export function indexerSource(db, source, chunks) {
 
   const ins = db.prepare(
     `INSERT INTO chunks
-      (id, source_id, course, course_title, page_title, section_title, section_slug, url, titre, debut, fin, texte, rappel, hash)
+      (id, source_id, course, course_title, page_title, section_title, section_slug, url, titre, debut, fin, texte, rappel, prose, hash)
      VALUES
-      (:id, :source_id, :course, :course_title, :page_title, :section_title, :section_slug, :url, :titre, :debut, :fin, :texte, :rappel, :hash)`,
+      (:id, :source_id, :course, :course_title, :page_title, :section_title, :section_slug, :url, :titre, :debut, :fin, :texte, :rappel, :prose, :hash)`,
   );
   const fts = db.prepare("INSERT INTO chunks_fts (rowid, titre, texte) VALUES (?, ?, ?)");
   const deuxLangues = (s) => [...new Set([...racines(s, false), ...racines(s, true)])].join(" ");
 
   return chunks.map((c) => {
-    const { lastInsertRowid } = ins.run(c);
+    const { lastInsertRowid } = ins.run({ ...c, prose: c.prose ?? 1 });
     fts.run(lastInsertRowid, deuxLangues(c.titre), deuxLangues(c.rappel));
     return { n: Number(lastInsertRowid), chunk: c };
   });

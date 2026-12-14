@@ -4,7 +4,7 @@
 import { PanneModele } from "./modeles.mjs";
 import { chercher } from "./recherche.mjs";
 import { juger, lireJson, urlCitation } from "./reponse.mjs";
-import { extraitContexte, tranche, trouver } from "./texte.mjs";
+import { extraitContexte, longueur, tranche, trouver } from "./texte.mjs";
 
 export const DEFAULT_QUIZ_COUNT = 5;
 export const MIN_QUIZ_COUNT = 3;
@@ -14,6 +14,16 @@ const chaine = (x) => (typeof x === "string" ? x.trim() : "");
 // Les extraits numérotés de la consigne restent invisibles pour l'apprenant.
 const MENTION_EXTRAIT = /\bextraits?\b/i;
 const normaliserCle = (s) => s.toLowerCase().replace(/\s+/g, " ").trim();
+
+/**
+ * Un passage fait surtout de code ou de liens donne des questions de syntaxe (« quelle ligne
+ * importe realpath ? ») ou de navigation (« quel lien mène à X ? »). Trop court, il ne porte pas
+ * de notion. La recherche du panneau « Question » garde ces passages : le code y est souvent la réponse.
+ */
+export const passageQuizzable = (c) => (c.prose ?? 1) >= 0.5 && longueur(c.texte) >= 150;
+
+/** Un chapitre sans deux passages de prose (aide-mémoire, annexes de liens) n'a pas de quiz. */
+export const aMatierePourQuiz = (chunks) => chunks.filter(passageQuizzable).length >= 2;
 
 const MESSAGE_PANNE =
   "Le générateur de quiz est momentanément indisponible. Réessayez dans un instant.";
@@ -57,7 +67,8 @@ Regles, sans exception :
 3. Cree exactement ${nbQuestions} questions qui couvrent des extraits differents (ne repete pas le meme sujet deux fois).
 4. Chaque question comporte exactement 4 propositions distinctes et plausibles dans "choices", une seule etant correcte. Varie l'indice "answer" (0, 1, 2 ou 3) d'une question a l'autre.
 5. Chaque "citation" doit faire 5 a 35 mots et etre recopiee EXACTEMENT mot pour mot, d'un seul tenant, de l'extrait indique, sans points de suspension ni guillemets ajoutes, et prouver la bonne reponse.
-6. Ne pose jamais de question qui depend d'une connaissance absente des extraits, ni de piege purement syntaxique ou trivial.
+6. Ne pose jamais de question qui depend d'une connaissance absente des extraits, ni de question triviale.
+   Pas de question de syntaxe : nom exact d'une fonction, d'une option, d'un import, d'une commande ou contenu d'une ligne de code. Pas de question sur un lien, une ressource a lire ou l'organisation du cours. Teste pourquoi et quand on fait quelque chose, pas comment cela s'ecrit.
 7. Le lecteur ne voit pas les extraits : le mot "extrait" et leurs numeros n'apparaissent jamais dans "question", "choices" ni "explanation". Enonce directement la notion ("Pourquoi un LLM est-il sans etat ?", pas "Selon l'extrait 2, ...").`;
 }
 
@@ -197,8 +208,9 @@ async function jugerReponses(modeles, v, signal) {
 
 function choisirExtraitsChapitre(chunks) {
   // Privilégie les sections de cours (écarte la section Exercice si d'autres sections existent).
-  const utiles = chunks.filter((c) => c.section_slug !== "exercice");
-  const base = utiles.length >= 2 ? utiles : chunks;
+  const quizzables = chunks.filter(passageQuizzable);
+  const utiles = quizzables.filter((c) => c.section_slug !== "exercice");
+  const base = utiles.length >= 2 ? utiles : quizzables;
   if (base.length <= 12) return base;
   return Array.from({ length: 12 }, (_, i) => base[Math.floor((i * (base.length - 1)) / 11)]);
 }
@@ -264,7 +276,7 @@ export async function genererQuizChapitre(
   pageTitle,
   { nbQuestions = DEFAULT_QUIZ_COUNT, signal } = {},
 ) {
-  if (!chunks.length) return null;
+  if (!aMatierePourQuiz(chunks)) return null;
   const selection = choisirExtraitsChapitre(chunks);
   const cible = Math.max(
     MIN_QUIZ_COUNT,
@@ -343,7 +355,7 @@ export async function creerQuizTransversal(
       return { etat: "out_of_corpus", raison: "seuil", score: r.score };
     }
 
-    const selection = diversifierExtraits(r.candidats, {
+    const selection = diversifierExtraits(r.candidats.filter(passageQuizzable), {
       seuil,
       panneReclasseur: Boolean(r.panneReclasseur),
       limite: 8,
