@@ -1,0 +1,34 @@
+# Calques de l'anglais : expression|remplacement
+# Le script cherche l'expression sans tenir compte de la casse.
+impacter|avoir un effet sur, toucher, modifier
+adresser un problème|traiter, régler un problème
+adresser la question|traiter la question
+adresser ce point|traiter ce point
+supporter le format|prendre en charge le format
+supporte le|prend en charge le
+définitivement|certainement, sans aucun doute (si le sens est « certainly »)
+faire du sens|avoir du sens
+fait du sens|a du sens
+opportunité|occasion (si le sens n'est pas « ce qui est opportun »)
+consistant|cohérent (si le sens est « consistent »)
+consistance|cohérence
+librairie|bibliothèque (pour une bibliothèque logicielle)
+digital|numérique
+en charge de|chargé de, responsable de
+être en mesure de|pouvoir
+au final|finalement, en fin de compte
+basé sur|fondé sur, à partir de
+initier|lancer, commencer
+délivrer|livrer, fournir
+challenger|remettre en question, mettre à l'épreuve
+performer|être performant, réussir
+mettre l'emphase|insister, mettre l'accent
+dans le but de|pour
+il est important de noter|(supprimer)
+il est à noter|(supprimer)
+en termes de|pour, du point de vue de
+au niveau de|pour, dans, sur (souvent superflu)
+via|par, grâce à (accepté en technique, à ne pas répéter)
+customiser|personnaliser
+implémentation|réalisation (accepté en technique, à définir à la première occurrence)
+scalable|capable de monter en charge (définir, ou donner la mesure)
