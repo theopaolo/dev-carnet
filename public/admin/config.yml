@@ -1,0 +1,116 @@
+# Configuration de l'éditeur Sveltia CMS servi sur /admin/.
+# Les champs reprennent le schéma de src/content.config.ts. Un champ absent ici reste
+# intact dans le fichier : atelier, annexe et hidden ne sont pas éditables ici, car Sveltia
+# écrirait "false" dans chaque page enregistrée. Ils se règlent dans l'éditeur de code.
+# Connexion : jeton d'accès personnel GitHub (fine-grained, Contents en lecture et écriture
+# sur ce seul dépôt). Chaque enregistrement est un commit sur main, que Coolify redéploie.
+
+app_title: Carnet, édition
+site_url: https://carnet.ludique.dev
+
+backend:
+  name: github
+  repo: theopaolo/dev-carnet
+  branch: main
+  auth_methods: [token]
+  commit_messages:
+    create: "créer {{slug}}"
+    update: "modifier {{slug}}"
+    delete: "supprimer {{slug}}"
+    uploadMedia: "ajouter {{path}}"
+    deleteMedia: "supprimer {{path}}"
+
+media_folder: public/ressources
+public_folder: /ressources
+
+output:
+  # Les champs facultatifs vides ne sont pas écrits, comme dans les fichiers actuels
+  omit_empty_optional_fields: true
+  yaml:
+    # Les dates doivent rester des chaînes entre guillemets : sans eux, YAML les lit
+    # comme des dates, et le schéma comme scripts/check-publication-dates.mjs les refusent.
+    quote: double
+
+collections:
+  - name: cours
+    label: Cours
+    label_singular: Page
+    folder: src/cours
+    extension: md
+    format: frontmatter
+    # Un dossier par cours, des pages directement dedans
+    nested:
+      depth: 2
+      subfolders: false
+    # Affiche le dossier parent dans le formulaire : une page créée va dans le cours ouvert
+    meta:
+      path:
+        widget: string
+        label: Chemin
+    # Écarte AGENTS.md, CLAUDE.md et les fichiers inclus (_*.md), qui n'ont pas de titre
+    filter:
+      field: title
+      pattern: "."
+    # Nom du fichier, modifiable à la création dans le menu Options de l'éditeur, puis Slug.
+    # Pour un ordre inférieur à 10, ajouter le zéro à la main : 03-titre.
+    slug:
+      template: "{{order}}-{{title}}"
+      editable: [create]
+      pattern: ['^(index|[0-9]{2}-[a-z0-9-]+)$', "Nom attendu : index, ou deux chiffres puis le titre, comme 04-familles-de-bases"]
+    summary: "{{order}}. {{title}}"
+    sortable_fields: [order, title, updatedAt]
+    editor:
+      # L'aperçu ne rend ni Mermaid ni les volets du site : on vérifie sur le site déployé
+      preview: false
+    fields:
+      - name: title
+        label: Titre
+        widget: string
+      - name: order
+        label: Ordre dans la barre latérale
+        widget: number
+        value_type: int
+        required: false
+      - name: niveau
+        label: Niveau
+        hint: Chapitres seulement, absent sur index.md
+        widget: select
+        options: [fondamental, approfondissement, avancé]
+        required: false
+      - name: publishedAt
+        label: Publication
+        widget: datetime
+        type: date
+        format: YYYY-MM-DD
+        default: "{{now}}"
+      - name: updatedAt
+        label: Mise à jour
+        hint: Mise à jour automatiquement à chaque enregistrement
+        widget: datetime
+        type: date
+        format: YYYY-MM-DD
+        auto_now: true
+        readonly: true
+      - name: theme
+        label: Thème de l'accueil
+        hint: index.md seulement
+        widget: select
+        options: [concevoir, construire, outils]
+        required: false
+      - name: summary
+        label: Présentation sur l'accueil
+        hint: index.md seulement, 25 mots au plus
+        widget: text
+        required: false
+        pattern: ['^\s*(\S+\s+){0,24}\S*\s*$', "25 mots au plus"]
+      - name: status
+        label: Statut
+        hint: index.md seulement. Un brouillon reste accessible par son lien, hors listes
+        widget: select
+        options: [draft, published]
+        required: false
+      - name: body
+        label: Contenu
+        widget: markdown
+        # Mode texte seul : le mode riche réécrirait le Markdown (Mermaid, volets, inclusions)
+        modes: [raw]
