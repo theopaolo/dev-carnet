@@ -56,12 +56,20 @@ describe("Quiz grounded verification & generation", () => {
             extrait: 1,
             citation: "citation absente du cours original",
           },
+          {
+            question: "Selon l'extrait 1, que permet le mode WAL ?",
+            choices: ["A", "B", "C", "D"],
+            answer: 0,
+            explanation: "Car A.",
+            extrait: 1,
+            citation: "laisse les lecteurs consulter le fichier principal",
+          },
         ],
       },
       extraits,
     );
     assert.equal(bad.questions.length, 0);
-    assert.equal(bad.erreurs.length, 3);
+    assert.equal(bad.erreurs.length, 4);
 
     const ok = verifierQuiz(
       {
@@ -100,7 +108,7 @@ describe("Quiz grounded verification & generation", () => {
       question: `Question ${n} ?`,
       choices: [bonne, "B", "C", "D"],
       answer: 0,
-      explanation: "Voir l'extrait.",
+      explanation: "Voir le cours.",
       extrait: 1,
       citation: "enregistre toute modification avant de toucher aux pages",
     });

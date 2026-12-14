@@ -775,6 +775,8 @@ dialog.search .search-form input {
 
 .quiz-actions {
   display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
   justify-content: flex-end;
   margin-top: 12px;
 }

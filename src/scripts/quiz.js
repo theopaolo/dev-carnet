@@ -8,6 +8,16 @@ const STORE = "carnet:quiz";
 const LETTERS = ["A", "B", "C", "D"];
 const overlay = matchMedia("(max-width: 1279px)");
 
+// Mélange les propositions à chaque tentative : sinon on retient « c'était B » au lieu de la notion.
+function reshuffle(q) {
+  const order = q.choices.map((_, i) => i);
+  for (let i = order.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [order[i], order[j]] = [order[j], order[i]];
+  }
+  return { ...q, choices: order.map((k) => q.choices[k]), answer: order.indexOf(q.answer) };
+}
+
 /**
  * Rend un QCM interactif dans `container` (utilisé aussi bien pour le quiz statique de chapitre
  * que pour le quiz transversal dans le panneau latéral).
@@ -23,16 +33,23 @@ function mountQuiz(
     note = "",
   } = {},
 ) {
+  // `deck` est la tentative en cours : toutes les questions ou seulement les ratées, mélangées.
+  // Une progression enregistrée avant le mélange garde l'ordre d'origine de ses réponses.
+  let deck = Array.isArray(initialProgress?.deck)
+    ? initialProgress.deck
+    : initialProgress?.answers?.length
+      ? questions
+      : questions.map(reshuffle);
   let index = initialProgress?.index ?? 0;
   let answers = Array.isArray(initialProgress?.answers) ? [...initialProgress.answers] : [];
   let finished = Boolean(initialProgress?.finished);
 
   function score() {
-    return answers.reduce((n, chosen, i) => n + (chosen === questions[i]?.answer ? 1 : 0), 0);
+    return answers.reduce((n, chosen, i) => n + (chosen === deck[i]?.answer ? 1 : 0), 0);
   }
 
   function emit() {
-    onProgress({ index, answers: [...answers], finished });
+    onProgress({ deck, index, answers: [...answers], finished });
   }
 
   function sourceLabel(q) {
@@ -41,7 +58,7 @@ function mountQuiz(
   }
 
   function render() {
-    if (!questions.length) {
+    if (!deck.length) {
       container.innerHTML = "";
       return;
     }
@@ -51,9 +68,10 @@ function mountQuiz(
       (note ? `<p class="ask-notice">${escapeHtml(note)}</p>` : "");
 
     if (finished) {
-      const total = questions.length;
+      const total = deck.length;
       const points = score();
-      const review = questions
+      const missed = total - points;
+      const review = deck
         .map((q, i) => {
           const ok = answers[i] === q.answer;
           return `
@@ -85,13 +103,20 @@ function mountQuiz(
           }</p>
           <ol class="quiz-review">${review}</ol>
           <div class="quiz-actions">
+            ${
+              missed && missed < total
+                ? `<button type="button" class="ask-send" data-quiz-retry>Refaire ${
+                    missed === 1 ? "la question ratée" : `les ${missed} questions ratées`
+                  }</button>`
+                : ""
+            }
             <button type="button" class="button" data-quiz-restart>Recommencer</button>
           </div>
         </div>`;
       return;
     }
 
-    const q = questions[index];
+    const q = deck[index];
     const chosen = answers[index];
     const answered = Number.isInteger(chosen);
     const doneCount = answers.filter((v) => Number.isInteger(v)).length;
@@ -111,6 +136,7 @@ function mountQuiz(
             ${state ? `data-state="${state}"` : ""}
             ${answered ? "disabled" : ""}
             aria-pressed="${chosen === ci}"
+            aria-keyshortcuts="${ci + 1} ${LETTERS[ci] || ""}"
           >
             <span class="quiz-letter" aria-hidden="true">${LETTERS[ci] || ci + 1}</span>
             <span class="quiz-choice-text">${escapeHtml(choice)}</span>
@@ -131,7 +157,7 @@ function mountQuiz(
         </div>
         <div class="quiz-actions">
           <button type="button" class="ask-send" data-quiz-next>
-            ${index + 1 < questions.length ? "Question suivante →" : "Voir le bilan"}
+            ${index + 1 < deck.length ? "Question suivante →" : "Voir le bilan"}
           </button>
         </div>`
       : "";
@@ -139,7 +165,7 @@ function mountQuiz(
     container.innerHTML = `
       ${header}
       <div class="quiz-meta">
-        <span>Question ${index + 1} / ${questions.length}</span>
+        <span>Question ${index + 1} / ${deck.length}</span>
         <span>Score : ${score()} / ${doneCount}</span>
       </div>
       <p class="quiz-prompt">${escapeHtml(q.question)}</p>
@@ -153,34 +179,60 @@ function mountQuiz(
     emit();
     render();
     container
-      .querySelector("[data-quiz-next], [data-quiz-choice]:not(:disabled), [data-quiz-restart]")
+      .querySelector(
+        "[data-quiz-next], [data-quiz-choice]:not(:disabled), [data-quiz-retry], [data-quiz-restart]",
+      )
       ?.focus();
   }
 
+  function choose(ci) {
+    if (finished || Number.isInteger(answers[index])) return;
+    answers[index] = ci;
+    advance();
+  }
+
+  function start(list) {
+    deck = list.map(reshuffle);
+    index = 0;
+    answers = [];
+    finished = false;
+    advance();
+  }
+
+  // 1 à 4 ou A à D pour répondre. Entrée valide déjà le bouton « Question suivante » qui a le focus.
+  container.onkeydown = (event) => {
+    if (event.altKey || event.ctrlKey || event.metaKey || event.key.length !== 1) return;
+    let ci = "1234".indexOf(event.key);
+    if (ci < 0) ci = "abcd".indexOf(event.key.toLowerCase());
+    if (ci < 0 || ci >= (deck[index]?.choices.length ?? 0)) return;
+    event.preventDefault();
+    choose(ci);
+  };
+
   container.onclick = (event) => {
     const choiceBtn = event.target.closest("[data-quiz-choice]");
-    if (choiceBtn && !Number.isInteger(answers[index])) {
-      answers[index] = Number(choiceBtn.dataset.quizChoice);
-      advance();
+    if (choiceBtn) {
+      choose(Number(choiceBtn.dataset.quizChoice));
       return;
     }
     if (event.target.closest("[data-quiz-next]")) {
-      if (index + 1 < questions.length) index++;
+      if (index + 1 < deck.length) index++;
       else finished = true;
       advance();
       return;
     }
+    if (event.target.closest("[data-quiz-retry]")) {
+      start(deck.filter((q, i) => answers[i] !== q.answer));
+      return;
+    }
     if (event.target.closest("[data-quiz-restart]")) {
-      index = 0;
-      answers = [];
-      finished = false;
-      advance();
+      start(questions);
       return;
     }
     const cite = event.target.closest("[data-quiz-cite]");
     if (cite) {
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-      const q = questions[Number(cite.dataset.quizCite)];
+      const q = deck[Number(cite.dataset.quizCite)];
       if (!q?.url) return;
       event.preventDefault();
       onNavigate();

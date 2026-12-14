@@ -11,6 +11,8 @@ export const MIN_QUIZ_COUNT = 3;
 export const MAX_QUIZ_COUNT = 6;
 
 const chaine = (x) => (typeof x === "string" ? x.trim() : "");
+// Les extraits numérotés de la consigne restent invisibles pour l'apprenant.
+const MENTION_EXTRAIT = /\bextraits?\b/i;
 const normaliserCle = (s) => s.toLowerCase().replace(/\s+/g, " ").trim();
 
 const MESSAGE_PANNE =
@@ -45,7 +47,7 @@ Regles, sans exception :
          "question": "Question claire et precise en francais qui teste la comprehension d'un mecanisme ou d'un compromis.",
          "choices": ["Proposition A", "Proposition B", "Proposition C", "Proposition D"],
          "answer": 1,
-         "explanation": "1 a 2 phrases courtes qui expliquent pourquoi cette reponse est exacte d'apres l'extrait.",
+         "explanation": "1 a 2 phrases courtes qui expliquent pourquoi cette reponse est exacte, sans mentionner les extraits.",
          "extrait": 2,
          "citation": "passage de 5 a 35 mots recopie EXACTEMENT mot pour mot de cet extrait"
        }
@@ -55,7 +57,8 @@ Regles, sans exception :
 3. Cree exactement ${nbQuestions} questions qui couvrent des extraits differents (ne repete pas le meme sujet deux fois).
 4. Chaque question comporte exactement 4 propositions distinctes et plausibles dans "choices", une seule etant correcte. Varie l'indice "answer" (0, 1, 2 ou 3) d'une question a l'autre.
 5. Chaque "citation" doit faire 5 a 35 mots et etre recopiee EXACTEMENT mot pour mot, d'un seul tenant, de l'extrait indique, sans points de suspension ni guillemets ajoutes, et prouver la bonne reponse.
-6. Ne pose jamais de question qui depend d'une connaissance absente des extraits, ni de piege purement syntaxique ou trivial.`;
+6. Ne pose jamais de question qui depend d'une connaissance absente des extraits, ni de piege purement syntaxique ou trivial.
+7. Le lecteur ne voit pas les extraits : le mot "extrait" et leurs numeros n'apparaissent jamais dans "question", "choices" ni "explanation". Enonce directement la notion ("Pourquoi un LLM est-il sans etat ?", pas "Selon l'extrait 2, ...").`;
 }
 
 /**
@@ -111,6 +114,11 @@ export function verifierQuiz(brute, extraits, { maxQuestions = MAX_QUIZ_COUNT } 
       return erreurs.push(`Question ${num} : 'answer' doit être un entier entre 0 et 3.`);
     }
     if (!explanation) return erreurs.push(`Question ${num} : explication vide.`);
+    if (MENTION_EXTRAIT.test([question, explanation, ...choices].join(" "))) {
+      return erreurs.push(
+        `Question ${num} : le lecteur ne voit pas les extraits, ne les cite pas.`,
+      );
+    }
     if (!chunk) return erreurs.push(`Question ${num} : l'extrait ${item?.extrait} n'existe pas.`);
     // La consigne demande 5 à 35 mots : la borne haute garde une marge, les modèles comptent mal.
     const nbMots = citation.split(/\s+/).length;
